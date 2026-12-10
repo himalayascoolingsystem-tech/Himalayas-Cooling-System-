@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0c4a6e">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>Himalayas Cooling System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', 'Noto Sans Tamil', sans-serif; background-color: #f1f5f9; -webkit-tap-highlight-color: transparent; }
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        @media print {
+            body * { visibility: hidden; }
+            #print-area, #print-area * { visibility: visible; }
+            #print-area { position: absolute; left: 0; top: 0; width: 100%; margin: 0; padding: 10px; border: none; }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased pb-24 lg:pb-8">
+
+    <div id="toast-container" class="fixed top-4 right-4 z-[70] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ================= 3-OPTION FULL-CONTROL LOGIN SCREEN ================= -->
+    <div id="login-screen" class="fixed inset-0 bg-gradient-to-br from-sky-950 via-sky-900 to-cyan-900 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl">
+            <div class="text-center mb-5">
+                <div class="inline-flex flex-col items-center justify-center bg-white border border-slate-200 px-5 py-3 rounded-2xl mb-3 shadow-sm">
+                    <svg class="w-44 h-24" viewBox="0 0 360 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="222" cy="48" r="14" fill="#e11d48"/>
+                        <g stroke="#e11d48" stroke-width="2" stroke-linecap="round">
+                            <line x1="222" y1="22" x2="222" y2="30"/><line x1="208" y1="25" x2="213" y2="32"/>
+                            <line x1="198" y1="33" x2="205" y2="38"/><line x1="236" y1="25" x2="231" y2="32"/>
+                            <line x1="246" y1="33" x2="239" y2="38"/><line x1="252" y1="45" x2="242" y2="46"/>
+                            <line x1="250" y1="57" x2="241" y2="54"/>
+                        </g>
+                        <path d="M18 102 L105 56 L132 64 L182 32 C188 28 195 29 201 34 L245 70 L262 60 C268 57 274 58 279 62 L344 106 L278 74 L260 84 L268 95 L238 74 L190 42 L152 72 L195 96 L138 76 L112 84 L138 104 L92 78 L18 102 Z" fill="#0369a1"/>
+                        <path d="M24 106 C85 98 135 118 188 126 C225 132 260 126 286 116 C252 138 212 144 166 134 C112 122 68 108 24 106 Z" fill="#e11d48"/>
+                        <path d="M72 96 C125 90 172 110 222 118 C258 124 295 116 336 114 C294 126 252 132 206 124 C156 114 114 100 72 96 Z" fill="#e11d48"/>
+                        <path d="M192 104 C232 108 276 96 338 112 C282 108 236 120 192 104 Z" fill="#e11d48"/>
+                        <text x="180" y="164" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="31" fill="#0369a1" letter-spacing="3">HIMALAYAS</text>
+                        <text x="180" y="184" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="13" fill="#e11d48" letter-spacing="5.5">COOLING SYSTEM</text>
+                    </svg>
+                </div>
+                <p class="text-xs text-slate-500" data-i18n="loginSub">Select Login Account (Full Control for All 3 Logins)</p>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2.5 mb-5">
+                <button type="button" onclick="selectLoginRole('Owner / Admin', '1111', this)" class="role-card p-3 rounded-2xl border-2 border-sky-600 bg-sky-50 text-center transition">
+                    <i class="fa-solid fa-user-shield text-sky-700 text-xl mb-1"></i>
+                    <p class="text-xs font-bold text-slate-800">1. Admin</p>
+                    <p class="text-[10px] text-emerald-600 font-semibold">Full Control</p>
+                </button>
+                <button type="button" onclick="selectLoginRole('Manager / Office', '2222', this)" class="role-card p-3 rounded-2xl border-2 border-slate-200 hover:border-sky-300 text-center transition">
+                    <i class="fa-solid fa-user-tie text-indigo-600 text-xl mb-1"></i>
+                    <p class="text-xs font-bold text-slate-800">2. Manager</p>
+                    <p class="text-[10px] text-emerald-600 font-semibold">Full Control</p>
+                </button>
+                <button type="button" onclick="selectLoginRole('Technician / Staff', '3333', this)" class="role-card p-3 rounded-2xl border-2 border-slate-200 hover:border-sky-300 text-center transition">
+                    <i class="fa-solid fa-screwdriver-wrench text-emerald-600 text-xl mb-1"></i>
+                    <p class="text-xs font-bold text-slate-800">3. Staff</p>
+                    <p class="text-[10px] text-emerald-600 font-semibold">Full Control</p>
+                </button>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="selectedAcc">Selected Account</label>
+                    <input type="text" id="login-role-display" value="Owner / Admin" readonly class="w-full px-3.5 py-2.5 bg-slate-100 border border-slate-200 rounded-xl text-sm font-bold text-sky-800">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="enterPin">Enter 4-Digit PIN</label>
+                    <input type="password" id="login-pin" maxlength="4" inputmode="numeric" placeholder="••••" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-center text-lg tracking-[0.5em] font-bold focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                    <p class="text-[11px] text-slate-400 mt-1.5 text-center">PINs — Admin: <b>1111</b> | Manager: <b>2222</b> | Staff: <b>3333</b></p>
+                </div>
+                <button type="button" onclick="doLogin()" class="w-full bg-sky-700 hover:bg-sky-800 active:scale-[0.99] text-white py-3 rounded-xl font-bold text-sm shadow-lg transition">
+                    <i class="fa-solid fa-right-to-bracket mr-1.5"></i> <span data-i18n="loginBtn">Login</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MAIN APP WRAPPER ================= -->
+    <div id="app-wrapper" class="hidden">
+        <header class="bg-gradient-to-r from-sky-950 via-sky-900 to-cyan-800 text-white shadow-lg sticky top-0 z-40">
+            <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-16">
+                    <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchTab('dashboard')">
+                        <div class="bg-white px-2 py-1 rounded-xl shadow-sm flex items-center justify-center">
+                            <svg class="w-24 h-11" viewBox="0 0 360 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="222" cy="48" r="14" fill="#e11d48"/>
+                                <path d="M18 102 L105 56 L132 64 L182 32 C188 28 195 29 201 34 L245 70 L262 60 C268 57 274 58 279 62 L344 106 L278 74 L260 84 L268 95 L238 74 L190 42 L152 72 L195 96 L138 76 L112 84 L138 104 L92 78 L18 102 Z" fill="#0369a1"/>
+                                <path d="M24 106 C85 98 135 118 188 126 C225 132 260 126 286 116 C252 138 212 144 166 134 C112 122 68 108 24 106 Z" fill="#e11d48"/>
+                                <path d="M72 96 C125 90 172 110 222 118 C258 124 295 116 336 114 C294 126 252 132 206 124 C156 114 114 100 72 96 Z" fill="#e11d48"/>
+                                <text x="180" y="164" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="31" fill="#0369a1" letter-spacing="3">HIMALAYAS</text>
+                                <text x="180" y="184" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="13" fill="#e11d48" letter-spacing="5.5">COOLING SYSTEM</text>
+                            </svg>
+                        </div>
+                        <div class="hidden sm:block">
+                            <h1 class="text-sm font-bold leading-tight">Himalayas Cooling System</h1>
+                            <p class="text-[10px] text-cyan-200"><i class="fa-solid fa-shield-halved mr-1"></i><span id="active-user-label">Owner / Admin</span></p>
+                        </div>
+                    </div>
+
+                    <nav class="hidden lg:flex space-x-1.5">
+                        <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-400 text-slate-950 shadow-sm transition" data-i18n="navHome">Home</button>
+                        <button onclick="switchTab('services')" id="nav-services" class="nav-btn px-3.5 py-2 rounded-xl text-xs font-semibold text-cyan-100 hover:bg-white/10 transition" data-i18n="navService">Service Jobs</button>
+                        <button onclick="switchTab('sales')" id="nav-sales" class="nav-btn px-3.5 py-2 rounded-xl text-xs font-semibold text-cyan-100 hover:bg-white/10 transition" data-i18n="navSales">Sales</button>
+                        <button onclick="switchTab('quotations')" id="nav-quotations" class="nav-btn px-3.5 py-2 rounded-xl text-xs font-semibold text-cyan-100 hover:bg-white/10 transition" data-i18n="navQuote">Quotation</button>
+                        <button onclick="switchTab('stocks')" id="nav-stocks" class="nav-btn px-3.5 py-2 rounded-xl text-xs font-semibold text-cyan-100 hover:bg-white/10 transition" data-i18n="navStocks">Stocks</button>
+                        <button onclick="switchTab('purchases')" id="nav-purchases" class="nav-btn px-3.5 py-2 rounded-xl text-xs font-semibold text-cyan-100 hover:bg-white/10 transition" data-i18n="navPurchase">Purchases</button>
+                    </nav>
+
+                    <div class="flex items-center gap-2">
+                        <button onclick="toggleAppLanguage()" id="lang-toggle-btn" class="bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-xs px-3 py-1.5 rounded-lg shadow-sm transition">
+                            <i class="fa-solid fa-language mr-1"></i> <span id="lang-btn-text">தமிழ்</span>
+                        </button>
+                        <button onclick="logoutApp()" class="text-xs bg-rose-500/80 hover:bg-rose-600 text-white px-2.5 py-1.5 rounded-lg font-medium transition">
+                            <i class="fa-solid fa-power-off"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-5">
+
+            <!-- ================= 1. HOME / DASHBOARD TAB ================= -->
+            <section id="tab-dashboard" class="tab-content space-y-5">
+                <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-sky-200">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
+                        <div>
+                            <h2 class="text-base font-bold text-slate-800"><i class="fa-solid fa-calendar-day text-sky-600 mr-1.5"></i> <span data-i18n="todayCashTitle">Today's Cash Flow</span></h2>
+                            <p class="text-xs text-slate-500" data-i18n="todayCashSub">Daily Cash In, Cash Out & Balance</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <label class="text-xs font-semibold text-slate-600" data-i18n="dateLabel">Date:</label>
+                            <input type="date" id="dashboard-date" onchange="updateDashboard()" class="px-3 py-1.5 border border-sky-300 bg-sky-50/50 rounded-xl text-xs font-bold text-sky-900 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4 flex items-center justify-between">
+                            <div>
+                                <p class="text-xs font-bold text-emerald-700 uppercase" data-i18n="cashInLabel">Today's Cash In</p>
+                                <h3 id="today-cash-in" class="text-2xl font-bold text-emerald-800 mt-1">₹0</h3>
+                                <p class="text-[11px] text-emerald-600 mt-0.5">Service + Sales</p>
+                            </div>
+                            <div class="w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-lg"><i class="fa-solid fa-arrow-down"></i></div>
+                        </div>
+
+                        <div class="bg-rose-50/70 border border-rose-200 rounded-xl p-4 flex items-center justify-between">
+                            <div>
+                                <p class="text-xs font-bold text-rose-700 uppercase" data-i18n="cashOutLabel">Today's Cash Out</p>
+                                <h3 id="today-cash-out" class="text-2xl font-bold text-rose-800 mt-1">₹0</h3>
+                                <p class="text-[11px] text-rose-600 mt-0.5">Purchases</p>
+                            </div>
+                            <div class="w-11 h-11 rounded-xl bg-rose-600 text-white flex items-center justify-center text-lg"><i class="fa-solid fa-arrow-up"></i></div>
+                        </div>
+
+                        <div class="bg-sky-50/80 border border-sky-200 rounded-xl p-4 flex items-center justify-between">
+                            <div>
+                                <p class="text-xs font-bold text-sky-700 uppercase" data-i18n="balanceLabel">Today's Balance</p>
+                                <h3 id="today-balance" class="text-2xl font-bold text-sky-900 mt-1">₹0</h3>
+                                <p id="today-date-badge" class="text-[11px] text-sky-600 font-semibold mt-0.5">Date: --</p>
+                            </div>
+                            <div class="w-11 h-11 rounded-xl bg-sky-700 text-white flex items-center justify-center text-lg"><i class="fa-solid fa-scale-balanced"></i></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DAILY, WEEKLY & MONTHLY EXCEL REPORT DOWNLOAD -->
+                <div class="bg-gradient-to-r from-emerald-800 to-teal-700 text-white rounded-2xl p-4 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                    <div>
+                        <h3 class="text-sm font-bold"><i class="fa-solid fa-file-excel mr-1.5 text-emerald-300"></i> <span data-i18n="excelTitle">Daily, Weekly & Monthly Excel Report</span></h3>
+                        <p class="text-xs text-emerald-100" data-i18n="excelSub">Download complete Service, Sales, Purchase & Stock sheet (.csv / Excel)</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <input type="month" id="report-month-picker" class="px-2.5 py-1.5 rounded-xl text-xs font-bold text-slate-800 bg-white">
+                        <button onclick="downloadExcelReport('daily')" class="bg-white text-emerald-950 hover:bg-emerald-50 px-3 py-2 rounded-xl text-xs font-bold shadow-sm flex items-center gap-1.5">
+                            <i class="fa-solid fa-download"></i> <span data-i18n="dlDaily">Daily Excel</span>
+                        </button>
+                        <button onclick="downloadExcelReport('weekly')" class="bg-cyan-300 text-slate-950 hover:bg-cyan-200 px-3 py-2 rounded-xl text-xs font-bold shadow-sm flex items-center gap-1.5">
+                            <i class="fa-solid fa-download"></i> <span data-i18n="dlWeekly">Weekly Excel</span>
+                        </button>
+                        <button onclick="downloadExcelReport('monthly')" class="bg-amber-400 text-slate-950 hover:bg-amber-300 px-3 py-2 rounded-xl text-xs font-bold shadow-sm flex items-center gap-1.5">
+                            <i class="fa-solid fa-download"></i> <span data-i18n="dlMonthly">Monthly Excel</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
+                    <h2 class="text-xs font-bold uppercase text-slate-500 mb-3" data-i18n="quickActions">Quick Actions</h2>
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+                        <button onclick="openServiceModal()" class="flex items-center justify-center gap-1.5 bg-sky-600 hover:bg-sky-700 text-white py-2.5 px-3 rounded-xl font-semibold text-xs shadow-sm"><i class="fa-solid fa-plus"></i> <span data-i18n="btnNewSrv">New Service</span></button>
+                        <button onclick="openSaleModal()" class="flex items-center justify-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white py-2.5 px-3 rounded-xl font-semibold text-xs shadow-sm"><i class="fa-solid fa-cart-plus"></i> <span data-i18n="btnNewSale">New Sales</span></button>
+                        <button onclick="openQuotationModal()" class="flex items-center justify-center gap-1.5 bg-purple-600 hover:bg-purple-700 text-white py-2.5 px-3 rounded-xl font-semibold text-xs shadow-sm"><i class="fa-solid fa-file-invoice"></i> <span data-i18n="btnNewQuote">Quotation</span></button>
+                        <button onclick="openModal('daily-stock-modal')" class="flex items-center justify-center gap-1.5 bg-slate-800 hover:bg-slate-900 text-white py-2.5 px-3 rounded-xl font-semibold text-xs shadow-sm"><i class="fa-solid fa-box-open"></i> <span data-i18n="btnDailyStk">Daily Stock</span></button>
+                        <button onclick="openModal('purchase-modal')" class="flex items-center justify-center gap-1.5 bg-amber-600 hover:bg-amber-700 text-white py-2.5 px-3 rounded-xl font-semibold text-xs shadow-sm"><i class="fa-solid fa-bag-shopping"></i> <span data-i18n="btnAddPur">Purchase</span></button>
+                    </div>
+                </div>
+
+                <!-- Two Lists on Home -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                        <div class="p-4 border-b border-slate-100 flex justify-between items-center bg-amber-50/50">
+                            <h3 class="font-bold text-sm text-slate-800"><i class="fa-solid fa-wrench text-amber-600 mr-1.5"></i> <span data-i18n="jobPendingTitle">Job Work Pending List</span></h3>
+                            <span id="job-pending-count" class="text-xs font-bold bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">0</span>
+                        </div>
+                        <div id="dashboard-job-pending-list" class="divide-y divide-slate-100 max-h-80 overflow-y-auto"></div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                        <div class="p-4 border-b border-slate-100 flex justify-between items-center bg-rose-50/50">
+                            <h3 class="font-bold text-sm text-slate-800"><i class="fa-solid fa-indian-rupee-sign text-rose-600 mr-1.5"></i> <span data-i18n="amtPendingTitle">Daily Pending Amount (Send to Customer)</span></h3>
+                            <span id="amt-pending-total" class="text-xs font-bold bg-rose-100 text-rose-700 px-2.5 py-0.5 rounded-full">₹0</span>
+                        </div>
+                        <div id="dashboard-amt-pending-list" class="divide-y divide-slate-100 max-h-80 overflow-y-auto"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= 2. SERVICE JOBS TAB ================= -->
+            <section id="tab-services" class="tab-content hidden space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80">
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-800" data-i18n="srvSectionTitle">Service Jobs</h2>
+                        <p class="text-xs text-slate-500">Edit, Send Bill Image, Spare Specifications & All Filters</p>
+                    </div>
+                    <button onclick="openServiceModal()" class="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2.5 rounded-xl font-semibold text-sm shadow-sm flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-plus"></i> <span data-i18n="btnNewSrv">New Service</span>
+                    </button>
+                </div>
+
+                <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80 space-y-3">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold uppercase text-slate-500"><i class="fa-solid fa-filter text-sky-600 mr-1"></i> <span data-i18n="filtersLabel">Filters</span></span>
+                        <button onclick="resetServiceFilters()" class="text-xs text-rose-600 font-semibold hover:underline" data-i18n="clearBtn">Clear Filters</button>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                        <input type="text" id="flt-srv-tag" oninput="renderServices()" placeholder="Tag Number..." class="px-3 py-2 border border-slate-200 rounded-xl text-xs">
+                        <input type="text" id="flt-srv-customer" oninput="renderServices()" placeholder="Customer Name..." class="px-3 py-2 border border-slate-200 rounded-xl text-xs">
+                        <input type="text" id="flt-srv-place" oninput="renderServices()" placeholder="Place..." class="px-3 py-2 border border-slate-200 rounded-xl text-xs">
+                        <input type="text" id="flt-srv-ref" oninput="renderServices()" placeholder="Reference..." class="px-3 py-2 border border-slate-200 rounded-xl text-xs">
+                        <select id="flt-srv-machine" onchange="renderServices()" class="px-3 py-2 border border-slate-200 rounded-xl text-xs bg-white"><option value="ALL">All Machines</option></select>
+                        <select id="flt-srv-brand" onchange="renderServices()" class="px-3 py-2 border border-slate-200 rounded-xl text-xs bg-white"><option value="ALL">All Brands</option></select>
+                        <select id="flt-srv-jobwork" onchange="renderServices()" class="px-3 py-2 border border-slate-200 rounded-xl text-xs bg-white"><option value="ALL">All Job Works</option></select>
+                        <input type="text" id="flt-srv-spare" oninput="renderServices()" placeholder="Spare / Spec..." class="px-3 py-2 border border-slate-200 rounded-xl text-xs">
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-1">
+                        <input type="date" id="flt-srv-date" onchange="renderServices()" class="px-3 py-1.5 border border-slate-200 rounded-xl text-xs">
+                        <select id="flt-srv-jobstatus" onchange="renderServices()" class="px-3 py-1.5 border border-slate-200 rounded-xl text-xs font-semibold bg-amber-50/50">
+                            <option value="ALL">Job Status: All</option>
+                            <option value="Pending">Job Work Pending Only</option>
+                            <option value="Completed">Job Work Completed Only</option>
+                        </select>
+                        <select id="flt-srv-pending" onchange="renderServices()" class="px-3 py-1.5 border border-slate-200 rounded-xl text-xs font-semibold bg-rose-50/50">
+                            <option value="ALL">Payment: All</option>
+                            <option value="HAS_PENDING">Amount Pending Only</option>
+                            <option value="PAID">Paid (₹0 Pending)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </section>
+
+            <!-- ================= 3. SALES TAB ================= -->
+            <section id="tab-sales" class="tab-content hidden space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80">
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-800" data-i18n="salesSectionTitle">Sales & Warranty</h2>
+                        <p class="text-xs text-slate-500">Edit Sales, Warranty Details & Send Bill Image to Customer</p>
+                    </div>
+                    <button onclick="openSaleModal()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2.5 rounded-xl font-semibold text-sm shadow-sm flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-plus"></i> <span data-i18n="btnNewSale">New Sales</span>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 bg-white p-3.5 rounded-2xl shadow-sm border border-slate-200/80">
+                    <input type="text" id="sales-search" oninput="renderSales()" placeholder="Item / Customer / Warranty..." class="sm:col-span-2 px-3.5 py-2 border border-slate-200 rounded-xl text-xs">
+                    <input type="date" id="sales-filter-date" onchange="renderSales()" class="px-3.5 py-2 border border-slate-200 rounded-xl text-xs">
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500 font-semibold">
+                                <th class="py-3 px-4">Date</th>
+                                <th class="py-3 px-4">Item Sold</th>
+                                <th class="py-3 px-4">Customer & Phone</th>
+                                <th class="py-3 px-4">Warranty</th>
+                                <th class="py-3 px-4 text-right">Amount</th>
+                                <th class="py-3 px-4 text-center">Bill / Edit / Del</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sales-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ================= 4. QUOTATION / PROFORMA INVOICE TAB ================= -->
+            <section id="tab-quotations" class="tab-content hidden space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80">
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-800" data-i18n="quoteSectionTitle">Proforma Invoice / Quotations</h2>
+                        <p class="text-xs text-slate-500">Save or Send Quotation as HD Image with UPI QR Code (`sakthiimech3@okicici`)</p>
+                    </div>
+                    <button onclick="openQuotationModal()" class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2.5 rounded-xl font-semibold text-sm shadow-sm flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-plus"></i> <span data-i18n="btnCreateQuote">Create Quotation</span>
+                    </button>
+                </div>
+
+                <div id="quotations-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </section>
+
+            <!-- ================= 5. STOCKS TAB ================= -->
+            <section id="tab-stocks" class="tab-content hidden space-y-5">
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-rose-200 space-y-3">
+                    <div class="flex items-center justify-between border-b border-rose-100 pb-2.5">
+                        <h3 class="text-base font-bold text-rose-700"><i class="fa-solid fa-triangle-exclamation mr-1.5"></i> <span data-i18n="minStockTitle">Minimum Quantity Stock List (Low Stock Alert)</span></h3>
+                        <span id="min-stock-badge" class="bg-rose-100 text-rose-700 text-xs font-bold px-2.5 py-0.5 rounded-full">0 Items</span>
+                    </div>
+                    <div id="min-stock-list-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-3">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b pb-3">
+                        <div>
+                            <h2 class="text-base font-bold text-slate-800"><i class="fa-solid fa-clipboard-list text-sky-600 mr-1.5"></i> <span data-i18n="dailyStockTitle">Daily Stocks Taken Log</span></h2>
+                        </div>
+                        <button onclick="openModal('daily-stock-modal')" class="bg-sky-700 hover:bg-sky-800 text-white px-4 py-2 rounded-xl font-semibold text-xs shadow-sm">
+                            <i class="fa-solid fa-plus mr-1"></i> <span data-i18n="btnDailyStk">Log Daily Stock</span>
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        <input type="text" id="flt-dstk-item" oninput="renderDailyStocks()" placeholder="Spare / Spec..." class="px-3 py-2 border border-slate-200 rounded-xl text-xs">
+                        <input type="text" id="flt-dstk-tech" oninput="renderDailyStocks()" placeholder="Staff / Customer..." class="px-3 py-2 border border-slate-200 rounded-xl text-xs">
+                        <input type="date" id="flt-dstk-date" onchange="renderDailyStocks()" class="px-3 py-2 border border-slate-200 rounded-xl text-xs">
+                        <button onclick="resetDailyStockFilters()" class="px-3 py-2 bg-slate-100 rounded-xl text-xs font-semibold">Clear</button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 border-b text-[11px] uppercase text-slate-500 font-semibold">
+                                    <th class="py-2 px-3">Date</th>
+                                    <th class="py-2 px-3">Spare & Specification</th>
+                                    <th class="py-2 px-3">Qty</th>
+                                    <th class="py-2 px-3">Taken By / Job</th>
+                                    <th class="py-2 px-3 text-center">Del</th>
+                                </tr>
+                            </thead>
+                            <tbody id="daily-stocks-tbody" class="divide-y divide-slate-100 text-xs"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-3">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <h3 class="text-base font-bold text-slate-800" data-i18n="allStockTitle">All Workshop Stocks</h3>
+                        <button onclick="openModal('stock-modal')" class="bg-slate-800 text-white px-3.5 py-2 rounded-xl font-semibold text-xs"><i class="fa-solid fa-plus mr-1"></i> Add Stock Item</button>
+                    </div>
+                    <input type="text" id="stock-search" oninput="renderStocks()" placeholder="Search spare name or specification..." class="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-xs">
+                    <div id="stocks-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+                </div>
+            </section>
+
+            <!-- ================= 6. PURCHASE LIST TAB ================= -->
+            <section id="tab-purchases" class="tab-content hidden space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80">
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-800" data-i18n="purSectionTitle">Purchase List</h2>
+                        <p class="text-xs text-slate-500">Shop Name, Place, Spares Materials, Quantity & Cost</p>
+                    </div>
+                    <button onclick="openModal('purchase-modal')" class="bg-amber-600 hover:bg-amber-700 text-white px-4 py-2.5 rounded-xl font-semibold text-sm shadow-sm flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-plus"></i> <span data-i18n="btnAddPur">Add Purchase</span>
+                    </button>
+                </div>
+
+                <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80 space-y-2.5">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold uppercase text-slate-500"><i class="fa-solid fa-filter text-amber-600 mr-1"></i> Purchase Filters</span>
+                        <button onclick="resetPurchaseFilters()" class="text-xs text-rose-600 font-semibold hover:underline">Clear</button>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+                        <input type="text" id="flt-pur-shop" oninput="renderPurchases()" placeholder="Shop Name..." class="px-3 py-2 border border-slate-200 rounded-xl text-xs">
+                        <input type="text" id="flt-pur-place" oninput="renderPurchases()" placeholder="Place..." class="px-3 py-2 border border-slate-200 rounded-xl text-xs">
+                        <input type="text" id="flt-pur-material" oninput="renderPurchases()" placeholder="Spares Material..." class="px-3 py-2 border border-slate-200 rounded-xl text-xs">
+                        <input type="number" id="flt-pur-qty" oninput="renderPurchases()" placeholder="Min Qty..." class="px-3 py-2 border border-slate-200 rounded-xl text-xs">
+                        <input type="number" id="flt-pur-cost" oninput="renderPurchases()" placeholder="Max Cost ₹..." class="px-3 py-2 border border-slate-200 rounded-xl text-xs">
+                        <input type="date" id="flt-pur-date" onchange="renderPurchases()" class="px-3 py-2 border border-slate-200 rounded-xl text-xs">
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 border-b text-xs uppercase text-slate-500 font-semibold">
+                                <th class="py-3 px-4">Date</th>
+                                <th class="py-3 px-4">Shop Name</th>
+                                <th class="py-3 px-4">Place</th>
+                                <th class="py-3 px-4">Spares Materials</th>
+                                <th class="py-3 px-4 text-center">Qty</th>
+                                <th class="py-3 px-4 text-right">Cost (₹)</th>
+                                <th class="py-3 px-4 text-center">Del</th>
+                            </tr>
+                        </thead>
+                        <tbody id="purchase-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Mobile Bottom Navigation -->
+        <nav class="lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 flex justify-around items-center h-16 px-1 z-40 shadow-[0_-4px_12px_rgba(0,0,0,0.08)]">
+            <button onclick="switchTab('dashboard')" id="m-nav-dashboard" class="m-nav-btn flex flex-col items-center justify-center w-full h-12 mx-0.5 rounded-xl bg-sky-700 text-white shadow-sm transition-all">
+                <i class="fa-solid fa-chart-pie text-sm"></i><span class="text-[10px] font-bold mt-0.5" data-i18n="navHome">Home</span>
+            </button>
+            <button onclick="switchTab('services')" id="m-nav-services" class="m-nav-btn flex flex-col items-center justify-center w-full h-12 mx-0.5 rounded-xl text-slate-500 transition-all">
+                <i class="fa-solid fa-screwdriver-wrench text-sm"></i><span class="text-[10px] font-semibold mt-0.5" data-i18n="navService">Service</span>
+            </button>
+            <button onclick="switchTab('sales')" id="m-nav-sales" class="m-nav-btn flex flex-col items-center justify-center w-full h-12 mx-0.5 rounded-xl text-slate-500 transition-all">
+                <i class="fa-solid fa-indian-rupee-sign text-sm"></i><span class="text-[10px] font-semibold mt-0.5" data-i18n="navSales">Sales</span>
+            </button>
+            <button onclick="switchTab('quotations')" id="m-nav-quotations" class="m-nav-btn flex flex-col items-center justify-center w-full h-12 mx-0.5 rounded-xl text-slate-500 transition-all">
+                <i class="fa-solid fa-file-invoice text-sm"></i><span class="text-[10px] font-semibold mt-0.5" data-i18n="navQuote">Quote</span>
+            </button>
+            <button onclick="switchTab('stocks')" id="m-nav-stocks" class="m-nav-btn flex flex-col items-center justify-center w-full h-12 mx-0.5 rounded-xl text-slate-500 transition-all">
+                <i class="fa-solid fa-boxes-stacked text-sm"></i><span class="text-[10px] font-semibold mt-0.5" data-i18n="navStocks">Stocks</span>
+            </button>
+            <button onclick="switchTab('purchases')" id="m-nav-purchases" class="m-nav-btn flex flex-col items-center justify-center w-full h-12 mx-0.5 rounded-xl text-slate-500 transition-all">
+                <i class="fa-solid fa-cart-flatbed text-sm"></i><span class="text-[10px] font-semibold mt-0.5" data-i18n="navPurchase">Purchase</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- ================= MODALS ================= -->
+
+    <!-- 1. Add / Edit Service Modal -->
+    <div id="service-modal" class="fixed inset-0 bg-slate-900/60 z-50 hidden flex items-center justify-center p-3 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-2xl w-full p-5 sm:p-6 shadow-xl my-6 max-h-[92vh] overflow-y-auto">
+            <div class="flex justify-between items-center border-b pb-3 mb-4">
+                <h3 id="srv-modal-title" class="text-lg font-bold text-slate-800">New Service Job</h3>
+                <button type="button" onclick="closeModal('service-modal')" class="text-slate-400 hover:text-slate-600 p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form id="service-form" onsubmit="handleServiceSubmit(event)" class="space-y-3">
+                <input type="hidden" id="srv-edit-id">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div><label class="block text-xs font-semibold text-slate-600 mb-1">Tag Number *</label><input type="text" id="srv-tag" required class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm font-semibold"></div>
+                    <div><label class="block text-xs font-semibold text-slate-600 mb-1">Date *</label><input type="date" id="srv-date" required class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm"></div>
+                    <div><label class="block text-xs font-semibold text-slate-600 mb-1">Reference</label><input type="text" id="srv-reference" placeholder="Direct / Name" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm"></div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div><label class="block text-xs font-semibold text-slate-600 mb-1">Customer Name *</label><input type="text" id="srv-customer" required class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm"></div>
+                    <div><label class="block text-xs font-semibold text-slate-600 mb-1">Phone (WhatsApp) *</label><input type="tel" id="srv-phone" required class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm"></div>
+                    <div><label class="block text-xs font-semibold text-slate-600 mb-1">Place *</label><input type="text" id="srv-place" required class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm"></div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Type of Machine *</label>
+                        <select id="srv-machine-select" onchange="toggleCustomInput('srv-machine-select', 'srv-machine-custom')" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm bg-white"></select>
+                        <input type="text" id="srv-machine-custom" placeholder="Write your own machine type..." class="hidden mt-1.5 w-full px-3 py-2 border border-sky-400 bg-sky-50/40 rounded-xl text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Machine Brand *</label>
+                        <select id="srv-brand-select" onchange="toggleCustomInput('srv-brand-select', 'srv-brand-custom')" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm bg-white"></select>
+                        <input type="text" id="srv-brand-custom" placeholder="Write your own brand..." class="hidden mt-1.5 w-full px-3 py-2 border border-sky-400 bg-sky-50/40 rounded-xl text-sm">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div><label class="block text-xs font-semibold text-slate-600 mb-1">Capacity *</label><input type="text" id="srv-capacity" required placeholder="1.5 Ton / 400L / 200 Ltr" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm"></div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Job Work *</label>
+                        <select id="srv-jobwork-select" onchange="toggleCustomInput('srv-jobwork-select', 'srv-jobwork-custom')" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm bg-white"></select>
+                        <input type="text" id="srv-jobwork-custom" placeholder="Write your own job work..." class="hidden mt-1.5 w-full px-3 py-2 border border-sky-400 bg-sky-50/40 rounded-xl text-sm">
+                    </div>
+                </div>
+                <div class="bg-sky-50/60 p-3 rounded-xl border border-sky-200">
+                    <label class="block text-xs font-bold text-sky-900 mb-1"><i class="fa-solid fa-microchip mr-1"></i> Spare Changed & Specification List</label>
+                    <input type="text" id="srv-spare-spec" list="spare-spec-suggestions" placeholder="Select or type spare & spec..." class="w-full px-3 py-2 border border-sky-300 rounded-xl text-sm bg-white">
+                    <datalist id="spare-spec-suggestions">
+                        <option value="PTC Relay & OLP (1/4 HP)"><option value="Dual Run Capacitor (45/5 MFD, 440V)"><option value="R32 Refrigerant Gas (800g)"><option value="R134a Refrigerant Gas (150g)"><option value="R404A Refrigerant Gas (1.2kg)"><option value="Condenser Fan Motor (16W / 25W)"><option value="Danfoss Thermostat (077B7001)"><option value="Copper Capillary Tube (0.036 inch)"><option value="Universal Split AC PCB Kit"><option value="No Spare Changed (Service Only)">
+                    </datalist>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Job Work Status *</label>
+                        <select id="srv-job-status" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm bg-white font-semibold">
+                            <option value="Pending">Pending (Work Not Done Yet)</option>
+                            <option value="Completed">Completed (Work Done)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">GPay or Cash *</label>
+                        <select id="srv-payment-mode" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm bg-white">
+                            <option value="Cash">Cash</option><option value="GPay">GPay</option><option value="Cash + GPay">Cash + GPay</option><option value="Not Paid Yet">Not Paid Yet</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        <div><label class="block text-[11px] font-semibold">Total Bill ₹ *</label><input type="number" id="srv-charge" required min="0" value="0" oninput="calculateServiceBalance()" class="w-full px-2.5 py-1.5 border rounded-lg text-sm font-bold bg-white"></div>
+                        <div><label class="block text-[11px] font-semibold text-indigo-700">Advance ₹</label><input type="number" id="srv-advance" min="0" value="0" oninput="calculateServiceBalance()" class="w-full px-2.5 py-1.5 border rounded-lg text-sm font-bold text-indigo-700 bg-white"></div>
+                        <div><label class="block text-[11px] font-semibold text-emerald-700">Varavu ₹</label><input type="number" id="srv-varavu" min="0" value="0" oninput="calculateServiceBalance()" class="w-full px-2.5 py-1.5 border rounded-lg text-sm font-bold text-emerald-700 bg-white"></div>
+                        <div><label class="block text-[11px] font-semibold text-rose-700">Pending ₹</label><input type="number" id="srv-pending" min="0" value="0" class="w-full px-2.5 py-1.5 border border-rose-200 rounded-lg text-sm font-bold text-rose-700 bg-rose-50"></div>
+                    </div>
+                </div>
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeModal('service-modal')" class="px-4 py-2 text-sm bg-slate-100 rounded-xl font-medium">Cancel</button>
+                    <button type="submit" class="px-5 py-2 text-sm text-white bg-sky-600 hover:bg-sky-700 rounded-xl font-semibold shadow-sm">Save Service</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. Add / Edit Sale Modal -->
+    <div id="sale-modal" class="fixed inset-0 bg-slate-900/60 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl">
+            <div class="flex justify-between items-center border-b pb-3 mb-4">
+                <h3 id="sale-modal-title" class="text-lg font-bold">New Sale</h3>
+                <button type="button" onclick="closeModal('sale-modal')" class="text-slate-400 p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form id="sale-form" onsubmit="handleSaleSubmit(event)" class="space-y-3">
+                <input type="hidden" id="sale-edit-id">
+                <div><label class="block text-xs font-semibold mb-1">Item Sold *</label><input type="text" id="sale-item" required class="w-full px-3 py-2 border rounded-xl text-sm"></div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div><label class="block text-xs font-semibold mb-1">Customer Name *</label><input type="text" id="sale-customer" required class="w-full px-3 py-2 border rounded-xl text-sm"></div>
+                    <div><label class="block text-xs font-semibold mb-1">Phone (WhatsApp) *</label><input type="tel" id="sale-phone" required class="w-full px-3 py-2 border rounded-xl text-sm"></div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1">Warranty *</label>
+                    <select id="sale-warranty-select" onchange="toggleCustomInput('sale-warranty-select', 'sale-warranty-custom')" class="w-full px-3 py-2 border rounded-xl text-sm bg-white">
+                        <option value="No Warranty">No Warranty</option><option value="3 Months Warranty">3 Months Warranty</option><option value="6 Months Warranty">6 Months Warranty</option><option value="1 Year Warranty">1 Year Warranty</option><option value="2 Years Warranty">2 Years Warranty</option><option value="5 Years Compressor Warranty">5 Years Compressor Warranty</option><option value="Write your own">Write your own</option>
+                    </select>
+                    <input type="text" id="sale-warranty-custom" placeholder="Write your own warranty..." class="hidden mt-1.5 w-full px-3 py-2 border border-indigo-400 bg-indigo-50/40 rounded-xl text-sm">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div><label class="block text-xs font-semibold mb-1">Amount (₹) *</label><input type="number" id="sale-amount" required min="1" class="w-full px-3 py-2 border rounded-xl text-sm font-bold"></div>
+                    <div><label class="block text-xs font-semibold mb-1">Date *</label><input type="date" id="sale-date" required class="w-full px-3 py-2 border rounded-xl text-sm"></div>
+                </div>
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeModal('sale-modal')" class="px-4 py-2 text-sm bg-slate-100 rounded-xl">Cancel</button>
+                    <button type="submit" class="px-5 py-2 text-sm text-white bg-indigo-600 rounded-xl font-semibold">Save Sale</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 3. Proforma Invoice / Quotation Modal -->
+    <div id="quotation-modal" class="fixed inset-0 bg-slate-900/60 z-50 hidden flex items-center justify-center p-3 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-xl w-full p-5 sm:p-6 shadow-xl my-6 max-h-[92vh] overflow-y-auto">
+            <div class="flex justify-between items-center border-b pb-3 mb-4">
+                <h3 class="text-lg font-bold text-purple-900"><i class="fa-solid fa-file-invoice mr-1.5"></i> Create Proforma Invoice / Quotation</h3>
+                <button type="button" onclick="closeModal('quotation-modal')" class="text-slate-400 p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form onsubmit="handleQuotationSubmit(event)" class="space-y-3">
+                <div class="grid grid-cols-2 gap-3">
+                    <div><label class="block text-xs font-semibold mb-1">Quotation / PI No. *</label><input type="text" id="qt-no" required class="w-full px-3 py-2 border rounded-xl text-sm font-bold"></div>
+                    <div><label class="block text-xs font-semibold mb-1">Date *</label><input type="date" id="qt-date" required class="w-full px-3 py-2 border rounded-xl text-sm"></div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div><label class="block text-xs font-semibold mb-1">Bill To (Customer / Company) *</label><input type="text" id="qt-customer" required class="w-full px-3 py-2 border rounded-xl text-sm"></div>
+                    <div><label class="block text-xs font-semibold mb-1">Customer Mobile (WhatsApp) *</label><input type="tel" id="qt-phone" required class="w-full px-3 py-2 border rounded-xl text-sm"></div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div><label class="block text-xs font-semibold mb-1">Customer Address *</label><input type="text" id="qt-address" required placeholder="Door No, Village, District, Pincode" class="w-full px-3 py-2 border rounded-xl text-sm"></div>
+                    <div><label class="block text-xs font-semibold mb-1">Customer GSTIN (Optional)</label><input type="text" id="qt-gstin" placeholder="33XXXXX..." class="w-full px-3 py-2 border rounded-xl text-sm"></div>
+                </div>
+                <div class="bg-purple-50/60 p-3 rounded-xl border border-purple-200 space-y-2.5">
+                    <p class="text-xs font-bold text-purple-900">Item / Machine / Service Details</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <div class="sm:col-span-2"><label class="block text-[11px] font-semibold">Item Description *</label><input type="text" id="qt-item" required placeholder="e.g., 200 Ltr Continuous Freezer" class="w-full px-2.5 py-1.5 border rounded-lg text-xs bg-white"></div>
+                        <div><label class="block text-[11px] font-semibold">HSN Code</label><input type="text" id="qt-hsn" value="8418" class="w-full px-2.5 py-1.5 border rounded-lg text-xs bg-white"></div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2">
+                        <div><label class="block text-[11px] font-semibold">Qty *</label><input type="number" id="qt-qty" required min="1" value="1" class="w-full px-2.5 py-1.5 border rounded-lg text-xs bg-white"></div>
+                        <div><label class="block text-[11px] font-semibold">Rate (₹) *</label><input type="number" id="qt-rate" required min="1" class="w-full px-2.5 py-1.5 border rounded-lg text-xs bg-white font-bold"></div>
+                        <div><label class="block text-[11px] font-semibold">GST %</label><select id="qt-tax" class="w-full px-2.5 py-1.5 border rounded-lg text-xs bg-white"><option value="0">0% (No GST)</option><option value="18" selected>18% (9% CGST + 9% SGST)</option><option value="12">12%</option></select></div>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1">Terms & Conditions</label>
+                    <textarea id="qt-terms" rows="2" class="w-full px-3 py-2 border rounded-xl text-xs">1. Payment terms: 50% advance, 50% upon delivery/completion.
+2. Warranty as per manufacturer standards.</textarea>
+                </div>
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeModal('quotation-modal')" class="px-4 py-2 text-sm bg-slate-100 rounded-xl">Cancel</button>
+                    <button type="submit" class="px-5 py-2 text-sm text-white bg-purple-600 rounded-xl font-semibold">Generate Quotation</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 4. Daily Stock Log Modal -->
+    <div id="daily-stock-modal" class="fixed inset-0 bg-slate-900/60 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl">
+            <div class="flex justify-between items-center border-b pb-3 mb-4"><h3 class="text-lg font-bold">Daily Stock Log</h3><button type="button" onclick="closeModal('daily-stock-modal')"><i class="fa-solid fa-xmark"></i></button></div>
+            <form onsubmit="handleDailyStockSubmit(event)" class="space-y-3">
+                <div><label class="block text-xs font-semibold mb-1">Spare & Specification *</label><input type="text" id="dstk-item" required class="w-full px-3 py-2 border rounded-xl text-sm"></div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div><label class="block text-xs font-semibold mb-1">Quantity Taken *</label><input type="text" id="dstk-qty" required placeholder="2 Nos" class="w-full px-3 py-2 border rounded-xl text-sm"></div>
+                    <div><label class="block text-xs font-semibold mb-1">Date *</label><input type="date" id="dstk-date" required class="w-full px-3 py-2 border rounded-xl text-sm"></div>
+                </div>
+                <div><label class="block text-xs font-semibold mb-1">Taken By / Tag No *</label><input type="text" id="dstk-tech" required class="w-full px-3 py-2 border rounded-xl text-sm"></div>
+                <div class="pt-2 flex justify-end gap-2"><button type="button" onclick="closeModal('daily-stock-modal')" class="px-4 py-2 text-sm bg-slate-100 rounded-xl">Cancel</button><button type="submit" class="px-5 py-2 text-sm text-white bg-sky-700 rounded-xl font-semibold">Save</button></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 5. Workshop Stock Modal -->
+    <div id="stock-modal" class="fixed inset-0 bg-slate-900/60 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl">
+            <div class="flex justify-between items-center border-b pb-3 mb-4"><h3 class="text-lg font-bold">Add Workshop Spare</h3><button type="button" onclick="closeModal('stock-modal')"><i class="fa-solid fa-xmark"></i></button></div>
+            <form onsubmit="handleStockSubmit(event)" class="space-y-3">
+                <div><label class="block text-xs font-semibold mb-1">Spare Name & Spec *</label><input type="text" id="stk-name" required class="w-full px-3 py-2 border rounded-xl text-sm"></div>
+                <div class="grid grid-cols-3 gap-2.5">
+                    <div><label class="block text-xs font-semibold mb-1">Price ₹ *</label><input type="number" id="stk-price" required min="1" class="w-full px-3 py-2 border rounded-xl text-sm"></div>
+                    <div><label class="block text-xs font-semibold mb-1">Current Qty *</label><input type="number" id="stk-qty" required min="0" value="5" class="w-full px-3 py-2 border rounded-xl text-sm"></div>
+                    <div><label class="block text-xs font-semibold mb-1">Min Alert Qty *</label><input type="number" id="stk-min" required min="1" value="3" class="w-full px-3 py-2 border rounded-xl text-sm font-bold text-rose-700"></div>
+                </div>
+                <div class="pt-2 flex justify-end gap-2"><button type="button" onclick="closeModal('stock-modal')" class="px-4 py-2 text-sm bg-slate-100 rounded-xl">Cancel</button><button type="submit" class="px-5 py-2 text-sm text-white bg-slate-800 rounded-xl font-semibold">Save</button></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 6. Purchase List Modal -->
+    <div id="purchase-modal" class="fixed inset-0 bg-slate-900/60 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl">
+            <div class="flex justify-between items-center border-b pb-3 mb-4"><h3 class="text-lg font-bold">Add Purchase</h3><button type="button" onclick="closeModal('purchase-modal')"><i class="fa-solid fa-xmark"></i></button></div>
+            <form onsubmit="handlePurchaseSubmit(event)" class="space-y-3">
+                <div class="grid grid-cols-2 gap-3">
+                    <div><label class="block text-xs font-semibold mb-1">Shop Name *</label><input type="text" id="pur-shop" required class="w-full px-3 py-2 border rounded-xl text-sm"></div>
+                    <div><label class="block text-xs font-semibold mb-1">Place *</label><input type="text" id="pur-place" required class="w-full px-3 py-2 border rounded-xl text-sm"></div>
+                </div>
+                <div><label class="block text-xs font-semibold mb-1">Spares Materials *</label><input type="text" id="pur-material" required class="w-full px-3 py-2 border rounded-xl text-sm"></div>
+                <div class="grid grid-cols-3 gap-2.5">
+                    <div><label class="block text-xs font-semibold mb-1">Qty *</label><input type="number" id="pur-qty" required min="1" value="1" class="w-full px-3 py-2 border rounded-xl text-sm"></div>
+                    <div><label class="block text-xs font-semibold mb-1">Cost ₹ *</label><input type="number" id="pur-cost" required min="0" class="w-full px-3 py-2 border rounded-xl text-sm font-bold text-rose-700"></div>
+                    <div><label class="block text-xs font-semibold mb-1">Date *</label><input type="date" id="pur-date" required class="w-full px-3 py-2 border rounded-xl text-sm"></div>
+                </div>
+                <div class="pt-2 flex justify-end gap-2"><button type="button" onclick="closeModal('purchase-modal')" class="px-4 py-2 text-sm bg-slate-100 rounded-xl">Cancel</button><button type="submit" class="px-5 py-2 text-sm text-white bg-amber-600 rounded-xl font-semibold">Save</button></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 7. Professional Proforma Invoice / Bill Preview Modal (IMAGE EXPORT & WHATSAPP SHARE) -->
+    <div id="preview-modal" class="fixed inset-0 bg-slate-900/60 z-50 hidden flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-2xl w-full p-4 sm:p-6 shadow-2xl my-4 max-h-[94vh] overflow-y-auto space-y-4">
+            
+            <!-- CAPTURE TARGET FOR PNG IMAGE -->
+            <div id="print-area" class="border-2 border-amber-600/60 rounded-xl p-4 sm:p-5 bg-white text-[11px] text-slate-800 space-y-3">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b-2 border-slate-200 pb-3 gap-2">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-24 h-12 shrink-0" viewBox="0 0 360 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="222" cy="48" r="14" fill="#e11d48"/>
+                            <path d="M18 102 L105 56 L132 64 L182 32 C188 28 195 29 201 34 L245 70 L262 60 C268 57 274 58 279 62 L344 106 L278 74 L260 84 L268 95 L238 74 L190 42 L152 72 L195 96 L138 76 L112 84 L138 104 L92 78 L18 102 Z" fill="#0369a1"/>
+                            <path d="M24 106 C85 98 135 118 188 126 C225 132 260 126 286 116 C252 138 212 144 166 134 C112 122 68 108 24 106 Z" fill="#e11d48"/>
+                            <path d="M72 96 C125 90 172 110 222 118 C258 124 295 116 336 114 C294 126 252 132 206 124 C156 114 114 100 72 96 Z" fill="#e11d48"/>
+                            <text x="180" y="164" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="31" fill="#0369a1" letter-spacing="3">HIMALAYAS</text>
+                            <text x="180" y="184" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="13" fill="#e11d48" letter-spacing="5.5">COOLING SYSTEM</text>
+                        </svg>
+                        <div>
+                            <h2 class="text-sm sm:text-base font-extrabold text-sky-900">HIMALAYAS COOLING SYSTEM</h2>
+                            <p class="text-[10px] text-slate-600">D.no 6/96/1A Ottar Karattupalayam, Karattupalayam post,</p>
+                            <p class="text-[10px] text-slate-600">Nambiyur taluka, Tamilnadu - 638457</p>
+                            <p class="text-[10px] text-slate-700 font-semibold">Ph: 6382280003 | Email: himalayascoolingsystem@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="text-left sm:text-right shrink-0">
+                        <span id="prev-doc-type" class="px-2.5 py-1 rounded bg-sky-900 text-white font-bold uppercase text-[10px] tracking-wider">PROFORMA INVOICE</span>
+                    </div>
+                </div>
+
+                <div id="prev-body" class="space-y-2.5"></div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-200 items-center">
+                    <div class="flex items-center gap-2.5 bg-slate-50 p-2 rounded-lg border">
+                        <img crossorigin="anonymous" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=upi://pay?pa=sakthiimech3@okicici%26pn=Himalayas%20Cooling%20System" alt="UPI QR" class="w-16 h-16 rounded border bg-white p-0.5">
+                        <div class="text-[10px]">
+                            <p class="font-bold text-slate-800">Payment QR Code (GPay / UPI)</p>
+                            <p class="text-sky-800 font-bold mt-0.5">UPI ID: sakthiimech3@okicici</p>
+                            <p class="text-slate-500">Himalayas Cooling System</p>
+                        </div>
+                    </div>
+                    <div class="border rounded-lg p-3 text-center flex flex-col justify-end h-20">
+                        <p class="text-[10px] text-slate-400 mb-3">Authorized Signatory</p>
+                        <p class="font-bold text-slate-800 text-[10px]">For HIMALAYAS COOLING SYSTEM</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ACTION BUTTONS: SEND AS IMAGE & SAVE AS IMAGE -->
+            <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" onclick="shareDocumentAsImage()" id="btn-share-img" class="bg-emerald-600 hover:bg-emerald-700 text-white py-3 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm">
+                    <i class="fa-brands fa-whatsapp text-base"></i> Send Image (WhatsApp)
+                </button>
+                <button type="button" onclick="downloadDocumentAsImage()" id="btn-save-img" class="bg-sky-700 hover:bg-sky-800 text-white py-3 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm">
+                    <i class="fa-solid fa-image text-sm"></i> Save Image (PNG)
+                </button>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" onclick="window.print()" class="bg-slate-800 hover:bg-slate-900 text-white py-2 px-3 rounded-xl font-semibold text-xs flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-print"></i> Print / Save PDF
+                </button>
+                <button type="button" onclick="closeModal('preview-modal')" class="py-2 text-xs font-semibold text-slate-600 bg-slate-100 rounded-xl">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const COMPANY = {
+            name: "HIMALAYAS COOLING SYSTEM",
+            address: "D.no 6/96/1A Ottar Karattupalayam, Karattupalayam post, Nambiyur taluka, Tamilnadu - 638457",
+            phone: "6382280003",
+            email: "himalayascoolingsystem@gmail.com",
+            upi: "sakthiimech3@okicici"
+        };
+
+        let currentDocFilename = "Himalayas_Document";
+        let currentDocPhone = "";
+        let currentDocTitle = "Himalayas Cooling System";
+
+        const memoryStore = {};
+        function safeGet(key) {
+            try { const r = window.localStorage.getItem(key); return r ? JSON.parse(r) : null; }
+            catch (e) { return memoryStore[key] || null; }
+        }
+        function safeSet(key, val) {
+            memoryStore[key] = val;
+            try { window.localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+        }
+
+        const I18N = {
+            en: {
+                loginSub: "Select Login Account (Full Control for All 3 Logins)", selectedAcc: "Selected Account", enterPin: "Enter 4-Digit PIN", loginBtn: "Login",
+                navHome: "Home", navService: "Service Jobs", navSales: "Sales", navQuote: "Quotation", navStocks: "Stocks", navPurchase: "Purchases",
+                todayCashTitle: "Today's Cash Flow", todayCashSub: "Daily Cash In, Cash Out & Balance", dateLabel: "Date:",
+                cashInLabel: "Today's Cash In", cashOutLabel: "Today's Cash Out", balanceLabel: "Today's Balance",
+                excelTitle: "Daily, Weekly & Monthly Excel Report", excelSub: "Download complete Service, Sales, Purchase & Stock sheet",
+                dlDaily: "Daily Excel", dlWeekly: "Weekly Excel", dlMonthly: "Monthly Excel",
+                quickActions: "Quick Actions", btnNewSrv: "New Service", btnNewSale: "New Sales", btnNewQuote: "Quotation", btnDailyStk: "Daily Stock", btnAddPur: "Purchase",
+                jobPendingTitle: "Job Work Pending List", amtPendingTitle: "Daily Pending Amount (Send to Customer)",
+                srvSectionTitle: "Service Jobs", filtersLabel: "Filters", clearBtn: "Clear Filters",
+                salesSectionTitle: "Sales & Warranty", quoteSectionTitle: "Proforma Invoice / Quotations", btnCreateQuote: "Create Quotation",
+                minStockTitle: "Minimum Quantity Stock List (Low Stock Alert)", dailyStockTitle: "Daily Stocks Taken Log", allStockTitle: "All Workshop Stocks",
+                purSectionTitle: "Purchase List"
+            },
+            ta: {
+                loginSub: "லாகின் கணக்கைத் தேர்ந்தெடுக்கவும் (3 லாகின்களுக்கும் முழு கட்டுப்பாடு)", selectedAcc: "தேர்ந்தெடுத்த கணக்கு", enterPin: "4 இலக்க PIN உள்ளிடவும்", loginBtn: "உள்ளே நுழைக (Login)",
+                navHome: "முகப்பு", navService: "சர்வீஸ்", navSales: "சேல்ஸ்", navQuote: "கொட்டேஷன்", navStocks: "ஸ்டாக்", navPurchase: "பர்ச்சேஸ்",
+                todayCashTitle: "Today's Cash Flow (வரவு / செலவு)", todayCashSub: "தேர்ந்தெடுத்த தேதியின் வரவு, செலவு & இருப்பு", dateLabel: "தேதி:",
+                cashInLabel: "Cash In (வரவு)", cashOutLabel: "Cash Out (செலவு)", balanceLabel: "Balance (இருப்பு)",
+                excelTitle: "Daily, Weekly & Monthly Excel Report", excelSub: "தினசரி, வாராந்திர மற்றும் மாதாந்திர கணக்குகளை Excel-ஆக டவுன்லோட் செய்யவும்",
+                dlDaily: "Daily Excel", dlWeekly: "Weekly Excel", dlMonthly: "Monthly Excel",
+                quickActions: "விரைவு செயல்பாடுகள்", btnNewSrv: "New Service", btnNewSale: "New Sales", btnNewQuote: "Quotation", btnDailyStk: "Daily Stock", btnAddPur: "Purchase",
+                jobPendingTitle: "Job Work Pending List (நிலுவை வேலைகள்)", amtPendingTitle: "Daily Pending Amount (வாடிக்கையாளருக்கு அனுப்ப)",
+                srvSectionTitle: "Service Jobs", filtersLabel: "ஃபில்டர்கள் (Filters)", clearBtn: "அழி (Clear)",
+                salesSectionTitle: "Sales & Warranty", quoteSectionTitle: "Proforma Invoice / Quotations", btnCreateQuote: "புதிய கொட்டேஷன்",
+                minStockTitle: "Minimum Quantity Stock List (குறைந்த ஸ்டாக் பட்டியல்)", dailyStockTitle: "தினமும் எடுத்த ஸ்டாக் (Daily Stock Log)", allStockTitle: "மொத்த ஸ்டாக் இருப்பு (All Stocks)",
+                purSectionTitle: "பர்ச்சேஸ் பட்டியல் (Purchase List)"
+            }
+        };
+
+        let currentLang = 'en';
+        function toggleAppLanguage() {
+            currentLang = currentLang === 'en' ? 'ta' : 'en';
+            document.getElementById('lang-btn-text').textContent = currentLang === 'en' ? 'தமிழ்' : 'English';
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (I18N[currentLang][key]) el.textContent = I18N[currentLang][key];
+            });
+            showToast(currentLang === 'ta' ? 'மொழி: தமிழ் மாற்றப்பட்டது' : 'Language: English Applied');
+        }
+
+        const MACHINE_TYPES = ["Split AC", "Fridge", "Freezer", "Visicooler", "Candy Machine", "Aging Tank", "CF", "PHE", "Cassette AC", "Pasteuriser Tank", "Cold Room", "Cake Cooler", "Homogeniser", "Write your own"];
+        const MACHINE_BRANDS = ["Rockwell", "Bluestar", "Western", "Elanpro", "Haier", "Sea Plast", "Factory Made", "Samsung", "LG", "Whirlpool", "Panasonic", "IFB", "Liebherr", "O General", "Mitsubishi", "TCL", "Marq", "Onida", "Indikool", "Write your own"];
+        const JOB_WORKS = ["Relay OLP changed", "Fan motor changed", "Gas charged", "General service freezer", "Wiring problem", "Thermostat changed", "Installation", "Dismantling", "General service AC", "Pump service AC", "Pump service freezer", "Write your own"];
+
+        const STORAGE_KEYS = { SERVICES: 'himalayas_srv_v7', SALES: 'himalayas_sal_v7', QUOTES: 'himalayas_qt_v7', STOCKS: 'himalayas_stk_v7', DAILY_STOCKS: 'himalayas_dstk_v7', PURCHASES: 'himalayas_pur_v7' };
+        const TODAY_STR = new Date().toISOString().split('T')[0];
+        let services = [], sales = [], quotations = [], stocks = [], dailyStocks = [], purchases = [];
+        let selectedRole = 'Owner / Admin', expectedPin = '1111';
+
+        function selectLoginRole(roleName, pin, btnEl) {
+            selectedRole = roleName; expectedPin = pin;
+            document.getElementById('login-role-display').value = roleName;
+            document.querySelectorAll('.role-card').forEach(c => { c.classList.remove('border-sky-600', 'bg-sky-50'); c.classList.add('border-slate-200'); });
+            btnEl.classList.add('border-sky-600', 'bg-sky-50'); btnEl.classList.remove('border-slate-200');
+        }
+
+        function doLogin() {
+            const enteredPin = document.getElementById('login-pin').value.trim();
+            if (enteredPin === expectedPin) {
+                document.getElementById('login-screen').classList.add('hidden');
+                document.getElementById('app-wrapper').classList.remove('hidden');
+                document.getElementById('active-user-label').textContent = selectedRole;
+                document.getElementById('login-pin').value = '';
+                showToast(`Welcome, ${selectedRole}!`);
+            } else {
+                showToast("Invalid PIN! Use 1111, 2222, or 3333", "error");
+            }
+        }
+
+        function logoutApp() {
+            document.getElementById('app-wrapper').classList.add('hidden');
+            document.getElementById('login-screen').classList.remove('hidden');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            populateDropdowns();
+            loadAllData();
+            document.getElementById('dashboard-date').value = TODAY_STR;
+            document.getElementById('report-month-picker').value = TODAY_STR.slice(0, 7);
+            document.getElementById('sale-date').value = TODAY_STR;
+            document.getElementById('qt-date').value = TODAY_STR;
+            document.getElementById('dstk-date').value = TODAY_STR;
+            document.getElementById('pur-date').value = TODAY_STR;
+            renderAll();
+        });
+
+        function populateDropdowns() {
+            document.getElementById('srv-machine-select').innerHTML = MACHINE_TYPES.map(m => `<option value="${m}">${m}</option>`).join('');
+            document.getElementById('srv-brand-select').innerHTML = MACHINE_BRANDS.map(b => `<option value="${b}">${b}</option>`).join('');
+            document.getElementById('srv-jobwork-select').innerHTML = JOB_WORKS.map(j => `<option value="${j}">${j}</option>`).join('');
+            document.getElementById('flt-srv-machine').innerHTML += MACHINE_TYPES.filter(x => x !== 'Write your own').map(m => `<option value="${m}">${m}</option>`).join('');
+            document.getElementById('flt-srv-brand').innerHTML += MACHINE_BRANDS.filter(x => x !== 'Write your own').map(b => `<option value="${b}">${b}</option>`).join('');
+            document.getElementById('flt-srv-jobwork').innerHTML += JOB_WORKS.filter(x => x !== 'Write your own').map(j => `<option value="${j}">${j}</option>`).join('');
+        }
+
+        function toggleCustomInput(selectId, inputId) {
+            const val = document.getElementById(selectId).value;
+            const inp = document.getElementById(inputId);
+            if (val === 'Write your own') { inp.classList.remove('hidden'); inp.required = true; inp.focus(); }
+            else { inp.classList.add('hidden'); inp.required = false; inp.value = ''; }
+        }
+
+        function loadAllData() {
+            services = safeGet(STORAGE_KEYS.SERVICES) || [
+                { id: 'SRV-1', tagNumber: 'TAG-101', date: TODAY_STR, reference: 'Direct', customer: 'Srini', phone: '8056813305', place: 'Gobi', appliance: 'Split AC', brand: 'LG', capacity: '1.5 Ton', issue: 'Installation', spareSpec: '', jobStatus: 'Pending', paymentMode: 'GPay', charge: 2500, advance: 1500, varavu: 0, pending: 1000 }
+            ];
+            sales = safeGet(STORAGE_KEYS.SALES) || [
+                { id: 'SAL-1', date: TODAY_STR, item: 'Rockwell 300L Freezer', customer: 'Arun Bakery', phone: '9443188776', warranty: '1 Year Warranty', amount: 26500 }
+            ];
+            quotations = safeGet(STORAGE_KEYS.QUOTES) || [
+                { id: 'QT-1', quoteNo: 'HCS/26-27/101', date: TODAY_STR, customer: 'YESTY FOOD PRODUCTS', phone: '8940760005', address: '5/124, Otterkarattupalayam, Karattupalayam Post, Gobichettipalayam, Erode, Tamil Nadu 638457', gstin: '33AFPVS275R1ZD', item: '200 Ltr Continuous Freezer & Compressor Unit', hsn: '8418', qty: 1, rate: 33728.81, taxPct: 18, terms: '1. Payment terms: 50% advance, 30% before dispatch, 20% after installation.' }
+            ];
+            stocks = safeGet(STORAGE_KEYS.STOCKS) || [
+                { id: 'STK-1', name: 'PTC Relay & OLP (1/4 HP)', price: 280, qty: 2, minAlert: 5 },
+                { id: 'STK-2', name: 'R32 Gas Cylinder (10kg)', price: 4200, qty: 4, minAlert: 2 }
+            ];
+            dailyStocks = safeGet(STORAGE_KEYS.DAILY_STOCKS) || [];
+            purchases = safeGet(STORAGE_KEYS.PURCHASES) || [
+                { id: 'PUR-1', date: TODAY_STR, shop: 'Sri Murugan Spares', place: 'Erode', material: 'Copper Pipe & Capacitor', qty: 4, cost: 1600 }
+            ];
+            saveAllData();
+        }
+
+        function saveAllData() {
+            safeSet(STORAGE_KEYS.SERVICES, services);
+            safeSet(STORAGE_KEYS.SALES, sales);
+            safeSet(STORAGE_KEYS.QUOTES, quotations);
+            safeSet(STORAGE_KEYS.STOCKS, stocks);
+            safeSet(STORAGE_KEYS.DAILY_STOCKS, dailyStocks);
+            safeSet(STORAGE_KEYS.PURCHASES, purchases);
+        }
+
+        function renderAll() {
+            updateDashboard(); renderServices(); renderSales(); renderQuotations(); renderDailyStocks(); renderStocks(); renderPurchases();
+        }
+
+        function formatINR(n) { return '₹' + Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 }); }
+
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`tab-${tab}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(b => {
+                b.classList.remove('bg-amber-400', 'text-slate-950', 'font-bold', 'shadow-sm');
+                b.classList.add('text-cyan-100', 'font-semibold');
+            });
+            const activeDesk = document.getElementById(`nav-${tab}`);
+            if (activeDesk) {
+                activeDesk.classList.remove('text-cyan-100', 'font-semibold');
+                activeDesk.classList.add('bg-amber-400', 'text-slate-950', 'font-bold', 'shadow-sm');
+            }
+
+            document.querySelectorAll('.m-nav-btn').forEach(b => {
+                b.classList.remove('bg-sky-700', 'text-white', 'shadow-sm');
+                b.classList.add('text-slate-500');
+            });
+            const activeMob = document.getElementById(`m-nav-${tab}`);
+            if (activeMob) {
+                activeMob.classList.remove('text-slate-500');
+                activeMob.classList.add('bg-sky-700', 'text-white', 'shadow-sm');
+            }
+        }
+
+        // IMAGE CAPTURE & SHARE / DOWNLOAD ENGINE (HTML2CANVAS)
+        async function capturePreviewBlob() {
+            const el = document.getElementById('print-area');
+            const canvas = await html2canvas(el, {
+                scale: 3,
+                useCORS: true,
+                allowTaint: true,
+                backgroundColor: '#ffffff'
+            });
+            return new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+        }
+
+        async function downloadDocumentAsImage() {
+            const btn = document.getElementById('btn-save-img');
+            const orig = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving...';
+            try {
+                const blob = await capturePreviewBlob();
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${currentDocFilename}.png`;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                showToast("Image Saved to Gallery / Downloads! 🖼️");
+            } catch (err) {
+                showToast("Error generating image", "error");
+            }
+            btn.innerHTML = orig;
+        }
+
+        async function shareDocumentAsImage() {
+            const btn = document.getElementById('btn-share-img');
+            const orig = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Preparing Image...';
+            try {
+                const blob = await capturePreviewBlob();
+                const file = new File([blob], `${currentDocFilename}.png`, { type: 'image/png' });
+
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                    await navigator.share({
+                        files: [file],
+                        title: currentDocTitle,
+                        text: `${COMPANY.name} - ${currentDocTitle}`
+                    });
+                    showToast("Image Shared Successfully!");
+                } else {
+                    // Fallback: Auto-save image and open WhatsApp chat
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `${currentDocFilename}.png`;
+                    a.click();
+                    showToast("Image Saved! Attach it in WhatsApp.");
+                    const clean = (currentDocPhone || '').replace(/\D/g, '');
+                    const num = clean.length === 10 ? '91' + clean : clean;
+                    setTimeout(() => {
+                        window.location.href = `intent://send/?phone=${num}#Intent;scheme=whatsapp;package=com.whatsapp;end`;
+                    }, 800);
+                }
+            } catch (err) {
+                if (err.name !== 'AbortError') showToast("Could not share image directly. Use Save Image.", "error");
+            }
+            btn.innerHTML = orig;
+        }
+
+        function updateDashboard() {
+            const selDate = document.getElementById('dashboard-date').value || TODAY_STR;
+            document.getElementById('today-date-badge').textContent = `Date: ${selDate}`;
+
+            const todaySrvIn = services.filter(s => s.date === selDate).reduce((sum, s) => sum + Number(s.advance || 0) + Number(s.varavu || 0), 0);
+            const todaySalesIn = sales.filter(s => s.date === selDate).reduce((sum, s) => sum + Number(s.amount || 0), 0);
+            const cashIn = todaySrvIn + todaySalesIn;
+            const cashOut = purchases.filter(p => p.date === selDate).reduce((sum, p) => sum + Number(p.cost || 0), 0);
+
+            document.getElementById('today-cash-in').textContent = formatINR(cashIn);
+            document.getElementById('today-cash-out').textContent = formatINR(cashOut);
+            document.getElementById('today-balance').textContent = formatINR(cashIn - cashOut);
+
+            const pendingWorkJobs = services.filter(s => (s.jobStatus || 'Pending') === 'Pending');
+            document.getElementById('job-pending-count').textContent = `${pendingWorkJobs.length} Pending`;
+            document.getElementById('dashboard-job-pending-list').innerHTML = pendingWorkJobs.length ? pendingWorkJobs.map(j => `
+                <div class="p-3.5 flex justify-between items-center gap-2 hover:bg-slate-50">
+                    <div>
+                        <span class="text-[10px] font-bold bg-slate-800 text-white px-2 py-0.5 rounded mr-1">${j.tagNumber}</span>
+                        <span class="text-sm font-bold text-slate-800">${j.customer}</span> <span class="text-xs text-slate-500">(${j.place})</span>
+                        <p class="text-xs text-slate-600 mt-0.5"><b>${j.brand} ${j.appliance}</b> • ${j.issue}</p>
+                        ${j.spareSpec ? `<p class="text-[11px] text-sky-700">Spare: ${j.spareSpec}</p>` : ''}
+                    </div>
+                    <button onclick="markJobCompleted('${j.id}')" class="shrink-0 bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg shadow-xs">
+                        <i class="fa-solid fa-check mr-1"></i> Complete
+                    </button>
+                </div>`).join('') : `<div class="p-6 text-center text-xs text-emerald-600 font-semibold">All Job Works Completed! 🎉</div>`;
+
+            const pendingAmtJobs = services.filter(s => Number(s.pending || 0) > 0);
+            const totalPend = pendingAmtJobs.reduce((sum, s) => sum + Number(s.pending || 0), 0);
+            document.getElementById('amt-pending-total').textContent = formatINR(totalPend);
+            document.getElementById('dashboard-amt-pending-list').innerHTML = pendingAmtJobs.length ? pendingAmtJobs.map(j => `
+                <div class="p-3.5 flex justify-between items-center gap-2 hover:bg-slate-50">
+                    <div>
+                        <p class="text-sm font-bold text-slate-800">${j.customer} <span class="text-xs font-normal text-slate-500">(${j.phone})</span></p>
+                        <p class="text-xs text-slate-500">${j.tagNumber} • ${j.appliance} (${j.date})</p>
+                        <p class="text-xs font-bold text-rose-600 mt-0.5">Pending: ${formatINR(j.pending)}</p>
+                    </div>
+                    <button onclick="openServiceBill('${j.id}')" class="shrink-0 bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg flex items-center gap-1 shadow-xs">
+                        <i class="fa-solid fa-image"></i> Send Bill Img
+                    </button>
+                </div>`).join('') : `<div class="p-6 text-center text-xs text-emerald-600 font-semibold">No Pending Amounts!</div>`;
+        }
+
+        function markJobCompleted(id) {
+            const j = services.find(x => x.id === id);
+            if (j) { j.jobStatus = 'Completed'; saveAllData(); renderAll(); showToast("Job Work Marked Completed!"); }
+        }
+
+        function downloadExcelReport(mode) {
+            const selDate = document.getElementById('dashboard-date').value || TODAY_STR;
+            const selMonth = document.getElementById('report-month-picker').value || TODAY_STR.slice(0, 7);
+
+            const endObj = new Date(selDate);
+            const startObj = new Date(selDate);
+            startObj.setDate(endObj.getDate() - 6);
+            const startWeekStr = startObj.toISOString().split('T')[0];
+
+            const filterFn = (d) => {
+                if (!d) return false;
+                if (mode === 'daily') return d === selDate;
+                if (mode === 'weekly') return d >= startWeekStr && d <= selDate;
+                return d.startsWith(selMonth);
+            };
+            const label = mode === 'daily' ? selDate : (mode === 'weekly' ? `${startWeekStr}_to_${selDate}` : selMonth);
+
+            let csv = `${COMPANY.name} - ${mode.toUpperCase()} EXCEL REPORT (${label})\nAddress: ${COMPANY.address} | Ph: ${COMPANY.phone}\n\n`;
+            csv += `SERVICE JOBS\nTag No,Date,Customer,Phone,Place,Machine,Brand,Capacity,Job Work,Spare & Spec,Job Status,Payment Mode,Total,Advance,Varavu,Pending\n`;
+            services.filter(s => filterFn(s.date)).forEach(s => {
+                csv += `"${s.tagNumber}","${s.date}","${s.customer}","${s.phone}","${s.place}","${s.appliance}","${s.brand}","${s.capacity}","${s.issue}","${s.spareSpec||''}","${s.jobStatus||'Pending'}","${s.paymentMode}",${s.charge},${s.advance},${s.varavu},${s.pending}\n`;
+            });
+
+            csv += `\nSALES\nDate,Item Sold,Customer,Phone,Warranty,Amount\n`;
+            sales.filter(s => filterFn(s.date)).forEach(s => {
+                csv += `"${s.date}","${s.item}","${s.customer}","${s.phone||''}","${s.warranty||''}",${s.amount}\n`;
+            });
+
+            csv += `\nPURCHASES\nDate,Shop Name,Place,Spares Materials,Quantity,Cost\n`;
+            purchases.filter(p => filterFn(p.date)).forEach(p => {
+                csv += `"${p.date}","${p.shop}","${p.place}","${p.material}",${p.qty},${p.cost}\n`;
+            });
+
+            const blob = new Blob(["\uFEFF" + csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Himalayas_${mode}_Report_${label}.csv`;
+            a.click();
+            showToast(`${mode.toUpperCase()} Excel Sheet Downloaded!`);
+        }
+
+        function resetServiceFilters() {
+            ['flt-srv-tag', 'flt-srv-customer', 'flt-srv-place', 'flt-srv-ref', 'flt-srv-spare', 'flt-srv-date'].forEach(id => document.getElementById(id).value = '');
+            ['flt-srv-machine', 'flt-srv-brand', 'flt-srv-jobwork', 'flt-srv-jobstatus', 'flt-srv-pending'].forEach(id => document.getElementById(id).value = 'ALL');
+            renderServices();
+        }
+
+        function renderServices() {
+            const fTag = document.getElementById('flt-srv-tag').value.toLowerCase();
+            const fCust = document.getElementById('flt-srv-customer').value.toLowerCase();
+            const fPlace = document.getElementById('flt-srv-place').value.toLowerCase();
+            const fRef = document.getElementById('flt-srv-ref').value.toLowerCase();
+            const fMach = document.getElementById('flt-srv-machine').value;
+            const fBrand = document.getElementById('flt-srv-brand').value;
+            const fJob = document.getElementById('flt-srv-jobwork').value;
+            const fSpare = document.getElementById('flt-srv-spare').value.toLowerCase();
+            const fDate = document.getElementById('flt-srv-date').value;
+            const fJStat = document.getElementById('flt-srv-jobstatus').value;
+            const fPend = document.getElementById('flt-srv-pending').value;
+
+            const filtered = services.filter(j => {
+                const p = Number(j.pending || 0);
+                const js = j.jobStatus || 'Pending';
+                return (!fTag || (j.tagNumber || '').toLowerCase().includes(fTag)) &&
+                       (!fCust || (j.customer || '').toLowerCase().includes(fCust)) &&
+                       (!fPlace || (j.place || '').toLowerCase().includes(fPlace)) &&
+                       (!fRef || (j.reference || '').toLowerCase().includes(fRef)) &&
+                       (fMach === 'ALL' || j.appliance === fMach) &&
+                       (fBrand === 'ALL' || j.brand === fBrand) &&
+                       (fJob === 'ALL' || j.issue === fJob) &&
+                       (!fSpare || (j.spareSpec || '').toLowerCase().includes(fSpare)) &&
+                       (!fDate || j.date === fDate) &&
+                       (fJStat === 'ALL' || js === fJStat) &&
+                       (fPend === 'ALL' || (fPend === 'HAS_PENDING' && p > 0) || (fPend === 'PAID' && p === 0));
+            });
+
+            document.getElementById('services-grid').innerHTML = filtered.length ? filtered.map(j => `
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start gap-1.5 mb-2">
+                            <div class="flex flex-wrap items-center gap-1">
+                                <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-slate-800 text-white">${j.tagNumber}</span>
+                                <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-sky-100 text-sky-800">${j.appliance}</span>
+                                <span class="px-2 py-0.5 rounded text-[11px] bg-slate-100 font-medium">${j.brand} (${j.capacity})</span>
+                            </div>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold ${j.jobStatus==='Completed'?'bg-emerald-100 text-emerald-700':'bg-amber-100 text-amber-800'}">${j.jobStatus || 'Pending'}</span>
+                        </div>
+                        <h4 class="font-bold text-base text-slate-800">${j.customer}</h4>
+                        <p class="text-xs text-slate-600 mt-0.5"><i class="fa-solid fa-location-dot text-rose-500 mr-1"></i>${j.place} • <a href="tel:${j.phone}" class="text-sky-700 font-semibold">${j.phone}</a></p>
+                        <div class="mt-2 bg-slate-50 p-2 rounded-xl border text-xs space-y-1">
+                            <p class="font-semibold text-slate-700">Job: ${j.issue}</p>
+                            ${j.spareSpec ? `<p class="text-sky-800 font-medium"><i class="fa-solid fa-microchip mr-1"></i>Spare: ${j.spareSpec}</p>` : ''}
+                        </div>
+                        <div class="mt-2.5 grid grid-cols-4 gap-1 bg-slate-50 p-2 rounded-xl text-center text-xs border">
+                            <div><span class="text-[10px] text-slate-400 block">Total</span><b>${formatINR(j.charge)}</b></div>
+                            <div><span class="text-[10px] text-indigo-500 block">Adv</span><b class="text-indigo-700">${formatINR(j.advance)}</b></div>
+                            <div><span class="text-[10px] text-emerald-600 block">Varavu</span><b class="text-emerald-700">${formatINR(j.varavu)}</b></div>
+                            <div class="bg-rose-50 rounded"><span class="text-[10px] text-rose-600 block">Pending</span><b class="text-rose-700">${formatINR(j.pending)}</b></div>
+                        </div>
+                    </div>
+                    <div class="mt-3 pt-2.5 border-t flex flex-wrap justify-between items-center gap-2 text-xs">
+                        <button onclick="openServiceBill('${j.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-1 rounded-lg font-bold flex items-center gap-1">
+                            <i class="fa-solid fa-image"></i> Bill Image
+                        </button>
+                        <div class="flex items-center gap-2">
+                            <span class="text-slate-400 text-[11px]">${j.date}</span>
+                            <button onclick="editService('${j.id}')" class="text-sky-600 hover:bg-sky-50 px-2 py-1 rounded font-bold"><i class="fa-solid fa-pen-to-square"></i> Edit</button>
+                            <button onclick="deleteService('${j.id}')" class="text-rose-500 p-1"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>`).join('') : `<div class="col-span-full bg-white p-8 rounded-2xl text-center text-slate-400">No service jobs found.</div>`;
+        }
+
+        function openServiceModal() {
+            document.getElementById('service-form').reset();
+            document.getElementById('srv-edit-id').value = '';
+            document.getElementById('srv-modal-title').textContent = 'New Service Job';
+            document.getElementById('srv-date').value = TODAY_STR;
+            document.getElementById('srv-tag').value = 'TAG-' + (services.length + 101);
+            ['srv-machine-custom', 'srv-brand-custom', 'srv-jobwork-custom'].forEach(id => { const el = document.getElementById(id); el.classList.add('hidden'); el.required = false; });
+            openModal('service-modal');
+        }
+
+        function editService(id) {
+            const j = services.find(x => x.id === id); if (!j) return;
+            document.getElementById('srv-edit-id').value = j.id;
+            document.getElementById('srv-modal-title').textContent = 'Edit Service Job';
+            document.getElementById('srv-tag').value = j.tagNumber || '';
+            document.getElementById('srv-date').value = j.date || TODAY_STR;
+            document.getElementById('srv-reference').value = j.reference || '';
+            document.getElementById('srv-customer').value = j.customer || '';
+            document.getElementById('srv-phone').value = j.phone || '';
+            document.getElementById('srv-place').value = j.place || '';
+            document.getElementById('srv-capacity').value = j.capacity || '';
+            document.getElementById('srv-spare-spec').value = j.spareSpec || '';
+            document.getElementById('srv-job-status').value = j.jobStatus || 'Pending';
+            document.getElementById('srv-payment-mode').value = j.paymentMode || 'Cash';
+            document.getElementById('srv-charge').value = j.charge || 0;
+            document.getElementById('srv-advance').value = j.advance || 0;
+            document.getElementById('srv-varavu').value = j.varavu || 0;
+            document.getElementById('srv-pending').value = j.pending || 0;
+            setDropdownOrCustom('srv-machine-select', 'srv-machine-custom', MACHINE_TYPES, j.appliance);
+            setDropdownOrCustom('srv-brand-select', 'srv-brand-custom', MACHINE_BRANDS, j.brand);
+            setDropdownOrCustom('srv-jobwork-select', 'srv-jobwork-custom', JOB_WORKS, j.issue);
+            openModal('service-modal');
+        }
+
+        function setDropdownOrCustom(selectId, customId, list, val) {
+            const sel = document.getElementById(selectId), cus = document.getElementById(customId);
+            if (list.includes(val) && val !== 'Write your own') { sel.value = val; cus.classList.add('hidden'); cus.required = false; cus.value = ''; }
+            else { sel.value = 'Write your own'; cus.classList.remove('hidden'); cus.required = true; cus.value = val || ''; }
+        }
+
+        function getDropdownOrCustomValue(selectId, customId) {
+            const selVal = document.getElementById(selectId).value;
+            return selVal === 'Write your own' ? document.getElementById(customId).value.trim() : selVal;
+        }
+
+        function calculateServiceBalance() {
+            const t = Number(document.getElementById('srv-charge').value) || 0;
+            const a = Number(document.getElementById('srv-advance').value) || 0;
+            const v = Number(document.getElementById('srv-varavu').value) || 0;
+            document.getElementById('srv-pending').value = Math.max(0, t - a - v);
+        }
+
+        function handleServiceSubmit(e) {
+            e.preventDefault();
+            const editId = document.getElementById('srv-edit-id').value;
+            const jobObj = {
+                id: editId || ('SRV-' + Date.now()),
+                tagNumber: document.getElementById('srv-tag').value.trim(),
+                date: document.getElementById('srv-date').value,
+                reference: document.getElementById('srv-reference').value.trim(),
+                customer: document.getElementById('srv-customer').value.trim(),
+                phone: document.getElementById('srv-phone').value.trim(),
+                place: document.getElementById('srv-place').value.trim(),
+                appliance: getDropdownOrCustomValue('srv-machine-select', 'srv-machine-custom'),
+                brand: getDropdownOrCustomValue('srv-brand-select', 'srv-brand-custom'),
+                capacity: document.getElementById('srv-capacity').value.trim(),
+                issue: getDropdownOrCustomValue('srv-jobwork-select', 'srv-jobwork-custom'),
+                spareSpec: document.getElementById('srv-spare-spec').value.trim(),
+                jobStatus: document.getElementById('srv-job-status').value,
+                paymentMode: document.getElementById('srv-payment-mode').value,
+                charge: Number(document.getElementById('srv-charge').value) || 0,
+                advance: Number(document.getElementById('srv-advance').value) || 0,
+                varavu: Number(document.getElementById('srv-varavu').value) || 0,
+                pending: Number(document.getElementById('srv-pending').value) || 0
+            };
+            if (editId) { const idx = services.findIndex(x => x.id === editId); if (idx !== -1) services[idx] = jobObj; }
+            else services.unshift(jobObj);
+            saveAllData(); renderAll(); closeModal('service-modal'); switchTab('services'); showToast("Service Saved!");
+        }
+
+        function deleteService(id) { services = services.filter(x => x.id !== id); saveAllData(); renderAll(); }
+
+        function openServiceBill(id) {
+            const j = services.find(x => x.id === id); if (!j) return;
+            currentDocFilename = `Service_Bill_${j.tagNumber}_${j.customer.replace(/\s+/g, '_')}`;
+            currentDocPhone = j.phone;
+            currentDocTitle = `Service Bill (${j.tagNumber})`;
+
+            document.getElementById('prev-doc-type').textContent = 'SERVICE BILL';
+            document.getElementById('prev-body').innerHTML = `
+                <div class="grid grid-cols-2 gap-2 bg-slate-50 p-2 rounded border">
+                    <div><b>Bill To:</b> ${j.customer}<br>${j.place} • Ph: ${j.phone}</div>
+                    <div class="text-right"><b>Tag No:</b> ${j.tagNumber}<br><b>Date:</b> ${j.date}</div>
+                </div>
+                <table class="w-full border-collapse border text-left">
+                    <thead><tr class="bg-slate-100"><th class="border p-1.5">Machine & Job Work</th><th class="border p-1.5">Spare & Spec</th><th class="border p-1.5 text-right">Amount</th></tr></thead>
+                    <tbody><tr><td class="border p-1.5">${j.brand} ${j.appliance} (${j.capacity}) - ${j.issue}</td><td class="border p-1.5">${j.spareSpec||'-'}</td><td class="border p-1.5 text-right font-bold">${formatINR(j.charge)}</td></tr></tbody>
+                </table>
+                <div class="flex justify-end"><div class="w-48 space-y-1 text-right">
+                    <div class="flex justify-between"><span>Paid (Adv+Varavu):</span><b>${formatINR(Number(j.advance)+Number(j.varavu))}</b></div>
+                    <div class="flex justify-between text-rose-700 font-bold border-t pt-1"><span>Pending Balance:</span><span>${formatINR(j.pending)}</span></div>
+                </div></div>
+            `;
+            openModal('preview-modal');
+        }
+
+        // SALES
+        function renderSales() {
+            const q = document.getElementById('sales-search').value.toLowerCase();
+            const fDate = document.getElementById('sales-filter-date').value;
+            const list = sales.filter(s => ((s.item||'').toLowerCase().includes(q) || (s.customer||'').toLowerCase().includes(q) || (s.warranty||'').toLowerCase().includes(q)) && (!fDate || s.date === fDate));
+            document.getElementById('sales-table-body').innerHTML = list.length ? list.map(s => `
+                <tr class="hover:bg-slate-50">
+                    <td class="py-3 px-4 text-xs text-slate-500">${s.date}</td>
+                    <td class="py-3 px-4 font-semibold">${s.item}</td>
+                    <td class="py-3 px-4 text-xs">${s.customer}<br><span class="text-slate-400">${s.phone||''}</span></td>
+                    <td class="py-3 px-4"><span class="px-2 py-0.5 rounded text-xs font-semibold bg-indigo-50 text-indigo-700">${s.warranty || 'No Warranty'}</span></td>
+                    <td class="py-3 px-4 text-right font-bold text-indigo-700">${formatINR(s.amount)}</td>
+                    <td class="py-3 px-4 text-center whitespace-nowrap">
+                        <button onclick="openSaleBill('${s.id}')" class="bg-emerald-600 text-white px-2 py-1 rounded text-xs font-bold mr-1"><i class="fa-solid fa-image"></i> Bill</button>
+                        <button onclick="editSale('${s.id}')" class="text-sky-600 px-1.5 py-1 rounded text-xs font-bold"><i class="fa-solid fa-pen-to-square"></i></button>
+                        <button onclick="deleteSale('${s.id}')" class="text-rose-500 p-1"><i class="fa-solid fa-trash"></i></button>
+                    </td>
+                </tr>`).join('') : `<tr><td colspan="6" class="py-6 text-center text-slate-400">No sales found.</td></tr>`;
+        }
+
+        function openSaleBill(id) {
+            const s = sales.find(x => x.id === id); if (!s) return;
+            currentDocFilename = `Sales_Bill_${s.customer.replace(/\s+/g, '_')}_${s.date}`;
+            currentDocPhone = s.phone;
+            currentDocTitle = `Sales Invoice (${s.customer})`;
+
+            document.getElementById('prev-doc-type').textContent = 'SALES INVOICE';
+            document.getElementById('prev-body').innerHTML = `
+                <div class="flex justify-between bg-slate-50 p-2 rounded border"><span><b>Customer:</b> ${s.customer} (${s.phone||''})</span><span><b>Date:</b> ${s.date}</span></div>
+                <table class="w-full border-collapse border text-left">
+                    <thead><tr class="bg-slate-100"><th class="border p-1.5">Item Description</th><th class="border p-1.5">Warranty</th><th class="border p-1.5 text-right">Amount</th></tr></thead>
+                    <tbody><tr><td class="border p-1.5 font-semibold">${s.item}</td><td class="border p-1.5">${s.warranty}</td><td class="border p-1.5 text-right font-bold">${formatINR(s.amount)}</td></tr></tbody>
+                </table>
+            `;
+            openModal('preview-modal');
+        }
+
+        function openSaleModal() {
+            document.getElementById('sale-form').reset(); document.getElementById('sale-edit-id').value = '';
+            document.getElementById('sale-date').value = TODAY_STR; document.getElementById('sale-warranty-custom').classList.add('hidden');
+            openModal('sale-modal');
+        }
+
+        function editSale(id) {
+            const s = sales.find(x => x.id === id); if (!s) return;
+            document.getElementById('sale-edit-id').value = s.id; document.getElementById('sale-item').value = s.item;
+            document.getElementById('sale-customer').value = s.customer; document.getElementById('sale-phone').value = s.phone || '';
+            document.getElementById('sale-amount').value = s.amount; document.getElementById('sale-date').value = s.date;
+            const wList = ["No Warranty", "3 Months Warranty", "6 Months Warranty", "1 Year Warranty", "2 Years Warranty", "5 Years Compressor Warranty"];
+            setDropdownOrCustom('sale-warranty-select', 'sale-warranty-custom', wList, s.warranty || 'No Warranty');
+            openModal('sale-modal');
+        }
+
+        function handleSaleSubmit(e) {
+            e.preventDefault();
+            const editId = document.getElementById('sale-edit-id').value;
+            const obj = {
+                id: editId || ('SAL-' + Date.now()), item: document.getElementById('sale-item').value.trim(),
+                customer: document.getElementById('sale-customer').value.trim(), phone: document.getElementById('sale-phone').value.trim(),
+                warranty: getDropdownOrCustomValue('sale-warranty-select', 'sale-warranty-custom'),
+                amount: Number(document.getElementById('sale-amount').value), date: document.getElementById('sale-date').value
+            };
+            if (editId) { const idx = sales.findIndex(x => x.id === editId); if (idx !== -1) sales[idx] = obj; }
+            else sales.unshift(obj);
+            saveAllData(); renderAll(); closeModal('sale-modal'); switchTab('sales'); showToast("Sale Saved!");
+        }
+        function deleteSale(id) { sales = sales.filter(x => x.id !== id); saveAllData(); renderAll(); }
+
+        // QUOTATIONS
+        function openQuotationModal() {
+            document.getElementById('qt-date').value = TODAY_STR;
+            document.getElementById('qt-no').value = `HCS/26-27/${quotations.length + 101}`;
+            openModal('quotation-modal');
+        }
+
+        function handleQuotationSubmit(e) {
+            e.preventDefault();
+            quotations.unshift({
+                id: 'QT-' + Date.now(),
+                quoteNo: document.getElementById('qt-no').value.trim(),
+                date: document.getElementById('qt-date').value,
+                customer: document.getElementById('qt-customer').value.trim(),
+                phone: document.getElementById('qt-phone').value.trim(),
+                address: document.getElementById('qt-address').value.trim(),
+                gstin: document.getElementById('qt-gstin').value.trim(),
+                item: document.getElementById('qt-item').value.trim(),
+                hsn: document.getElementById('qt-hsn').value.trim(),
+                qty: Number(document.getElementById('qt-qty').value) || 1,
+                rate: Number(document.getElementById('qt-rate').value) || 0,
+                taxPct: Number(document.getElementById('qt-tax').value) || 0,
+                terms: document.getElementById('qt-terms').value.trim()
+            });
+            saveAllData(); renderAll(); e.target.reset(); closeModal('quotation-modal'); switchTab('quotations'); showToast("Proforma Invoice Created!");
+        }
+
+        function renderQuotations() {
+            document.getElementById('quotations-grid').innerHTML = quotations.length ? quotations.map(q => {
+                const taxable = Number(q.qty) * Number(q.rate);
+                const taxAmt = (taxable * Number(q.taxPct)) / 100;
+                const grandTotal = taxable + taxAmt;
+                return `
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-purple-200 flex flex-col justify-between space-y-3">
+                    <div>
+                        <div class="flex justify-between items-center text-xs text-slate-400 mb-1">
+                            <span class="font-bold text-purple-800 bg-purple-50 px-2 py-0.5 rounded">${q.quoteNo || 'PROFORMA'}</span>
+                            <span>${q.date}</span>
+                        </div>
+                        <h4 class="font-bold text-base text-slate-800">${q.customer}</h4>
+                        <p class="text-xs text-slate-500">${q.phone} • ${q.address || ''}</p>
+                        <div class="mt-2 bg-slate-50 p-2.5 rounded-xl border text-xs">
+                            <p class="font-bold text-slate-800">${q.item}</p>
+                            <p class="text-slate-600 mt-0.5">Qty: ${q.qty} × ${formatINR(q.rate)} + ${q.taxPct}% Tax</p>
+                        </div>
+                    </div>
+                    <div class="pt-2 border-t flex justify-between items-center">
+                        <span class="text-base font-extrabold text-purple-800">${formatINR(grandTotal)}</span>
+                        <div class="flex items-center gap-2">
+                            <button onclick="sendQuotationPreview('${q.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1">
+                                <i class="fa-solid fa-image"></i> View / Send Img
+                            </button>
+                            <button onclick="deleteQuotation('${q.id}')" class="text-rose-500 p-1"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('') : `<div class="col-span-full bg-white p-8 rounded-2xl text-center text-slate-400">No quotations yet.</div>`;
+        }
+
+        function sendQuotationPreview(id) {
+            const q = quotations.find(x => x.id === id); if (!q) return;
+            const taxable = Number(q.qty) * Number(q.rate);
+            const taxAmt = (taxable * Number(q.taxPct)) / 100;
+            const cgst = taxAmt / 2, sgst = taxAmt / 2;
+            const grandTotal = Math.round(taxable + taxAmt);
+
+            currentDocFilename = `Quotation_${q.customer.replace(/\s+/g, '_')}_${q.date}`;
+            currentDocPhone = q.phone;
+            currentDocTitle = `Proforma Invoice (${q.quoteNo})`;
+
+            document.getElementById('prev-doc-type').textContent = 'PROFORMA INVOICE';
+            document.getElementById('prev-body').innerHTML = `
+                <div class="flex justify-between bg-amber-50/60 p-2 rounded border border-amber-200/70">
+                    <div><span class="text-[10px] text-slate-500 block">Proforma Invoice No.</span><b>${q.quoteNo || q.id}</b></div>
+                    <div class="text-right"><span class="text-[10px] text-slate-500 block">Proforma Date</span><b>${q.date}</b></div>
+                </div>
+                <div class="grid grid-cols-2 gap-2 border rounded p-2 text-[10px]">
+                    <div class="border-r pr-2">
+                        <p class="font-bold text-slate-500 uppercase">Bill To</p>
+                        <p class="font-bold text-slate-900 text-xs">${q.customer}</p>
+                        <p>${q.address || ''}</p>
+                        <p>Mobile: <b>${q.phone}</b></p>
+                        ${q.gstin ? `<p>GSTIN: <b>${q.gstin}</b></p>` : ''}
+                        <p>Place of Supply: <b>Tamil Nadu</b></p>
+                    </div>
+                    <div class="pl-1">
+                        <p class="font-bold text-slate-500 uppercase">Ship To</p>
+                        <p class="font-bold text-slate-900 text-xs">${q.customer}</p>
+                        <p>${q.address || ''}</p>
+                    </div>
+                </div>
+                <table class="w-full border-collapse border text-[10px]">
+                    <thead>
+                        <tr class="bg-slate-100 text-slate-700">
+                            <th class="border p-1">No</th><th class="border p-1 text-left">Items</th><th class="border p-1">HSN</th><th class="border p-1">Qty</th><th class="border p-1 text-right">Rate</th><th class="border p-1 text-right">Tax</th><th class="border p-1 text-right">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="border p-1.5 text-center">1</td>
+                            <td class="border p-1.5 font-semibold">${q.item}</td>
+                            <td class="border p-1.5 text-center">${q.hsn || '8418'}</td>
+                            <td class="border p-1.5 text-center">${q.qty} PCS</td>
+                            <td class="border p-1.5 text-right">${Number(q.rate).toLocaleString('en-IN')}</td>
+                            <td class="border p-1.5 text-right">${formatINR(taxAmt)}<br><span class="text-[9px] text-slate-400">(${q.taxPct}%)</span></td>
+                            <td class="border p-1.5 text-right font-bold">${formatINR(grandTotal)}</td>
+                        </tr>
+                        <tr class="bg-slate-50 font-bold">
+                            <td colspan="3" class="border p-1.5 text-right">SUBTOTAL</td>
+                            <td class="border p-1.5 text-center">${q.qty}</td>
+                            <td class="border p-1.5"></td>
+                            <td class="border p-1.5 text-right">${formatINR(taxAmt)}</td>
+                            <td class="border p-1.5 text-right">${formatINR(grandTotal)}</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[10px]">
+                    <div class="border rounded p-2 bg-slate-50/50">
+                        <p class="font-bold text-slate-700 mb-1">Terms & Conditions</p>
+                        <pre class="font-sans whitespace-pre-wrap text-[10px] text-slate-600">${q.terms || ''}</pre>
+                    </div>
+                    <div class="border rounded p-2 space-y-1">
+                        <div class="flex justify-between"><span>Taxable Amount:</span><b>${formatINR(taxable)}</b></div>
+                        <div class="flex justify-between"><span>CGST @ ${q.taxPct/2}%:</span><span>${formatINR(cgst)}</span></div>
+                        <div class="flex justify-between"><span>SGST @ ${q.taxPct/2}%:</span><span>${formatINR(sgst)}</span></div>
+                        <div class="flex justify-between text-xs font-extrabold text-sky-900 border-t pt-1"><span>Total Amount:</span><span>${formatINR(grandTotal)}</span></div>
+                    </div>
+                </div>
+            `;
+            openModal('preview-modal');
+        }
+
+        function deleteQuotation(id) { quotations = quotations.filter(x => x.id !== id); saveAllData(); renderAll(); }
+
+        // STOCKS & PURCHASES
+        function renderStocks() {
+            const q = document.getElementById('stock-search').value.toLowerCase();
+            const lowItems = stocks.filter(i => Number(i.qty) <= Number(i.minAlert));
+            document.getElementById('min-stock-badge').textContent = `${lowItems.length} Items Low`;
+            document.getElementById('min-stock-list-container').innerHTML = lowItems.length ? lowItems.map(i => `
+                <div class="bg-rose-50 border border-rose-200 rounded-xl p-3 flex justify-between items-center">
+                    <div><p class="text-xs font-bold text-rose-900">${i.name}</p><p class="text-[11px] text-rose-700">Available: <b>${i.qty}</b> (Min: ${i.minAlert})</p></div>
+                    <button onclick="adjustStock('${i.id}', 1)" class="bg-rose-600 text-white text-xs font-bold px-2.5 py-1 rounded-lg">+ Restock</button>
+                </div>`).join('') : `<p class="text-xs text-emerald-600 font-semibold col-span-full">All stocks are above minimum quantity! ✅</p>`;
+
+            const list = stocks.filter(i => i.name.toLowerCase().includes(q));
+            document.getElementById('stocks-grid').innerHTML = list.map(i => `
+                <div class="bg-slate-50 rounded-xl p-3.5 border flex justify-between items-center">
+                    <div><h4 class="font-bold text-sm">${i.name}</h4><p class="text-xs text-slate-500">Price: ${formatINR(i.price)} • Qty: <b class="${i.qty<=i.minAlert?'text-rose-600':'text-emerald-700'}">${i.qty}</b> (Min: ${i.minAlert})</p></div>
+                    <div class="flex items-center gap-1.5"><button onclick="adjustStock('${i.id}',-1)" class="w-7 h-7 rounded bg-white border font-bold">-</button><button onclick="adjustStock('${i.id}',1)" class="w-7 h-7 rounded bg-slate-800 text-white font-bold">+</button></div>
+                </div>`).join('');
+        }
+        function handleStockSubmit(e) {
+            e.preventDefault();
+            stocks.unshift({ id: 'STK-' + Date.now(), name: document.getElementById('stk-name').value.trim(), price: Number(document.getElementById('stk-price').value), qty: Number(document.getElementById('stk-qty').value), minAlert: Number(document.getElementById('stk-min').value) });
+            saveAllData(); renderAll(); e.target.reset(); closeModal('stock-modal'); showToast("Stock Added!");
+        }
+        function adjustStock(id, d) { const i = stocks.find(x => x.id === id); if (i && i.qty + d >= 0) { i.qty += d; saveAllData(); renderAll(); } }
+
+        function resetDailyStockFilters() { ['flt-dstk-item', 'flt-dstk-tech', 'flt-dstk-date'].forEach(id => document.getElementById(id).value = ''); renderDailyStocks(); }
+        function renderDailyStocks() {
+            const fItem = document.getElementById('flt-dstk-item').value.toLowerCase();
+            const fTech = document.getElementById('flt-dstk-tech').value.toLowerCase();
+            const fDate = document.getElementById('flt-dstk-date').value;
+            const list = dailyStocks.filter(d => (!fItem || d.item.toLowerCase().includes(fItem)) && (!fTech || d.tech.toLowerCase().includes(fTech)) && (!fDate || d.date === fDate));
+            document.getElementById('daily-stocks-tbody').innerHTML = list.length ? list.map(d => `
+                <tr><td class="py-2 px-3 text-slate-500">${d.date}</td><td class="py-2 px-3 font-semibold">${d.item}</td><td class="py-2 px-3 font-bold text-sky-700">${d.qty}</td><td class="py-2 px-3">${d.tech}</td><td class="py-2 px-3 text-center"><button onclick="deleteDailyStock('${d.id}')" class="text-rose-500"><i class="fa-solid fa-trash"></i></button></td></tr>`).join('') : `<tr><td colspan="5" class="py-4 text-center text-slate-400">No daily stock logs.</td></tr>`;
+        }
+        function handleDailyStockSubmit(e) {
+            e.preventDefault();
+            dailyStocks.unshift({ id: 'DSTK-' + Date.now(), item: document.getElementById('dstk-item').value.trim(), qty: document.getElementById('dstk-qty').value.trim(), date: document.getElementById('dstk-date').value, tech: document.getElementById('dstk-tech').value.trim() });
+            saveAllData(); renderAll(); e.target.reset(); document.getElementById('dstk-date').value = TODAY_STR; closeModal('daily-stock-modal'); showToast("Daily Stock Logged!");
+        }
+        function deleteDailyStock(id) { dailyStocks = dailyStocks.filter(x => x.id !== id); saveAllData(); renderAll(); }
+
+        function resetPurchaseFilters() { ['flt-pur-shop', 'flt-pur-place', 'flt-pur-material', 'flt-pur-qty', 'flt-pur-cost', 'flt-pur-date'].forEach(id => document.getElementById(id).value = ''); renderPurchases(); }
+        function renderPurchases() {
+            const fShop = document.getElementById('flt-pur-shop').value.toLowerCase();
+            const fPlace = document.getElementById('flt-pur-place').value.toLowerCase();
+            const fMat = document.getElementById('flt-pur-material').value.toLowerCase();
+            const fQty = Number(document.getElementById('flt-pur-qty').value) || 0;
+            const fCost = Number(document.getElementById('flt-pur-cost').value) || Infinity;
+            const fDate = document.getElementById('flt-pur-date').value;
+            const list = purchases.filter(p => (!fShop || p.shop.toLowerCase().includes(fShop)) && (!fPlace || p.place.toLowerCase().includes(fPlace)) && (!fMat || p.material.toLowerCase().includes(fMat)) && (Number(p.qty) >= fQty) && (Number(p.cost) <= fCost) && (!fDate || p.date === fDate));
+            document.getElementById('purchase-tbody').innerHTML = list.length ? list.map(p => `
+                <tr class="hover:bg-slate-50"><td class="py-3 px-4 text-xs text-slate-500">${p.date}</td><td class="py-3 px-4 font-bold">${p.shop}</td><td class="py-3 px-4">${p.place}</td><td class="py-3 px-4">${p.material}</td><td class="py-3 px-4 text-center font-semibold">${p.qty}</td><td class="py-3 px-4 text-right font-bold text-rose-700">${formatINR(p.cost)}</td><td class="py-3 px-4 text-center"><button onclick="deletePurchase('${p.id}')" class="text-rose-500"><i class="fa-solid fa-trash"></i></button></td></tr>`).join('') : `<tr><td colspan="7" class="py-6 text-center text-slate-400">No purchases found.</td></tr>`;
+        }
+        function handlePurchaseSubmit(e) {
+            e.preventDefault();
+            purchases.unshift({ id: 'PUR-' + Date.now(), shop: document.getElementById('pur-shop').value.trim(), place: document.getElementById('pur-place').value.trim(), material: document.getElementById('pur-material').value.trim(), qty: Number(document.getElementById('pur-qty').value), cost: Number(document.getElementById('pur-cost').value), date: document.getElementById('pur-date').value });
+            saveAllData(); renderAll(); e.target.reset(); document.getElementById('pur-date').value = TODAY_STR; closeModal('purchase-modal'); showToast("Purchase Saved!");
+        }
+        function deletePurchase(id) { purchases = purchases.filter(x => x.id !== id); saveAllData(); renderAll(); }
+
+        function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+        function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+        function showToast(msg, type = 'success') {
+            const d = document.createElement('div');
+            d.className = `${type === 'error' ? 'bg-rose-600' : 'bg-emerald-600'} text-white px-4 py-2.5 rounded-xl shadow-lg text-xs font-bold`;
+            d.textContent = msg;
+            document.getElementById('toast-container').appendChild(d);
+            setTimeout(() => d.remove(), 2500);
+        }
+    </script>
+</body>
+</html>
