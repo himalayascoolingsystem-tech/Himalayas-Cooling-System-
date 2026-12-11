@@ -134,7 +134,7 @@
     </div>
   </header>
 
-  <!-- MAIN CONTENT AREA (Padded bottom for Bottom Nav) -->
+  <!-- MAIN CONTENT AREA -->
   <main class="flex-1 p-3 sm:p-5 max-w-5xl w-full mx-auto pb-28 space-y-5">
 
     <!-- 1. DASHBOARD & DAILY CASH FLOW -->
@@ -159,7 +159,7 @@
       </div>
 
       <!-- Quick Add Service CTA on Dashboard -->
-      <button onclick="switchTab('add-service')" class="w-full py-3.5 px-4 rounded-2xl bg-[#0066b2] hover:bg-[#004f8a] text-white font-bold text-sm shadow-md flex items-center justify-center gap-2 active:scale-[0.99]">
+      <button onclick="openNewServiceForm()" class="w-full py-3.5 px-4 rounded-2xl bg-[#0066b2] hover:bg-[#004f8a] text-white font-bold text-sm shadow-md flex items-center justify-center gap-2 active:scale-[0.99]">
         <i class="fas fa-plus-circle text-lg"></i>
         <span data-i18n="btn_new_service">+ Add New Service Job Entry</span>
       </button>
@@ -197,15 +197,17 @@
       </div>
     </section>
 
-    <!-- 2. + ADD NEW SERVICE JOB (DEDICATED BOTTOM TAB) -->
+    <!-- 2. + ADD / EDIT SERVICE JOB -->
     <section id="tab-add-service" class="tab-section hidden space-y-4">
       <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm">
         <div class="flex items-center justify-between mb-4 border-b border-slate-100 pb-2.5">
-          <h3 class="text-base font-extrabold text-slate-900"><i class="fas fa-screwdriver-wrench text-[#0066b2] mr-2"></i><span data-i18n="add_service_title">New Service Job Entry</span></h3>
-          <button onclick="switchTab('services')" class="text-xs font-bold text-[#0066b2]">View All →</button>
+          <h3 id="serviceFormTitle" class="text-base font-extrabold text-slate-900"><i class="fas fa-screwdriver-wrench text-[#0066b2] mr-2"></i><span data-i18n="add_service_title">New Service Job Entry</span></h3>
+          <button type="button" onclick="cancelEditService()" id="cancelEditBtn" class="hidden px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">Cancel Edit</button>
+          <button type="button" onclick="switchTab('services')" id="viewAllSrvBtn" class="text-xs font-bold text-[#0066b2]">View All →</button>
         </div>
 
-        <form onsubmit="addServiceJob(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <form onsubmit="saveServiceJob(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input type="hidden" id="srvEditId" value="">
           <div>
             <label class="text-[11px] font-bold text-slate-500">Date</label>
             <input type="date" id="srvDate" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
@@ -223,7 +225,7 @@
             <input type="text" id="srvPlace" placeholder="e.g. Nambiyur, Gobi, Sathy" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
           </div>
 
-          <!-- TYPE OF MACHINE (Water Heater only, no Washing Machine + Write your own) -->
+          <!-- TYPE OF MACHINE -->
           <div>
             <label class="text-[11px] font-bold text-slate-500">Type of Machine *</label>
             <select id="srvMachine" onchange="toggleCustomInput('srvMachine', 'srvMachineCustom')" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5 font-medium">
@@ -245,7 +247,7 @@
             <input type="text" id="srvMachineCustom" placeholder="Type machine name here..." class="hidden w-full px-3 py-2.5 rounded-xl border-2 border-[#0066b2] bg-sky-50/40 mt-2">
           </div>
 
-          <!-- BRAND / BRANCH (+ Write your own) -->
+          <!-- BRAND / BRANCH -->
           <div>
             <label class="text-[11px] font-bold text-slate-500">Brand / Branch *</label>
             <select id="srvBrand" onchange="toggleCustomInput('srvBrand', 'srvBrandCustom')" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5 font-medium">
@@ -316,14 +318,14 @@
             </div>
           </div>
 
-          <button type="submit" class="sm:col-span-2 py-3.5 px-4 rounded-xl bg-[#0066b2] hover:bg-[#004f8a] text-white font-bold text-sm shadow-md mt-1">
+          <button type="submit" id="srvSubmitBtn" class="sm:col-span-2 py-3.5 px-4 rounded-xl bg-[#0066b2] hover:bg-[#004f8a] text-white font-bold text-sm shadow-md mt-1">
             <i class="fas fa-check-circle mr-1.5"></i>Save Service Job
           </button>
         </form>
       </div>
     </section>
 
-    <!-- 3. SERVICES HISTORY LIST -->
+    <!-- 3. SERVICES HISTORY LIST (WITH EDIT + DELETE) -->
     <section id="tab-services" class="tab-section hidden space-y-4">
       <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
@@ -341,7 +343,7 @@
                 <th class="p-2.5">வரவு / Adv</th>
                 <th class="p-2.5">Pending</th>
                 <th class="p-2.5">Status</th>
-                <th class="p-2.5 text-right">Del</th>
+                <th class="p-2.5 text-right">Edit / Del</th>
               </tr>
             </thead>
             <tbody id="srvTableBody" class="divide-y divide-slate-100"></tbody>
@@ -386,13 +388,56 @@
       </div>
     </section>
 
-    <!-- 5. MORE (BILLS/QUOTATIONS, SALES, PURCHASES, REPORTS) -->
+    <!-- 5. DEDICATED PURCHASES CATEGORY -->
+    <section id="tab-purchases" class="tab-section hidden space-y-4">
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+        <h3 class="text-base font-extrabold text-slate-900 mb-3"><i class="fas fa-cart-shopping text-[#0066b2] mr-2"></i><span data-i18n="pur_title">Purchases (பர்ச்சேஸ் பதிவு)</span></h3>
+        <form onsubmit="addPurchaseEntry(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="text-[11px] font-bold text-slate-500">Purchase Date</label>
+            <input type="date" id="purDate" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-slate-500">Supplier / Shop Name *</label>
+            <input type="text" id="purSupplier" placeholder="Supplier Name & Place *" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-slate-500">Purchased Materials / Spares *</label>
+            <input type="text" id="purItems" placeholder="Items Purchased (e.g. Compressor, Gas, Copper) *" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-slate-500">Bill Amount ₹ *</label>
+            <input type="number" id="purAmount" placeholder="Amount ₹ *" min="1" step="any" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
+          </div>
+          <button type="submit" class="sm:col-span-2 py-3 rounded-xl bg-[#0066b2] hover:bg-[#004f8a] text-white font-bold text-sm shadow-sm">
+            <i class="fas fa-check-circle mr-1.5"></i>Save Purchase Entry
+          </button>
+        </form>
+      </div>
+
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+        <h4 class="text-xs font-extrabold text-slate-600 uppercase mb-2.5">Purchase History</h4>
+        <table class="w-full text-left text-xs">
+          <thead>
+            <tr class="bg-slate-50 border-b border-slate-200 text-slate-600">
+              <th class="p-2.5">Date</th>
+              <th class="p-2.5">Supplier</th>
+              <th class="p-2.5">Items</th>
+              <th class="p-2.5">Amount</th>
+              <th class="p-2.5 text-right">Del</th>
+            </tr>
+          </thead>
+          <tbody id="purTableBody" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. BILLS, QUOTATIONS (WITH TERMS & CONDITIONS), SALES & REPORTS -->
     <section id="tab-more" class="tab-section hidden space-y-5">
       <!-- Sub-menu pills -->
       <div class="flex gap-2 overflow-x-auto pb-1">
         <button onclick="switchSubMore('quotes')" id="subBtn-quotes" class="sub-more-btn px-3.5 py-2 rounded-xl bg-[#0066b2] text-white text-xs font-bold shrink-0">Quotations & Bills</button>
         <button onclick="switchSubMore('sales')" id="subBtn-sales" class="sub-more-btn px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-bold shrink-0">Sales & Warranties</button>
-        <button onclick="switchSubMore('purchases')" id="subBtn-purchases" class="sub-more-btn px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-bold shrink-0">Purchases</button>
         <button onclick="switchSubMore('reports')" id="subBtn-reports" class="sub-more-btn px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-bold shrink-0">Excel & Backup</button>
       </div>
 
@@ -424,6 +469,21 @@
               <option value="yes">UPI QR: Yes</option>
               <option value="no">UPI QR: No</option>
             </select>
+          </div>
+
+          <!-- EDITABLE TERMS & CONDITIONS -->
+          <div class="pt-2 border-t border-slate-100">
+            <div class="flex items-center justify-between mb-1">
+              <label class="text-[11px] font-bold text-slate-600">Terms & Conditions (Editable)</label>
+              <select id="docTermsToggle" onchange="renderQuotePreview()" class="text-[11px] font-bold text-[#0066b2] bg-sky-50 px-2 py-0.5 rounded-lg border border-sky-200">
+                <option value="yes">Show on Bill</option>
+                <option value="no">Hide</option>
+              </select>
+            </div>
+            <textarea id="docTermsText" rows="4" onkeyup="renderQuotePreview()" class="w-full p-2.5 rounded-xl border border-slate-300 text-xs leading-relaxed">1. Validity: This quotation is valid for 15 days from the date of issue.
+2. Payment Terms: 50% advance along with work confirmation, and balance 50% immediately upon completion of work.
+3. Warranty: Service warranty applies only to the specific spares replaced / work carried out by us, as mentioned in the bill. Physical damage, voltage fluctuation, or third-party tampering is not covered.
+4. Taxes & Extra Work: GST (if applicable) and any additional spares or electrical work required at site will be charged extra.</textarea>
           </div>
 
           <div class="grid grid-cols-2 gap-2 pt-2">
@@ -482,6 +542,12 @@
                 <p class="text-sm font-extrabold text-[#0066b2] border-t border-slate-300 pt-1">Total: <span id="prevGrandTotal">₹0</span></p>
               </div>
             </div>
+
+            <!-- TERMS & CONDITIONS ON BILL -->
+            <div id="prevTermsBox" class="mt-3 pt-2 border-t border-slate-200 text-[9px] text-slate-600 leading-relaxed">
+              <p class="font-extrabold text-slate-800 uppercase tracking-wide mb-0.5">Terms & Conditions:</p>
+              <div id="prevTermsContent" class="whitespace-pre-line"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -508,27 +574,7 @@
         </div>
       </div>
 
-      <!-- SUB C: PURCHASES -->
-      <div id="subMore-purchases" class="sub-more-section hidden space-y-4">
-        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-          <h3 class="text-sm font-extrabold mb-3">Add Supplier Purchase</h3>
-          <form onsubmit="addPurchaseEntry(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <input type="date" id="purDate" required class="px-3 py-2.5 rounded-xl border border-slate-300">
-            <input type="text" id="purSupplier" placeholder="Supplier Name *" required class="px-3 py-2.5 rounded-xl border border-slate-300">
-            <input type="text" id="purItems" placeholder="Items Purchased *" required class="px-3 py-2.5 rounded-xl border border-slate-300">
-            <input type="number" id="purAmount" placeholder="Amount ₹ *" min="1" step="any" required class="px-3 py-2.5 rounded-xl border border-slate-300">
-            <button type="submit" class="sm:col-span-2 py-2.5 rounded-xl bg-slate-900 text-white font-bold text-sm">Save Purchase</button>
-          </form>
-        </div>
-        <div class="bg-white p-4 rounded-2xl border border-slate-200 overflow-x-auto">
-          <table class="w-full text-left text-xs">
-            <thead><tr class="bg-slate-50 border-b"><th class="p-2">Date</th><th class="p-2">Supplier</th><th class="p-2">Items</th><th class="p-2">Amount</th><th class="p-2 text-right">Del</th></tr></thead>
-            <tbody id="purTableBody" class="divide-y"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- SUB D: REPORTS & BACKUP -->
+      <!-- SUB C: REPORTS & BACKUP -->
       <div id="subMore-reports" class="sub-more-section hidden space-y-4">
         <div class="bg-white p-4 rounded-2xl border border-slate-200 space-y-3">
           <h3 class="text-sm font-extrabold">Download Excel (.CSV) Reports</h3>
@@ -549,30 +595,34 @@
 
   </main>
 
-  <!-- FIXED BOTTOM NAVIGATION BAR -->
+  <!-- FIXED BOTTOM NAVIGATION BAR (WITH DEDICATED PURCHASES TAB) -->
   <nav class="fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 shadow-[0_-4px_12px_rgba(0,0,0,0.06)] bottom-nav">
-    <div class="max-w-xl mx-auto grid grid-cols-5 items-center text-center pt-1.5">
+    <div class="max-w-2xl mx-auto grid grid-cols-6 items-center text-center pt-1.5">
       <button onclick="switchTab('dashboard')" data-tab="dashboard" class="bnav-btn flex flex-col items-center justify-center py-1 text-[#0066b2] font-bold">
-        <i class="fas fa-chart-pie text-lg"></i>
-        <span class="text-[10px] mt-0.5" data-i18n="bnav_dash">Dashboard</span>
+        <i class="fas fa-chart-pie text-base"></i>
+        <span class="text-[9px] mt-0.5" data-i18n="bnav_dash">Dashboard</span>
       </button>
       <button onclick="switchTab('services')" data-tab="services" class="bnav-btn flex flex-col items-center justify-center py-1 text-slate-500 font-semibold">
-        <i class="fas fa-list-check text-lg"></i>
-        <span class="text-[10px] mt-0.5" data-i18n="bnav_srv">Services</span>
+        <i class="fas fa-list-check text-base"></i>
+        <span class="text-[9px] mt-0.5" data-i18n="bnav_srv">Services</span>
       </button>
-      <button onclick="switchTab('add-service')" data-tab="add-service" class="bnav-btn flex flex-col items-center justify-center -mt-5">
-        <div class="w-13 h-13 w-12 h-12 rounded-full bg-[#0066b2] text-white shadow-lg shadow-sky-300 flex items-center justify-center border-4 border-white">
-          <i class="fas fa-plus text-xl"></i>
+      <button onclick="openNewServiceForm()" data-tab="add-service" class="bnav-btn flex flex-col items-center justify-center -mt-4">
+        <div class="w-11 h-11 rounded-full bg-[#0066b2] text-white shadow-lg shadow-sky-300 flex items-center justify-center border-4 border-white">
+          <i class="fas fa-plus text-lg"></i>
         </div>
-        <span class="text-[10px] font-bold text-[#0066b2] mt-0.5" data-i18n="bnav_add">Add New</span>
+        <span class="text-[9px] font-bold text-[#0066b2] mt-0.5" data-i18n="bnav_add">Add</span>
       </button>
       <button onclick="switchTab('stock')" data-tab="stock" class="bnav-btn flex flex-col items-center justify-center py-1 text-slate-500 font-semibold">
-        <i class="fas fa-boxes-stacked text-lg"></i>
-        <span class="text-[10px] mt-0.5" data-i18n="bnav_stk">Stock</span>
+        <i class="fas fa-boxes-stacked text-base"></i>
+        <span class="text-[9px] mt-0.5" data-i18n="bnav_stk">Stock</span>
+      </button>
+      <button onclick="switchTab('purchases')" data-tab="purchases" class="bnav-btn flex flex-col items-center justify-center py-1 text-slate-500 font-semibold">
+        <i class="fas fa-cart-shopping text-base"></i>
+        <span class="text-[9px] mt-0.5" data-i18n="bnav_pur">Purchases</span>
       </button>
       <button onclick="switchTab('more')" data-tab="more" class="bnav-btn flex flex-col items-center justify-center py-1 text-slate-500 font-semibold">
-        <i class="fas fa-file-invoice-dollar text-lg"></i>
-        <span class="text-[10px] mt-0.5" data-i18n="bnav_more">Bills & More</span>
+        <i class="fas fa-file-invoice-dollar text-base"></i>
+        <span class="text-[9px] mt-0.5" data-i18n="bnav_more">Bills</span>
       </button>
     </div>
   </nav>
@@ -934,9 +984,88 @@
     `).join('');
   }
 
-  // SERVICE JOB ENTRY (WITH WRITE YOUR OWN SUPPORT)
-  function addServiceJob(e) {
+  // SERVICE JOB ADD & EDIT SYSTEM
+  function resetServiceForm() {
+    document.getElementById('srvEditId').value = '';
+    document.getElementById('srvDate').value = todayStr();
+    ['srvRef', 'srvCustomer', 'srvPlace', 'srvCapacity', 'srvWork', 'srvVaravu', 'srvAdvance', 'srvPending', 'srvMachineCustom', 'srvBrandCustom'].forEach(id => {
+      document.getElementById(id).value = '';
+    });
+    document.getElementById('srvMachine').selectedIndex = 0;
+    document.getElementById('srvBrand').selectedIndex = 0;
+    document.getElementById('srvPayMode').selectedIndex = 0;
+    document.getElementById('srvStatus').selectedIndex = 0;
+    document.getElementById('srvMachineCustom').classList.add('hidden');
+    document.getElementById('srvBrandCustom').classList.add('hidden');
+
+    document.getElementById('serviceFormTitle').innerHTML = `<i class="fas fa-screwdriver-wrench text-[#0066b2] mr-2"></i><span>New Service Job Entry</span>`;
+    document.getElementById('srvSubmitBtn').innerHTML = `<i class="fas fa-check-circle mr-1.5"></i>Save Service Job`;
+    document.getElementById('cancelEditBtn').classList.add('hidden');
+    document.getElementById('viewAllSrvBtn').classList.remove('hidden');
+  }
+
+  function openNewServiceForm() {
+    resetServiceForm();
+    switchTab('add-service');
+  }
+
+  function editServiceJob(id) {
+    const s = appData.services.find(item => item.id === id);
+    if (!s) return;
+
+    document.getElementById('srvEditId').value = s.id;
+    document.getElementById('srvDate').value = s.date || todayStr();
+    document.getElementById('srvRef').value = s.ref || '';
+    document.getElementById('srvCustomer').value = s.customer || '';
+    document.getElementById('srvPlace').value = s.place || '';
+    document.getElementById('srvCapacity').value = s.capacity || '';
+    document.getElementById('srvWork').value = s.work || '';
+    document.getElementById('srvPayMode').value = s.payMode || 'Cash';
+    document.getElementById('srvStatus').value = s.status || 'Completed';
+    document.getElementById('srvVaravu').value = s.varavu ? s.varavu : '';
+    document.getElementById('srvAdvance').value = s.advance ? s.advance : '';
+    document.getElementById('srvPending').value = s.pending ? s.pending : '';
+
+    // Restore Machine dropdown or custom
+    const mSel = document.getElementById('srvMachine');
+    const mOpt = Array.from(mSel.options).find(o => o.value === s.machine);
+    if (mOpt) {
+      mSel.value = s.machine;
+      toggleCustomInput('srvMachine', 'srvMachineCustom');
+    } else {
+      mSel.value = '__CUSTOM__';
+      toggleCustomInput('srvMachine', 'srvMachineCustom');
+      document.getElementById('srvMachineCustom').value = s.machine || '';
+    }
+
+    // Restore Brand dropdown or custom
+    const bSel = document.getElementById('srvBrand');
+    const bOpt = Array.from(bSel.options).find(o => o.value === s.brand);
+    if (bOpt) {
+      bSel.value = s.brand;
+      toggleCustomInput('srvBrand', 'srvBrandCustom');
+    } else {
+      bSel.value = '__CUSTOM__';
+      toggleCustomInput('srvBrand', 'srvBrandCustom');
+      document.getElementById('srvBrandCustom').value = s.brand || '';
+    }
+
+    document.getElementById('serviceFormTitle').innerHTML = `<i class="fas fa-pen-to-square text-amber-600 mr-2"></i><span>Edit Service Job</span>`;
+    document.getElementById('srvSubmitBtn').innerHTML = `<i class="fas fa-save mr-1.5"></i>Update Service Job`;
+    document.getElementById('cancelEditBtn').classList.remove('hidden');
+    document.getElementById('viewAllSrvBtn').classList.add('hidden');
+
+    switchTab('add-service');
+  }
+
+  function cancelEditService() {
+    resetServiceForm();
+    switchTab('services');
+  }
+
+  function saveServiceJob(e) {
     e.preventDefault();
+    const editId = document.getElementById('srvEditId').value;
     const mSel = document.getElementById('srvMachine').value;
     const machineFinal = mSel === '__CUSTOM__' ? document.getElementById('srvMachineCustom').value.trim() : mSel;
 
@@ -948,43 +1077,77 @@
     const pending = parseFloat(document.getElementById('srvPending').value) || 0;
     const cust = document.getElementById('srvCustomer').value.trim();
 
-    appData.services.unshift({
-      id: Date.now().toString(),
-      date: document.getElementById('srvDate').value,
-      ref: document.getElementById('srvRef').value.trim(),
-      customer: cust,
-      place: document.getElementById('srvPlace').value.trim(),
-      machine: machineFinal,
-      brand: brandFinal,
-      capacity: document.getElementById('srvCapacity').value.trim(),
-      work: document.getElementById('srvWork').value.trim(),
-      payMode: document.getElementById('srvPayMode').value,
-      varavu,
-      advance,
-      pending,
-      status: document.getElementById('srvStatus').value,
-      by: currentUser
-    });
+    if (editId) {
+      // UPDATE EXISTING SERVICE
+      const idx = appData.services.findIndex(item => item.id === editId);
+      if (idx !== -1) {
+        const oldSrv = appData.services[idx];
+        const oldCollected = (oldSrv.varavu || 0) + (oldSrv.advance || 0);
+        const newCollected = varavu + advance;
+        const diff = newCollected - oldCollected;
 
-    if (varavu + advance > 0) {
-      appData.cash.unshift({
-        id: (Date.now() + 1).toString(),
+        appData.services[idx] = {
+          ...oldSrv,
+          date: document.getElementById('srvDate').value,
+          ref: document.getElementById('srvRef').value.trim(),
+          customer: cust,
+          place: document.getElementById('srvPlace').value.trim(),
+          machine: machineFinal,
+          brand: brandFinal,
+          capacity: document.getElementById('srvCapacity').value.trim(),
+          work: document.getElementById('srvWork').value.trim(),
+          payMode: document.getElementById('srvPayMode').value,
+          varavu,
+          advance,
+          pending,
+          status: document.getElementById('srvStatus').value,
+          editedBy: currentUser
+        };
+
+        if (diff > 0) {
+          appData.cash.unshift({
+            id: (Date.now() + 1).toString(),
+            date: document.getElementById('srvDate').value,
+            type: 'In',
+            desc: `Service Balance: ${cust}`,
+            amount: diff,
+            by: currentUser
+          });
+        }
+      }
+    } else {
+      // CREATE NEW SERVICE
+      appData.services.unshift({
+        id: Date.now().toString(),
         date: document.getElementById('srvDate').value,
-        type: 'In',
-        desc: `Service: ${cust}`,
-        amount: varavu + advance,
+        ref: document.getElementById('srvRef').value.trim(),
+        customer: cust,
+        place: document.getElementById('srvPlace').value.trim(),
+        machine: machineFinal,
+        brand: brandFinal,
+        capacity: document.getElementById('srvCapacity').value.trim(),
+        work: document.getElementById('srvWork').value.trim(),
+        payMode: document.getElementById('srvPayMode').value,
+        varavu,
+        advance,
+        pending,
+        status: document.getElementById('srvStatus').value,
         by: currentUser
       });
+
+      if (varavu + advance > 0) {
+        appData.cash.unshift({
+          id: (Date.now() + 1).toString(),
+          date: document.getElementById('srvDate').value,
+          type: 'In',
+          desc: `Service: ${cust}`,
+          amount: varavu + advance,
+          by: currentUser
+        });
+      }
     }
 
-    ['srvRef', 'srvCustomer', 'srvPlace', 'srvCapacity', 'srvWork', 'srvVaravu', 'srvAdvance', 'srvPending', 'srvMachineCustom', 'srvBrandCustom'].forEach(id => {
-      document.getElementById(id).value = '';
-    });
-    document.getElementById('srvMachine').selectedIndex = 0;
-    document.getElementById('srvBrand').selectedIndex = 0;
-    document.getElementById('srvMachineCustom').classList.add('hidden');
-    document.getElementById('srvBrandCustom').classList.add('hidden');
-
+    resetServiceForm();
     saveAllData();
     switchTab('services');
   }
@@ -1003,8 +1166,9 @@
         <td class="p-2 font-bold text-emerald-600">₹${s.varavu || 0} ${s.advance ? `<br><span class="text-[10px] text-slate-500">Adv: ₹${s.advance}</span>` : ''}</td>
         <td class="p-2 font-bold ${s.pending > 0 ? 'text-amber-600' : 'text-slate-400'}">₹${s.pending || 0}</td>
         <td class="p-2"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${s.status === 'Completed' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">${s.status}</span></td>
-        <td class="p-2 text-right">
-          <button onclick="deleteWithUndo('services', '${s.id}', '${s.customer.replace(/'/g, '')}')" class="text-rose-500 p-1"><i class="fas fa-trash"></i></button>
+        <td class="p-2 text-right whitespace-nowrap space-x-1">
+          <button onclick="editServiceJob('${s.id}')" title="Edit" class="px-2 py-1 rounded-lg bg-sky-50 text-[#0066b2] border border-sky-200 font-bold"><i class="fas fa-pen"></i></button>
+          <button onclick="deleteWithUndo('services', '${s.id}', '${s.customer.replace(/'/g, '')}')" title="Delete" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600"><i class="fas fa-trash"></i></button>
         </td>
       </tr>
     `).join('');
@@ -1101,7 +1265,7 @@
   function renderPurchases() {
     document.getElementById('purTableBody').innerHTML = appData.purchases.map(p => `
       <tr>
-        <td class="p-2">${p.date}</td>
+        <td class="p-2 whitespace-nowrap">${p.date}</td>
         <td class="p-2 font-bold">${p.supplier}</td>
         <td class="p-2">${p.items}</td>
         <td class="p-2 font-bold text-rose-600">₹${p.amount}</td>
@@ -1110,7 +1274,7 @@
     `).join('');
   }
 
-  // QUOTES & BILLS
+  // QUOTES & BILLS (WITH TERMS & CONDITIONS)
   function renderQuoteRowsEditor() {
     document.getElementById('quoteItemsContainer').innerHTML = quoteRows.map((row, idx) => `
       <div class="grid grid-cols-12 gap-1.5 items-center">
@@ -1159,6 +1323,15 @@
       qrDiv.innerHTML = '';
       new QRCode(qrDiv, { text: `upi://pay?pa=sakthiimech3@okicici&pn=Himalayas%20Cooling%20System&am=${grand > 0 ? grand : ''}&cu=INR`, width: 52, height: 52 });
     } else { qrWrap.classList.add('hidden'); }
+
+    // Terms & Conditions toggle & content
+    const termsBox = document.getElementById('prevTermsBox');
+    if (document.getElementById('docTermsToggle').value === 'yes') {
+      termsBox.classList.remove('hidden');
+      document.getElementById('prevTermsContent').textContent = document.getElementById('docTermsText').value;
+    } else {
+      termsBox.classList.add('hidden');
+    }
   }
 
   async function downloadBillImage(shareWhatsApp = false) {
@@ -1205,6 +1378,11 @@
         csv += `"${s.date}","Service","${s.customer} (${s.place})","${s.machine} - ${s.brand}","${s.work}","${(s.varavu||0)+(s.advance||0)}","0","${s.pending||0}"\n`;
       }
     });
+    appData.purchases.forEach(p => {
+      if (new Date(p.date) >= cutoff) {
+        csv += `"${p.date}","Purchase","${p.supplier}","","${p.items}","0","${p.amount}","0"\n`;
+      }
+    });
     appData.cash.forEach(c => {
       if (new Date(c.date) >= cutoff) {
         csv += `"${c.date}","Cash ${c.type}","${c.desc}","","","${c.type==='In'?c.amount:0}","${c.type==='Out'?c.amount:0}","0"\n`;
@@ -1235,16 +1413,16 @@
 
   const i18nDict = {
     en: {
-      bnav_dash: 'Dashboard', bnav_srv: 'Services', bnav_add: 'Add New', bnav_stk: 'Stock', bnav_more: 'Bills & More',
+      bnav_dash: 'Dashboard', bnav_srv: 'Services', bnav_add: 'Add', bnav_stk: 'Stock', bnav_pur: 'Purchases', bnav_more: 'Bills',
       kpi_cash_in: 'Cash-In (வரவு)', kpi_cash_out: 'Cash-Out (செலவு)', kpi_pending: 'Pending (பாக்கி)', kpi_low_stock: 'Low Stock',
       btn_new_service: '+ Add New Service Job Entry', quick_cash_title: 'Daily Cash-In / Cash-Out (தினசரி வரவு-செலவு)',
-      add_service_title: 'New Service Job Entry'
+      add_service_title: 'New Service Job Entry', pur_title: 'Purchases (பர்ச்சேஸ் பதிவு)'
     },
     ta: {
-      bnav_dash: 'முகப்பு', bnav_srv: 'சர்வீஸ்', bnav_add: 'புதியது', bnav_stk: 'ஸ்டாக்', bnav_more: 'பில் & மற்றவை',
+      bnav_dash: 'முகப்பு', bnav_srv: 'சர்வீஸ்', bnav_add: 'புதியது', bnav_stk: 'ஸ்டாக்', bnav_pur: 'பர்ச்சேஸ்', bnav_more: 'பில்',
       kpi_cash_in: 'வரவு (Cash-In)', kpi_cash_out: 'செலவு (Cash-Out)', kpi_pending: 'பாக்கி (Pending)', kpi_low_stock: 'குறைந்த ஸ்டாக்',
       btn_new_service: '+ புதிய சர்வீஸ் வேலை பதிவு செய்', quick_cash_title: 'தினசரி வரவு / செலவு பதிவு',
-      add_service_title: 'புதிய சர்வீஸ் வேலை பதிவு'
+      add_service_title: 'புதிய சர்வீஸ் வேலை பதிவு', pur_title: 'பர்ச்சேஸ் பதிவு (Purchases)'
     }
   };
 
