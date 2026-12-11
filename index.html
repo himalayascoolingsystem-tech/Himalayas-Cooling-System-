@@ -9,6 +9,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Himalayas">
   <title>Himalayas Cooling System</title>
+    <!-- PWA App Icon & Install Manifest -->
+  <link id="pwaManifest" rel="manifest">
+  <link id="appleTouchIcon" rel="apple-touch-icon">
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -653,6 +656,66 @@
   document.getElementById('loginLogoSlot').innerHTML = HIMALAYAS_LOGO_SVG;
   document.getElementById('sidebarLogoSlot').innerHTML = HIMALAYAS_LOGO_SVG;
   document.getElementById('billLogoSlot').innerHTML = HIMALAYAS_LOGO_SVG;
+  // AUTO-GENERATE HIMALAYAS APP ICON & ENABLE CHROME/IOS INSTALL
+  (function enablePwaInstall() {
+    const iconSvg = `<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+      <rect width="512" height="512" rx="110" fill="#ffffff"/>
+      <g transform="translate(16, 118) scale(0.92)">
+        <g stroke="#e31e24" stroke-width="3.2" stroke-linecap="round">
+          <line x1="322" y1="48" x2="322" y2="20"/>
+          <line x1="312" y1="50" x2="305" y2="24"/>
+          <line x1="303" y1="54" x2="290" y2="30"/>
+          <line x1="295" y1="60" x2="277" y2="42"/>
+          <line x1="332" y1="50" x2="339" y2="24"/>
+          <line x1="341" y1="54" x2="354" y2="30"/>
+          <line x1="349" y1="60" x2="367" y2="42"/>
+          <line x1="354" y1="68" x2="376" y2="56"/>
+          <line x1="357" y1="77" x2="381" y2="71"/>
+        </g>
+        <circle cx="322" cy="70" r="20" fill="#e31e24"/>
+        <path d="M18 148 L112 96 L142 84 L162 88 L252 38 C264 32 272 34 282 44 L348 106 L312 82 L274 60 L248 76 L262 104 L298 128 L236 106 L224 88 L194 102 L212 132 L166 112 L134 104 L18 148 Z" fill="#0066b2"/>
+        <path d="M320 82 L364 62 C372 59 380 61 388 67 L502 148 L412 102 L374 78 L344 92 Z" fill="#0066b2"/>
+        <path d="M28 156 C115 144 215 156 292 178 C355 196 408 190 434 176 C398 204 335 208 265 186 C192 162 110 154 28 156 Z" fill="#e31e24"/>
+        <path d="M104 144 C178 138 258 148 332 166 C392 180 452 176 492 158 C448 186 382 190 312 172 C242 154 170 146 104 144 Z" fill="#e31e24"/>
+        <path d="M294 148 C356 150 428 156 498 152 C432 164 358 160 294 148 Z" fill="#e31e24"/>
+        <text x="260" y="232" text-anchor="middle" fill="#0066b2" font-family="Arial, sans-serif" font-weight="800" font-size="48" letter-spacing="4">HIMALAYAS</text>
+        <text x="260" y="258" text-anchor="middle" fill="#e31e24" font-family="Arial, sans-serif" font-weight="700" font-size="18.5" letter-spacing="7">COOLING SYSTEM</text>
+      </g>
+    </svg>`;
+
+    const img = new Image();
+    img.onload = function () {
+      const canvas = document.createElement('canvas');
+      canvas.width = 512;
+      canvas.height = 512;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, 512, 512);
+      const pngIconUrl = canvas.toDataURL('image/png');
+
+      // Set iPhone Home Screen Icon
+      const appleIcon = document.getElementById('appleTouchIcon');
+      if (appleIcon) appleIcon.href = pngIconUrl;
+
+      // Create Dynamic Web App Manifest for Android Chrome Install
+      const manifestData = {
+        name: 'Himalayas Cooling System',
+        short_name: 'Himalayas',
+        start_url: window.location.href,
+        scope: window.location.origin + window.location.pathname,
+        display: 'standalone',
+        background_color: '#003b6f',
+        theme_color: '#0066b2',
+        icons: [
+          { src: pngIconUrl, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+          { src: pngIconUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+        ]
+      };
+      const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: 'application/manifest+json' });
+      const manifestLink = document.getElementById('pwaManifest');
+      if (manifestLink) manifestLink.href = URL.createObjectURL(manifestBlob);
+    };
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
+  })();
 
   // APP STATE
   const STORAGE_KEY = 'hcs_app_data_v3';
