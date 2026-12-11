@@ -9,7 +9,6 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Himalayas">
   <title>Himalayas Cooling System</title>
-    <!-- PWA App Icon & Install Manifest -->
   <link id="pwaManifest" rel="manifest">
   <link id="appleTouchIcon" rel="apple-touch-icon">
   <script src="https://cdn.tailwindcss.com"></script>
@@ -29,20 +28,15 @@
       color: #0f172a;
       min-height: 100dvh;
       padding-top: var(--sat);
-      padding-bottom: var(--sab);
       overscroll-behavior-y: contain;
     }
-    /* Prevent iOS Safari auto-zoom on input focus */
-    input, select, textarea {
-      font-size: 16px !important;
-    }
+    input, select, textarea { font-size: 16px !important; }
     @media (min-width: 768px) {
-      input, select, textarea {
-        font-size: 14px !important;
-      }
+      input, select, textarea { font-size: 14px !important; }
     }
-    ::-webkit-scrollbar { width: 5px; height: 5px; }
-    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .bottom-nav {
+      padding-bottom: calc(6px + var(--sab));
+    }
     @media print {
       body * { visibility: hidden; }
       #printArea, #printArea * { visibility: visible; }
@@ -60,30 +54,27 @@
 <body class="antialiased selection:bg-sky-200">
 
 <!-- UNDO TOAST NOTIFICATION -->
-<div id="undoToast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-4 min-w-[290px] max-w-[92vw] undo-toast">
-  <div class="flex items-center gap-2.5 flex-1">
+<div id="undoToast" class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 z-[100] bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-3 min-w-[290px] max-w-[92vw] undo-toast">
+  <div class="flex items-center gap-2 flex-1">
     <i class="fas fa-trash-restore text-amber-400"></i>
-    <span id="undoMessage" class="text-sm font-medium">Entry deleted</span>
+    <span id="undoMessage" class="text-xs sm:text-sm font-medium">Deleted</span>
   </div>
-  <button onclick="triggerUndo()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs px-3.5 py-2 rounded-xl uppercase tracking-wider shrink-0 active:scale-95 transition">
-    <i class="fas fa-undo mr-1"></i> Undo
+  <button onclick="triggerUndo()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs px-3 py-1.5 rounded-xl uppercase shrink-0 active:scale-95">
+    <i class="fas fa-undo mr-1"></i>Undo
   </button>
-  <button onclick="hideUndo()" class="text-slate-400 hover:text-white text-sm px-1">
-    <i class="fas fa-times"></i>
-  </button>
+  <button onclick="hideUndo()" class="text-slate-400 hover:text-white text-sm px-1"><i class="fas fa-times"></i></button>
 </div>
 
 <!-- LOGIN SCREEN -->
 <div id="loginScreen" class="min-h-[100dvh] flex items-center justify-center p-4 bg-gradient-to-br from-[#003b6f] via-[#005a9e] to-slate-900">
   <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl p-6 sm:p-8 border border-slate-100">
-    <!-- Exact Himalayas Cooling System Logo -->
     <div class="flex flex-col items-center text-center mb-6">
-      <div class="w-full max-w-[260px] mb-2" id="loginLogoSlot"></div>
-      <p class="text-[11px] font-semibold text-slate-500 tracking-wide">Karattupalayam, Nambiyur • Ph: 6382280003</p>
+      <div class="w-full max-w-[250px] mb-2" id="loginLogoSlot"></div>
+      <p class="text-[11px] font-semibold text-slate-500">Karattupalayam, Nambiyur • Ph: 6382280003</p>
     </div>
 
     <div class="mb-4">
-      <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2 text-center">Select Login Account (Full Control for All 3)</label>
+      <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2 text-center">Select Account</label>
       <div class="grid grid-cols-3 gap-2.5">
         <button type="button" onclick="selectRole('Admin')" id="roleBtnAdmin" class="role-btn p-3 rounded-2xl border-2 border-[#0066b2] bg-sky-50 text-center transition">
           <i class="fas fa-user-shield text-[#0066b2] text-lg mb-1"></i>
@@ -105,225 +96,241 @@
 
     <form onsubmit="handleLogin(event)" class="space-y-4">
       <div>
-        <label class="block text-xs font-bold text-slate-600 mb-1">Selected Account</label>
-        <input type="text" id="selectedRoleDisplay" value="Owner / Admin" readonly class="w-full px-4 py-2.5 rounded-xl bg-slate-100 border border-slate-200 font-bold text-slate-800">
+        <input type="text" id="selectedRoleDisplay" value="Owner / Admin" readonly class="w-full px-4 py-2.5 rounded-xl bg-slate-100 border border-slate-200 font-bold text-slate-800 text-center">
       </div>
       <div>
-        <label class="block text-xs font-bold text-slate-600 mb-1">Enter 4-Digit PIN</label>
+        <label class="block text-xs font-bold text-slate-600 mb-1 text-center">Enter 4-Digit PIN</label>
         <input type="password" id="loginPin" inputmode="numeric" maxlength="4" placeholder="••••" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-[#0066b2] focus:outline-none text-center tracking-[0.5em] font-bold">
-        <p class="text-[11px] text-slate-400 mt-1.5 text-center">PINs — Owner: <b>1111</b> | Manager: <b>2222</b> | Staff: <b>3333</b></p>
+        <p class="text-[11px] text-slate-400 mt-1.5 text-center">Owner: <b>1111</b> | Manager: <b>2222</b> | Staff: <b>3333</b></p>
       </div>
-      <p id="loginError" class="text-xs font-bold text-rose-600 text-center hidden">Invalid PIN! Please try again.</p>
-      <button type="submit" class="w-full py-3.5 rounded-xl bg-[#0066b2] hover:bg-[#004f8a] text-white font-bold shadow-lg shadow-sky-200 transition active:scale-[0.99]">
-        <i class="fas fa-sign-in-alt mr-2"></i>Login to Workspace
+      <p id="loginError" class="text-xs font-bold text-rose-600 text-center hidden">Invalid PIN! Try again.</p>
+      <button type="submit" class="w-full py-3.5 rounded-xl bg-[#0066b2] hover:bg-[#004f8a] text-white font-bold shadow-lg shadow-sky-200 transition">
+        <i class="fas fa-sign-in-alt mr-2"></i>Login
       </button>
     </form>
   </div>
 </div>
 
 <!-- MAIN APP SHELL -->
-<div id="appShell" class="hidden min-h-[100dvh] flex flex-col lg:flex-row">
-  <!-- SIDEBAR -->
-  <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-72 bg-slate-900 text-white transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-200 flex flex-col justify-between overflow-y-auto">
-    <div>
-      <div class="p-4 border-b border-slate-800 flex items-center justify-between bg-white">
-        <div class="w-44" id="sidebarLogoSlot"></div>
-        <button onclick="toggleSidebar()" class="lg:hidden text-slate-600 hover:text-slate-900 p-2"><i class="fas fa-times text-lg"></i></button>
-      </div>
+<div id="appShell" class="hidden min-h-[100dvh] flex flex-col">
 
-      <div class="px-4 py-3 bg-slate-800/70 border-b border-slate-800 flex items-center justify-between">
-        <div>
-          <p class="text-[10px] uppercase tracking-wider text-slate-400">Logged in as</p>
-          <p id="activeUserBadge" class="text-xs font-bold text-sky-400">Owner / Admin</p>
-        </div>
-        <span id="syncStatusPill" class="px-2 py-1 rounded-full text-[10px] font-bold bg-slate-700 text-slate-300">
-          <i class="fas fa-hdd mr-1"></i>Local
-        </span>
-      </div>
-
-      <nav class="p-3 space-y-1">
-        <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-[#0066b2] text-white">
-          <i class="fas fa-chart-pie w-5"></i><span data-i18n="nav_dashboard">Dashboard & Cash Flow</span>
-        </button>
-        <button onclick="switchTab('services')" data-tab="services" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:bg-slate-800">
-          <i class="fas fa-screwdriver-wrench w-5"></i><span data-i18n="nav_services">Service Jobs</span>
-        </button>
-        <button onclick="switchTab('sales')" data-tab="sales" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:bg-slate-800">
-          <i class="fas fa-handshake w-5"></i><span data-i18n="nav_sales">Sales & Warranties</span>
-        </button>
-        <button onclick="switchTab('quotes')" data-tab="quotes" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:bg-slate-800">
-          <i class="fas fa-file-invoice-dollar w-5"></i><span data-i18n="nav_quotes">Quotations & Bills</span>
-        </button>
-        <button onclick="switchTab('stock')" data-tab="stock" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:bg-slate-800">
-          <i class="fas fa-boxes-stacked w-5"></i><span data-i18n="nav_stock">Workshop & Daily Stock</span>
-        </button>
-        <button onclick="switchTab('purchases')" data-tab="purchases" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:bg-slate-800">
-          <i class="fas fa-cart-shopping w-5"></i><span data-i18n="nav_purchases">Purchase & Expenses</span>
-        </button>
-        <button onclick="switchTab('reports')" data-tab="reports" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:bg-slate-800">
-          <i class="fas fa-file-excel w-5"></i><span data-i18n="nav_reports">Excel Reports & Sync</span>
-        </button>
-      </nav>
+  <!-- TOP HEADER -->
+  <header class="bg-white border-b border-slate-200 px-3 sm:px-5 py-2.5 flex items-center justify-between sticky top-0 z-30 shadow-sm">
+    <div class="flex items-center gap-2.5">
+      <div class="w-32 sm:w-40" id="headerLogoSlot"></div>
+      <span id="activeUserBadge" class="px-2 py-0.5 rounded-full bg-sky-50 border border-sky-200 text-[#0066b2] text-[10px] font-bold">Owner</span>
     </div>
 
-    <div class="p-3 border-t border-slate-800 space-y-2">
-      <button onclick="openCloudModal()" class="w-full py-2 px-3 rounded-xl bg-sky-900/60 hover:bg-sky-800 border border-sky-700 text-xs font-bold text-sky-200 flex items-center justify-center gap-2">
-        <i class="fas fa-cloud-arrow-up"></i> Live Multi-Phone Sync
+    <div class="flex items-center gap-1.5">
+      <button onclick="openCloudModal()" id="syncStatusPill" class="px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-[11px] font-bold flex items-center gap-1">
+        <i class="fas fa-cloud"></i><span id="headerSyncText">Sync</span>
       </button>
-      <div class="grid grid-cols-2 gap-2">
-        <button onclick="exportBackup()" class="py-2 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-slate-200"><i class="fas fa-download mr-1"></i>Backup</button>
-        <label class="py-2 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-slate-200 text-center cursor-pointer">
-          <i class="fas fa-upload mr-1"></i>Restore<input type="file" accept=".json" onchange="importBackup(event)" class="hidden">
-        </label>
-      </div>
-      <button onclick="logout()" class="w-full py-2.5 rounded-xl bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white text-xs font-bold transition">
-        <i class="fas fa-power-off mr-1.5"></i>Switch User / Logout
+      <button onclick="toggleLanguage()" class="px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-800 text-[11px] font-bold border border-slate-200">
+        <span id="langLabel">தமிழ்</span>
+      </button>
+      <button onclick="logout()" title="Logout" class="p-2 rounded-xl bg-rose-50 text-rose-600 text-xs">
+        <i class="fas fa-power-off"></i>
       </button>
     </div>
-  </aside>
+  </header>
 
-  <!-- MAIN CONTENT -->
-  <div class="flex-1 flex flex-col min-w-0">
-    <!-- TOP BAR -->
-    <header class="bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between sticky top-0 z-30">
-      <div class="flex items-center gap-3">
-        <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-xl bg-slate-100 text-slate-700"><i class="fas fa-bars"></i></button>
-        <div>
-          <h2 id="pageTitle" class="text-base sm:text-lg font-extrabold text-slate-900">Dashboard & Cash Flow</h2>
-          <p class="text-[11px] text-slate-500 hidden sm:block">D.no 6/96/1A Ottar Karattupalayam, Nambiyur - 638457 | Ph: 6382280003</p>
+  <!-- MAIN CONTENT AREA (Padded bottom for Bottom Nav) -->
+  <main class="flex-1 p-3 sm:p-5 max-w-5xl w-full mx-auto pb-28 space-y-5">
+
+    <!-- 1. DASHBOARD & DAILY CASH FLOW -->
+    <section id="tab-dashboard" class="tab-section space-y-5">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+          <p class="text-[11px] font-semibold text-slate-500" data-i18n="kpi_cash_in">Cash-In (வரவு)</p>
+          <p id="kpiCashIn" class="text-lg sm:text-2xl font-extrabold text-emerald-600 mt-0.5">₹0</p>
+        </div>
+        <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+          <p class="text-[11px] font-semibold text-slate-500" data-i18n="kpi_cash_out">Cash-Out (செலவு)</p>
+          <p id="kpiCashOut" class="text-lg sm:text-2xl font-extrabold text-rose-600 mt-0.5">₹0</p>
+        </div>
+        <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+          <p class="text-[11px] font-semibold text-slate-500" data-i18n="kpi_pending">Pending (பாக்கி)</p>
+          <p id="kpiPending" class="text-lg sm:text-2xl font-extrabold text-amber-600 mt-0.5">₹0</p>
+        </div>
+        <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+          <p class="text-[11px] font-semibold text-slate-500" data-i18n="kpi_low_stock">Low Stock</p>
+          <p id="kpiLowStock" class="text-lg sm:text-2xl font-extrabold text-[#0066b2] mt-0.5">0</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
-        <button onclick="openCloudModal()" id="headerSyncBtn" class="px-2.5 py-1.5 rounded-xl bg-sky-50 border border-sky-200 text-[#0066b2] text-xs font-bold flex items-center gap-1.5">
-          <i class="fas fa-rotate"></i><span class="hidden sm:inline" id="headerSyncText">Sync</span>
-        </button>
-        <button onclick="toggleLanguage()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-800 border border-slate-300">
-          <i class="fas fa-language mr-1 text-[#0066b2]"></i><span id="langLabel">தமிழ்</span>
-        </button>
+      <!-- Quick Add Service CTA on Dashboard -->
+      <button onclick="switchTab('add-service')" class="w-full py-3.5 px-4 rounded-2xl bg-[#0066b2] hover:bg-[#004f8a] text-white font-bold text-sm shadow-md flex items-center justify-center gap-2 active:scale-[0.99]">
+        <i class="fas fa-plus-circle text-lg"></i>
+        <span data-i18n="btn_new_service">+ Add New Service Job Entry</span>
+      </button>
+
+      <!-- Quick Daily Cash Entry -->
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+        <h3 class="text-sm font-extrabold text-slate-800 mb-3"><i class="fas fa-wallet text-[#0066b2] mr-2"></i><span data-i18n="quick_cash_title">Daily Cash-In / Cash-Out (தினசரி வரவு-செலவு)</span></h3>
+        <form onsubmit="addCashEntry(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+          <input type="date" id="cashDate" required class="px-3 py-2.5 rounded-xl border border-slate-300">
+          <select id="cashType" class="px-3 py-2.5 rounded-xl border border-slate-300 font-semibold">
+            <option value="In">Cash-In (வரவு +)</option>
+            <option value="Out">Cash-Out (செலவு -)</option>
+          </select>
+          <input type="text" id="cashDesc" placeholder="Details / Party Name" required class="px-3 py-2.5 rounded-xl border border-slate-300">
+          <input type="number" id="cashAmount" placeholder="Amount ₹" min="1" step="any" required class="px-3 py-2.5 rounded-xl border border-slate-300">
+          <button type="submit" class="py-2.5 px-4 rounded-xl bg-slate-900 text-white font-bold text-sm">
+            <i class="fas fa-check mr-1"></i>Save
+          </button>
+        </form>
+
+        <div class="mt-4 overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500 bg-slate-50">
+                <th class="p-2">Date</th>
+                <th class="p-2">Type</th>
+                <th class="p-2">Description</th>
+                <th class="p-2">Amount</th>
+                <th class="p-2 text-right">Del</th>
+              </tr>
+            </thead>
+            <tbody id="cashTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
       </div>
-    </header>
+    </section>
 
-    <!-- TAB SECTIONS -->
-    <main class="p-4 sm:p-6 space-y-6 flex-1 pb-20">
-
-      <!-- 1. DASHBOARD & DAILY CASH FLOW -->
-      <section id="tab-dashboard" class="tab-section space-y-6">
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-            <p class="text-xs font-semibold text-slate-500" data-i18n="kpi_cash_in">Total Cash-In (வரவு)</p>
-            <p id="kpiCashIn" class="text-xl sm:text-2xl font-extrabold text-emerald-600 mt-1">₹0</p>
-          </div>
-          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-            <p class="text-xs font-semibold text-slate-500" data-i18n="kpi_cash_out">Total Cash-Out (செலவு)</p>
-            <p id="kpiCashOut" class="text-xl sm:text-2xl font-extrabold text-rose-600 mt-1">₹0</p>
-          </div>
-          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-            <p class="text-xs font-semibold text-slate-500" data-i18n="kpi_pending">Customer Pending</p>
-            <p id="kpiPending" class="text-xl sm:text-2xl font-extrabold text-amber-600 mt-1">₹0</p>
-          </div>
-          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-            <p class="text-xs font-semibold text-slate-500" data-i18n="kpi_low_stock">Low Stock Alerts</p>
-            <p id="kpiLowStock" class="text-xl sm:text-2xl font-extrabold text-[#0066b2] mt-1">0 Items</p>
-          </div>
+    <!-- 2. + ADD NEW SERVICE JOB (DEDICATED BOTTOM TAB) -->
+    <section id="tab-add-service" class="tab-section hidden space-y-4">
+      <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="flex items-center justify-between mb-4 border-b border-slate-100 pb-2.5">
+          <h3 class="text-base font-extrabold text-slate-900"><i class="fas fa-screwdriver-wrench text-[#0066b2] mr-2"></i><span data-i18n="add_service_title">New Service Job Entry</span></h3>
+          <button onclick="switchTab('services')" class="text-xs font-bold text-[#0066b2]">View All →</button>
         </div>
 
-        <!-- Quick Daily Cash Entry -->
-        <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm">
-          <h3 class="text-sm font-extrabold text-slate-800 mb-3"><i class="fas fa-wallet text-[#0066b2] mr-2"></i><span data-i18n="quick_cash_title">Quick Daily Cash-In / Cash-Out Entry</span></h3>
-          <form onsubmit="addCashEntry(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-            <input type="date" id="cashDate" required class="px-3 py-2.5 rounded-xl border border-slate-300">
-            <select id="cashType" class="px-3 py-2.5 rounded-xl border border-slate-300 font-semibold">
-              <option value="In">Cash-In (வரவு +)</option>
-              <option value="Out">Cash-Out (செலவு -)</option>
-            </select>
-            <input type="text" id="cashDesc" placeholder="Details / Party Name" required class="px-3 py-2.5 rounded-xl border border-slate-300">
-            <input type="number" id="cashAmount" placeholder="Amount ₹" min="1" step="any" required class="px-3 py-2.5 rounded-xl border border-slate-300">
-            <button type="submit" class="py-2.5 px-4 rounded-xl bg-[#0066b2] hover:bg-[#004f8a] text-white font-bold text-sm">
-              <i class="fas fa-plus mr-1"></i>Save Entry
-            </button>
-          </form>
-
-          <div class="mt-4 overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs sm:text-sm">
-              <thead>
-                <tr class="border-b border-slate-200 text-slate-500 bg-slate-50">
-                  <th class="p-2.5">Date</th>
-                  <th class="p-2.5">Type</th>
-                  <th class="p-2.5">Description</th>
-                  <th class="p-2.5">Amount</th>
-                  <th class="p-2.5">By</th>
-                  <th class="p-2.5 text-right">Action</th>
-                </tr>
-              </thead>
-              <tbody id="cashTableBody" class="divide-y divide-slate-100"></tbody>
-            </table>
+        <form onsubmit="addServiceJob(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="text-[11px] font-bold text-slate-500">Date</label>
+            <input type="date" id="srvDate" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
           </div>
-        </div>
-      </section>
+          <div>
+            <label class="text-[11px] font-bold text-slate-500">Reference / Call No</label>
+            <input type="text" id="srvRef" placeholder="e.g. Call / Walk-in / Ref" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-slate-500">Customer Name & Phone *</label>
+            <input type="text" id="srvCustomer" placeholder="Name & Mobile Number" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-slate-500">Place / Town *</label>
+            <input type="text" id="srvPlace" placeholder="e.g. Nambiyur, Gobi, Sathy" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
+          </div>
 
-      <!-- 2. SERVICE JOBS -->
-      <section id="tab-services" class="tab-section hidden space-y-5">
-        <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm">
-          <h3 class="text-sm font-extrabold text-slate-800 mb-3"><i class="fas fa-tools text-[#0066b2] mr-2"></i><span data-i18n="add_service_title">Add Service Job Entry</span></h3>
-          <form onsubmit="addServiceJob(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            <input type="date" id="srvDate" required class="px-3 py-2.5 rounded-xl border border-slate-300">
-            <input type="text" id="srvRef" placeholder="Reference (e.g. Call / Walk-in)" class="px-3 py-2.5 rounded-xl border border-slate-300">
-            <input type="text" id="srvCustomer" placeholder="Customer Name & Phone *" required class="px-3 py-2.5 rounded-xl border border-slate-300">
-            <input type="text" id="srvPlace" placeholder="Place / Town *" required class="px-3 py-2.5 rounded-xl border border-slate-300">
-            <select id="srvMachine" class="px-3 py-2.5 rounded-xl border border-slate-300">
+          <!-- TYPE OF MACHINE (Water Heater only, no Washing Machine + Write your own) -->
+          <div>
+            <label class="text-[11px] font-bold text-slate-500">Type of Machine *</label>
+            <select id="srvMachine" onchange="toggleCustomInput('srvMachine', 'srvMachineCustom')" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5 font-medium">
               <option value="Air Conditioner (AC)">Air Conditioner (AC)</option>
               <option value="Domestic Refrigerator">Domestic Refrigerator</option>
               <option value="Deep Freezer">Deep Freezer</option>
               <option value="Visicooler">Visicooler</option>
               <option value="Cold Room">Cold Room</option>
-              <option value="Continuous Freezer / Dairy Plant">Continuous Freezer / Dairy Plant</option>
-              <option value="Water Heater / Washing Machine">Water Heater / Washing Machine</option>
+              <option value="Continuous Freezer">Continuous Freezer</option>
+              <option value="Pasteuriser Tank">Pasteuriser Tank</option>
+              <option value="Plate Heat Exchanger (PHE)">Plate Heat Exchanger (PHE)</option>
+              <option value="Homogeniser">Homogeniser</option>
+              <option value="Aging Tank">Aging Tank</option>
+              <option value="Candy Machine">Candy Machine</option>
+              <option value="Cooling Tower">Cooling Tower</option>
+              <option value="Water Heater">Water Heater</option>
+              <option value="__CUSTOM__">Write your own...</option>
             </select>
-            <select id="srvBrand" class="px-3 py-2.5 rounded-xl border border-slate-300">
-              <option value="Bluestar">Bluestar</option>
+            <input type="text" id="srvMachineCustom" placeholder="Type machine name here..." class="hidden w-full px-3 py-2.5 rounded-xl border-2 border-[#0066b2] bg-sky-50/40 mt-2">
+          </div>
+
+          <!-- BRAND / BRANCH (+ Write your own) -->
+          <div>
+            <label class="text-[11px] font-bold text-slate-500">Brand / Branch *</label>
+            <select id="srvBrand" onchange="toggleCustomInput('srvBrand', 'srvBrandCustom')" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5 font-medium">
               <option value="Rockwell">Rockwell</option>
+              <option value="Bluestar">Bluestar</option>
               <option value="Western">Western</option>
               <option value="Elanpro">Elanpro</option>
+              <option value="Haier">Haier</option>
+              <option value="Sea Plast">Sea Plast</option>
               <option value="Samsung">Samsung</option>
               <option value="LG">LG</option>
               <option value="Whirlpool">Whirlpool</option>
-              <option value="Haier">Haier</option>
               <option value="Panasonic">Panasonic</option>
+              <option value="IFB">IFB</option>
+              <option value="Liebherr">Liebherr</option>
               <option value="O General">O General</option>
               <option value="Mitsubishi">Mitsubishi</option>
-              <option value="Daikin">Daikin</option>
-              <option value="Voltas">Voltas</option>
-              <option value="Synergy / Commercial">Synergy / Commercial</option>
-              <option value="Other">Other</option>
+              <option value="TCL">TCL</option>
+              <option value="Marq">Marq</option>
+              <option value="Onida">Onida</option>
+              <option value="Indikool">Indikool</option>
+              <option value="Synergy">Synergy</option>
+              <option value="__CUSTOM__">Write your own...</option>
             </select>
-            <input type="text" id="srvCapacity" placeholder="Capacity (e.g. 1.5 Ton / 300L)" class="px-3 py-2.5 rounded-xl border border-slate-300">
-            <input type="text" id="srvWork" placeholder="Job Work (e.g. Gas Charging, Compressor) *" required class="px-3 py-2.5 rounded-xl border border-slate-300">
-            <select id="srvPayMode" class="px-3 py-2.5 rounded-xl border border-slate-300">
+            <input type="text" id="srvBrandCustom" placeholder="Type brand / branch name here..." class="hidden w-full px-3 py-2.5 rounded-xl border-2 border-[#0066b2] bg-sky-50/40 mt-2">
+          </div>
+
+          <div>
+            <label class="text-[11px] font-bold text-slate-500">Capacity / Ton / Ltr</label>
+            <input type="text" id="srvCapacity" placeholder="e.g. 1.5 Ton / 300 Ltr / 200 LPH" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-slate-500">Job Work / Complaint *</label>
+            <input type="text" id="srvWork" placeholder="e.g. Gas Charging, Compressor, Wiring" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
+          </div>
+
+          <div>
+            <label class="text-[11px] font-bold text-slate-500">Payment Mode</label>
+            <select id="srvPayMode" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
               <option value="Cash">Cash</option>
               <option value="GPay / UPI">GPay / UPI</option>
               <option value="Bank Transfer">Bank Transfer</option>
               <option value="Pending">Pending</option>
             </select>
-            <input type="number" id="srvVaravu" placeholder="வரவு (Received ₹)" min="0" step="any" class="px-3 py-2.5 rounded-xl border border-slate-300">
-            <input type="number" id="srvAdvance" placeholder="Advance ₹" min="0" step="any" class="px-3 py-2.5 rounded-xl border border-slate-300">
-            <input type="number" id="srvPending" placeholder="Pending Amount ₹" min="0" step="any" class="px-3 py-2.5 rounded-xl border border-slate-300">
-            <select id="srvStatus" class="px-3 py-2.5 rounded-xl border border-slate-300 font-semibold">
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-slate-500">Status</label>
+            <select id="srvStatus" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5 font-semibold">
               <option value="Completed">Completed</option>
               <option value="Working">Working / In Progress</option>
-              <option value="Pending">Pending Parts</option>
+              <option value="Pending">Pending</option>
             </select>
-            <button type="submit" class="sm:col-span-2 lg:col-span-3 py-2.5 px-4 rounded-xl bg-[#0066b2] hover:bg-[#004f8a] text-white font-bold text-sm">
-              <i class="fas fa-check-circle mr-1.5"></i>Save Service Record
-            </button>
-          </form>
-        </div>
-
-        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
-          <div class="flex items-center justify-between mb-3 gap-2">
-            <h3 class="text-sm font-extrabold text-slate-800">Service Log List</h3>
-            <input type="text" id="srvSearch" onkeyup="renderServices()" placeholder="Search customer, place, brand..." class="px-3 py-1.5 rounded-xl border border-slate-300 w-56">
           </div>
+
+          <!-- AMOUNTS WITH NO DEFAULT ZERO -->
+          <div class="grid grid-cols-3 gap-2 sm:col-span-2">
+            <div>
+              <label class="text-[11px] font-bold text-emerald-700">வரவு (Received ₹)</label>
+              <input type="number" id="srvVaravu" placeholder="₹" min="0" step="any" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
+            </div>
+            <div>
+              <label class="text-[11px] font-bold text-sky-700">Advance ₹</label>
+              <input type="number" id="srvAdvance" placeholder="₹" min="0" step="any" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
+            </div>
+            <div>
+              <label class="text-[11px] font-bold text-amber-700">Pending ₹</label>
+              <input type="number" id="srvPending" placeholder="₹" min="0" step="any" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
+            </div>
+          </div>
+
+          <button type="submit" class="sm:col-span-2 py-3.5 px-4 rounded-xl bg-[#0066b2] hover:bg-[#004f8a] text-white font-bold text-sm shadow-md mt-1">
+            <i class="fas fa-check-circle mr-1.5"></i>Save Service Job
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 3. SERVICES HISTORY LIST -->
+    <section id="tab-services" class="tab-section hidden space-y-4">
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+          <h3 class="text-base font-extrabold text-slate-900">Service Jobs List</h3>
+          <input type="text" id="srvSearch" onkeyup="renderServices()" placeholder="Search customer, place, machine, brand..." class="px-3.5 py-2 rounded-xl border border-slate-300 w-full sm:w-64">
+        </div>
+        <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-xs">
             <thead>
               <tr class="border-b border-slate-200 bg-slate-50 text-slate-600">
@@ -331,290 +338,260 @@
                 <th class="p-2.5">Customer & Place</th>
                 <th class="p-2.5">Machine & Brand</th>
                 <th class="p-2.5">Job Work</th>
-                <th class="p-2.5">Varavu / Adv</th>
+                <th class="p-2.5">வரவு / Adv</th>
                 <th class="p-2.5">Pending</th>
                 <th class="p-2.5">Status</th>
-                <th class="p-2.5 text-right">Action</th>
+                <th class="p-2.5 text-right">Del</th>
               </tr>
             </thead>
             <tbody id="srvTableBody" class="divide-y divide-slate-100"></tbody>
           </table>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- 3. SALES & WARRANTIES -->
-      <section id="tab-sales" class="tab-section hidden space-y-5">
-        <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm">
-          <h3 class="text-sm font-extrabold text-slate-800 mb-3"><i class="fas fa-handshake text-[#0066b2] mr-2"></i>Add Machine / Spare Sale Entry</h3>
-          <form onsubmit="addSaleEntry(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+    <!-- 4. STOCK -->
+    <section id="tab-stock" class="tab-section hidden space-y-4">
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+        <h3 class="text-sm font-extrabold text-slate-800 mb-3"><i class="fas fa-boxes-stacked text-[#0066b2] mr-2"></i>Workshop & Daily Stock</h3>
+        <form onsubmit="addStockItem(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+          <input type="text" id="stkName" placeholder="Item Name (e.g. R32 Gas, Copper Pipe) *" required class="px-3 py-2.5 rounded-xl border border-slate-300">
+          <select id="stkCategory" class="px-3 py-2.5 rounded-xl border border-slate-300">
+            <option value="Workshop Stock">Workshop Main Stock</option>
+            <option value="Daily Van Stock">Daily Field / Van Stock</option>
+            <option value="Compressors">Compressors</option>
+            <option value="Refrigerant Gas">Refrigerant Gas</option>
+          </select>
+          <input type="number" id="stkQty" placeholder="Qty *" min="0" step="any" required class="px-3 py-2.5 rounded-xl border border-slate-300">
+          <input type="number" id="stkMin" placeholder="Min Alert (e.g. 2)" min="0" step="any" class="px-3 py-2.5 rounded-xl border border-slate-300">
+          <button type="submit" class="py-2.5 px-4 rounded-xl bg-[#0066b2] text-white font-bold text-sm">
+            <i class="fas fa-plus mr-1"></i>Add Stock
+          </button>
+        </form>
+      </div>
+
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="border-b border-slate-200 bg-slate-50 text-slate-600">
+              <th class="p-2.5">Item</th>
+              <th class="p-2.5">Category</th>
+              <th class="p-2.5">Qty</th>
+              <th class="p-2.5">Status</th>
+              <th class="p-2.5 text-right">Adjust / Del</th>
+            </tr>
+          </thead>
+          <tbody id="stkTableBody" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. MORE (BILLS/QUOTATIONS, SALES, PURCHASES, REPORTS) -->
+    <section id="tab-more" class="tab-section hidden space-y-5">
+      <!-- Sub-menu pills -->
+      <div class="flex gap-2 overflow-x-auto pb-1">
+        <button onclick="switchSubMore('quotes')" id="subBtn-quotes" class="sub-more-btn px-3.5 py-2 rounded-xl bg-[#0066b2] text-white text-xs font-bold shrink-0">Quotations & Bills</button>
+        <button onclick="switchSubMore('sales')" id="subBtn-sales" class="sub-more-btn px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-bold shrink-0">Sales & Warranties</button>
+        <button onclick="switchSubMore('purchases')" id="subBtn-purchases" class="sub-more-btn px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-bold shrink-0">Purchases</button>
+        <button onclick="switchSubMore('reports')" id="subBtn-reports" class="sub-more-btn px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-bold shrink-0">Excel & Backup</button>
+      </div>
+
+      <!-- SUB A: QUOTES & BILLS -->
+      <div id="subMore-quotes" class="sub-more-section grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+          <h3 class="text-sm font-extrabold text-slate-800">Create Quotation / Proforma / Bill</h3>
+          <div class="grid grid-cols-2 gap-2">
+            <select id="docType" onchange="renderQuotePreview()" class="px-3 py-2 rounded-xl border border-slate-300 font-bold">
+              <option value="QUOTATION / ESTIMATE">QUOTATION / ESTIMATE</option>
+              <option value="PROFORMA INVOICE">PROFORMA INVOICE</option>
+              <option value="SERVICE & TAX BILL">SERVICE & TAX BILL</option>
+            </select>
+            <input type="text" id="docNo" value="HCS-2026-01" onkeyup="renderQuotePreview()" class="px-3 py-2 rounded-xl border border-slate-300 font-semibold">
+            <input type="text" id="docCustName" placeholder="Customer Name" onkeyup="renderQuotePreview()" class="px-3 py-2 rounded-xl border border-slate-300">
+            <input type="text" id="docCustPhone" placeholder="Phone & Place" onkeyup="renderQuotePreview()" class="px-3 py-2 rounded-xl border border-slate-300">
+          </div>
+
+          <div id="quoteItemsContainer" class="space-y-2 pt-2 border-t border-slate-100"></div>
+          <button type="button" onclick="addQuoteRow()" class="px-3 py-1.5 rounded-xl bg-sky-50 text-[#0066b2] font-bold text-xs border border-sky-200">+ Add Item</button>
+
+          <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100">
+            <select id="docGst" onchange="renderQuotePreview()" class="px-3 py-2 rounded-xl border border-slate-300">
+              <option value="0">No GST (0%)</option>
+              <option value="18">GST 18%</option>
+              <option value="28">GST 28%</option>
+            </select>
+            <select id="docQrToggle" onchange="renderQuotePreview()" class="px-3 py-2 rounded-xl border border-slate-300">
+              <option value="yes">UPI QR: Yes</option>
+              <option value="no">UPI QR: No</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 pt-2">
+            <button type="button" onclick="downloadBillImage(false)" class="py-3 px-3 rounded-xl bg-[#0066b2] text-white font-bold text-xs">
+              <i class="fas fa-download mr-1"></i>Download Image
+            </button>
+            <button type="button" onclick="downloadBillImage(true)" class="py-3 px-3 rounded-xl bg-emerald-600 text-white font-bold text-xs">
+              <i class="fab fa-whatsapp mr-1"></i>WhatsApp Share
+            </button>
+          </div>
+        </div>
+
+        <!-- Letterhead Preview -->
+        <div class="bg-slate-200 p-2.5 rounded-2xl overflow-x-auto">
+          <div id="printArea" class="bg-white p-4 rounded-xl shadow min-w-[320px] max-w-[520px] mx-auto border border-slate-200 text-slate-900">
+            <div class="flex items-start justify-between border-b-2 border-[#0066b2] pb-2.5 mb-2.5 gap-2">
+              <div class="w-36 shrink-0" id="billLogoSlot"></div>
+              <div class="text-right text-[10px] leading-snug text-slate-600">
+                <p class="font-extrabold text-slate-900 text-xs">HIMALAYAS COOLING SYSTEM</p>
+                <p>D.no 6/96/1A, Ottar Karattupalayam,</p>
+                <p>Karattupalayam Post, Nambiyur Tk - 638457</p>
+                <p class="font-bold text-[#0066b2]">Ph: 6382280003</p>
+              </div>
+            </div>
+            <div class="flex justify-between items-center bg-sky-50 px-2.5 py-1.5 rounded-lg mb-2.5">
+              <span id="prevDocType" class="text-xs font-extrabold text-[#0066b2]">QUOTATION / ESTIMATE</span>
+              <span id="prevDocMeta" class="text-[10px] font-bold text-slate-700">No: HCS-2026-01</span>
+            </div>
+            <div class="mb-2.5 text-xs">
+              <p id="prevCustName" class="font-bold text-slate-900">Valued Customer</p>
+              <p id="prevCustPhone" class="text-slate-600 text-[11px]"></p>
+            </div>
+            <table class="w-full text-left border-collapse text-xs mb-3">
+              <thead>
+                <tr class="bg-slate-900 text-white text-[10px]">
+                  <th class="p-1.5">#</th>
+                  <th class="p-1.5">Description</th>
+                  <th class="p-1.5 text-center">Qty</th>
+                  <th class="p-1.5 text-right">Rate</th>
+                  <th class="p-1.5 text-right">Total</th>
+                </tr>
+              </thead>
+              <tbody id="prevItemsBody" class="divide-y divide-slate-200 border-b border-slate-300"></tbody>
+            </table>
+            <div class="flex justify-between items-end gap-2">
+              <div id="qrBoxWrapper" class="flex items-center gap-2 bg-slate-50 p-1.5 rounded-lg border border-slate-200">
+                <div id="billQrCode" class="w-14 h-14 bg-white p-0.5"></div>
+                <div class="text-[9px]">
+                  <p class="font-extrabold text-slate-800">Scan & Pay UPI</p>
+                  <p class="text-[#0066b2] font-bold">sakthiimech3@okicici</p>
+                </div>
+              </div>
+              <div class="text-right text-xs ml-auto">
+                <p>Sub Total: <b id="prevSubTotal">₹0</b></p>
+                <p id="prevGstRow" class="hidden">GST: <b id="prevGstAmt">₹0</b></p>
+                <p class="text-sm font-extrabold text-[#0066b2] border-t border-slate-300 pt-1">Total: <span id="prevGrandTotal">₹0</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB B: SALES -->
+      <div id="subMore-sales" class="sub-more-section hidden space-y-4">
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+          <h3 class="text-sm font-extrabold mb-3">Add Machine / Spare Sale</h3>
+          <form onsubmit="addSaleEntry(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <input type="date" id="saleDate" required class="px-3 py-2.5 rounded-xl border border-slate-300">
             <input type="text" id="saleCustomer" placeholder="Customer Name & Phone *" required class="px-3 py-2.5 rounded-xl border border-slate-300">
-            <input type="text" id="saleItem" placeholder="Product / Model / Serial No *" required class="px-3 py-2.5 rounded-xl border border-slate-300">
-            <input type="text" id="saleWarranty" placeholder="Warranty (e.g. 1 Yr Comp / 5 Yr)" class="px-3 py-2.5 rounded-xl border border-slate-300">
-            <input type="number" id="saleTotal" placeholder="Total Bill Amount ₹ *" min="1" step="any" required class="px-3 py-2.5 rounded-xl border border-slate-300">
+            <input type="text" id="saleItem" placeholder="Product / Model *" required class="px-3 py-2.5 rounded-xl border border-slate-300">
+            <input type="text" id="saleWarranty" placeholder="Warranty Details" class="px-3 py-2.5 rounded-xl border border-slate-300">
+            <input type="number" id="saleTotal" placeholder="Total Amount ₹ *" min="1" step="any" required class="px-3 py-2.5 rounded-xl border border-slate-300">
             <input type="number" id="salePaid" placeholder="Paid Amount ₹" min="0" step="any" class="px-3 py-2.5 rounded-xl border border-slate-300">
-            <select id="saleMode" class="px-3 py-2.5 rounded-xl border border-slate-300">
-              <option value="GPay / UPI">GPay / UPI</option>
-              <option value="Cash">Cash</option>
-              <option value="Bank Transfer">Bank Transfer</option>
-            </select>
-            <button type="submit" class="py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm">
-              <i class="fas fa-plus mr-1"></i>Save Sale
-            </button>
+            <button type="submit" class="sm:col-span-2 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm">Save Sale</button>
           </form>
         </div>
-
-        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs">
-            <thead>
-              <tr class="border-b border-slate-200 bg-slate-50 text-slate-600">
-                <th class="p-2.5">Date</th>
-                <th class="p-2.5">Customer</th>
-                <th class="p-2.5">Product & Warranty</th>
-                <th class="p-2.5">Total</th>
-                <th class="p-2.5">Paid</th>
-                <th class="p-2.5">Balance</th>
-                <th class="p-2.5 text-right">Action</th>
-              </tr>
-            </thead>
-            <tbody id="saleTableBody" class="divide-y divide-slate-100"></tbody>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead><tr class="bg-slate-50 border-b"><th class="p-2">Date</th><th class="p-2">Customer</th><th class="p-2">Item</th><th class="p-2">Total</th><th class="p-2">Paid</th><th class="p-2 text-right">Del</th></tr></thead>
+            <tbody id="saleTableBody" class="divide-y"></tbody>
           </table>
         </div>
-      </section>
+      </div>
 
-      <!-- 4. QUOTATIONS & INVOICES -->
-      <section id="tab-quotes" class="tab-section hidden space-y-5">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <!-- Form -->
-          <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-            <h3 class="text-sm font-extrabold text-slate-800"><i class="fas fa-file-invoice text-[#0066b2] mr-2"></i>Create Bill / Proforma Quotation</h3>
-            <div class="grid grid-cols-2 gap-2.5">
-              <select id="docType" onchange="renderQuotePreview()" class="px-3 py-2.5 rounded-xl border border-slate-300 font-bold">
-                <option value="QUOTATION / ESTIMATE">QUOTATION / ESTIMATE</option>
-                <option value="PROFORMA INVOICE">PROFORMA INVOICE</option>
-                <option value="SERVICE & TAX BILL">SERVICE & TAX BILL</option>
-              </select>
-              <input type="text" id="docNo" value="HCS-2026-01" onkeyup="renderQuotePreview()" class="px-3 py-2.5 rounded-xl border border-slate-300 font-semibold">
-              <input type="text" id="docCustName" placeholder="Customer / Company Name" onkeyup="renderQuotePreview()" class="px-3 py-2.5 rounded-xl border border-slate-300">
-              <input type="text" id="docCustPhone" placeholder="Customer Phone & Place" onkeyup="renderQuotePreview()" class="px-3 py-2.5 rounded-xl border border-slate-300">
-            </div>
-
-            <div class="space-y-2 pt-2 border-t border-slate-100">
-              <p class="text-xs font-bold text-slate-600">Line Items</p>
-              <div id="quoteItemsContainer" class="space-y-2"></div>
-              <button type="button" onclick="addQuoteRow()" class="px-3 py-1.5 rounded-xl bg-sky-50 text-[#0066b2] font-bold text-xs border border-sky-200">
-                <i class="fas fa-plus mr-1"></i>Add Item Row
-              </button>
-            </div>
-
-            <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-slate-100">
-              <div>
-                <label class="text-[11px] font-bold text-slate-500">GST % (Optional)</label>
-                <select id="docGst" onchange="renderQuotePreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300">
-                  <option value="0">No GST (0%)</option>
-                  <option value="18">GST 18%</option>
-                  <option value="28">GST 28%</option>
-                </select>
-              </div>
-              <div>
-                <label class="text-[11px] font-bold text-slate-500">Include UPI QR Code</label>
-                <select id="docQrToggle" onchange="renderQuotePreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300">
-                  <option value="yes">Yes (sakthiimech3@okicici)</option>
-                  <option value="no">No QR</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-2 gap-2.5 pt-2">
-              <button type="button" onclick="downloadBillImage(false)" class="py-3 px-4 rounded-xl bg-[#0066b2] hover:bg-[#004f8a] text-white font-bold text-xs sm:text-sm">
-                <i class="fas fa-image mr-1.5"></i>Download HD Image
-              </button>
-              <button type="button" onclick="downloadBillImage(true)" class="py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm">
-                <i class="fab fa-whatsapp mr-1.5"></i>Share to WhatsApp
-              </button>
-            </div>
-          </div>
-
-          <!-- Live Letterhead Preview -->
-          <div class="bg-slate-200 p-3 rounded-2xl overflow-x-auto">
-            <div id="printArea" class="bg-white p-5 rounded-xl shadow-md min-w-[340px] max-w-[540px] mx-auto border border-slate-200 text-slate-900">
-              <!-- Header with Exact Logo -->
-              <div class="flex items-start justify-between border-b-2 border-[#0066b2] pb-3 mb-3 gap-3">
-                <div class="w-40 shrink-0" id="billLogoSlot"></div>
-                <div class="text-right text-[10px] leading-relaxed text-slate-600">
-                  <p class="font-extrabold text-slate-900 text-xs">HIMALAYAS COOLING SYSTEM</p>
-                  <p>D.no 6/96/1A, Ottar Karattupalayam,</p>
-                  <p>Karattupalayam Post, Nambiyur Tk,</p>
-                  <p>Tamil Nadu - 638457</p>
-                  <p class="font-bold text-[#0066b2] mt-0.5"><i class="fas fa-phone-alt mr-1"></i>6382280003</p>
-                </div>
-              </div>
-
-              <div class="flex justify-between items-center bg-sky-50 px-3 py-1.5 rounded-lg mb-3 border border-sky-100">
-                <span id="prevDocType" class="text-xs font-extrabold text-[#0066b2]">QUOTATION / ESTIMATE</span>
-                <span id="prevDocMeta" class="text-[11px] font-bold text-slate-700">No: HCS-2026-01</span>
-              </div>
-
-              <div class="mb-3 text-xs">
-                <p class="text-[10px] uppercase font-bold text-slate-400">To Customer:</p>
-                <p id="prevCustName" class="font-bold text-slate-900">Valued Customer</p>
-                <p id="prevCustPhone" class="text-slate-600 text-[11px]"></p>
-              </div>
-
-              <table class="w-full text-left border-collapse text-xs mb-3">
-                <thead>
-                  <tr class="bg-slate-900 text-white text-[11px]">
-                    <th class="p-2 rounded-tl-md">#</th>
-                    <th class="p-2">Description</th>
-                    <th class="p-2 text-center">Qty</th>
-                    <th class="p-2 text-right">Rate</th>
-                    <th class="p-2 text-right rounded-tr-md">Amount</th>
-                  </tr>
-                </thead>
-                <tbody id="prevItemsBody" class="divide-y divide-slate-200 border-b border-slate-300"></tbody>
-              </table>
-
-              <div class="flex justify-between items-end gap-3 pt-1">
-                <div id="qrBoxWrapper" class="flex items-center gap-2 bg-slate-50 p-2 rounded-lg border border-slate-200">
-                  <div id="billQrCode" class="w-16 h-16 bg-white p-1"></div>
-                  <div class="text-[10px]">
-                    <p class="font-extrabold text-slate-800">Scan & Pay via UPI</p>
-                    <p class="text-[#0066b2] font-bold">sakthiimech3@okicici</p>
-                    <p class="text-slate-500">GPay / PhonePe / Paytm</p>
-                  </div>
-                </div>
-
-                <div class="text-right text-xs space-y-1 ml-auto">
-                  <p class="text-slate-600">Sub Total: <b id="prevSubTotal">₹0</b></p>
-                  <p id="prevGstRow" class="text-slate-600 hidden">GST: <b id="prevGstAmt">₹0</b></p>
-                  <p class="text-sm font-extrabold text-[#0066b2] border-t border-slate-300 pt-1">Grand Total: <span id="prevGrandTotal">₹0</span></p>
-                </div>
-              </div>
-
-              <div class="mt-4 pt-2 border-t border-slate-200 flex justify-between items-center text-[10px] text-slate-500">
-                <span>Thank you for choosing Himalayas Cooling System!</span>
-                <span class="font-bold text-slate-700">Authorized Signatory</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 5. WORKSHOP & DAILY STOCK -->
-      <section id="tab-stock" class="tab-section hidden space-y-5">
-        <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm">
-          <h3 class="text-sm font-extrabold text-slate-800 mb-3"><i class="fas fa-boxes-stacked text-[#0066b2] mr-2"></i>Add / Update Stock Item</h3>
-          <form onsubmit="addStockItem(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-            <input type="text" id="stkName" placeholder="Item (e.g. R32 Gas, Copper Pipe 1/4) *" required class="px-3 py-2.5 rounded-xl border border-slate-300">
-            <select id="stkCategory" class="px-3 py-2.5 rounded-xl border border-slate-300">
-              <option value="Workshop Stock">Workshop Main Stock</option>
-              <option value="Daily Van Stock">Daily Field / Van Stock</option>
-              <option value="Compressors">Compressors</option>
-              <option value="Refrigerant Gas">Refrigerant Gas</option>
-            </select>
-            <input type="number" id="stkQty" placeholder="Available Qty *" min="0" step="any" required class="px-3 py-2.5 rounded-xl border border-slate-300">
-            <input type="number" id="stkMin" placeholder="Min Alert Qty (e.g. 2)" min="0" step="any" class="px-3 py-2.5 rounded-xl border border-slate-300">
-            <button type="submit" class="py-2.5 px-4 rounded-xl bg-[#0066b2] hover:bg-[#004f8a] text-white font-bold text-sm">
-              <i class="fas fa-plus mr-1"></i>Save Stock
-            </button>
-          </form>
-        </div>
-
-        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs">
-            <thead>
-              <tr class="border-b border-slate-200 bg-slate-50 text-slate-600">
-                <th class="p-2.5">Item Name</th>
-                <th class="p-2.5">Category</th>
-                <th class="p-2.5">Available Qty</th>
-                <th class="p-2.5">Status</th>
-                <th class="p-2.5 text-right">Quick Adjust / Delete</th>
-              </tr>
-            </thead>
-            <tbody id="stkTableBody" class="divide-y divide-slate-100"></tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- 6. PURCHASES & EXPENSES -->
-      <section id="tab-purchases" class="tab-section hidden space-y-5">
-        <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm">
-          <h3 class="text-sm font-extrabold text-slate-800 mb-3"><i class="fas fa-cart-shopping text-[#0066b2] mr-2"></i>Add Supplier Purchase / Workshop Expense</h3>
-          <form onsubmit="addPurchaseEntry(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <!-- SUB C: PURCHASES -->
+      <div id="subMore-purchases" class="sub-more-section hidden space-y-4">
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+          <h3 class="text-sm font-extrabold mb-3">Add Supplier Purchase</h3>
+          <form onsubmit="addPurchaseEntry(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <input type="date" id="purDate" required class="px-3 py-2.5 rounded-xl border border-slate-300">
-            <input type="text" id="purSupplier" placeholder="Supplier / Shop Name *" required class="px-3 py-2.5 rounded-xl border border-slate-300">
+            <input type="text" id="purSupplier" placeholder="Supplier Name *" required class="px-3 py-2.5 rounded-xl border border-slate-300">
             <input type="text" id="purItems" placeholder="Items Purchased *" required class="px-3 py-2.5 rounded-xl border border-slate-300">
             <input type="number" id="purAmount" placeholder="Amount ₹ *" min="1" step="any" required class="px-3 py-2.5 rounded-xl border border-slate-300">
-            <button type="submit" class="sm:col-span-2 lg:col-span-4 py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm">
-              <i class="fas fa-plus mr-1"></i>Save Purchase Entry
-            </button>
+            <button type="submit" class="sm:col-span-2 py-2.5 rounded-xl bg-slate-900 text-white font-bold text-sm">Save Purchase</button>
           </form>
         </div>
-
-        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs">
-            <thead>
-              <tr class="border-b border-slate-200 bg-slate-50 text-slate-600">
-                <th class="p-2.5">Date</th>
-                <th class="p-2.5">Supplier</th>
-                <th class="p-2.5">Items</th>
-                <th class="p-2.5">Amount</th>
-                <th class="p-2.5 text-right">Action</th>
-              </tr>
-            </thead>
-            <tbody id="purTableBody" class="divide-y divide-slate-100"></tbody>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead><tr class="bg-slate-50 border-b"><th class="p-2">Date</th><th class="p-2">Supplier</th><th class="p-2">Items</th><th class="p-2">Amount</th><th class="p-2 text-right">Del</th></tr></thead>
+            <tbody id="purTableBody" class="divide-y"></tbody>
           </table>
         </div>
-      </section>
+      </div>
 
-      <!-- 7. REPORTS & LIVE SYNC -->
-      <section id="tab-reports" class="tab-section hidden space-y-5">
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-          <h3 class="text-base font-extrabold text-slate-900"><i class="fas fa-file-excel text-emerald-600 mr-2"></i>Download Daily / Weekly / Monthly Excel (.CSV) Reports</h3>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <button onclick="downloadExcelReport('daily')" class="p-4 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-left">
-              <p class="font-extrabold text-emerald-900 text-sm">Today's Report</p>
-              <p class="text-xs text-emerald-700 mt-0.5">Download today's services & cash flow</p>
-            </button>
-            <button onclick="downloadExcelReport('weekly')" class="p-4 rounded-2xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-left">
-              <p class="font-extrabold text-sky-900 text-sm">Last 7 Days (Weekly)</p>
-              <p class="text-xs text-sky-700 mt-0.5">Download weekly summary sheet</p>
-            </button>
-            <button onclick="downloadExcelReport('monthly')" class="p-4 rounded-2xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-left">
-              <p class="font-extrabold text-indigo-900 text-sm">Monthly / All Records</p>
-              <p class="text-xs text-indigo-700 mt-0.5">Download complete Excel CSV file</p>
-            </button>
+      <!-- SUB D: REPORTS & BACKUP -->
+      <div id="subMore-reports" class="sub-more-section hidden space-y-4">
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 space-y-3">
+          <h3 class="text-sm font-extrabold">Download Excel (.CSV) Reports</h3>
+          <div class="grid grid-cols-3 gap-2">
+            <button onclick="downloadExcelReport('daily')" class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-900">Today</button>
+            <button onclick="downloadExcelReport('weekly')" class="p-3 rounded-xl bg-sky-50 border border-sky-200 text-xs font-bold text-sky-900">Weekly</button>
+            <button onclick="downloadExcelReport('monthly')" class="p-3 rounded-xl bg-indigo-50 border border-indigo-200 text-xs font-bold text-indigo-900">All / Monthly</button>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-2 border-t">
+            <button onclick="exportBackup()" class="py-2.5 rounded-xl bg-slate-100 text-xs font-bold"><i class="fas fa-download mr-1"></i>JSON Backup</button>
+            <label class="py-2.5 rounded-xl bg-slate-100 text-xs font-bold text-center cursor-pointer">
+              <i class="fas fa-upload mr-1"></i>Restore<input type="file" accept=".json" onchange="importBackup(event)" class="hidden">
+            </label>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-          <h3 class="text-base font-extrabold text-slate-900"><i class="fas fa-cloud text-[#0066b2] mr-2"></i>Multi-Phone Live Sync (Owner + Manager + Staff iPhone)</h3>
-          <p class="text-xs text-slate-600 leading-relaxed">
-            To sync data automatically between your Android phone, Manager's phone, and Staff's iPhone, connect a free Google Firebase Realtime Database URL below. Once saved, any entry added or deleted on one phone updates on all phones immediately.
-          </p>
-          <button onclick="openCloudModal()" class="px-4 py-2.5 rounded-xl bg-[#0066b2] text-white font-bold text-xs">
-            <i class="fas fa-link mr-1.5"></i>Configure Live Cloud Sync URL
-          </button>
+  </main>
+
+  <!-- FIXED BOTTOM NAVIGATION BAR -->
+  <nav class="fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 shadow-[0_-4px_12px_rgba(0,0,0,0.06)] bottom-nav">
+    <div class="max-w-xl mx-auto grid grid-cols-5 items-center text-center pt-1.5">
+      <button onclick="switchTab('dashboard')" data-tab="dashboard" class="bnav-btn flex flex-col items-center justify-center py-1 text-[#0066b2] font-bold">
+        <i class="fas fa-chart-pie text-lg"></i>
+        <span class="text-[10px] mt-0.5" data-i18n="bnav_dash">Dashboard</span>
+      </button>
+      <button onclick="switchTab('services')" data-tab="services" class="bnav-btn flex flex-col items-center justify-center py-1 text-slate-500 font-semibold">
+        <i class="fas fa-list-check text-lg"></i>
+        <span class="text-[10px] mt-0.5" data-i18n="bnav_srv">Services</span>
+      </button>
+      <button onclick="switchTab('add-service')" data-tab="add-service" class="bnav-btn flex flex-col items-center justify-center -mt-5">
+        <div class="w-13 h-13 w-12 h-12 rounded-full bg-[#0066b2] text-white shadow-lg shadow-sky-300 flex items-center justify-center border-4 border-white">
+          <i class="fas fa-plus text-xl"></i>
         </div>
-      </section>
+        <span class="text-[10px] font-bold text-[#0066b2] mt-0.5" data-i18n="bnav_add">Add New</span>
+      </button>
+      <button onclick="switchTab('stock')" data-tab="stock" class="bnav-btn flex flex-col items-center justify-center py-1 text-slate-500 font-semibold">
+        <i class="fas fa-boxes-stacked text-lg"></i>
+        <span class="text-[10px] mt-0.5" data-i18n="bnav_stk">Stock</span>
+      </button>
+      <button onclick="switchTab('more')" data-tab="more" class="bnav-btn flex flex-col items-center justify-center py-1 text-slate-500 font-semibold">
+        <i class="fas fa-file-invoice-dollar text-lg"></i>
+        <span class="text-[10px] mt-0.5" data-i18n="bnav_more">Bills & More</span>
+      </button>
+    </div>
+  </nav>
 
-    </main>
-  </div>
 </div>
 
 <!-- LIVE CLOUD SYNC MODAL -->
 <div id="cloudModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 flex items-center justify-center p-4">
   <div class="bg-white w-full max-w-md rounded-3xl p-6 space-y-4 shadow-2xl">
     <div class="flex items-center justify-between">
-      <h3 class="text-base font-extrabold text-slate-900"><i class="fas fa-cloud text-[#0066b2] mr-2"></i>Live Multi-Device Sync Setup</h3>
+      <h3 class="text-base font-extrabold text-slate-900"><i class="fas fa-cloud text-[#0066b2] mr-2"></i>Live Multi-Phone Sync</h3>
       <button onclick="closeCloudModal()" class="text-slate-400 hover:text-slate-700"><i class="fas fa-times text-lg"></i></button>
     </div>
     <p class="text-xs text-slate-600 leading-relaxed">
-      Paste your free <b>Firebase Realtime Database URL</b> (e.g. <code>https://himalayas-cooling-default-rtdb.firebaseio.com</code>) below and share the same URL on Owner, Manager, and Staff (iPhone) devices:
+      Paste your free <b>Firebase Realtime Database URL</b> below on Owner, Manager, and Staff (iPhone) devices so entries sync live across all phones:
     </p>
     <input type="url" id="firebaseUrlInput" placeholder="https://your-project-default-rtdb.firebaseio.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
     <div class="flex gap-2">
-      <button onclick="saveFirebaseUrl()" class="flex-1 py-2.5 rounded-xl bg-[#0066b2] text-white font-bold text-xs">Connect & Sync Now</button>
+      <button onclick="saveFirebaseUrl()" class="flex-1 py-2.5 rounded-xl bg-[#0066b2] text-white font-bold text-xs">Connect & Sync</button>
       <button onclick="disconnectFirebase()" class="py-2.5 px-3 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs">Local Only</button>
     </div>
   </div>
@@ -624,7 +601,6 @@
   // EXACT HIMALAYAS COOLING SYSTEM SVG LOGO
   const HIMALAYAS_LOGO_SVG = `
     <svg viewBox="0 0 520 265" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto">
-      <!-- Sunburst Rays -->
       <g stroke="#e31e24" stroke-width="2.6" stroke-linecap="round">
         <line x1="322" y1="48" x2="322" y2="22"/>
         <line x1="312" y1="50" x2="306" y2="25"/>
@@ -636,40 +612,31 @@
         <line x1="354" y1="68" x2="375" y2="57"/>
         <line x1="357" y1="77" x2="380" y2="72"/>
       </g>
-      <!-- Red Sun Disc -->
       <circle cx="322" cy="70" r="19" fill="#e31e24"/>
-      <!-- Blue Mountain Peaks -->
       <path d="M18 148 L112 96 L142 84 L162 88 L252 38 C264 32 272 34 282 44 L348 106 L312 82 L274 60 L248 76 L262 104 L298 128 L236 106 L224 88 L194 102 L212 132 L166 112 L134 104 L18 148 Z" fill="#0066b2"/>
       <path d="M320 82 L364 62 C372 59 380 61 388 67 L502 148 L412 102 L374 78 L344 92 Z" fill="#0066b2"/>
-      <!-- Red Flowing Waves -->
       <path d="M28 156 C115 144 215 156 292 178 C355 196 408 190 434 176 C398 204 335 208 265 186 C192 162 110 154 28 156 Z" fill="#e31e24"/>
       <path d="M104 144 C178 138 258 148 332 166 C392 180 452 176 492 158 C448 186 382 190 312 172 C242 154 170 146 104 144 Z" fill="#e31e24"/>
       <path d="M294 148 C356 150 428 156 498 152 C432 164 358 160 294 148 Z" fill="#e31e24"/>
-      <!-- HIMALAYAS Text -->
       <text x="260" y="230" text-anchor="middle" fill="#0066b2" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="48" letter-spacing="5">HIMALAYAS</text>
-      <!-- COOLING SYSTEM Text -->
       <text x="260" y="256" text-anchor="middle" fill="#e31e24" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="18.5" letter-spacing="7.5">COOLING SYSTEM</text>
     </svg>
   `;
 
-  // Inject logos
   document.getElementById('loginLogoSlot').innerHTML = HIMALAYAS_LOGO_SVG;
-  document.getElementById('sidebarLogoSlot').innerHTML = HIMALAYAS_LOGO_SVG;
+  document.getElementById('headerLogoSlot').innerHTML = HIMALAYAS_LOGO_SVG;
   document.getElementById('billLogoSlot').innerHTML = HIMALAYAS_LOGO_SVG;
-  // AUTO-GENERATE HIMALAYAS APP ICON & ENABLE CHROME/IOS INSTALL
+
+  // ENABLE CHROME & IPHONE PWA INSTALL WITH LOGO ICON
   (function enablePwaInstall() {
     const iconSvg = `<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
       <rect width="512" height="512" rx="110" fill="#ffffff"/>
       <g transform="translate(16, 118) scale(0.92)">
         <g stroke="#e31e24" stroke-width="3.2" stroke-linecap="round">
-          <line x1="322" y1="48" x2="322" y2="20"/>
-          <line x1="312" y1="50" x2="305" y2="24"/>
-          <line x1="303" y1="54" x2="290" y2="30"/>
-          <line x1="295" y1="60" x2="277" y2="42"/>
-          <line x1="332" y1="50" x2="339" y2="24"/>
-          <line x1="341" y1="54" x2="354" y2="30"/>
-          <line x1="349" y1="60" x2="367" y2="42"/>
-          <line x1="354" y1="68" x2="376" y2="56"/>
+          <line x1="322" y1="48" x2="322" y2="20"/><line x1="312" y1="50" x2="305" y2="24"/>
+          <line x1="303" y1="54" x2="290" y2="30"/><line x1="295" y1="60" x2="277" y2="42"/>
+          <line x1="332" y1="50" x2="339" y2="24"/><line x1="341" y1="54" x2="354" y2="30"/>
+          <line x1="349" y1="60" x2="367" y2="42"/><line x1="354" y1="68" x2="376" y2="56"/>
           <line x1="357" y1="77" x2="381" y2="71"/>
         </g>
         <circle cx="322" cy="70" r="20" fill="#e31e24"/>
@@ -682,21 +649,14 @@
         <text x="260" y="258" text-anchor="middle" fill="#e31e24" font-family="Arial, sans-serif" font-weight="700" font-size="18.5" letter-spacing="7">COOLING SYSTEM</text>
       </g>
     </svg>`;
-
     const img = new Image();
     img.onload = function () {
       const canvas = document.createElement('canvas');
-      canvas.width = 512;
-      canvas.height = 512;
-      const ctx = canvas.getContext('2d');
-      ctx.drawImage(img, 0, 0, 512, 512);
-      const pngIconUrl = canvas.toDataURL('image/png');
-
-      // Set iPhone Home Screen Icon
+      canvas.width = 512; canvas.height = 512;
+      canvas.getContext('2d').drawImage(img, 0, 0, 512, 512);
+      const pngUrl = canvas.toDataURL('image/png');
       const appleIcon = document.getElementById('appleTouchIcon');
-      if (appleIcon) appleIcon.href = pngIconUrl;
-
-      // Create Dynamic Web App Manifest for Android Chrome Install
+      if (appleIcon) appleIcon.href = pngUrl;
       const manifestData = {
         name: 'Himalayas Cooling System',
         short_name: 'Himalayas',
@@ -706,21 +666,36 @@
         background_color: '#003b6f',
         theme_color: '#0066b2',
         icons: [
-          { src: pngIconUrl, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
-          { src: pngIconUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+          { src: pngUrl, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+          { src: pngUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
         ]
       };
-      const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: 'application/manifest+json' });
-      const manifestLink = document.getElementById('pwaManifest');
-      if (manifestLink) manifestLink.href = URL.createObjectURL(manifestBlob);
+      const blob = new Blob([JSON.stringify(manifestData)], { type: 'application/manifest+json' });
+      const mLink = document.getElementById('pwaManifest');
+      if (mLink) mLink.href = URL.createObjectURL(blob);
     };
     img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
   })();
 
-  // APP STATE
-  const STORAGE_KEY = 'hcs_app_data_v3';
+  // WRITE YOUR OWN DROPDOWN HANDLER
+  function toggleCustomInput(selectId, inputId) {
+    const sel = document.getElementById(selectId);
+    const inp = document.getElementById(inputId);
+    if (sel.value === '__CUSTOM__') {
+      inp.classList.remove('hidden');
+      inp.required = true;
+      inp.focus();
+    } else {
+      inp.classList.add('hidden');
+      inp.required = false;
+      inp.value = '';
+    }
+  }
+
+  // STATE & STORAGE
+  const STORAGE_KEY = 'hcs_app_data_v4';
   const FB_URL_KEY = 'hcs_firebase_url';
-  let currentUser = 'Owner / Admin';
+  let currentUser = 'Owner';
   let selectedLoginRole = 'Admin';
   let currentLang = 'en';
   let lastDeletedAction = null;
@@ -736,18 +711,13 @@
     updatedAt: 0
   };
 
-  let quoteRows = [
-    { desc: 'Compressor / Spare & Service Charges', qty: 1, rate: '' }
-  ];
+  let quoteRows = [{ desc: 'Service & Spare Charges', qty: 1, rate: '' }];
 
-  // INIT DATES & DATA
-  function todayStr() {
-    return new Date().toISOString().split('T')[0];
-  }
+  function todayStr() { return new Date().toISOString().split('T')[0]; }
 
   function loadLocalData() {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY);
+      const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('hcs_app_data_v3');
       if (saved) appData = { ...appData, ...JSON.parse(saved) };
     } catch (e) {}
   }
@@ -793,29 +763,19 @@
         refreshAllViews();
       }
       updateSyncBadge('connected');
-    } catch (e) {
-      updateSyncBadge('error');
-    }
+    } catch (e) { updateSyncBadge('error'); }
   }
 
   function updateSyncBadge(status) {
-    const pill = document.getElementById('syncStatusPill');
     const hdrText = document.getElementById('headerSyncText');
+    const pill = document.getElementById('syncStatusPill');
     if (status === 'connected') {
-      pill.className = 'px-2 py-1 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300';
-      pill.innerHTML = '<i class="fas fa-cloud mr-1"></i>Live Sync';
-      hdrText.textContent = 'Synced';
+      pill.className = 'px-2.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold flex items-center gap-1';
+      hdrText.textContent = 'Live';
     } else if (status === 'syncing') {
-      pill.className = 'px-2 py-1 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300';
-      pill.innerHTML = '<i class="fas fa-sync fa-spin mr-1"></i>Syncing';
-      hdrText.textContent = 'Syncing...';
-    } else if (status === 'error') {
-      pill.className = 'px-2 py-1 rounded-full text-[10px] font-bold bg-rose-500/20 text-rose-300';
-      pill.innerHTML = '<i class="fas fa-exclamation-triangle mr-1"></i>Offline';
-      hdrText.textContent = 'Retry';
+      hdrText.textContent = '...';
     } else {
-      pill.className = 'px-2 py-1 rounded-full text-[10px] font-bold bg-slate-700 text-slate-300';
-      pill.innerHTML = '<i class="fas fa-hdd mr-1"></i>Local';
+      pill.className = 'px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-[11px] font-bold flex items-center gap-1';
       hdrText.textContent = 'Sync';
     }
   }
@@ -824,9 +784,7 @@
     document.getElementById('firebaseUrlInput').value = localStorage.getItem(FB_URL_KEY) || '';
     document.getElementById('cloudModal').classList.remove('hidden');
   }
-  function closeCloudModal() {
-    document.getElementById('cloudModal').classList.add('hidden');
-  }
+  function closeCloudModal() { document.getElementById('cloudModal').classList.add('hidden'); }
   async function saveFirebaseUrl() {
     const url = document.getElementById('firebaseUrlInput').value.trim();
     if (!url) return;
@@ -850,7 +808,7 @@
     }
   }
 
-  // LOGIN LOGIC
+  // LOGIN
   function selectRole(role) {
     selectedLoginRole = role;
     document.querySelectorAll('.role-btn').forEach(b => {
@@ -860,8 +818,7 @@
     const activeBtn = document.getElementById('roleBtn' + role);
     activeBtn.classList.remove('border-slate-200', 'bg-white');
     activeBtn.classList.add('border-[#0066b2]', 'bg-sky-50');
-
-    const names = { Admin: 'Owner / Admin', Manager: 'Manager', Staff: 'Field Staff' };
+    const names = { Admin: 'Owner / Admin', Manager: 'Manager', Staff: 'Staff' };
     document.getElementById('selectedRoleDisplay').value = names[role];
   }
 
@@ -870,7 +827,7 @@
     const pin = document.getElementById('loginPin').value.trim();
     const validPins = { Admin: '1111', Manager: '2222', Staff: '3333' };
     if (pin === validPins[selectedLoginRole]) {
-      const names = { Admin: 'Owner / Admin', Manager: 'Manager', Staff: 'Staff' };
+      const names = { Admin: 'Owner', Manager: 'Manager', Staff: 'Staff' };
       currentUser = names[selectedLoginRole];
       document.getElementById('activeUserBadge').textContent = currentUser;
       document.getElementById('loginScreen').classList.add('hidden');
@@ -888,37 +845,34 @@
     document.getElementById('loginScreen').classList.remove('hidden');
   }
 
-  function toggleSidebar() {
-    document.getElementById('sidebar').classList.toggle('-translate-x-full');
-  }
-
+  // BOTTOM NAV SWITCHING
   function switchTab(tabName) {
     document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
     document.getElementById('tab-' + tabName).classList.remove('hidden');
 
-    document.querySelectorAll('.nav-btn').forEach(btn => {
-      btn.classList.remove('bg-[#0066b2]', 'text-white');
-      btn.classList.add('text-slate-300', 'hover:bg-slate-800');
+    document.querySelectorAll('.bnav-btn').forEach(btn => {
+      if (btn.getAttribute('data-tab') === 'add-service') return;
+      btn.classList.remove('text-[#0066b2]', 'font-bold');
+      btn.classList.add('text-slate-500', 'font-semibold');
     });
-    const activeNav = document.querySelector(`.nav-btn[data-tab="${tabName}"]`);
-    if (activeNav) {
-      activeNav.classList.remove('text-slate-300', 'hover:bg-slate-800');
-      activeNav.classList.add('bg-[#0066b2]', 'text-white');
+    const activeBtn = document.querySelector(`.bnav-btn[data-tab="${tabName}"]`);
+    if (activeBtn && tabName !== 'add-service') {
+      activeBtn.classList.remove('text-slate-500', 'font-semibold');
+      activeBtn.classList.add('text-[#0066b2]', 'font-bold');
     }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 
-    const titles = {
-      dashboard: 'Dashboard & Cash Flow',
-      services: 'Service Jobs',
-      sales: 'Sales & Warranties',
-      quotes: 'Quotations & Bills',
-      stock: 'Workshop & Daily Stock',
-      purchases: 'Purchase & Expenses',
-      reports: 'Excel Reports & Sync'
-    };
-    document.getElementById('pageTitle').textContent = titles[tabName] || 'Himalayas Cooling System';
-    if (window.innerWidth < 1024) {
-      document.getElementById('sidebar').classList.add('-translate-x-full');
-    }
+  function switchSubMore(sub) {
+    document.querySelectorAll('.sub-more-section').forEach(s => s.classList.add('hidden'));
+    document.getElementById('subMore-' + sub).classList.remove('hidden');
+    document.querySelectorAll('.sub-more-btn').forEach(b => {
+      b.classList.remove('bg-[#0066b2]', 'text-white');
+      b.classList.add('bg-white', 'border', 'border-slate-200', 'text-slate-700');
+    });
+    const active = document.getElementById('subBtn-' + sub);
+    active.classList.remove('bg-white', 'border', 'border-slate-200', 'text-slate-700');
+    active.classList.add('bg-[#0066b2]', 'text-white');
   }
 
   // UNDO SYSTEM
@@ -934,9 +888,7 @@
     document.getElementById('undoMessage').textContent = `Deleted: ${label}`;
     document.getElementById('undoToast').classList.remove('hidden');
     if (undoTimer) clearTimeout(undoTimer);
-    undoTimer = setTimeout(() => {
-      hideUndo();
-    }, 8000);
+    undoTimer = setTimeout(hideUndo, 8000);
   }
 
   function triggerUndo() {
@@ -948,11 +900,9 @@
     saveAllData();
   }
 
-  function hideUndo() {
-    document.getElementById('undoToast').classList.add('hidden');
-  }
+  function hideUndo() { document.getElementById('undoToast').classList.add('hidden'); }
 
-  // 1. CASH FLOW
+  // CASH ENTRY
   function addCashEntry(e) {
     e.preventDefault();
     const amt = parseFloat(document.getElementById('cashAmount').value);
@@ -971,24 +921,28 @@
   }
 
   function renderCash() {
-    const tbody = document.getElementById('cashTableBody');
-    tbody.innerHTML = appData.cash.map(c => `
+    document.getElementById('cashTableBody').innerHTML = appData.cash.map(c => `
       <tr>
-        <td class="p-2.5 whitespace-nowrap">${c.date}</td>
-        <td class="p-2.5"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${c.type === 'In' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">${c.type === 'In' ? 'வரவு (+)' : 'செலவு (-)'}</span></td>
-        <td class="p-2.5 font-medium">${c.desc}</td>
-        <td class="p-2.5 font-bold ${c.type === 'In' ? 'text-emerald-600' : 'text-rose-600'}">₹${c.amount}</td>
-        <td class="p-2.5 text-slate-500">${c.by || ''}</td>
-        <td class="p-2.5 text-right">
-          <button onclick="deleteWithUndo('cash', '${c.id}', '${c.desc.replace(/'/g, '')}')" class="text-rose-500 hover:text-rose-700 p-1"><i class="fas fa-trash"></i></button>
+        <td class="p-2 whitespace-nowrap">${c.date}</td>
+        <td class="p-2"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${c.type === 'In' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">${c.type === 'In' ? 'வரவு +' : 'செலவு -'}</span></td>
+        <td class="p-2 font-medium">${c.desc}</td>
+        <td class="p-2 font-bold ${c.type === 'In' ? 'text-emerald-600' : 'text-rose-600'}">₹${c.amount}</td>
+        <td class="p-2 text-right">
+          <button onclick="deleteWithUndo('cash', '${c.id}', '${c.desc.replace(/'/g, '')}')" class="text-rose-500 p-1"><i class="fas fa-trash"></i></button>
         </td>
       </tr>
     `).join('');
   }
 
-  // 2. SERVICES
+  // SERVICE JOB ENTRY (WITH WRITE YOUR OWN SUPPORT)
   function addServiceJob(e) {
     e.preventDefault();
+    const mSel = document.getElementById('srvMachine').value;
+    const machineFinal = mSel === '__CUSTOM__' ? document.getElementById('srvMachineCustom').value.trim() : mSel;
+
+    const bSel = document.getElementById('srvBrand').value;
+    const brandFinal = bSel === '__CUSTOM__' ? document.getElementById('srvBrandCustom').value.trim() : bSel;
+
     const varavu = parseFloat(document.getElementById('srvVaravu').value) || 0;
     const advance = parseFloat(document.getElementById('srvAdvance').value) || 0;
     const pending = parseFloat(document.getElementById('srvPending').value) || 0;
@@ -1000,8 +954,8 @@
       ref: document.getElementById('srvRef').value.trim(),
       customer: cust,
       place: document.getElementById('srvPlace').value.trim(),
-      machine: document.getElementById('srvMachine').value,
-      brand: document.getElementById('srvBrand').value,
+      machine: machineFinal,
+      brand: brandFinal,
       capacity: document.getElementById('srvCapacity').value.trim(),
       work: document.getElementById('srvWork').value.trim(),
       payMode: document.getElementById('srvPayMode').value,
@@ -1023,86 +977,40 @@
       });
     }
 
-    ['srvRef', 'srvCustomer', 'srvPlace', 'srvCapacity', 'srvWork', 'srvVaravu', 'srvAdvance', 'srvPending'].forEach(id => {
+    ['srvRef', 'srvCustomer', 'srvPlace', 'srvCapacity', 'srvWork', 'srvVaravu', 'srvAdvance', 'srvPending', 'srvMachineCustom', 'srvBrandCustom'].forEach(id => {
       document.getElementById(id).value = '';
     });
+    document.getElementById('srvMachine').selectedIndex = 0;
+    document.getElementById('srvBrand').selectedIndex = 0;
+    document.getElementById('srvMachineCustom').classList.add('hidden');
+    document.getElementById('srvBrandCustom').classList.add('hidden');
+
     saveAllData();
+    switchTab('services');
   }
 
   function renderServices() {
     const q = (document.getElementById('srvSearch')?.value || '').toLowerCase();
     const filtered = appData.services.filter(s =>
-      (s.customer + s.place + s.brand + s.work).toLowerCase().includes(q)
+      (s.customer + s.place + s.machine + s.brand + s.work).toLowerCase().includes(q)
     );
     document.getElementById('srvTableBody').innerHTML = filtered.map(s => `
       <tr>
-        <td class="p-2.5 whitespace-nowrap"><b>${s.date}</b><br><span class="text-slate-400">${s.ref || '-'}</span></td>
-        <td class="p-2.5"><b>${s.customer}</b><br><span class="text-slate-500">${s.place}</span></td>
-        <td class="p-2.5">${s.machine}<br><span class="text-[#0066b2] font-semibold">${s.brand} ${s.capacity ? '('+s.capacity+')' : ''}</span></td>
-        <td class="p-2.5">${s.work}<br><span class="text-[10px] text-slate-400">${s.payMode}</span></td>
-        <td class="p-2.5 font-bold text-emerald-600">₹${s.varavu || 0} ${s.advance ? `<br><span class="text-[10px] text-slate-500">Adv: ₹${s.advance}</span>` : ''}</td>
-        <td class="p-2.5 font-bold ${s.pending > 0 ? 'text-amber-600' : 'text-slate-400'}">₹${s.pending || 0}</td>
-        <td class="p-2.5"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${s.status === 'Completed' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">${s.status}</span></td>
-        <td class="p-2.5 text-right">
-          <button onclick="deleteWithUndo('services', '${s.id}', '${s.customer.replace(/'/g, '')}')" class="text-rose-500 hover:text-rose-700 p-1"><i class="fas fa-trash"></i></button>
+        <td class="p-2 whitespace-nowrap"><b>${s.date}</b><br><span class="text-slate-400">${s.ref || '-'}</span></td>
+        <td class="p-2"><b>${s.customer}</b><br><span class="text-slate-500">${s.place}</span></td>
+        <td class="p-2">${s.machine}<br><span class="text-[#0066b2] font-semibold">${s.brand} ${s.capacity ? '('+s.capacity+')' : ''}</span></td>
+        <td class="p-2">${s.work}<br><span class="text-[10px] text-slate-400">${s.payMode}</span></td>
+        <td class="p-2 font-bold text-emerald-600">₹${s.varavu || 0} ${s.advance ? `<br><span class="text-[10px] text-slate-500">Adv: ₹${s.advance}</span>` : ''}</td>
+        <td class="p-2 font-bold ${s.pending > 0 ? 'text-amber-600' : 'text-slate-400'}">₹${s.pending || 0}</td>
+        <td class="p-2"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${s.status === 'Completed' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">${s.status}</span></td>
+        <td class="p-2 text-right">
+          <button onclick="deleteWithUndo('services', '${s.id}', '${s.customer.replace(/'/g, '')}')" class="text-rose-500 p-1"><i class="fas fa-trash"></i></button>
         </td>
       </tr>
     `).join('');
   }
 
-  // 3. SALES
-  function addSaleEntry(e) {
-    e.preventDefault();
-    const total = parseFloat(document.getElementById('saleTotal').value) || 0;
-    const paid = parseFloat(document.getElementById('salePaid').value) || 0;
-    const cust = document.getElementById('saleCustomer').value.trim();
-
-    appData.sales.unshift({
-      id: Date.now().toString(),
-      date: document.getElementById('saleDate').value,
-      customer: cust,
-      item: document.getElementById('saleItem').value.trim(),
-      warranty: document.getElementById('saleWarranty').value.trim(),
-      total,
-      paid,
-      balance: Math.max(0, total - paid),
-      mode: document.getElementById('saleMode').value
-    });
-
-    if (paid > 0) {
-      appData.cash.unshift({
-        id: (Date.now() + 1).toString(),
-        date: document.getElementById('saleDate').value,
-        type: 'In',
-        desc: `Sale: ${cust}`,
-        amount: paid,
-        by: currentUser
-      });
-    }
-
-    ['saleCustomer', 'saleItem', 'saleWarranty', 'saleTotal', 'salePaid'].forEach(id => {
-      document.getElementById(id).value = '';
-    });
-    saveAllData();
-  }
-
-  function renderSales() {
-    document.getElementById('saleTableBody').innerHTML = appData.sales.map(s => `
-      <tr>
-        <td class="p-2.5 whitespace-nowrap">${s.date}</td>
-        <td class="p-2.5 font-bold">${s.customer}</td>
-        <td class="p-2.5">${s.item}<br><span class="text-[10px] text-indigo-600 font-semibold">${s.warranty || ''}</span></td>
-        <td class="p-2.5 font-bold">₹${s.total}</td>
-        <td class="p-2.5 text-emerald-600 font-bold">₹${s.paid}</td>
-        <td class="p-2.5 text-amber-600 font-bold">₹${s.balance}</td>
-        <td class="p-2.5 text-right">
-          <button onclick="deleteWithUndo('sales', '${s.id}', '${s.customer.replace(/'/g, '')}')" class="text-rose-500 hover:text-rose-700 p-1"><i class="fas fa-trash"></i></button>
-        </td>
-      </tr>
-    `).join('');
-  }
-
-  // 4. STOCK
+  // STOCK
   function addStockItem(e) {
     e.preventDefault();
     const qty = parseFloat(document.getElementById('stkQty').value);
@@ -1130,41 +1038,61 @@
       const low = s.qty <= s.min;
       return `
         <tr>
-          <td class="p-2.5 font-bold">${s.name}</td>
-          <td class="p-2.5 text-slate-500">${s.category}</td>
-          <td class="p-2.5 font-extrabold text-sm">${s.qty}</td>
-          <td class="p-2.5"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${low ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">${low ? 'Low Stock!' : 'In Stock'}</span></td>
-          <td class="p-2.5 text-right space-x-1 whitespace-nowrap">
+          <td class="p-2 font-bold">${s.name}</td>
+          <td class="p-2 text-slate-500">${s.category}</td>
+          <td class="p-2 font-extrabold">${s.qty}</td>
+          <td class="p-2"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${low ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">${low ? 'Low' : 'OK'}</span></td>
+          <td class="p-2 text-right space-x-1 whitespace-nowrap">
             <button onclick="adjustStock('${s.id}', -1)" class="px-2 py-1 rounded bg-slate-200 font-bold">-1</button>
             <button onclick="adjustStock('${s.id}', 1)" class="px-2 py-1 rounded bg-sky-100 text-[#0066b2] font-bold">+1</button>
-            <button onclick="deleteWithUndo('stock', '${s.id}', '${s.name.replace(/'/g, '')}')" class="text-rose-500 hover:text-rose-700 p-1 ml-1"><i class="fas fa-trash"></i></button>
+            <button onclick="deleteWithUndo('stock', '${s.id}', '${s.name.replace(/'/g, '')}')" class="text-rose-500 p-1"><i class="fas fa-trash"></i></button>
           </td>
         </tr>
       `;
     }).join('');
   }
 
-  // 5. PURCHASES
+  // SALES & PURCHASES
+  function addSaleEntry(e) {
+    e.preventDefault();
+    const total = parseFloat(document.getElementById('saleTotal').value) || 0;
+    const paid = parseFloat(document.getElementById('salePaid').value) || 0;
+    const cust = document.getElementById('saleCustomer').value.trim();
+    appData.sales.unshift({
+      id: Date.now().toString(),
+      date: document.getElementById('saleDate').value,
+      customer: cust,
+      item: document.getElementById('saleItem').value.trim(),
+      warranty: document.getElementById('saleWarranty').value.trim(),
+      total, paid, balance: Math.max(0, total - paid)
+    });
+    if (paid > 0) {
+      appData.cash.unshift({ id: (Date.now()+1).toString(), date: document.getElementById('saleDate').value, type: 'In', desc: `Sale: ${cust}`, amount: paid, by: currentUser });
+    }
+    ['saleCustomer', 'saleItem', 'saleWarranty', 'saleTotal', 'salePaid'].forEach(id => document.getElementById(id).value = '');
+    saveAllData();
+  }
+
+  function renderSales() {
+    document.getElementById('saleTableBody').innerHTML = appData.sales.map(s => `
+      <tr>
+        <td class="p-2">${s.date}</td>
+        <td class="p-2 font-bold">${s.customer}</td>
+        <td class="p-2">${s.item}</td>
+        <td class="p-2 font-bold">₹${s.total}</td>
+        <td class="p-2 text-emerald-600 font-bold">₹${s.paid}</td>
+        <td class="p-2 text-right"><button onclick="deleteWithUndo('sales', '${s.id}', '${s.customer.replace(/'/g, '')}')" class="text-rose-500 p-1"><i class="fas fa-trash"></i></button></td>
+      </tr>
+    `).join('');
+  }
+
   function addPurchaseEntry(e) {
     e.preventDefault();
     const amt = parseFloat(document.getElementById('purAmount').value) || 0;
     const sup = document.getElementById('purSupplier').value.trim();
-    appData.purchases.unshift({
-      id: Date.now().toString(),
-      date: document.getElementById('purDate').value,
-      supplier: sup,
-      items: document.getElementById('purItems').value.trim(),
-      amount: amt
-    });
+    appData.purchases.unshift({ id: Date.now().toString(), date: document.getElementById('purDate').value, supplier: sup, items: document.getElementById('purItems').value.trim(), amount: amt });
     if (amt > 0) {
-      appData.cash.unshift({
-        id: (Date.now() + 1).toString(),
-        date: document.getElementById('purDate').value,
-        type: 'Out',
-        desc: `Purchase: ${sup}`,
-        amount: amt,
-        by: currentUser
-      });
+      appData.cash.unshift({ id: (Date.now()+1).toString(), date: document.getElementById('purDate').value, type: 'Out', desc: `Purchase: ${sup}`, amount: amt, by: currentUser });
     }
     ['purSupplier', 'purItems', 'purAmount'].forEach(id => document.getElementById(id).value = '');
     saveAllData();
@@ -1173,22 +1101,20 @@
   function renderPurchases() {
     document.getElementById('purTableBody').innerHTML = appData.purchases.map(p => `
       <tr>
-        <td class="p-2.5 whitespace-nowrap">${p.date}</td>
-        <td class="p-2.5 font-bold">${p.supplier}</td>
-        <td class="p-2.5">${p.items}</td>
-        <td class="p-2.5 font-bold text-rose-600">₹${p.amount}</td>
-        <td class="p-2.5 text-right">
-          <button onclick="deleteWithUndo('purchases', '${p.id}', '${p.supplier.replace(/'/g, '')}')" class="text-rose-500 hover:text-rose-700 p-1"><i class="fas fa-trash"></i></button>
-        </td>
+        <td class="p-2">${p.date}</td>
+        <td class="p-2 font-bold">${p.supplier}</td>
+        <td class="p-2">${p.items}</td>
+        <td class="p-2 font-bold text-rose-600">₹${p.amount}</td>
+        <td class="p-2 text-right"><button onclick="deleteWithUndo('purchases', '${p.id}', '${p.supplier.replace(/'/g, '')}')" class="text-rose-500 p-1"><i class="fas fa-trash"></i></button></td>
       </tr>
     `).join('');
   }
 
-  // 6. QUOTATIONS & BILLS (NO DEFAULT ZERO IN RATE)
+  // QUOTES & BILLS
   function renderQuoteRowsEditor() {
     document.getElementById('quoteItemsContainer').innerHTML = quoteRows.map((row, idx) => `
       <div class="grid grid-cols-12 gap-1.5 items-center">
-        <input type="text" value="${row.desc}" placeholder="Item / Service Description" oninput="updateQuoteRow(${idx}, 'desc', this.value)" class="col-span-6 px-2.5 py-2 rounded-lg border border-slate-300">
+        <input type="text" value="${row.desc}" placeholder="Description" oninput="updateQuoteRow(${idx}, 'desc', this.value)" class="col-span-6 px-2.5 py-2 rounded-lg border border-slate-300">
         <input type="number" value="${row.qty}" placeholder="Qty" min="1" oninput="updateQuoteRow(${idx}, 'qty', this.value)" class="col-span-2 px-2 py-2 rounded-lg border border-slate-300 text-center">
         <input type="number" value="${row.rate}" placeholder="Rate ₹" min="0" step="any" oninput="updateQuoteRow(${idx}, 'rate', this.value)" class="col-span-3 px-2 py-2 rounded-lg border border-slate-300">
         <button type="button" onclick="removeQuoteRow(${idx})" class="col-span-1 text-rose-500 text-center"><i class="fas fa-times"></i></button>
@@ -1196,27 +1122,13 @@
     `).join('');
   }
 
-  function addQuoteRow() {
-    quoteRows.push({ desc: '', qty: 1, rate: '' });
-    renderQuoteRowsEditor();
-    renderQuotePreview();
-  }
-
-  function removeQuoteRow(idx) {
-    if (quoteRows.length <= 1) return;
-    quoteRows.splice(idx, 1);
-    renderQuoteRowsEditor();
-    renderQuotePreview();
-  }
-
-  function updateQuoteRow(idx, field, val) {
-    quoteRows[idx][field] = val;
-    renderQuotePreview();
-  }
+  function addQuoteRow() { quoteRows.push({ desc: '', qty: 1, rate: '' }); renderQuoteRowsEditor(); renderQuotePreview(); }
+  function removeQuoteRow(idx) { if (quoteRows.length <= 1) return; quoteRows.splice(idx, 1); renderQuoteRowsEditor(); renderQuotePreview(); }
+  function updateQuoteRow(idx, field, val) { quoteRows[idx][field] = val; renderQuotePreview(); }
 
   function renderQuotePreview() {
     document.getElementById('prevDocType').textContent = document.getElementById('docType').value;
-    document.getElementById('prevDocMeta').textContent = `No: ${document.getElementById('docNo').value} | Date: ${todayStr()}`;
+    document.getElementById('prevDocMeta').textContent = `No: ${document.getElementById('docNo').value} | ${todayStr()}`;
     document.getElementById('prevCustName').textContent = document.getElementById('docCustName').value || 'Valued Customer';
     document.getElementById('prevCustPhone').textContent = document.getElementById('docCustPhone').value || '';
 
@@ -1226,15 +1138,7 @@
       const rt = parseFloat(r.rate) || 0;
       const amt = q * rt;
       subTotal += amt;
-      return `
-        <tr>
-          <td class="p-2">${i + 1}</td>
-          <td class="p-2 font-medium">${r.desc || '-'}</td>
-          <td class="p-2 text-center">${q || ''}</td>
-          <td class="p-2 text-right">${rt ? '₹' + rt : ''}</td>
-          <td class="p-2 text-right font-bold">${amt ? '₹' + amt : '₹0'}</td>
-        </tr>
-      `;
+      return `<tr><td class="p-1.5">${i+1}</td><td class="p-1.5">${r.desc || '-'}</td><td class="p-1.5 text-center">${q || ''}</td><td class="p-1.5 text-right">${rt ? '₹'+rt : ''}</td><td class="p-1.5 text-right font-bold">${amt ? '₹'+amt : '₹0'}</td></tr>`;
     }).join('');
 
     const gstPct = parseFloat(document.getElementById('docGst').value) || 0;
@@ -1244,42 +1148,27 @@
     document.getElementById('prevSubTotal').textContent = `₹${subTotal}`;
     if (gstPct > 0) {
       document.getElementById('prevGstRow').classList.remove('hidden');
-      document.getElementById('prevGstAmt').textContent = `₹${gstAmt} (${gstPct}%)`;
-    } else {
-      document.getElementById('prevGstRow').classList.add('hidden');
-    }
+      document.getElementById('prevGstAmt').textContent = `₹${gstAmt}`;
+    } else { document.getElementById('prevGstRow').classList.add('hidden'); }
     document.getElementById('prevGrandTotal').textContent = `₹${grand}`;
 
-    // QR Code
     const qrWrap = document.getElementById('qrBoxWrapper');
     const qrDiv = document.getElementById('billQrCode');
     if (document.getElementById('docQrToggle').value === 'yes') {
       qrWrap.classList.remove('hidden');
       qrDiv.innerHTML = '';
-      const upiUri = `upi://pay?pa=sakthiimech3@okicici&pn=Himalayas%20Cooling%20System&am=${grand > 0 ? grand : ''}&cu=INR`;
-      new QRCode(qrDiv, { text: upiUri, width: 56, height: 56 });
-    } else {
-      qrWrap.classList.add('hidden');
-    }
+      new QRCode(qrDiv, { text: `upi://pay?pa=sakthiimech3@okicici&pn=Himalayas%20Cooling%20System&am=${grand > 0 ? grand : ''}&cu=INR`, width: 52, height: 52 });
+    } else { qrWrap.classList.add('hidden'); }
   }
 
   async function downloadBillImage(shareWhatsApp = false) {
     const el = document.getElementById('printArea');
     const canvas = await html2canvas(el, { scale: 2.5, backgroundColor: '#ffffff', useCORS: true });
     const fileName = `${document.getElementById('docNo').value || 'Himalayas-Bill'}.png`;
-
     canvas.toBlob(async (blob) => {
       const file = new File([blob], fileName, { type: 'image/png' });
-      // Works seamlessly on iPhone Safari & Android Chrome Web Share
       if (shareWhatsApp && navigator.canShare && navigator.canShare({ files: [file] })) {
-        try {
-          await navigator.share({
-            files: [file],
-            title: 'Himalayas Cooling System',
-            text: `Himalayas Cooling System - ${document.getElementById('docType').value}`
-          });
-          return;
-        } catch (err) {}
+        try { await navigator.share({ files: [file], title: 'Himalayas Cooling System' }); return; } catch (err) {}
       }
       const link = document.createElement('a');
       link.download = fileName;
@@ -1288,7 +1177,6 @@
     }, 'image/png');
   }
 
-  // KPI & REFRESH
   function refreshAllViews() {
     const cashIn = appData.cash.filter(c => c.type === 'In').reduce((s, c) => s + (c.amount || 0), 0);
     const cashOut = appData.cash.filter(c => c.type === 'Out').reduce((s, c) => s + (c.amount || 0), 0);
@@ -1299,16 +1187,11 @@
     document.getElementById('kpiCashIn').textContent = `₹${cashIn}`;
     document.getElementById('kpiCashOut').textContent = `₹${cashOut}`;
     document.getElementById('kpiPending').textContent = `₹${srvPending + salePending}`;
-    document.getElementById('kpiLowStock').textContent = `${lowCount} Items`;
+    document.getElementById('kpiLowStock').textContent = `${lowCount}`;
 
-    renderCash();
-    renderServices();
-    renderSales();
-    renderStock();
-    renderPurchases();
+    renderCash(); renderServices(); renderSales(); renderStock(); renderPurchases();
   }
 
-  // EXCEL CSV EXPORT
   function downloadExcelReport(period) {
     const today = new Date();
     const cutoff = new Date();
@@ -1316,30 +1199,26 @@
     else if (period === 'weekly') cutoff.setDate(today.getDate() - 7);
     else cutoff.setFullYear(2000);
 
-    let csv = 'Date,Category,Customer/Party,Details,Amount In,Amount Out,Pending\n';
+    let csv = 'Date,Category,Customer/Party,Machine/Brand,Details,Amount In,Amount Out,Pending\n';
     appData.services.forEach(s => {
       if (new Date(s.date) >= cutoff) {
-        csv += `"${s.date}","Service","${s.customer} (${s.place})","${s.machine} - ${s.brand} - ${s.work}","${(s.varavu||0)+(s.advance||0)}","0","${s.pending||0}"\n`;
+        csv += `"${s.date}","Service","${s.customer} (${s.place})","${s.machine} - ${s.brand}","${s.work}","${(s.varavu||0)+(s.advance||0)}","0","${s.pending||0}"\n`;
       }
     });
     appData.cash.forEach(c => {
       if (new Date(c.date) >= cutoff) {
-        csv += `"${c.date}","Cash ${c.type}","${c.desc}","","${c.type==='In'?c.amount:0}","${c.type==='Out'?c.amount:0}","0"\n`;
+        csv += `"${c.date}","Cash ${c.type}","${c.desc}","","","${c.type==='In'?c.amount:0}","${c.type==='Out'?c.amount:0}","0"\n`;
       }
     });
-
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const link = document.createElement('a');
-    link.href = URL.createObjectURL(blob);
+    link.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
     link.download = `Himalayas_${period}_Report_${todayStr()}.csv`;
     link.click();
   }
 
-  // BACKUP & RESTORE
   function exportBackup() {
-    const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' }));
     a.download = `Himalayas_Backup_${todayStr()}.json`;
     a.click();
   }
@@ -1349,44 +1228,22 @@
     if (!file) return;
     const reader = new FileReader();
     reader.onload = (ev) => {
-      try {
-        appData = JSON.parse(ev.target.result);
-        saveAllData();
-      } catch (err) {}
+      try { appData = JSON.parse(ev.target.result); saveAllData(); } catch (err) {}
     };
     reader.readAsText(file);
   }
 
-  // TAMIL / ENGLISH TOGGLE
   const i18nDict = {
     en: {
-      nav_dashboard: 'Dashboard & Cash Flow',
-      nav_services: 'Service Jobs',
-      nav_sales: 'Sales & Warranties',
-      nav_quotes: 'Quotations & Bills',
-      nav_stock: 'Workshop & Daily Stock',
-      nav_purchases: 'Purchase & Expenses',
-      nav_reports: 'Excel Reports & Sync',
-      kpi_cash_in: 'Total Cash-In (வரவு)',
-      kpi_cash_out: 'Total Cash-Out (செலவு)',
-      kpi_pending: 'Customer Pending',
-      kpi_low_stock: 'Low Stock Alerts',
-      quick_cash_title: 'Quick Daily Cash-In / Cash-Out Entry',
-      add_service_title: 'Add Service Job Entry'
+      bnav_dash: 'Dashboard', bnav_srv: 'Services', bnav_add: 'Add New', bnav_stk: 'Stock', bnav_more: 'Bills & More',
+      kpi_cash_in: 'Cash-In (வரவு)', kpi_cash_out: 'Cash-Out (செலவு)', kpi_pending: 'Pending (பாக்கி)', kpi_low_stock: 'Low Stock',
+      btn_new_service: '+ Add New Service Job Entry', quick_cash_title: 'Daily Cash-In / Cash-Out (தினசரி வரவு-செலவு)',
+      add_service_title: 'New Service Job Entry'
     },
     ta: {
-      nav_dashboard: 'முகப்பு & வரவு-செலவு',
-      nav_services: 'சர்வீஸ் வேலைகள்',
-      nav_sales: 'விற்பனை & வாரண்டி',
-      nav_quotes: 'கொட்டேஷன் & பில்',
-      nav_stock: 'ஒர்க்ஷாப் & தினசரி ஸ்டாக்',
-      nav_purchases: 'கொள்முதல் & செலவுகள்',
-      nav_reports: 'எக்செல் ரிப்போர்ட் & சிங்க்',
-      kpi_cash_in: 'மொத்த வரவு (Cash-In)',
-      kpi_cash_out: 'மொத்த செலவு (Cash-Out)',
-      kpi_pending: 'கஸ்டமர் பாக்கி (Pending)',
-      kpi_low_stock: 'குறைவான ஸ்டாக் அலர்ட்',
-      quick_cash_title: 'தினசரி வரவு / செலவு பதிவு',
+      bnav_dash: 'முகப்பு', bnav_srv: 'சர்வீஸ்', bnav_add: 'புதியது', bnav_stk: 'ஸ்டாக்', bnav_more: 'பில் & மற்றவை',
+      kpi_cash_in: 'வரவு (Cash-In)', kpi_cash_out: 'செலவு (Cash-Out)', kpi_pending: 'பாக்கி (Pending)', kpi_low_stock: 'குறைந்த ஸ்டாக்',
+      btn_new_service: '+ புதிய சர்வீஸ் வேலை பதிவு செய்', quick_cash_title: 'தினசரி வரவு / செலவு பதிவு',
       add_service_title: 'புதிய சர்வீஸ் வேலை பதிவு'
     }
   };
@@ -1395,8 +1252,8 @@
     currentLang = currentLang === 'en' ? 'ta' : 'en';
     document.getElementById('langLabel').textContent = currentLang === 'en' ? 'தமிழ்' : 'English';
     document.querySelectorAll('[data-i18n]').forEach(el => {
-      const key = el.getAttribute('data-i18n');
-      if (i18nDict[currentLang][key]) el.textContent = i18nDict[currentLang][key];
+      const k = el.getAttribute('data-i18n');
+      if (i18nDict[currentLang][k]) el.textContent = i18nDict[currentLang][k];
     });
   }
 
