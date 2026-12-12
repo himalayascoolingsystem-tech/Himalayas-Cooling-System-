@@ -137,22 +137,30 @@
   <!-- MAIN CONTENT AREA -->
   <main class="flex-1 p-3 sm:p-5 max-w-5xl w-full mx-auto pb-28 space-y-5">
 
-    <!-- 1. DASHBOARD & DAILY CASH FLOW -->
+    <!-- 1. DASHBOARD & TODAY'S CASH FLOW -->
     <section id="tab-dashboard" class="tab-section space-y-5">
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <!-- TODAY CASH IN ONLY -->
         <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
-          <p class="text-[11px] font-semibold text-slate-500" data-i18n="kpi_cash_in">Cash-In (வரவு)</p>
+          <p class="text-[11px] font-semibold text-slate-500" data-i18n="kpi_cash_in">Today Cash-In (இன்றைய வரவு)</p>
           <p id="kpiCashIn" class="text-lg sm:text-2xl font-extrabold text-emerald-600 mt-0.5">₹0</p>
         </div>
+        <!-- TODAY CASH OUT ONLY -->
         <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
-          <p class="text-[11px] font-semibold text-slate-500" data-i18n="kpi_cash_out">Cash-Out (செலவு)</p>
+          <p class="text-[11px] font-semibold text-slate-500" data-i18n="kpi_cash_out">Today Cash-Out (இன்றைய செலவு)</p>
           <p id="kpiCashOut" class="text-lg sm:text-2xl font-extrabold text-rose-600 mt-0.5">₹0</p>
         </div>
-        <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
-          <p class="text-[11px] font-semibold text-slate-500" data-i18n="kpi_pending">Pending (பாக்கி)</p>
+        <!-- CLICKABLE PENDING CARD -->
+        <div onclick="openPendingModal()" role="button" tabindex="0" class="bg-amber-50/70 hover:bg-amber-100/70 active:scale-[0.98] transition cursor-pointer p-3.5 rounded-2xl border-2 border-amber-300 shadow-sm relative">
+          <div class="flex items-center justify-between">
+            <p class="text-[11px] font-bold text-amber-800" data-i18n="kpi_pending">Pending (மொத்த பாக்கி)</p>
+            <i class="fas fa-chevron-right text-[10px] text-amber-700"></i>
+          </div>
           <p id="kpiPending" class="text-lg sm:text-2xl font-extrabold text-amber-600 mt-0.5">₹0</p>
+          <p class="text-[9px] font-bold text-amber-700 mt-0.5">Tap to view all →</p>
         </div>
-        <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+        <!-- LOW STOCK -->
+        <div onclick="switchTab('stock')" role="button" class="bg-white hover:bg-sky-50/40 cursor-pointer p-3.5 rounded-2xl border border-slate-200 shadow-sm">
           <p class="text-[11px] font-semibold text-slate-500" data-i18n="kpi_low_stock">Low Stock</p>
           <p id="kpiLowStock" class="text-lg sm:text-2xl font-extrabold text-[#0066b2] mt-0.5">0</p>
         </div>
@@ -209,7 +217,7 @@
         <form onsubmit="saveServiceJob(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <input type="hidden" id="srvEditId" value="">
           <div>
-            <label class="text-[11px] font-bold text-slate-500">Date</label>
+            <label class="text-[11px] font-bold text-slate-500">Date *</label>
             <input type="date" id="srvDate" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
           </div>
           <div>
@@ -279,9 +287,33 @@
             <label class="text-[11px] font-bold text-slate-500">Capacity / Ton / Ltr</label>
             <input type="text" id="srvCapacity" placeholder="e.g. 1.5 Ton / 300 Ltr / 200 LPH" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
           </div>
+
+          <!-- 14 EXACT JOB WORK OPTIONS + WRITE YOUR OWN -->
           <div>
             <label class="text-[11px] font-bold text-slate-500">Job Work / Complaint *</label>
-            <input type="text" id="srvWork" placeholder="e.g. Gas Charging, Compressor, Wiring" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
+            <select id="srvWorkSelect" onchange="toggleCustomInput('srvWorkSelect', 'srvWorkCustom')" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5 font-medium">
+              <option value="Relay OLP changed">1. Relay OLP changed</option>
+              <option value="Fan motor changed">2. Fan motor changed</option>
+              <option value="Gas charged">3. Gas charged</option>
+              <option value="General service freezer">4. General service freezer</option>
+              <option value="Wiring problem">5. Wiring problem</option>
+              <option value="Thermostat changed">6. Thermostat changed</option>
+              <option value="Installation">7. Installation</option>
+              <option value="Dismantling">8. Dismantling</option>
+              <option value="General service AC">9. General service AC</option>
+              <option value="Pump service AC">10. Pump service AC</option>
+              <option value="Pump service freezer">11. Pump service freezer</option>
+              <option value="Compressor problem">12. Compressor problem</option>
+              <option value="Internal leak">13. Internal leak</option>
+              <option value="__CUSTOM__">14. Write your own...</option>
+            </select>
+            <input type="text" id="srvWorkCustom" placeholder="Type job work / complaint here..." class="hidden w-full px-3 py-2.5 rounded-xl border-2 border-[#0066b2] bg-sky-50/40 mt-2">
+          </div>
+
+          <!-- SPARES CHANGED COLUMN / INPUT -->
+          <div class="sm:col-span-2">
+            <label class="text-[11px] font-bold text-indigo-700"><i class="fas fa-cogs mr-1"></i>Spares Changed (மாற்றிய உதிரிபாகங்கள்)</label>
+            <input type="text" id="srvSpares" placeholder="e.g. R32 Gas, Outdoor Fan Motor, Relay OLP, 35mfd Capacitor..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
           </div>
 
           <div>
@@ -325,13 +357,32 @@
       </div>
     </section>
 
-    <!-- 3. SERVICES HISTORY LIST (WITH EDIT + DELETE) -->
+    <!-- 3. SERVICES HISTORY LIST (ALL-FIELD FILTER + DATE FILTER + DESCENDING DATE ORDER + SPARES + EDIT) -->
     <section id="tab-services" class="tab-section hidden space-y-4">
       <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-          <h3 class="text-base font-extrabold text-slate-900">Service Jobs List</h3>
-          <input type="text" id="srvSearch" onkeyup="renderServices()" placeholder="Search customer, place, machine, brand..." class="px-3.5 py-2 rounded-xl border border-slate-300 w-full sm:w-64">
+        <div class="flex flex-col gap-2.5 mb-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <h3 class="text-base font-extrabold text-slate-900">Service Jobs List</h3>
+              <span id="srvCountBadge" class="px-2 py-0.5 rounded-full bg-sky-50 text-[#0066b2] text-[11px] font-bold">0</span>
+            </div>
+            <button type="button" onclick="clearServiceFilter()" id="srvClearSearchBtn" class="hidden px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 text-xs font-bold">
+              <i class="fas fa-times mr-1"></i>Reset Filter
+            </button>
+          </div>
+
+          <!-- UNIVERSAL SEARCH + DATE-WISE FILTER -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div class="relative sm:col-span-2">
+              <i class="fas fa-search text-slate-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input type="text" id="srvSearch" oninput="renderServices()" onkeyup="renderServices()" placeholder="Filter Customer, Phone, Job Work, Machine, Spares, Place..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-300 focus:border-[#0066b2] focus:outline-none">
+            </div>
+            <div class="relative">
+              <input type="date" id="srvDateFilter" onchange="renderServices()" oninput="renderServices()" title="Filter by Date" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#0066b2] focus:outline-none text-slate-700 font-medium">
+            </div>
+          </div>
         </div>
+
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-xs">
             <thead>
@@ -340,6 +391,7 @@
                 <th class="p-2.5">Customer & Place</th>
                 <th class="p-2.5">Machine & Brand</th>
                 <th class="p-2.5">Job Work</th>
+                <th class="p-2.5">Spares Changed</th>
                 <th class="p-2.5">வரவு / Adv</th>
                 <th class="p-2.5">Pending</th>
                 <th class="p-2.5">Status</th>
@@ -388,41 +440,55 @@
       </div>
     </section>
 
-    <!-- 5. DEDICATED PURCHASES CATEGORY -->
+    <!-- 5. DEDICATED PURCHASES CATEGORY (WITH QUANTITY + FILTER) -->
     <section id="tab-purchases" class="tab-section hidden space-y-4">
       <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
         <h3 class="text-base font-extrabold text-slate-900 mb-3"><i class="fas fa-cart-shopping text-[#0066b2] mr-2"></i><span data-i18n="pur_title">Purchases (பர்ச்சேஸ் பதிவு)</span></h3>
-        <form onsubmit="addPurchaseEntry(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <form onsubmit="addPurchaseEntry(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
           <div>
             <label class="text-[11px] font-bold text-slate-500">Purchase Date</label>
             <input type="date" id="purDate" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
           </div>
           <div>
             <label class="text-[11px] font-bold text-slate-500">Supplier / Shop Name *</label>
-            <input type="text" id="purSupplier" placeholder="Supplier Name & Place *" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
+            <input type="text" id="purSupplier" placeholder="Supplier Name *" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
           </div>
           <div>
-            <label class="text-[11px] font-bold text-slate-500">Purchased Materials / Spares *</label>
-            <input type="text" id="purItems" placeholder="Items Purchased (e.g. Compressor, Gas, Copper) *" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
+            <label class="text-[11px] font-bold text-slate-500">Purchased Materials *</label>
+            <input type="text" id="purItems" placeholder="Items (e.g. R32 Gas, Motor) *" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-slate-500">Quantity (எண்ணிக்கை) *</label>
+            <input type="text" id="purQty" placeholder="e.g. 2 Nos / 10 Kg / 1 Roll *" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
           </div>
           <div>
             <label class="text-[11px] font-bold text-slate-500">Bill Amount ₹ *</label>
             <input type="number" id="purAmount" placeholder="Amount ₹ *" min="1" step="any" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
           </div>
-          <button type="submit" class="sm:col-span-2 py-3 rounded-xl bg-[#0066b2] hover:bg-[#004f8a] text-white font-bold text-sm shadow-sm">
+          <button type="submit" class="sm:col-span-2 lg:col-span-5 py-3 rounded-xl bg-[#0066b2] hover:bg-[#004f8a] text-white font-bold text-sm shadow-sm mt-1">
             <i class="fas fa-check-circle mr-1.5"></i>Save Purchase Entry
           </button>
         </form>
       </div>
 
       <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
-        <h4 class="text-xs font-extrabold text-slate-600 uppercase mb-2.5">Purchase History</h4>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <h4 class="text-sm font-extrabold text-slate-800">Purchase History</h4>
+            <span id="purCountBadge" class="px-2 py-0.5 rounded-full bg-sky-50 text-[#0066b2] text-[11px] font-bold">0</span>
+          </div>
+          <div class="relative w-full sm:w-72">
+            <input type="text" id="purSearch" oninput="renderPurchases()" onkeyup="renderPurchases()" placeholder="Filter by Supplier, Items, Date..." class="w-full pl-3.5 pr-8 py-2 rounded-xl border border-slate-300 focus:border-[#0066b2] focus:outline-none">
+            <button type="button" onclick="clearPurchaseFilter()" id="purClearSearchBtn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"><i class="fas fa-times-circle"></i></button>
+          </div>
+        </div>
         <table class="w-full text-left text-xs">
           <thead>
             <tr class="bg-slate-50 border-b border-slate-200 text-slate-600">
               <th class="p-2.5">Date</th>
               <th class="p-2.5">Supplier</th>
               <th class="p-2.5">Items</th>
+              <th class="p-2.5">Qty</th>
               <th class="p-2.5">Amount</th>
               <th class="p-2.5 text-right">Del</th>
             </tr>
@@ -568,7 +634,7 @@
         </div>
         <div class="bg-white p-4 rounded-2xl border border-slate-200 overflow-x-auto">
           <table class="w-full text-left text-xs">
-            <thead><tr class="bg-slate-50 border-b"><th class="p-2">Date</th><th class="p-2">Customer</th><th class="p-2">Item</th><th class="p-2">Total</th><th class="p-2">Paid</th><th class="p-2 text-right">Del</th></tr></thead>
+            <thead><tr class="bg-slate-50 border-b"><th class="p-2">Date</th><th class="p-2">Customer</th><th class="p-2">Item</th><th class="p-2">Total</th><th class="p-2">Paid</th><th class="p-2">Balance</th><th class="p-2 text-right">Del</th></tr></thead>
             <tbody id="saleTableBody" class="divide-y"></tbody>
           </table>
         </div>
@@ -595,7 +661,7 @@
 
   </main>
 
-  <!-- FIXED BOTTOM NAVIGATION BAR (WITH DEDICATED PURCHASES TAB) -->
+  <!-- FIXED BOTTOM NAVIGATION BAR -->
   <nav class="fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 shadow-[0_-4px_12px_rgba(0,0,0,0.06)] bottom-nav">
     <div class="max-w-2xl mx-auto grid grid-cols-6 items-center text-center pt-1.5">
       <button onclick="switchTab('dashboard')" data-tab="dashboard" class="bnav-btn flex flex-col items-center justify-center py-1 text-[#0066b2] font-bold">
@@ -627,6 +693,28 @@
     </div>
   </nav>
 
+</div>
+
+<!-- ALL PENDING DETAILS MODAL (OPENS WHEN TAPPING PENDING CARD ON DASHBOARD) -->
+<div id="pendingModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-3 sm:p-4">
+  <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl border border-slate-200 flex flex-col max-h-[85dvh]">
+    <div class="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between">
+      <div>
+        <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+          <i class="fas fa-clock text-amber-500"></i>
+          <span>All Pending Payments (மொத்த பாக்கி விவரம்)</span>
+        </h3>
+        <p id="pendingModalTotalText" class="text-xs font-bold text-amber-700 mt-0.5">Total Pending: ₹0</p>
+      </div>
+      <button onclick="closePendingModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center hover:bg-slate-200">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div id="pendingModalList" class="p-4 overflow-y-auto space-y-2.5 flex-1"></div>
+    <div class="p-3 border-t border-slate-100 bg-slate-50 rounded-b-3xl text-right">
+      <button onclick="closePendingModal()" class="px-5 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">Close</button>
+    </div>
+  </div>
 </div>
 
 <!-- LIVE CLOUD SYNC MODAL -->
@@ -858,6 +946,87 @@
     }
   }
 
+  // PENDING DETAILS MODAL (CLICK ON DASHBOARD PENDING CARD)
+  function openPendingModal() {
+    const listEl = document.getElementById('pendingModalList');
+    const totalEl = document.getElementById('pendingModalTotalText');
+
+    const pendingServices = [...appData.services]
+      .filter(s => (parseFloat(s.pending) || 0) > 0)
+      .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+    const pendingSales = [...appData.sales]
+      .filter(s => (parseFloat(s.balance) || 0) > 0)
+      .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+    const totalPending =
+      pendingServices.reduce((sum, s) => sum + (parseFloat(s.pending) || 0), 0) +
+      pendingSales.reduce((sum, s) => sum + (parseFloat(s.balance) || 0), 0);
+
+    totalEl.textContent = `Total Pending: ₹${totalPending}`;
+
+    if (pendingServices.length === 0 && pendingSales.length === 0) {
+      listEl.innerHTML = `
+        <div class="py-10 text-center text-slate-400">
+          <i class="fas fa-check-circle text-3xl text-emerald-500 mb-2"></i>
+          <p class="text-sm font-bold text-slate-700">No Pending Payments!</p>
+          <p class="text-xs">எல்லா கணக்கும் வரவு வைக்கப்பட்டுவிட்டது.</p>
+        </div>
+      `;
+    } else {
+      let html = '';
+      pendingServices.forEach(s => {
+        html += `
+          <div class="p-3 rounded-2xl border border-amber-200 bg-amber-50/40 flex items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-1.5 py-0.5 rounded bg-sky-100 text-[#0066b2] text-[9px] font-bold">SERVICE</span>
+                <span class="text-[11px] font-bold text-slate-500">${s.date}</span>
+              </div>
+              <p class="text-sm font-extrabold text-slate-900 mt-0.5">${s.customer}</p>
+              <p class="text-[11px] text-slate-600">${s.place} • ${s.machine} (${s.work})</p>
+            </div>
+            <div class="text-right shrink-0">
+              <p class="text-base font-extrabold text-amber-600">₹${s.pending}</p>
+              <button onclick="closePendingModal(); editServiceJob('${s.id}')" class="mt-1 px-2.5 py-1 rounded-lg bg-[#0066b2] text-white text-[10px] font-bold">
+                <i class="fas fa-pen mr-1"></i>Edit / Collect
+              </button>
+            </div>
+          </div>
+        `;
+      });
+
+      pendingSales.forEach(s => {
+        html += `
+          <div class="p-3 rounded-2xl border border-amber-200 bg-amber-50/40 flex items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 text-[9px] font-bold">SALE</span>
+                <span class="text-[11px] font-bold text-slate-500">${s.date}</span>
+              </div>
+              <p class="text-sm font-extrabold text-slate-900 mt-0.5">${s.customer}</p>
+              <p class="text-[11px] text-slate-600">${s.item} (Total: ₹${s.total} | Paid: ₹${s.paid})</p>
+            </div>
+            <div class="text-right shrink-0">
+              <p class="text-base font-extrabold text-amber-600">₹${s.balance}</p>
+              <button onclick="closePendingModal(); switchTab('more'); switchSubMore('sales')" class="mt-1 px-2.5 py-1 rounded-lg bg-slate-800 text-white text-[10px] font-bold">
+                View Sale
+              </button>
+            </div>
+          </div>
+        `;
+      });
+
+      listEl.innerHTML = html;
+    }
+
+    document.getElementById('pendingModal').classList.remove('hidden');
+  }
+
+  function closePendingModal() {
+    document.getElementById('pendingModal').classList.add('hidden');
+  }
+
   // LOGIN
   function selectRole(role) {
     selectedLoginRole = role;
@@ -910,6 +1079,8 @@
       activeBtn.classList.remove('text-slate-500', 'font-semibold');
       activeBtn.classList.add('text-[#0066b2]', 'font-bold');
     }
+    if (tabName === 'services') renderServices();
+    if (tabName === 'purchases') renderPurchases();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -971,7 +1142,8 @@
   }
 
   function renderCash() {
-    document.getElementById('cashTableBody').innerHTML = appData.cash.map(c => `
+    const sortedCash = [...appData.cash].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    document.getElementById('cashTableBody').innerHTML = sortedCash.map(c => `
       <tr>
         <td class="p-2 whitespace-nowrap">${c.date}</td>
         <td class="p-2"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${c.type === 'In' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">${c.type === 'In' ? 'வரவு +' : 'செலவு -'}</span></td>
@@ -988,15 +1160,17 @@
   function resetServiceForm() {
     document.getElementById('srvEditId').value = '';
     document.getElementById('srvDate').value = todayStr();
-    ['srvRef', 'srvCustomer', 'srvPlace', 'srvCapacity', 'srvWork', 'srvVaravu', 'srvAdvance', 'srvPending', 'srvMachineCustom', 'srvBrandCustom'].forEach(id => {
+    ['srvRef', 'srvCustomer', 'srvPlace', 'srvCapacity', 'srvSpares', 'srvVaravu', 'srvAdvance', 'srvPending', 'srvMachineCustom', 'srvBrandCustom', 'srvWorkCustom'].forEach(id => {
       document.getElementById(id).value = '';
     });
     document.getElementById('srvMachine').selectedIndex = 0;
     document.getElementById('srvBrand').selectedIndex = 0;
+    document.getElementById('srvWorkSelect').selectedIndex = 0;
     document.getElementById('srvPayMode').selectedIndex = 0;
     document.getElementById('srvStatus').selectedIndex = 0;
     document.getElementById('srvMachineCustom').classList.add('hidden');
     document.getElementById('srvBrandCustom').classList.add('hidden');
+    document.getElementById('srvWorkCustom').classList.add('hidden');
 
     document.getElementById('serviceFormTitle').innerHTML = `<i class="fas fa-screwdriver-wrench text-[#0066b2] mr-2"></i><span>New Service Job Entry</span>`;
     document.getElementById('srvSubmitBtn').innerHTML = `<i class="fas fa-check-circle mr-1.5"></i>Save Service Job`;
@@ -1019,14 +1193,14 @@
     document.getElementById('srvCustomer').value = s.customer || '';
     document.getElementById('srvPlace').value = s.place || '';
     document.getElementById('srvCapacity').value = s.capacity || '';
-    document.getElementById('srvWork').value = s.work || '';
+    document.getElementById('srvSpares').value = s.spares || '';
     document.getElementById('srvPayMode').value = s.payMode || 'Cash';
     document.getElementById('srvStatus').value = s.status || 'Completed';
     document.getElementById('srvVaravu').value = s.varavu ? s.varavu : '';
     document.getElementById('srvAdvance').value = s.advance ? s.advance : '';
     document.getElementById('srvPending').value = s.pending ? s.pending : '';
 
-    // Restore Machine dropdown or custom
+    // Restore Machine
     const mSel = document.getElementById('srvMachine');
     const mOpt = Array.from(mSel.options).find(o => o.value === s.machine);
     if (mOpt) {
@@ -1038,7 +1212,7 @@
       document.getElementById('srvMachineCustom').value = s.machine || '';
     }
 
-    // Restore Brand dropdown or custom
+    // Restore Brand
     const bSel = document.getElementById('srvBrand');
     const bOpt = Array.from(bSel.options).find(o => o.value === s.brand);
     if (bOpt) {
@@ -1048,6 +1222,18 @@
       bSel.value = '__CUSTOM__';
       toggleCustomInput('srvBrand', 'srvBrandCustom');
       document.getElementById('srvBrandCustom').value = s.brand || '';
+    }
+
+    // Restore Job Work
+    const wSel = document.getElementById('srvWorkSelect');
+    const wOpt = Array.from(wSel.options).find(o => o.value.toLowerCase() === (s.work || '').toLowerCase());
+    if (wOpt) {
+      wSel.value = wOpt.value;
+      toggleCustomInput('srvWorkSelect', 'srvWorkCustom');
+    } else {
+      wSel.value = '__CUSTOM__';
+      toggleCustomInput('srvWorkSelect', 'srvWorkCustom');
+      document.getElementById('srvWorkCustom').value = s.work || '';
     }
 
     document.getElementById('serviceFormTitle').innerHTML = `<i class="fas fa-pen-to-square text-amber-600 mr-2"></i><span>Edit Service Job</span>`;
@@ -1072,13 +1258,16 @@
     const bSel = document.getElementById('srvBrand').value;
     const brandFinal = bSel === '__CUSTOM__' ? document.getElementById('srvBrandCustom').value.trim() : bSel;
 
+    const wSel = document.getElementById('srvWorkSelect').value;
+    const workFinal = wSel === '__CUSTOM__' ? document.getElementById('srvWorkCustom').value.trim() : wSel;
+
+    const sparesVal = document.getElementById('srvSpares').value.trim();
     const varavu = parseFloat(document.getElementById('srvVaravu').value) || 0;
     const advance = parseFloat(document.getElementById('srvAdvance').value) || 0;
     const pending = parseFloat(document.getElementById('srvPending').value) || 0;
     const cust = document.getElementById('srvCustomer').value.trim();
 
     if (editId) {
-      // UPDATE EXISTING SERVICE
       const idx = appData.services.findIndex(item => item.id === editId);
       if (idx !== -1) {
         const oldSrv = appData.services[idx];
@@ -1095,7 +1284,8 @@
           machine: machineFinal,
           brand: brandFinal,
           capacity: document.getElementById('srvCapacity').value.trim(),
-          work: document.getElementById('srvWork').value.trim(),
+          work: workFinal,
+          spares: sparesVal,
           payMode: document.getElementById('srvPayMode').value,
           varavu,
           advance,
@@ -1116,7 +1306,6 @@
         }
       }
     } else {
-      // CREATE NEW SERVICE
       appData.services.unshift({
         id: Date.now().toString(),
         date: document.getElementById('srvDate').value,
@@ -1126,7 +1315,8 @@
         machine: machineFinal,
         brand: brandFinal,
         capacity: document.getElementById('srvCapacity').value.trim(),
-        work: document.getElementById('srvWork').value.trim(),
+        work: workFinal,
+        spares: sparesVal,
         payMode: document.getElementById('srvPayMode').value,
         varavu,
         advance,
@@ -1147,28 +1337,83 @@
       }
     }
 
+    clearServiceFilter(false);
     resetServiceForm();
     saveAllData();
     switchTab('services');
   }
 
+  function clearServiceFilter(shouldRender = true) {
+    const el = document.getElementById('srvSearch');
+    const dateEl = document.getElementById('srvDateFilter');
+    if (el) el.value = '';
+    if (dateEl) dateEl.value = '';
+    if (shouldRender) renderServices();
+  }
+
   function renderServices() {
-    const q = (document.getElementById('srvSearch')?.value || '').toLowerCase();
-    const filtered = appData.services.filter(s =>
-      (s.customer + s.place + s.machine + s.brand + s.work).toLowerCase().includes(q)
-    );
-    document.getElementById('srvTableBody').innerHTML = filtered.map(s => `
+    const searchEl = document.getElementById('srvSearch');
+    const dateEl = document.getElementById('srvDateFilter');
+    const clearBtn = document.getElementById('srvClearSearchBtn');
+
+    const q = (searchEl ? searchEl.value : '').trim().toLowerCase();
+    const dateFilter = dateEl ? dateEl.value : '';
+
+    if (clearBtn) {
+      if (q.length > 0 || dateFilter) clearBtn.classList.remove('hidden');
+      else clearBtn.classList.add('hidden');
+    }
+
+    // 1. STRICT DESCENDING DATE ORDER (Newest / Today first, older dates below)
+    const sorted = [...appData.services].sort((a, b) => {
+      const dA = (a.date || '').trim();
+      const dB = (b.date || '').trim();
+      if (dB !== dA) return dB.localeCompare(dA);
+      return String(b.id || '').localeCompare(String(a.id || ''));
+    });
+
+    // 2. UNIVERSAL FILTER (Customer, Phone, Place, Job Work, Machine, Brand, Spares, Status, Date)
+    const filtered = sorted.filter(s => {
+      if (dateFilter && (s.date || '').trim() !== dateFilter) return false;
+      if (q === '') return true;
+      const searchable = [
+        s.customer,
+        s.place,
+        s.machine,
+        s.brand,
+        s.capacity,
+        s.work,
+        s.spares,
+        s.ref,
+        s.date,
+        s.status,
+        s.payMode
+      ].map(v => (v || '').toString().toLowerCase()).join(' ');
+      return searchable.includes(q);
+    });
+
+    const badge = document.getElementById('srvCountBadge');
+    if (badge) badge.textContent = `${filtered.length}`;
+
+    const tbody = document.getElementById('srvTableBody');
+    if (filtered.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="9" class="p-6 text-center text-slate-400 font-medium">No matching service jobs found.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = filtered.map(s => `
       <tr>
         <td class="p-2 whitespace-nowrap"><b>${s.date}</b><br><span class="text-slate-400">${s.ref || '-'}</span></td>
         <td class="p-2"><b>${s.customer}</b><br><span class="text-slate-500">${s.place}</span></td>
         <td class="p-2">${s.machine}<br><span class="text-[#0066b2] font-semibold">${s.brand} ${s.capacity ? '('+s.capacity+')' : ''}</span></td>
-        <td class="p-2">${s.work}<br><span class="text-[10px] text-slate-400">${s.payMode}</span></td>
+        <td class="p-2 font-medium">${s.work}<br><span class="text-[10px] text-slate-400">${s.payMode}</span></td>
+        <td class="p-2 text-indigo-700 font-medium">${s.spares ? s.spares : '<span class="text-slate-300">-</span>'}</td>
         <td class="p-2 font-bold text-emerald-600">₹${s.varavu || 0} ${s.advance ? `<br><span class="text-[10px] text-slate-500">Adv: ₹${s.advance}</span>` : ''}</td>
         <td class="p-2 font-bold ${s.pending > 0 ? 'text-amber-600' : 'text-slate-400'}">₹${s.pending || 0}</td>
         <td class="p-2"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${s.status === 'Completed' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">${s.status}</span></td>
         <td class="p-2 text-right whitespace-nowrap space-x-1">
           <button onclick="editServiceJob('${s.id}')" title="Edit" class="px-2 py-1 rounded-lg bg-sky-50 text-[#0066b2] border border-sky-200 font-bold"><i class="fas fa-pen"></i></button>
-          <button onclick="deleteWithUndo('services', '${s.id}', '${s.customer.replace(/'/g, '')}')" title="Delete" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600"><i class="fas fa-trash"></i></button>
+          <button onclick="deleteWithUndo('services', '${s.id}', '${(s.customer || '').replace(/'/g, '')}')" title="Delete" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600"><i class="fas fa-trash"></i></button>
         </td>
       </tr>
     `).join('');
@@ -1216,7 +1461,7 @@
     }).join('');
   }
 
-  // SALES & PURCHASES
+  // SALES & PURCHASES (WITH QTY + FILTER)
   function addSaleEntry(e) {
     e.preventDefault();
     const total = parseFloat(document.getElementById('saleTotal').value) || 0;
@@ -1238,13 +1483,15 @@
   }
 
   function renderSales() {
-    document.getElementById('saleTableBody').innerHTML = appData.sales.map(s => `
+    const sortedSales = [...appData.sales].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    document.getElementById('saleTableBody').innerHTML = sortedSales.map(s => `
       <tr>
         <td class="p-2">${s.date}</td>
         <td class="p-2 font-bold">${s.customer}</td>
         <td class="p-2">${s.item}</td>
         <td class="p-2 font-bold">₹${s.total}</td>
         <td class="p-2 text-emerald-600 font-bold">₹${s.paid}</td>
+        <td class="p-2 font-bold ${s.balance > 0 ? 'text-amber-600' : 'text-slate-400'}">₹${s.balance || 0}</td>
         <td class="p-2 text-right"><button onclick="deleteWithUndo('sales', '${s.id}', '${s.customer.replace(/'/g, '')}')" class="text-rose-500 p-1"><i class="fas fa-trash"></i></button></td>
       </tr>
     `).join('');
@@ -1254,22 +1501,62 @@
     e.preventDefault();
     const amt = parseFloat(document.getElementById('purAmount').value) || 0;
     const sup = document.getElementById('purSupplier').value.trim();
-    appData.purchases.unshift({ id: Date.now().toString(), date: document.getElementById('purDate').value, supplier: sup, items: document.getElementById('purItems').value.trim(), amount: amt });
+    const qtyVal = document.getElementById('purQty').value.trim();
+    appData.purchases.unshift({
+      id: Date.now().toString(),
+      date: document.getElementById('purDate').value,
+      supplier: sup,
+      items: document.getElementById('purItems').value.trim(),
+      qty: qtyVal,
+      amount: amt
+    });
     if (amt > 0) {
-      appData.cash.unshift({ id: (Date.now()+1).toString(), date: document.getElementById('purDate').value, type: 'Out', desc: `Purchase: ${sup}`, amount: amt, by: currentUser });
+      appData.cash.unshift({ id: (Date.now()+1).toString(), date: document.getElementById('purDate').value, type: 'Out', desc: `Purchase: ${sup} (${qtyVal})`, amount: amt, by: currentUser });
     }
-    ['purSupplier', 'purItems', 'purAmount'].forEach(id => document.getElementById(id).value = '');
+    ['purSupplier', 'purItems', 'purQty', 'purAmount'].forEach(id => document.getElementById(id).value = '');
+    clearPurchaseFilter();
     saveAllData();
   }
 
+  function clearPurchaseFilter() {
+    const el = document.getElementById('purSearch');
+    if (el) el.value = '';
+    renderPurchases();
+  }
+
   function renderPurchases() {
-    document.getElementById('purTableBody').innerHTML = appData.purchases.map(p => `
+    const searchEl = document.getElementById('purSearch');
+    const clearBtn = document.getElementById('purClearSearchBtn');
+    const q = (searchEl ? searchEl.value : '').trim().toLowerCase();
+
+    if (clearBtn) {
+      if (q.length > 0) clearBtn.classList.remove('hidden');
+      else clearBtn.classList.add('hidden');
+    }
+
+    const sortedPur = [...appData.purchases].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    const filtered = q === '' ? sortedPur : sortedPur.filter(p => {
+      const searchable = [p.date, p.supplier, p.items, p.qty].map(v => (v || '').toString().toLowerCase()).join(' ');
+      return searchable.includes(q);
+    });
+
+    const badge = document.getElementById('purCountBadge');
+    if (badge) badge.textContent = `${filtered.length}`;
+
+    const tbody = document.getElementById('purTableBody');
+    if (filtered.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-slate-400 font-medium">No matching purchases found.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = filtered.map(p => `
       <tr>
         <td class="p-2 whitespace-nowrap">${p.date}</td>
         <td class="p-2 font-bold">${p.supplier}</td>
         <td class="p-2">${p.items}</td>
+        <td class="p-2 font-semibold text-[#0066b2]">${p.qty || '-'}</td>
         <td class="p-2 font-bold text-rose-600">₹${p.amount}</td>
-        <td class="p-2 text-right"><button onclick="deleteWithUndo('purchases', '${p.id}', '${p.supplier.replace(/'/g, '')}')" class="text-rose-500 p-1"><i class="fas fa-trash"></i></button></td>
+        <td class="p-2 text-right"><button onclick="deleteWithUndo('purchases', '${p.id}', '${(p.supplier || '').replace(/'/g, '')}')" class="text-rose-500 p-1"><i class="fas fa-trash"></i></button></td>
       </tr>
     `).join('');
   }
@@ -1324,7 +1611,6 @@
       new QRCode(qrDiv, { text: `upi://pay?pa=sakthiimech3@okicici&pn=Himalayas%20Cooling%20System&am=${grand > 0 ? grand : ''}&cu=INR`, width: 52, height: 52 });
     } else { qrWrap.classList.add('hidden'); }
 
-    // Terms & Conditions toggle & content
     const termsBox = document.getElementById('prevTermsBox');
     if (document.getElementById('docTermsToggle').value === 'yes') {
       termsBox.classList.remove('hidden');
@@ -1351,14 +1637,21 @@
   }
 
   function refreshAllViews() {
-    const cashIn = appData.cash.filter(c => c.type === 'In').reduce((s, c) => s + (c.amount || 0), 0);
-    const cashOut = appData.cash.filter(c => c.type === 'Out').reduce((s, c) => s + (c.amount || 0), 0);
+    const today = todayStr();
+    // TODAY'S CASH-IN & CASH-OUT ONLY ON DASHBOARD
+    const todayCashIn = appData.cash
+      .filter(c => c.type === 'In' && c.date === today)
+      .reduce((s, c) => s + (c.amount || 0), 0);
+    const todayCashOut = appData.cash
+      .filter(c => c.type === 'Out' && c.date === today)
+      .reduce((s, c) => s + (c.amount || 0), 0);
+
     const srvPending = appData.services.reduce((s, x) => s + (x.pending || 0), 0);
     const salePending = appData.sales.reduce((s, x) => s + (x.balance || 0), 0);
     const lowCount = appData.stock.filter(s => s.qty <= s.min).length;
 
-    document.getElementById('kpiCashIn').textContent = `₹${cashIn}`;
-    document.getElementById('kpiCashOut').textContent = `₹${cashOut}`;
+    document.getElementById('kpiCashIn').textContent = `₹${todayCashIn}`;
+    document.getElementById('kpiCashOut').textContent = `₹${todayCashOut}`;
     document.getElementById('kpiPending').textContent = `₹${srvPending + salePending}`;
     document.getElementById('kpiLowStock').textContent = `${lowCount}`;
 
@@ -1372,20 +1665,20 @@
     else if (period === 'weekly') cutoff.setDate(today.getDate() - 7);
     else cutoff.setFullYear(2000);
 
-    let csv = 'Date,Category,Customer/Party,Machine/Brand,Details,Amount In,Amount Out,Pending\n';
+    let csv = 'Date,Category,Customer/Party,Machine/Brand,Details,Spares/Qty,Amount In,Amount Out,Pending\n';
     appData.services.forEach(s => {
       if (new Date(s.date) >= cutoff) {
-        csv += `"${s.date}","Service","${s.customer} (${s.place})","${s.machine} - ${s.brand}","${s.work}","${(s.varavu||0)+(s.advance||0)}","0","${s.pending||0}"\n`;
+        csv += `"${s.date}","Service","${s.customer} (${s.place})","${s.machine} - ${s.brand}","${s.work}","${s.spares || ''}","${(s.varavu||0)+(s.advance||0)}","0","${s.pending||0}"\n`;
       }
     });
     appData.purchases.forEach(p => {
       if (new Date(p.date) >= cutoff) {
-        csv += `"${p.date}","Purchase","${p.supplier}","","${p.items}","0","${p.amount}","0"\n`;
+        csv += `"${p.date}","Purchase","${p.supplier}","","${p.items}","${p.qty || ''}","0","${p.amount}","0"\n`;
       }
     });
     appData.cash.forEach(c => {
       if (new Date(c.date) >= cutoff) {
-        csv += `"${c.date}","Cash ${c.type}","${c.desc}","","","${c.type==='In'?c.amount:0}","${c.type==='Out'?c.amount:0}","0"\n`;
+        csv += `"${c.date}","Cash ${c.type}","${c.desc}","","","","${c.type==='In'?c.amount:0}","${c.type==='Out'?c.amount:0}","0"\n`;
       }
     });
     const link = document.createElement('a');
@@ -1414,13 +1707,13 @@
   const i18nDict = {
     en: {
       bnav_dash: 'Dashboard', bnav_srv: 'Services', bnav_add: 'Add', bnav_stk: 'Stock', bnav_pur: 'Purchases', bnav_more: 'Bills',
-      kpi_cash_in: 'Cash-In (வரவு)', kpi_cash_out: 'Cash-Out (செலவு)', kpi_pending: 'Pending (பாக்கி)', kpi_low_stock: 'Low Stock',
+      kpi_cash_in: 'Today Cash-In (இன்றைய வரவு)', kpi_cash_out: 'Today Cash-Out (இன்றைய செலவு)', kpi_pending: 'Pending (மொத்த பாக்கி)', kpi_low_stock: 'Low Stock',
       btn_new_service: '+ Add New Service Job Entry', quick_cash_title: 'Daily Cash-In / Cash-Out (தினசரி வரவு-செலவு)',
       add_service_title: 'New Service Job Entry', pur_title: 'Purchases (பர்ச்சேஸ் பதிவு)'
     },
     ta: {
       bnav_dash: 'முகப்பு', bnav_srv: 'சர்வீஸ்', bnav_add: 'புதியது', bnav_stk: 'ஸ்டாக்', bnav_pur: 'பர்ச்சேஸ்', bnav_more: 'பில்',
-      kpi_cash_in: 'வரவு (Cash-In)', kpi_cash_out: 'செலவு (Cash-Out)', kpi_pending: 'பாக்கி (Pending)', kpi_low_stock: 'குறைந்த ஸ்டாக்',
+      kpi_cash_in: 'இன்றைய வரவு', kpi_cash_out: 'இன்றைய செலவு', kpi_pending: 'மொத்த பாக்கி', kpi_low_stock: 'குறைந்த ஸ்டாக்',
       btn_new_service: '+ புதிய சர்வீஸ் வேலை பதிவு செய்', quick_cash_title: 'தினசரி வரவு / செலவு பதிவு',
       add_service_title: 'புதிய சர்வீஸ் வேலை பதிவு', pur_title: 'பர்ச்சேஸ் பதிவு (Purchases)'
     }
