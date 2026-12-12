@@ -11,6 +11,7 @@
   <title>Himalayas Cooling System</title>
   <link id="pwaManifest" rel="manifest">
   <link id="appleTouchIcon" rel="apple-touch-icon">
+  <link id="faviconLink" rel="icon" type="image/png">
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -108,6 +109,14 @@
         <i class="fas fa-sign-in-alt mr-2"></i>Login
       </button>
     </form>
+
+    <!-- STANDALONE APP INSTALL BANNER (NO CHROME BADGE) -->
+    <div id="installAppBox" class="hidden mt-4 pt-3 border-t border-slate-100 text-center">
+      <button type="button" onclick="triggerNativeInstall()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm flex items-center justify-center gap-2">
+        <i class="fas fa-mobile-screen-button"></i>
+        <span>Install Standalone App (Full Logo Icon)</span>
+      </button>
+    </div>
   </div>
 </div>
 
@@ -157,7 +166,7 @@
             <i class="fas fa-chevron-right text-[10px] text-amber-700"></i>
           </div>
           <p id="kpiPending" class="text-lg sm:text-2xl font-extrabold text-amber-600 mt-0.5">₹0</p>
-          <p class="text-[9px] font-bold text-amber-700 mt-0.5">Tap to view all →</p>
+          <p class="text-[9px] font-bold text-amber-700 mt-0.5">Tap to view & send →</p>
         </div>
         <!-- LOW STOCK -->
         <div onclick="switchTab('stock')" role="button" class="bg-white hover:bg-sky-50/40 cursor-pointer p-3.5 rounded-2xl border border-slate-200 shadow-sm">
@@ -440,11 +449,16 @@
       </div>
     </section>
 
-    <!-- 5. DEDICATED PURCHASES CATEGORY (WITH QUANTITY + FILTER) -->
+    <!-- 5. DEDICATED PURCHASES CATEGORY (WITH QUANTITY + EDIT + FILTER) -->
     <section id="tab-purchases" class="tab-section hidden space-y-4">
       <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-        <h3 class="text-base font-extrabold text-slate-900 mb-3"><i class="fas fa-cart-shopping text-[#0066b2] mr-2"></i><span data-i18n="pur_title">Purchases (பர்ச்சேஸ் பதிவு)</span></h3>
-        <form onsubmit="addPurchaseEntry(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+        <div class="flex items-center justify-between mb-3">
+          <h3 id="purFormTitle" class="text-base font-extrabold text-slate-900"><i class="fas fa-cart-shopping text-[#0066b2] mr-2"></i><span data-i18n="pur_title">Purchases (பர்ச்சேஸ் பதிவு)</span></h3>
+          <button type="button" onclick="cancelEditPurchase()" id="cancelPurEditBtn" class="hidden px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">Cancel Edit</button>
+        </div>
+
+        <form onsubmit="savePurchaseEntry(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+          <input type="hidden" id="purEditId" value="">
           <div>
             <label class="text-[11px] font-bold text-slate-500">Purchase Date</label>
             <input type="date" id="purDate" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
@@ -465,7 +479,7 @@
             <label class="text-[11px] font-bold text-slate-500">Bill Amount ₹ *</label>
             <input type="number" id="purAmount" placeholder="Amount ₹ *" min="1" step="any" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
           </div>
-          <button type="submit" class="sm:col-span-2 lg:col-span-5 py-3 rounded-xl bg-[#0066b2] hover:bg-[#004f8a] text-white font-bold text-sm shadow-sm mt-1">
+          <button type="submit" id="purSubmitBtn" class="sm:col-span-2 lg:col-span-5 py-3 rounded-xl bg-[#0066b2] hover:bg-[#004f8a] text-white font-bold text-sm shadow-sm mt-1">
             <i class="fas fa-check-circle mr-1.5"></i>Save Purchase Entry
           </button>
         </form>
@@ -490,7 +504,7 @@
               <th class="p-2.5">Items</th>
               <th class="p-2.5">Qty</th>
               <th class="p-2.5">Amount</th>
-              <th class="p-2.5 text-right">Del</th>
+              <th class="p-2.5 text-right">Edit / Del</th>
             </tr>
           </thead>
           <tbody id="purTableBody" class="divide-y divide-slate-100"></tbody>
@@ -695,7 +709,7 @@
 
 </div>
 
-<!-- ALL PENDING DETAILS MODAL (OPENS WHEN TAPPING PENDING CARD ON DASHBOARD) -->
+<!-- ALL PENDING DETAILS MODAL (WITH INDIVIDUAL SEND BUTTON) -->
 <div id="pendingModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-3 sm:p-4">
   <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl border border-slate-200 flex flex-col max-h-[85dvh]">
     <div class="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between">
@@ -765,12 +779,28 @@
   document.getElementById('headerLogoSlot').innerHTML = HIMALAYAS_LOGO_SVG;
   document.getElementById('billLogoSlot').innerHTML = HIMALAYAS_LOGO_SVG;
 
-  // ENABLE CHROME & IPHONE PWA INSTALL WITH LOGO ICON
-  (function enablePwaInstall() {
+  // STANDALONE WEBPK PWA SETUP (FULL LOGO ICON WITHOUT SMALL CHROME BADGE)
+  let deferredInstallPrompt = null;
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    const box = document.getElementById('installAppBox');
+    if (box) box.classList.remove('hidden');
+  });
+
+  async function triggerNativeInstall() {
+    if (!deferredInstallPrompt) return;
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    document.getElementById('installAppBox').classList.add('hidden');
+  }
+
+  (function enableStandalonePwa() {
     const iconSvg = `<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
-      <rect width="512" height="512" rx="110" fill="#ffffff"/>
-      <g transform="translate(16, 118) scale(0.92)">
-        <g stroke="#e31e24" stroke-width="3.2" stroke-linecap="round">
+      <rect width="512" height="512" fill="#ffffff"/>
+      <g transform="translate(8, 112) scale(0.95)">
+        <g stroke="#e31e24" stroke-width="3.4" stroke-linecap="round">
           <line x1="322" y1="48" x2="322" y2="20"/><line x1="312" y1="50" x2="305" y2="24"/>
           <line x1="303" y1="54" x2="290" y2="30"/><line x1="295" y1="60" x2="277" y2="42"/>
           <line x1="332" y1="50" x2="339" y2="24"/><line x1="341" y1="54" x2="354" y2="30"/>
@@ -789,28 +819,51 @@
     </svg>`;
     const img = new Image();
     img.onload = function () {
-      const canvas = document.createElement('canvas');
-      canvas.width = 512; canvas.height = 512;
-      canvas.getContext('2d').drawImage(img, 0, 0, 512, 512);
-      const pngUrl = canvas.toDataURL('image/png');
+      const c512 = document.createElement('canvas');
+      c512.width = 512; c512.height = 512;
+      c512.getContext('2d').drawImage(img, 0, 0, 512, 512);
+      const png512 = c512.toDataURL('image/png');
+
+      const c192 = document.createElement('canvas');
+      c192.width = 192; c192.height = 192;
+      c192.getContext('2d').drawImage(img, 0, 0, 192, 192);
+      const png192 = c192.toDataURL('image/png');
+
       const appleIcon = document.getElementById('appleTouchIcon');
-      if (appleIcon) appleIcon.href = pngUrl;
+      if (appleIcon) appleIcon.href = png512;
+      const favIcon = document.getElementById('faviconLink');
+      if (favIcon) favIcon.href = png192;
+
       const manifestData = {
+        id: window.location.pathname,
         name: 'Himalayas Cooling System',
         short_name: 'Himalayas',
         start_url: window.location.href,
         scope: window.location.origin + window.location.pathname,
         display: 'standalone',
-        background_color: '#003b6f',
+        orientation: 'portrait',
+        background_color: '#ffffff',
         theme_color: '#0066b2',
         icons: [
-          { src: pngUrl, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
-          { src: pngUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+          { src: png192, sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: png512, sizes: '512x512', type: 'image/png', purpose: 'any' },
+          { src: png512, sizes: '512x512', type: 'image/png', purpose: 'maskable' }
         ]
       };
       const blob = new Blob([JSON.stringify(manifestData)], { type: 'application/manifest+json' });
       const mLink = document.getElementById('pwaManifest');
       if (mLink) mLink.href = URL.createObjectURL(blob);
+
+      // Lightweight Service Worker registration so Chrome builds a true WebAPK (no small Chrome badge)
+      if ('serviceWorker' in navigator) {
+        const swCode = `
+          self.addEventListener('install', e => self.skipWaiting());
+          self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+          self.addEventListener('fetch', e => {});
+        `;
+        const swBlob = new Blob([swCode], { type: 'application/javascript' });
+        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+      }
     };
     img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
   })();
@@ -946,7 +999,33 @@
     }
   }
 
-  // PENDING DETAILS MODAL (CLICK ON DASHBOARD PENDING CARD)
+  // SEND INDIVIDUAL PENDING REMINDER VIA WHATSAPP
+  function sendIndividualPending(customerRaw, date, details, pendingAmt) {
+    const digits = (customerRaw || '').replace(/\D/g, '');
+    let waPhone = '';
+    if (digits.length >= 10) {
+      const last10 = digits.slice(-10);
+      waPhone = '91' + last10;
+    }
+
+    const msg =
+`Hello ${customerRaw},
+Greetings from *HIMALAYAS COOLING SYSTEM* (Nambiyur).
+
+*Payment Reminder:*
+• Date: ${date}
+• Work / Item: ${details}
+• *Pending Balance: ₹${pendingAmt}*
+
+Please pay via GPay / UPI to: *sakthiimech3@okicici* (Ph: 6382280003).
+Thank you!`;
+
+    const encoded = encodeURIComponent(msg);
+    const url = waPhone ? `https://wa.me/${waPhone}?text=${encoded}` : `https://wa.me/?text=${encoded}`;
+    window.open(url, '_blank');
+  }
+
+  // PENDING DETAILS MODAL (WITH SEND + EDIT BUTTONS)
   function openPendingModal() {
     const listEl = document.getElementById('pendingModalList');
     const totalEl = document.getElementById('pendingModalTotalText');
@@ -976,20 +1055,27 @@
     } else {
       let html = '';
       pendingServices.forEach(s => {
+        const safeCust = (s.customer || '').replace(/'/g, "\\'");
+        const safeDetails = `${s.machine || ''} - ${s.work || ''}`.replace(/'/g, "\\'");
         html += `
-          <div class="p-3 rounded-2xl border border-amber-200 bg-amber-50/40 flex items-center justify-between gap-2">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="px-1.5 py-0.5 rounded bg-sky-100 text-[#0066b2] text-[9px] font-bold">SERVICE</span>
-                <span class="text-[11px] font-bold text-slate-500">${s.date}</span>
+          <div class="p-3 rounded-2xl border border-amber-200 bg-amber-50/40 flex flex-col gap-2">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="px-1.5 py-0.5 rounded bg-sky-100 text-[#0066b2] text-[9px] font-bold">SERVICE</span>
+                  <span class="text-[11px] font-bold text-slate-500">${s.date}</span>
+                </div>
+                <p class="text-sm font-extrabold text-slate-900 mt-0.5">${s.customer}</p>
+                <p class="text-[11px] text-slate-600">${s.place} • ${s.machine} (${s.work})</p>
               </div>
-              <p class="text-sm font-extrabold text-slate-900 mt-0.5">${s.customer}</p>
-              <p class="text-[11px] text-slate-600">${s.place} • ${s.machine} (${s.work})</p>
+              <p class="text-base font-extrabold text-amber-600 shrink-0">₹${s.pending}</p>
             </div>
-            <div class="text-right shrink-0">
-              <p class="text-base font-extrabold text-amber-600">₹${s.pending}</p>
-              <button onclick="closePendingModal(); editServiceJob('${s.id}')" class="mt-1 px-2.5 py-1 rounded-lg bg-[#0066b2] text-white text-[10px] font-bold">
-                <i class="fas fa-pen mr-1"></i>Edit / Collect
+            <div class="flex items-center justify-end gap-2 pt-1.5 border-t border-amber-200/60">
+              <button onclick="sendIndividualPending('${safeCust}', '${s.date}', '${safeDetails}', '${s.pending}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold flex items-center gap-1">
+                <i class="fab fa-whatsapp"></i>Send
+              </button>
+              <button onclick="closePendingModal(); editServiceJob('${s.id}')" class="px-3 py-1.5 rounded-xl bg-[#0066b2] hover:bg-[#004f8a] text-white text-[11px] font-bold flex items-center gap-1">
+                <i class="fas fa-pen"></i>Edit / Collect
               </button>
             </div>
           </div>
@@ -997,19 +1083,26 @@
       });
 
       pendingSales.forEach(s => {
+        const safeCust = (s.customer || '').replace(/'/g, "\\'");
+        const safeItem = (s.item || '').replace(/'/g, "\\'");
         html += `
-          <div class="p-3 rounded-2xl border border-amber-200 bg-amber-50/40 flex items-center justify-between gap-2">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 text-[9px] font-bold">SALE</span>
-                <span class="text-[11px] font-bold text-slate-500">${s.date}</span>
+          <div class="p-3 rounded-2xl border border-amber-200 bg-amber-50/40 flex flex-col gap-2">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 text-[9px] font-bold">SALE</span>
+                  <span class="text-[11px] font-bold text-slate-500">${s.date}</span>
+                </div>
+                <p class="text-sm font-extrabold text-slate-900 mt-0.5">${s.customer}</p>
+                <p class="text-[11px] text-slate-600">${s.item} (Total: ₹${s.total} | Paid: ₹${s.paid})</p>
               </div>
-              <p class="text-sm font-extrabold text-slate-900 mt-0.5">${s.customer}</p>
-              <p class="text-[11px] text-slate-600">${s.item} (Total: ₹${s.total} | Paid: ₹${s.paid})</p>
+              <p class="text-base font-extrabold text-amber-600 shrink-0">₹${s.balance}</p>
             </div>
-            <div class="text-right shrink-0">
-              <p class="text-base font-extrabold text-amber-600">₹${s.balance}</p>
-              <button onclick="closePendingModal(); switchTab('more'); switchSubMore('sales')" class="mt-1 px-2.5 py-1 rounded-lg bg-slate-800 text-white text-[10px] font-bold">
+            <div class="flex items-center justify-end gap-2 pt-1.5 border-t border-amber-200/60">
+              <button onclick="sendIndividualPending('${safeCust}', '${s.date}', '${safeItem}', '${s.balance}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold flex items-center gap-1">
+                <i class="fab fa-whatsapp"></i>Send
+              </button>
+              <button onclick="closePendingModal(); switchTab('more'); switchSubMore('sales')" class="px-3 py-1.5 rounded-xl bg-slate-800 text-white text-[11px] font-bold">
                 View Sale
               </button>
             </div>
@@ -1364,7 +1457,6 @@
       else clearBtn.classList.add('hidden');
     }
 
-    // 1. STRICT DESCENDING DATE ORDER (Newest / Today first, older dates below)
     const sorted = [...appData.services].sort((a, b) => {
       const dA = (a.date || '').trim();
       const dB = (b.date || '').trim();
@@ -1372,7 +1464,6 @@
       return String(b.id || '').localeCompare(String(a.id || ''));
     });
 
-    // 2. UNIVERSAL FILTER (Customer, Phone, Place, Job Work, Machine, Brand, Spares, Status, Date)
     const filtered = sorted.filter(s => {
       if (dateFilter && (s.date || '').trim() !== dateFilter) return false;
       if (q === '') return true;
@@ -1461,7 +1552,7 @@
     }).join('');
   }
 
-  // SALES & PURCHASES (WITH QTY + FILTER)
+  // SALES & PURCHASES (WITH QTY + EDIT + FILTER)
   function addSaleEntry(e) {
     e.preventDefault();
     const total = parseFloat(document.getElementById('saleTotal').value) || 0;
@@ -1497,23 +1588,91 @@
     `).join('');
   }
 
-  function addPurchaseEntry(e) {
+  // PURCHASES ADD & EDIT
+  function resetPurchaseForm() {
+    document.getElementById('purEditId').value = '';
+    document.getElementById('purDate').value = todayStr();
+    ['purSupplier', 'purItems', 'purQty', 'purAmount'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('purFormTitle').innerHTML = `<i class="fas fa-cart-shopping text-[#0066b2] mr-2"></i><span data-i18n="pur_title">Purchases (பர்ச்சேஸ் பதிவு)</span>`;
+    document.getElementById('purSubmitBtn').innerHTML = `<i class="fas fa-check-circle mr-1.5"></i>Save Purchase Entry`;
+    document.getElementById('cancelPurEditBtn').classList.add('hidden');
+  }
+
+  function editPurchaseEntry(id) {
+    const p = appData.purchases.find(item => item.id === id);
+    if (!p) return;
+    document.getElementById('purEditId').value = p.id;
+    document.getElementById('purDate').value = p.date || todayStr();
+    document.getElementById('purSupplier').value = p.supplier || '';
+    document.getElementById('purItems').value = p.items || '';
+    document.getElementById('purQty').value = p.qty || '';
+    document.getElementById('purAmount').value = p.amount || '';
+
+    document.getElementById('purFormTitle').innerHTML = `<i class="fas fa-pen-to-square text-amber-600 mr-2"></i><span>Edit Purchase Entry</span>`;
+    document.getElementById('purSubmitBtn').innerHTML = `<i class="fas fa-save mr-1.5"></i>Update Purchase Entry`;
+    document.getElementById('cancelPurEditBtn').classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function cancelEditPurchase() {
+    resetPurchaseForm();
+  }
+
+  function savePurchaseEntry(e) {
     e.preventDefault();
+    const editId = document.getElementById('purEditId').value;
+    const pDate = document.getElementById('purDate').value;
     const amt = parseFloat(document.getElementById('purAmount').value) || 0;
     const sup = document.getElementById('purSupplier').value.trim();
+    const itemsVal = document.getElementById('purItems').value.trim();
     const qtyVal = document.getElementById('purQty').value.trim();
-    appData.purchases.unshift({
-      id: Date.now().toString(),
-      date: document.getElementById('purDate').value,
-      supplier: sup,
-      items: document.getElementById('purItems').value.trim(),
-      qty: qtyVal,
-      amount: amt
-    });
-    if (amt > 0) {
-      appData.cash.unshift({ id: (Date.now()+1).toString(), date: document.getElementById('purDate').value, type: 'Out', desc: `Purchase: ${sup} (${qtyVal})`, amount: amt, by: currentUser });
+
+    if (editId) {
+      const idx = appData.purchases.findIndex(item => item.id === editId);
+      if (idx !== -1) {
+        const oldPur = appData.purchases[idx];
+        const diff = amt - (parseFloat(oldPur.amount) || 0);
+        appData.purchases[idx] = {
+          ...oldPur,
+          date: pDate,
+          supplier: sup,
+          items: itemsVal,
+          qty: qtyVal,
+          amount: amt
+        };
+        if (diff !== 0) {
+          appData.cash.unshift({
+            id: (Date.now() + 1).toString(),
+            date: pDate,
+            type: diff > 0 ? 'Out' : 'In',
+            desc: `Purchase Edit Adj: ${sup} (${qtyVal})`,
+            amount: Math.abs(diff),
+            by: currentUser
+          });
+        }
+      }
+    } else {
+      appData.purchases.unshift({
+        id: Date.now().toString(),
+        date: pDate,
+        supplier: sup,
+        items: itemsVal,
+        qty: qtyVal,
+        amount: amt
+      });
+      if (amt > 0) {
+        appData.cash.unshift({
+          id: (Date.now() + 1).toString(),
+          date: pDate,
+          type: 'Out',
+          desc: `Purchase: ${sup} (${qtyVal})`,
+          amount: amt,
+          by: currentUser
+        });
+      }
     }
-    ['purSupplier', 'purItems', 'purQty', 'purAmount'].forEach(id => document.getElementById(id).value = '');
+
+    resetPurchaseForm();
     clearPurchaseFilter();
     saveAllData();
   }
@@ -1556,7 +1715,10 @@
         <td class="p-2">${p.items}</td>
         <td class="p-2 font-semibold text-[#0066b2]">${p.qty || '-'}</td>
         <td class="p-2 font-bold text-rose-600">₹${p.amount}</td>
-        <td class="p-2 text-right"><button onclick="deleteWithUndo('purchases', '${p.id}', '${(p.supplier || '').replace(/'/g, '')}')" class="text-rose-500 p-1"><i class="fas fa-trash"></i></button></td>
+        <td class="p-2 text-right whitespace-nowrap space-x-1">
+          <button onclick="editPurchaseEntry('${p.id}')" title="Edit" class="px-2 py-1 rounded-lg bg-sky-50 text-[#0066b2] border border-sky-200 font-bold"><i class="fas fa-pen"></i></button>
+          <button onclick="deleteWithUndo('purchases', '${p.id}', '${(p.supplier || '').replace(/'/g, '')}')" title="Delete" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600"><i class="fas fa-trash"></i></button>
+        </td>
       </tr>
     `).join('');
   }
@@ -1638,7 +1800,6 @@
 
   function refreshAllViews() {
     const today = todayStr();
-    // TODAY'S CASH-IN & CASH-OUT ONLY ON DASHBOARD
     const todayCashIn = appData.cash
       .filter(c => c.type === 'In' && c.date === today)
       .reduce((s, c) => s + (c.amount || 0), 0);
