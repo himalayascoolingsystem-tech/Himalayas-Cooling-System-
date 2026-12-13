@@ -146,19 +146,29 @@
   <!-- MAIN CONTENT AREA -->
   <main class="flex-1 p-3 sm:p-5 max-w-5xl w-full mx-auto pb-28 space-y-5">
 
-    <!-- 1. DASHBOARD & TODAY'S CASH FLOW -->
+    <!-- 1. DASHBOARD & CLICKABLE TODAY CASH-IN / CASH-OUT / PENDING -->
     <section id="tab-dashboard" class="tab-section space-y-5">
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <!-- TODAY CASH IN ONLY -->
-        <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
-          <p class="text-[11px] font-semibold text-slate-500" data-i18n="kpi_cash_in">Today Cash-In (இன்றைய வரவு)</p>
+        <!-- CLICKABLE TODAY CASH-IN CARD -->
+        <div onclick="openTodayCashModal('In')" role="button" tabindex="0" class="bg-emerald-50/60 hover:bg-emerald-100/70 active:scale-[0.98] transition cursor-pointer p-3.5 rounded-2xl border-2 border-emerald-200 shadow-sm relative">
+          <div class="flex items-center justify-between">
+            <p class="text-[11px] font-bold text-emerald-800" data-i18n="kpi_cash_in">Today Cash-In (இன்றைய வரவு)</p>
+            <i class="fas fa-chevron-right text-[10px] text-emerald-700"></i>
+          </div>
           <p id="kpiCashIn" class="text-lg sm:text-2xl font-extrabold text-emerald-600 mt-0.5">₹0</p>
+          <p class="text-[9px] font-bold text-emerald-700 mt-0.5">Tap to view list →</p>
         </div>
-        <!-- TODAY CASH OUT ONLY -->
-        <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
-          <p class="text-[11px] font-semibold text-slate-500" data-i18n="kpi_cash_out">Today Cash-Out (இன்றைய செலவு)</p>
+
+        <!-- CLICKABLE TODAY CASH-OUT CARD -->
+        <div onclick="openTodayCashModal('Out')" role="button" tabindex="0" class="bg-rose-50/60 hover:bg-rose-100/70 active:scale-[0.98] transition cursor-pointer p-3.5 rounded-2xl border-2 border-rose-200 shadow-sm relative">
+          <div class="flex items-center justify-between">
+            <p class="text-[11px] font-bold text-rose-800" data-i18n="kpi_cash_out">Today Cash-Out (இன்றைய செலவு)</p>
+            <i class="fas fa-chevron-right text-[10px] text-rose-700"></i>
+          </div>
           <p id="kpiCashOut" class="text-lg sm:text-2xl font-extrabold text-rose-600 mt-0.5">₹0</p>
+          <p class="text-[9px] font-bold text-rose-700 mt-0.5">Tap to view list →</p>
         </div>
+
         <!-- CLICKABLE PENDING CARD -->
         <div onclick="openPendingModal()" role="button" tabindex="0" class="bg-amber-50/70 hover:bg-amber-100/70 active:scale-[0.98] transition cursor-pointer p-3.5 rounded-2xl border-2 border-amber-300 shadow-sm relative">
           <div class="flex items-center justify-between">
@@ -168,10 +178,12 @@
           <p id="kpiPending" class="text-lg sm:text-2xl font-extrabold text-amber-600 mt-0.5">₹0</p>
           <p class="text-[9px] font-bold text-amber-700 mt-0.5">Tap to view & send →</p>
         </div>
+
         <!-- LOW STOCK -->
         <div onclick="switchTab('stock')" role="button" class="bg-white hover:bg-sky-50/40 cursor-pointer p-3.5 rounded-2xl border border-slate-200 shadow-sm">
           <p class="text-[11px] font-semibold text-slate-500" data-i18n="kpi_low_stock">Low Stock</p>
           <p id="kpiLowStock" class="text-lg sm:text-2xl font-extrabold text-[#0066b2] mt-0.5">0</p>
+          <p class="text-[9px] font-bold text-[#0066b2] mt-0.5">View stock →</p>
         </div>
       </div>
 
@@ -449,7 +461,7 @@
       </div>
     </section>
 
-    <!-- 5. DEDICATED PURCHASES CATEGORY (WITH QUANTITY + EDIT + FILTER) -->
+    <!-- 5. DEDICATED PURCHASES CATEGORY (LINKED SYNC WITH DASHBOARD CASH-OUT) -->
     <section id="tab-purchases" class="tab-section hidden space-y-4">
       <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
         <div class="flex items-center justify-between mb-3">
@@ -512,9 +524,8 @@
       </div>
     </section>
 
-    <!-- 6. BILLS, QUOTATIONS (IMAGE FILE SHARE), SALES & REPORTS -->
+    <!-- 6. BILLS, QUOTATIONS, SALES & REPORTS -->
     <section id="tab-more" class="tab-section hidden space-y-5">
-      <!-- Sub-menu pills -->
       <div class="flex gap-2 overflow-x-auto pb-1">
         <button onclick="switchSubMore('quotes')" id="subBtn-quotes" class="sub-more-btn px-3.5 py-2 rounded-xl bg-[#0066b2] text-white text-xs font-bold shrink-0">Quotations & Bills</button>
         <button onclick="switchSubMore('sales')" id="subBtn-sales" class="sub-more-btn px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-bold shrink-0">Sales & Warranties</button>
@@ -551,7 +562,6 @@
             </select>
           </div>
 
-          <!-- EDITABLE TERMS & CONDITIONS -->
           <div class="pt-2 border-t border-slate-100">
             <div class="flex items-center justify-between mb-1">
               <label class="text-[11px] font-bold text-slate-600">Terms & Conditions (Editable)</label>
@@ -623,7 +633,6 @@
               </div>
             </div>
 
-            <!-- TERMS & CONDITIONS ON BILL -->
             <div id="prevTermsBox" class="mt-3 pt-2 border-t border-slate-200 text-[9px] text-slate-600 leading-relaxed">
               <p class="font-extrabold text-slate-800 uppercase tracking-wide mb-0.5">Terms & Conditions:</p>
               <div id="prevTermsContent" class="whitespace-pre-line"></div>
@@ -707,6 +716,25 @@
     </div>
   </nav>
 
+</div>
+
+<!-- TODAY CASH-IN / CASH-OUT DETAILS MODAL (OPENS WHEN TAPPING CASH-IN OR CASH-OUT CARD) -->
+<div id="todayCashModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-3 sm:p-4">
+  <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl border border-slate-200 flex flex-col max-h-[85dvh]">
+    <div class="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between">
+      <div>
+        <h3 id="todayCashModalTitle" class="text-base font-extrabold text-slate-900 flex items-center gap-2"></h3>
+        <p id="todayCashModalSubtitle" class="text-xs font-bold mt-0.5"></p>
+      </div>
+      <button onclick="closeTodayCashModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center hover:bg-slate-200">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div id="todayCashModalList" class="p-4 overflow-y-auto space-y-2.5 flex-1"></div>
+    <div class="p-3 border-t border-slate-100 bg-slate-50 rounded-b-3xl text-right">
+      <button onclick="closeTodayCashModal()" class="px-5 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">Close</button>
+    </div>
+  </div>
 </div>
 
 <!-- ALL PENDING DETAILS MODAL (WITH INDIVIDUAL BILL IMAGE SEND BUTTON) -->
@@ -832,7 +860,7 @@
   document.getElementById('billLogoSlot').innerHTML = HIMALAYAS_LOGO_SVG;
   document.getElementById('pendingBillLogoSlot').innerHTML = HIMALAYAS_LOGO_SVG;
 
-  // STANDALONE WEBPK PWA SETUP (FULL LOGO ICON WITHOUT SMALL CHROME BADGE)
+  // STANDALONE WEBPK PWA SETUP
   let deferredInstallPrompt = null;
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
@@ -956,7 +984,13 @@
 
   let quoteRows = [{ desc: 'Service & Spare Charges', qty: 1, rate: '' }];
 
-  function todayStr() { return new Date().toISOString().split('T')[0]; }
+  function todayStr() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
 
   function loadLocalData() {
     try {
@@ -1051,7 +1085,60 @@
     }
   }
 
-  // SHARE IMAGE FILE HELPER (FOR BOTH QUOTATION BILL & INDIVIDUAL PENDING BILL)
+  // TODAY CASH-IN & CASH-OUT MODAL (OPENS DIRECTLY FROM DASHBOARD CARDS)
+  function openTodayCashModal(type) {
+    const today = todayStr();
+    const titleEl = document.getElementById('todayCashModalTitle');
+    const subEl = document.getElementById('todayCashModalSubtitle');
+    const listEl = document.getElementById('todayCashModalList');
+
+    const entries = appData.cash.filter(c => c.type === type && c.date === today);
+    const total = entries.reduce((sum, c) => sum + (parseFloat(c.amount) || 0), 0);
+
+    if (type === 'In') {
+      titleEl.innerHTML = `<i class="fas fa-arrow-down-left text-emerald-600"></i><span>Today Cash-In List (இன்றைய வரவு)</span>`;
+      subEl.className = 'text-xs font-bold text-emerald-700 mt-0.5';
+      subEl.textContent = `Date: ${today} • Total Cash-In: ₹${total}`;
+    } else {
+      titleEl.innerHTML = `<i class="fas fa-arrow-up-right text-rose-600"></i><span>Today Cash-Out List (இன்றைய செலவு)</span>`;
+      subEl.className = 'text-xs font-bold text-rose-700 mt-0.5';
+      subEl.textContent = `Date: ${today} • Total Cash-Out: ₹${total}`;
+    }
+
+    if (entries.length === 0) {
+      listEl.innerHTML = `
+        <div class="py-10 text-center text-slate-400">
+          <i class="fas fa-receipt text-3xl mb-2 opacity-60"></i>
+          <p class="text-sm font-bold text-slate-700">No ${type === 'In' ? 'Cash-In' : 'Cash-Out'} entries today</p>
+          <p class="text-xs">இன்றைய தேதியில் (${today}) பதிவுகள் எதுவும் இல்லை.</p>
+        </div>
+      `;
+    } else {
+      listEl.innerHTML = entries.map((c, idx) => `
+        <div class="p-3 rounded-2xl border ${type === 'In' ? 'border-emerald-200 bg-emerald-50/40' : 'border-rose-200 bg-rose-50/40'} flex items-center justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-1.5 py-0.5 rounded ${type === 'In' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'} text-[9px] font-bold">#${idx + 1}</span>
+              <span class="text-[11px] font-semibold text-slate-500">${c.date}</span>
+              ${c.by ? `<span class="text-[10px] text-slate-400">• ${c.by}</span>` : ''}
+            </div>
+            <p class="text-sm font-extrabold text-slate-900 mt-0.5">${c.desc}</p>
+          </div>
+          <p class="text-base font-extrabold ${type === 'In' ? 'text-emerald-600' : 'text-rose-600'} shrink-0">
+            ${type === 'In' ? '+' : '-'}₹${c.amount}
+          </p>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('todayCashModal').classList.remove('hidden');
+  }
+
+  function closeTodayCashModal() {
+    document.getElementById('todayCashModal').classList.add('hidden');
+  }
+
+  // SHARE IMAGE FILE HELPER
   async function shareElementAsImage(element, fileName, titleText) {
     const canvas = await html2canvas(element, { scale: 2.5, backgroundColor: '#ffffff', useCORS: true });
     return new Promise((resolve) => {
@@ -1064,7 +1151,6 @@
             return;
           } catch (err) {}
         }
-        // Fallback: download the PNG image file directly
         const link = document.createElement('a');
         link.download = fileName;
         link.href = canvas.toDataURL('image/png');
@@ -1098,7 +1184,7 @@
     await shareElementAsImage(renderBox, fileName, `Pending Bill - ${customerRaw}`);
   }
 
-  // PENDING DETAILS MODAL (WITH INDIVIDUAL IMAGE SEND + EDIT BUTTONS)
+  // PENDING DETAILS MODAL
   function openPendingModal() {
     const listEl = document.getElementById('pendingModalList');
     const totalEl = document.getElementById('pendingModalTotalText');
@@ -1263,14 +1349,28 @@
     active.classList.add('bg-[#0066b2]', 'text-white');
   }
 
-  // UNDO SYSTEM
+  // UNDO SYSTEM (ALSO SYNCS LINKED CASH ENTRIES)
   function deleteWithUndo(collection, id, label) {
     const idx = appData[collection].findIndex(item => item.id === id);
     if (idx === -1) return;
     const removedItem = appData[collection][idx];
     appData[collection].splice(idx, 1);
 
-    lastDeletedAction = { collection, item: removedItem, index: idx };
+    // Also remove linked cash entry if deleting a purchase or service
+    let removedLinkedCash = [];
+    if (collection === 'purchases' || collection === 'services') {
+      appData.cash = appData.cash.filter(c => {
+        const isLinked = c.linkedId === id ||
+          (collection === 'purchases' && c.type === 'Out' && c.date === removedItem.date && c.desc && c.desc.startsWith(`Purchase: ${removedItem.supplier}`));
+        if (isLinked) {
+          removedLinkedCash.push(c);
+          return false;
+        }
+        return true;
+      });
+    }
+
+    lastDeletedAction = { collection, item: removedItem, index: idx, linkedCash: removedLinkedCash };
     saveAllData();
 
     document.getElementById('undoMessage').textContent = `Deleted: ${label}`;
@@ -1281,8 +1381,11 @@
 
   function triggerUndo() {
     if (!lastDeletedAction) return;
-    const { collection, item, index } = lastDeletedAction;
+    const { collection, item, index, linkedCash } = lastDeletedAction;
     appData[collection].splice(index, 0, item);
+    if (linkedCash && linkedCash.length > 0) {
+      appData.cash.unshift(...linkedCash);
+    }
     lastDeletedAction = null;
     hideUndo();
     saveAllData();
@@ -1323,7 +1426,7 @@
     `).join('');
   }
 
-  // SERVICE JOB ADD & EDIT SYSTEM
+  // SERVICE JOB ADD & EDIT SYSTEM (LINKED SYNC WITH DASHBOARD CASH-IN)
   function resetServiceForm() {
     document.getElementById('srvEditId').value = '';
     document.getElementById('srvDate').value = todayStr();
@@ -1367,7 +1470,6 @@
     document.getElementById('srvAdvance').value = s.advance ? s.advance : '';
     document.getElementById('srvPending').value = s.pending ? s.pending : '';
 
-    // Restore Machine
     const mSel = document.getElementById('srvMachine');
     const mOpt = Array.from(mSel.options).find(o => o.value === s.machine);
     if (mOpt) {
@@ -1379,7 +1481,6 @@
       document.getElementById('srvMachineCustom').value = s.machine || '';
     }
 
-    // Restore Brand
     const bSel = document.getElementById('srvBrand');
     const bOpt = Array.from(bSel.options).find(o => o.value === s.brand);
     if (bOpt) {
@@ -1391,7 +1492,6 @@
       document.getElementById('srvBrandCustom').value = s.brand || '';
     }
 
-    // Restore Job Work
     const wSel = document.getElementById('srvWorkSelect');
     const wOpt = Array.from(wSel.options).find(o => o.value.toLowerCase() === (s.work || '').toLowerCase());
     if (wOpt) {
@@ -1419,6 +1519,7 @@
   function saveServiceJob(e) {
     e.preventDefault();
     const editId = document.getElementById('srvEditId').value;
+    const sDate = document.getElementById('srvDate').value;
     const mSel = document.getElementById('srvMachine').value;
     const machineFinal = mSel === '__CUSTOM__' ? document.getElementById('srvMachineCustom').value.trim() : mSel;
 
@@ -1433,18 +1534,15 @@
     const advance = parseFloat(document.getElementById('srvAdvance').value) || 0;
     const pending = parseFloat(document.getElementById('srvPending').value) || 0;
     const cust = document.getElementById('srvCustomer').value.trim();
+    const totalCollected = varavu + advance;
 
     if (editId) {
       const idx = appData.services.findIndex(item => item.id === editId);
       if (idx !== -1) {
         const oldSrv = appData.services[idx];
-        const oldCollected = (oldSrv.varavu || 0) + (oldSrv.advance || 0);
-        const newCollected = varavu + advance;
-        const diff = newCollected - oldCollected;
-
         appData.services[idx] = {
           ...oldSrv,
-          date: document.getElementById('srvDate').value,
+          date: sDate,
           ref: document.getElementById('srvRef').value.trim(),
           customer: cust,
           place: document.getElementById('srvPlace').value.trim(),
@@ -1461,21 +1559,38 @@
           editedBy: currentUser
         };
 
-        if (diff > 0) {
+        // Sync linked Cash-In entry (update date, name, amount in-place)
+        const linkedIdx = appData.cash.findIndex(c =>
+          c.linkedId === editId ||
+          (c.type === 'In' && c.date === oldSrv.date && c.desc === `Service: ${oldSrv.customer}`)
+        );
+
+        if (linkedIdx !== -1) {
+          if (totalCollected > 0) {
+            appData.cash[linkedIdx].linkedId = editId;
+            appData.cash[linkedIdx].date = sDate;
+            appData.cash[linkedIdx].desc = `Service: ${cust}`;
+            appData.cash[linkedIdx].amount = totalCollected;
+          } else {
+            appData.cash.splice(linkedIdx, 1);
+          }
+        } else if (totalCollected > 0) {
           appData.cash.unshift({
             id: (Date.now() + 1).toString(),
-            date: document.getElementById('srvDate').value,
+            linkedId: editId,
+            date: sDate,
             type: 'In',
-            desc: `Service Balance: ${cust}`,
-            amount: diff,
+            desc: `Service: ${cust}`,
+            amount: totalCollected,
             by: currentUser
           });
         }
       }
     } else {
+      const newSrvId = Date.now().toString();
       appData.services.unshift({
-        id: Date.now().toString(),
-        date: document.getElementById('srvDate').value,
+        id: newSrvId,
+        date: sDate,
         ref: document.getElementById('srvRef').value.trim(),
         customer: cust,
         place: document.getElementById('srvPlace').value.trim(),
@@ -1492,13 +1607,14 @@
         by: currentUser
       });
 
-      if (varavu + advance > 0) {
+      if (totalCollected > 0) {
         appData.cash.unshift({
           id: (Date.now() + 1).toString(),
-          date: document.getElementById('srvDate').value,
+          linkedId: newSrvId,
+          date: sDate,
           type: 'In',
           desc: `Service: ${cust}`,
-          amount: varavu + advance,
+          amount: totalCollected,
           by: currentUser
         });
       }
@@ -1626,14 +1742,15 @@
     }).join('');
   }
 
-  // SALES & PURCHASES (WITH QTY + EDIT + FILTER)
+  // SALES
   function addSaleEntry(e) {
     e.preventDefault();
     const total = parseFloat(document.getElementById('saleTotal').value) || 0;
     const paid = parseFloat(document.getElementById('salePaid').value) || 0;
     const cust = document.getElementById('saleCustomer').value.trim();
+    const saleId = Date.now().toString();
     appData.sales.unshift({
-      id: Date.now().toString(),
+      id: saleId,
       date: document.getElementById('saleDate').value,
       customer: cust,
       item: document.getElementById('saleItem').value.trim(),
@@ -1641,7 +1758,7 @@
       total, paid, balance: Math.max(0, total - paid)
     });
     if (paid > 0) {
-      appData.cash.unshift({ id: (Date.now()+1).toString(), date: document.getElementById('saleDate').value, type: 'In', desc: `Sale: ${cust}`, amount: paid, by: currentUser });
+      appData.cash.unshift({ id: (Date.now()+1).toString(), linkedId: saleId, date: document.getElementById('saleDate').value, type: 'In', desc: `Sale: ${cust}`, amount: paid, by: currentUser });
     }
     ['saleCustomer', 'saleItem', 'saleWarranty', 'saleTotal', 'salePaid'].forEach(id => document.getElementById(id).value = '');
     saveAllData();
@@ -1662,7 +1779,7 @@
     `).join('');
   }
 
-  // PURCHASES ADD & EDIT
+  // PURCHASES ADD & EDIT (DIRECTLY LINKED TO DASHBOARD CASH-OUT)
   function resetPurchaseForm() {
     document.getElementById('purEditId').value = '';
     document.getElementById('purDate').value = todayStr();
@@ -1705,7 +1822,6 @@
       const idx = appData.purchases.findIndex(item => item.id === editId);
       if (idx !== -1) {
         const oldPur = appData.purchases[idx];
-        const diff = amt - (parseFloat(oldPur.amount) || 0);
         appData.purchases[idx] = {
           ...oldPur,
           date: pDate,
@@ -1714,20 +1830,39 @@
           qty: qtyVal,
           amount: amt
         };
-        if (diff !== 0) {
+
+        // Find linked Cash-Out entry (by linkedId OR legacy match by old supplier/date/amount)
+        const linkedIdx = appData.cash.findIndex(c =>
+          c.linkedId === editId ||
+          (c.type === 'Out' && c.date === oldPur.date && c.desc && c.desc.startsWith(`Purchase: ${oldPur.supplier}`) && (parseFloat(c.amount) === parseFloat(oldPur.amount)))
+        );
+
+        if (linkedIdx !== -1) {
+          if (amt > 0) {
+            appData.cash[linkedIdx].linkedId = editId;
+            appData.cash[linkedIdx].date = pDate;
+            appData.cash[linkedIdx].type = 'Out';
+            appData.cash[linkedIdx].desc = `Purchase: ${sup} (${qtyVal})`;
+            appData.cash[linkedIdx].amount = amt;
+          } else {
+            appData.cash.splice(linkedIdx, 1);
+          }
+        } else if (amt > 0) {
           appData.cash.unshift({
             id: (Date.now() + 1).toString(),
+            linkedId: editId,
             date: pDate,
-            type: diff > 0 ? 'Out' : 'In',
-            desc: `Purchase Edit Adj: ${sup} (${qtyVal})`,
-            amount: Math.abs(diff),
+            type: 'Out',
+            desc: `Purchase: ${sup} (${qtyVal})`,
+            amount: amt,
             by: currentUser
           });
         }
       }
     } else {
+      const newPurId = Date.now().toString();
       appData.purchases.unshift({
-        id: Date.now().toString(),
+        id: newPurId,
         date: pDate,
         supplier: sup,
         items: itemsVal,
@@ -1737,6 +1872,7 @@
       if (amt > 0) {
         appData.cash.unshift({
           id: (Date.now() + 1).toString(),
+          linkedId: newPurId,
           date: pDate,
           type: 'Out',
           desc: `Purchase: ${sup} (${qtyVal})`,
@@ -1797,7 +1933,7 @@
     `).join('');
   }
 
-  // QUOTES & BILLS (WITH TERMS & CONDITIONS + IMAGE SHARE)
+  // QUOTES & BILLS
   function renderQuoteRowsEditor() {
     document.getElementById('quoteItemsContainer').innerHTML = quoteRows.map((row, idx) => `
       <div class="grid grid-cols-12 gap-1.5 items-center">
@@ -1874,13 +2010,13 @@
     const today = todayStr();
     const todayCashIn = appData.cash
       .filter(c => c.type === 'In' && c.date === today)
-      .reduce((s, c) => s + (c.amount || 0), 0);
+      .reduce((s, c) => s + (parseFloat(c.amount) || 0), 0);
     const todayCashOut = appData.cash
       .filter(c => c.type === 'Out' && c.date === today)
-      .reduce((s, c) => s + (c.amount || 0), 0);
+      .reduce((s, c) => s + (parseFloat(c.amount) || 0), 0);
 
-    const srvPending = appData.services.reduce((s, x) => s + (x.pending || 0), 0);
-    const salePending = appData.sales.reduce((s, x) => s + (x.balance || 0), 0);
+    const srvPending = appData.services.reduce((s, x) => s + (parseFloat(x.pending) || 0), 0);
+    const salePending = appData.sales.reduce((s, x) => s + (parseFloat(x.balance) || 0), 0);
     const lowCount = appData.stock.filter(s => s.qty <= s.min).length;
 
     document.getElementById('kpiCashIn').textContent = `₹${todayCashIn}`;
