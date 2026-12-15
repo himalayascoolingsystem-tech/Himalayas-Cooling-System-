@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Himalayas">
   <title>Himalayas Cooling System</title>
-  <link id="pwaManifest" rel="manifest">
+  <link rel="manifest" href="./manifest.json">
   <link id="appleTouchIcon" rel="apple-touch-icon">
   <link id="faviconLink" rel="icon" type="image/png">
   <script src="https://cdn.tailwindcss.com"></script>
@@ -46,13 +46,32 @@
     .undo-toast {
       animation: slideUp 0.25s ease-out;
     }
+    .notif-banner {
+      animation: slideDown 0.3s ease-out;
+    }
     @keyframes slideUp {
       from { transform: translate(-50%, 100%); opacity: 0; }
+      to { transform: translate(-50%, 0); opacity: 1; }
+    }
+    @keyframes slideDown {
+      from { transform: translate(-50%, -120%); opacity: 0; }
       to { transform: translate(-50%, 0); opacity: 1; }
     }
   </style>
 </head>
 <body class="antialiased selection:bg-sky-200">
+
+<!-- LIVE ENTRY NOTIFICATION BANNER -->
+<div id="liveNotifBanner" class="hidden fixed top-3 left-1/2 -translate-x-1/2 z-[110] bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl border border-sky-400/50 flex items-center gap-3 min-w-[290px] max-w-[92vw] notif-banner">
+  <div class="w-8 h-8 rounded-full bg-[#0066b2] flex items-center justify-center shrink-0">
+    <i class="fas fa-bell text-white text-xs"></i>
+  </div>
+  <div class="flex-1 min-w-0">
+    <p id="liveNotifTitle" class="text-xs font-extrabold text-sky-300">New Entry</p>
+    <p id="liveNotifBody" class="text-xs text-white truncate">Details</p>
+  </div>
+  <button onclick="hideLiveNotif()" class="text-slate-400 hover:text-white text-sm px-1"><i class="fas fa-times"></i></button>
+</div>
 
 <!-- UNDO TOAST NOTIFICATION -->
 <div id="undoToast" class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 z-[100] bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-3 min-w-[290px] max-w-[92vw] undo-toast">
@@ -66,7 +85,7 @@
   <button onclick="hideUndo()" class="text-slate-400 hover:text-white text-sm px-1"><i class="fas fa-times"></i></button>
 </div>
 
-<!-- LOGIN SCREEN -->
+<!-- LOGIN SCREEN (STAFF 1, STAFF 2, STAFF 3 - NO PIN HINT) -->
 <div id="loginScreen" class="min-h-[100dvh] flex items-center justify-center p-4 bg-gradient-to-br from-[#003b6f] via-[#005a9e] to-slate-900">
   <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl p-6 sm:p-8 border border-slate-100">
     <div class="flex flex-col items-center text-center mb-6">
@@ -77,32 +96,28 @@
     <div class="mb-4">
       <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2 text-center">Select Account</label>
       <div class="grid grid-cols-3 gap-2.5">
-        <button type="button" onclick="selectRole('Admin')" id="roleBtnAdmin" class="role-btn p-3 rounded-2xl border-2 border-[#0066b2] bg-sky-50 text-center transition">
-          <i class="fas fa-user-shield text-[#0066b2] text-lg mb-1"></i>
-          <div class="text-xs font-bold text-slate-900">1. Owner</div>
-          <div class="text-[10px] text-emerald-700 font-semibold">Admin</div>
+        <button type="button" onclick="selectRole('Staff1')" id="roleBtnStaff1" class="role-btn p-3 rounded-2xl border-2 border-[#0066b2] bg-sky-50 text-center transition">
+          <i class="fas fa-user-check text-[#0066b2] text-lg mb-1"></i>
+          <div class="text-xs font-bold text-slate-900">Staff 1</div>
         </button>
-        <button type="button" onclick="selectRole('Manager')" id="roleBtnManager" class="role-btn p-3 rounded-2xl border-2 border-slate-200 bg-white text-center transition">
-          <i class="fas fa-user-tie text-indigo-600 text-lg mb-1"></i>
-          <div class="text-xs font-bold text-slate-900">2. Manager</div>
-          <div class="text-[10px] text-emerald-700 font-semibold">Full Control</div>
+        <button type="button" onclick="selectRole('Staff2')" id="roleBtnStaff2" class="role-btn p-3 rounded-2xl border-2 border-slate-200 bg-white text-center transition">
+          <i class="fas fa-user-check text-indigo-600 text-lg mb-1"></i>
+          <div class="text-xs font-bold text-slate-900">Staff 2</div>
         </button>
-        <button type="button" onclick="selectRole('Staff')" id="roleBtnStaff" class="role-btn p-3 rounded-2xl border-2 border-slate-200 bg-white text-center transition">
-          <i class="fas fa-tools text-teal-600 text-lg mb-1"></i>
-          <div class="text-xs font-bold text-slate-900">3. Staff</div>
-          <div class="text-[10px] text-emerald-700 font-semibold">Full Control</div>
+        <button type="button" onclick="selectRole('Staff3')" id="roleBtnStaff3" class="role-btn p-3 rounded-2xl border-2 border-slate-200 bg-white text-center transition">
+          <i class="fas fa-user-check text-teal-600 text-lg mb-1"></i>
+          <div class="text-xs font-bold text-slate-900">Staff 3</div>
         </button>
       </div>
     </div>
 
     <form onsubmit="handleLogin(event)" class="space-y-4">
       <div>
-        <input type="text" id="selectedRoleDisplay" value="Owner / Admin" readonly class="w-full px-4 py-2.5 rounded-xl bg-slate-100 border border-slate-200 font-bold text-slate-800 text-center">
+        <input type="text" id="selectedRoleDisplay" value="Staff 1" readonly class="w-full px-4 py-2.5 rounded-xl bg-slate-100 border border-slate-200 font-bold text-slate-800 text-center">
       </div>
       <div>
         <label class="block text-xs font-bold text-slate-600 mb-1 text-center">Enter 4-Digit PIN</label>
         <input type="password" id="loginPin" inputmode="numeric" maxlength="4" placeholder="••••" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-[#0066b2] focus:outline-none text-center tracking-[0.5em] font-bold">
-        <p class="text-[11px] text-slate-400 mt-1.5 text-center">Owner: <b>1111</b> | Manager: <b>2222</b> | Staff: <b>3333</b></p>
       </div>
       <p id="loginError" class="text-xs font-bold text-rose-600 text-center hidden">Invalid PIN! Try again.</p>
       <button type="submit" class="w-full py-3.5 rounded-xl bg-[#0066b2] hover:bg-[#004f8a] text-white font-bold shadow-lg shadow-sky-200 transition">
@@ -114,7 +129,7 @@
     <div id="installAppBox" class="hidden mt-4 pt-3 border-t border-slate-100 text-center">
       <button type="button" onclick="triggerNativeInstall()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm flex items-center justify-center gap-2">
         <i class="fas fa-mobile-screen-button"></i>
-        <span>Install Standalone App (Full Logo Icon)</span>
+        <span>Install Himalayas App</span>
       </button>
     </div>
   </div>
@@ -123,14 +138,17 @@
 <!-- MAIN APP SHELL -->
 <div id="appShell" class="hidden min-h-[100dvh] flex flex-col">
 
-  <!-- TOP HEADER -->
+  <!-- TOP HEADER WITH DEDICATED REFRESH BUTTON (NEVER LOGS OUT) -->
   <header class="bg-white border-b border-slate-200 px-3 sm:px-5 py-2.5 flex items-center justify-between sticky top-0 z-30 shadow-sm">
-    <div class="flex items-center gap-2.5">
-      <div class="w-32 sm:w-40" id="headerLogoSlot"></div>
-      <span id="activeUserBadge" class="px-2 py-0.5 rounded-full bg-sky-50 border border-sky-200 text-[#0066b2] text-[10px] font-bold">Owner</span>
+    <div class="flex items-center gap-2">
+      <div class="w-28 sm:w-36" id="headerLogoSlot"></div>
+      <span id="activeUserBadge" class="px-2 py-0.5 rounded-full bg-sky-50 border border-sky-200 text-[#0066b2] text-[10px] font-bold">Staff 1</span>
     </div>
 
     <div class="flex items-center gap-1.5">
+      <button onclick="manualRefreshData()" id="refreshBtn" title="Refresh Data" class="px-2.5 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-[#0066b2] border border-sky-200 text-[11px] font-bold flex items-center gap-1 active:scale-95">
+        <i id="refreshIcon" class="fas fa-arrows-rotate"></i><span class="hidden sm:inline">Refresh</span>
+      </button>
       <button onclick="openCloudModal()" id="syncStatusPill" class="px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-[11px] font-bold flex items-center gap-1">
         <i class="fas fa-cloud"></i><span id="headerSyncText">Sync</span>
       </button>
@@ -146,44 +164,44 @@
   <!-- MAIN CONTENT AREA -->
   <main class="flex-1 p-3 sm:p-5 max-w-5xl w-full mx-auto pb-28 space-y-5">
 
-    <!-- 1. DASHBOARD & CLICKABLE TODAY CASH-IN / CASH-OUT / PENDING -->
+    <!-- 1. DASHBOARD (PURE ENGLISH IN ENGLISH MODE + CLICKABLE CARDS) -->
     <section id="tab-dashboard" class="tab-section space-y-5">
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <!-- CLICKABLE TODAY CASH-IN CARD -->
         <div onclick="openTodayCashModal('In')" role="button" tabindex="0" class="bg-emerald-50/60 hover:bg-emerald-100/70 active:scale-[0.98] transition cursor-pointer p-3.5 rounded-2xl border-2 border-emerald-200 shadow-sm relative">
           <div class="flex items-center justify-between">
-            <p class="text-[11px] font-bold text-emerald-800" data-i18n="kpi_cash_in">Today Cash-In (இன்றைய வரவு)</p>
+            <p class="text-[11px] font-bold text-emerald-800" data-i18n="kpi_cash_in">Today Cash-In</p>
             <i class="fas fa-chevron-right text-[10px] text-emerald-700"></i>
           </div>
           <p id="kpiCashIn" class="text-lg sm:text-2xl font-extrabold text-emerald-600 mt-0.5">₹0</p>
-          <p class="text-[9px] font-bold text-emerald-700 mt-0.5">Tap to view list →</p>
+          <p class="text-[9px] font-bold text-emerald-700 mt-0.5" data-i18n="tap_list">Tap to view list →</p>
         </div>
 
         <!-- CLICKABLE TODAY CASH-OUT CARD -->
         <div onclick="openTodayCashModal('Out')" role="button" tabindex="0" class="bg-rose-50/60 hover:bg-rose-100/70 active:scale-[0.98] transition cursor-pointer p-3.5 rounded-2xl border-2 border-rose-200 shadow-sm relative">
           <div class="flex items-center justify-between">
-            <p class="text-[11px] font-bold text-rose-800" data-i18n="kpi_cash_out">Today Cash-Out (இன்றைய செலவு)</p>
+            <p class="text-[11px] font-bold text-rose-800" data-i18n="kpi_cash_out">Today Cash-Out</p>
             <i class="fas fa-chevron-right text-[10px] text-rose-700"></i>
           </div>
           <p id="kpiCashOut" class="text-lg sm:text-2xl font-extrabold text-rose-600 mt-0.5">₹0</p>
-          <p class="text-[9px] font-bold text-rose-700 mt-0.5">Tap to view list →</p>
+          <p class="text-[9px] font-bold text-rose-700 mt-0.5" data-i18n="tap_list">Tap to view list →</p>
         </div>
 
         <!-- CLICKABLE PENDING CARD -->
         <div onclick="openPendingModal()" role="button" tabindex="0" class="bg-amber-50/70 hover:bg-amber-100/70 active:scale-[0.98] transition cursor-pointer p-3.5 rounded-2xl border-2 border-amber-300 shadow-sm relative">
           <div class="flex items-center justify-between">
-            <p class="text-[11px] font-bold text-amber-800" data-i18n="kpi_pending">Pending (மொத்த பாக்கி)</p>
+            <p class="text-[11px] font-bold text-amber-800" data-i18n="kpi_pending">Pending</p>
             <i class="fas fa-chevron-right text-[10px] text-amber-700"></i>
           </div>
           <p id="kpiPending" class="text-lg sm:text-2xl font-extrabold text-amber-600 mt-0.5">₹0</p>
-          <p class="text-[9px] font-bold text-amber-700 mt-0.5">Tap to view & send →</p>
+          <p class="text-[9px] font-bold text-amber-700 mt-0.5" data-i18n="tap_pending">Tap to view & send →</p>
         </div>
 
         <!-- LOW STOCK -->
         <div onclick="switchTab('stock')" role="button" class="bg-white hover:bg-sky-50/40 cursor-pointer p-3.5 rounded-2xl border border-slate-200 shadow-sm">
           <p class="text-[11px] font-semibold text-slate-500" data-i18n="kpi_low_stock">Low Stock</p>
           <p id="kpiLowStock" class="text-lg sm:text-2xl font-extrabold text-[#0066b2] mt-0.5">0</p>
-          <p class="text-[9px] font-bold text-[#0066b2] mt-0.5">View stock →</p>
+          <p class="text-[9px] font-bold text-[#0066b2] mt-0.5" data-i18n="view_stock">View stock →</p>
         </div>
       </div>
 
@@ -195,12 +213,12 @@
 
       <!-- Quick Daily Cash Entry -->
       <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-        <h3 class="text-sm font-extrabold text-slate-800 mb-3"><i class="fas fa-wallet text-[#0066b2] mr-2"></i><span data-i18n="quick_cash_title">Daily Cash-In / Cash-Out (தினசரி வரவு-செலவு)</span></h3>
+        <h3 class="text-sm font-extrabold text-slate-800 mb-3"><i class="fas fa-wallet text-[#0066b2] mr-2"></i><span data-i18n="quick_cash_title">Daily Cash-In / Cash-Out</span></h3>
         <form onsubmit="addCashEntry(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
           <input type="date" id="cashDate" required class="px-3 py-2.5 rounded-xl border border-slate-300">
           <select id="cashType" class="px-3 py-2.5 rounded-xl border border-slate-300 font-semibold">
-            <option value="In">Cash-In (வரவு +)</option>
-            <option value="Out">Cash-Out (செலவு -)</option>
+            <option value="In">Cash-In (+)</option>
+            <option value="Out">Cash-Out (-)</option>
           </select>
           <input type="text" id="cashDesc" placeholder="Details / Party Name" required class="px-3 py-2.5 rounded-xl border border-slate-300">
           <input type="number" id="cashAmount" placeholder="Amount ₹" min="1" step="any" required class="px-3 py-2.5 rounded-xl border border-slate-300">
@@ -309,7 +327,7 @@
             <input type="text" id="srvCapacity" placeholder="e.g. 1.5 Ton / 300 Ltr / 200 LPH" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
           </div>
 
-          <!-- 14 EXACT JOB WORK OPTIONS + WRITE YOUR OWN -->
+          <!-- 14 EXACT JOB WORK OPTIONS -->
           <div>
             <label class="text-[11px] font-bold text-slate-500">Job Work / Complaint *</label>
             <select id="srvWorkSelect" onchange="toggleCustomInput('srvWorkSelect', 'srvWorkCustom')" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5 font-medium">
@@ -331,9 +349,9 @@
             <input type="text" id="srvWorkCustom" placeholder="Type job work / complaint here..." class="hidden w-full px-3 py-2.5 rounded-xl border-2 border-[#0066b2] bg-sky-50/40 mt-2">
           </div>
 
-          <!-- SPARES CHANGED COLUMN / INPUT -->
+          <!-- SPARES CHANGED -->
           <div class="sm:col-span-2">
-            <label class="text-[11px] font-bold text-indigo-700"><i class="fas fa-cogs mr-1"></i>Spares Changed (மாற்றிய உதிரிபாகங்கள்)</label>
+            <label class="text-[11px] font-bold text-indigo-700" data-i18n="lbl_spares"><i class="fas fa-cogs mr-1"></i>Spares Changed</label>
             <input type="text" id="srvSpares" placeholder="e.g. R32 Gas, Outdoor Fan Motor, Relay OLP, 35mfd Capacitor..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
           </div>
 
@@ -355,18 +373,18 @@
             </select>
           </div>
 
-          <!-- AMOUNTS WITH NO DEFAULT ZERO -->
+          <!-- AMOUNTS (PURE ENGLISH LABELS IN ENGLISH MODE) -->
           <div class="grid grid-cols-3 gap-2 sm:col-span-2">
             <div>
-              <label class="text-[11px] font-bold text-emerald-700">வரவு (Received ₹)</label>
+              <label class="text-[11px] font-bold text-emerald-700" data-i18n="lbl_received">Received ₹</label>
               <input type="number" id="srvVaravu" placeholder="₹" min="0" step="any" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
             </div>
             <div>
-              <label class="text-[11px] font-bold text-sky-700">Advance ₹</label>
+              <label class="text-[11px] font-bold text-sky-700" data-i18n="lbl_advance">Advance ₹</label>
               <input type="number" id="srvAdvance" placeholder="₹" min="0" step="any" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
             </div>
             <div>
-              <label class="text-[11px] font-bold text-amber-700">Pending ₹</label>
+              <label class="text-[11px] font-bold text-amber-700" data-i18n="lbl_pending">Pending ₹</label>
               <input type="number" id="srvPending" placeholder="₹" min="0" step="any" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
             </div>
           </div>
@@ -392,7 +410,6 @@
             </button>
           </div>
 
-          <!-- UNIVERSAL SEARCH + DATE-WISE FILTER -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
             <div class="relative sm:col-span-2">
               <i class="fas fa-search text-slate-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
@@ -413,7 +430,7 @@
                 <th class="p-2.5">Machine & Brand</th>
                 <th class="p-2.5">Job Work</th>
                 <th class="p-2.5">Spares Changed</th>
-                <th class="p-2.5">வரவு / Adv</th>
+                <th class="p-2.5" data-i18n="th_received">Received / Adv</th>
                 <th class="p-2.5">Pending</th>
                 <th class="p-2.5">Status</th>
                 <th class="p-2.5 text-right">Edit / Del</th>
@@ -461,11 +478,11 @@
       </div>
     </section>
 
-    <!-- 5. DEDICATED PURCHASES CATEGORY (LINKED SYNC WITH DASHBOARD CASH-OUT) -->
+    <!-- 5. PURCHASES -->
     <section id="tab-purchases" class="tab-section hidden space-y-4">
       <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
         <div class="flex items-center justify-between mb-3">
-          <h3 id="purFormTitle" class="text-base font-extrabold text-slate-900"><i class="fas fa-cart-shopping text-[#0066b2] mr-2"></i><span data-i18n="pur_title">Purchases (பர்ச்சேஸ் பதிவு)</span></h3>
+          <h3 id="purFormTitle" class="text-base font-extrabold text-slate-900"><i class="fas fa-cart-shopping text-[#0066b2] mr-2"></i><span data-i18n="pur_title">Purchases</span></h3>
           <button type="button" onclick="cancelEditPurchase()" id="cancelPurEditBtn" class="hidden px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">Cancel Edit</button>
         </div>
 
@@ -484,7 +501,7 @@
             <input type="text" id="purItems" placeholder="Items (e.g. R32 Gas, Motor) *" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
           </div>
           <div>
-            <label class="text-[11px] font-bold text-slate-500">Quantity (எண்ணிக்கை) *</label>
+            <label class="text-[11px] font-bold text-slate-500" data-i18n="lbl_qty">Quantity *</label>
             <input type="text" id="purQty" placeholder="e.g. 2 Nos / 10 Kg / 1 Roll *" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
           </div>
           <div>
@@ -524,7 +541,7 @@
       </div>
     </section>
 
-    <!-- 6. BILLS, QUOTATIONS, SALES & REPORTS -->
+    <!-- 6. BILLS, QUOTATIONS, SALES & EXCEL REPORTS -->
     <section id="tab-more" class="tab-section hidden space-y-5">
       <div class="flex gap-2 overflow-x-auto pb-1">
         <button onclick="switchSubMore('quotes')" id="subBtn-quotes" class="sub-more-btn px-3.5 py-2 rounded-xl bg-[#0066b2] text-white text-xs font-bold shrink-0">Quotations & Bills</button>
@@ -663,16 +680,53 @@
         </div>
       </div>
 
-      <!-- SUB C: REPORTS & BACKUP -->
+      <!-- SUB C: EXCEL REPORTS (DAILY / WEEKLY / MONTHLY / SINGLE DATE / DATE RANGE - DESCENDING ORDER) & BACKUP -->
       <div id="subMore-reports" class="sub-more-section hidden space-y-4">
-        <div class="bg-white p-4 rounded-2xl border border-slate-200 space-y-3">
-          <h3 class="text-sm font-extrabold">Download Excel (.CSV) Reports</h3>
-          <div class="grid grid-cols-3 gap-2">
-            <button onclick="downloadExcelReport('daily')" class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-900">Today</button>
-            <button onclick="downloadExcelReport('weekly')" class="p-3 rounded-xl bg-sky-50 border border-sky-200 text-xs font-bold text-sky-900">Weekly</button>
-            <button onclick="downloadExcelReport('monthly')" class="p-3 rounded-xl bg-indigo-50 border border-indigo-200 text-xs font-bold text-indigo-900">All / Monthly</button>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 space-y-4">
+          <div>
+            <h3 class="text-sm font-extrabold text-slate-900"><i class="fas fa-file-excel text-emerald-600 mr-1.5"></i>Download Excel (.CSV) Reports</h3>
+            <p class="text-[11px] text-slate-500 mt-0.5">All entries (Service, Purchase, Cash-In, Cash-Out) combined in Date Descending Order</p>
           </div>
-          <div class="grid grid-cols-2 gap-2 pt-2 border-t">
+
+          <!-- Quick Period Buttons -->
+          <div class="grid grid-cols-3 gap-2">
+            <button onclick="downloadExcelReport('daily')" class="p-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-xs font-bold text-emerald-900">Today</button>
+            <button onclick="downloadExcelReport('weekly')" class="p-3 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-xs font-bold text-sky-900">Weekly</button>
+            <button onclick="downloadExcelReport('monthly')" class="p-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-xs font-bold text-indigo-900">All / Monthly</button>
+          </div>
+
+          <!-- Particular Single Date Download -->
+          <div class="pt-3 border-t border-slate-100">
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Single Date Excel Download</label>
+            <div class="flex gap-2">
+              <input type="date" id="excelSingleDate" class="flex-1 px-3 py-2 rounded-xl border border-slate-300">
+              <button type="button" onclick="downloadExcelSingleDate()" class="px-4 py-2 rounded-xl bg-[#0066b2] text-white font-bold text-xs shrink-0">
+                <i class="fas fa-download mr-1"></i>Download Date
+              </button>
+            </div>
+          </div>
+
+          <!-- Custom Date Range Download (From Date - To Date) -->
+          <div class="pt-3 border-t border-slate-100">
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Custom Date Range (From Date → To Date)</label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div>
+                <span class="text-[10px] font-bold text-slate-500">From Date</span>
+                <input type="date" id="excelFromDate" class="w-full px-3 py-2 rounded-xl border border-slate-300 mt-0.5">
+              </div>
+              <div>
+                <span class="text-[10px] font-bold text-slate-500">To Date</span>
+                <input type="date" id="excelToDate" class="w-full px-3 py-2 rounded-xl border border-slate-300 mt-0.5">
+              </div>
+              <div class="flex items-end">
+                <button type="button" onclick="downloadExcelDateRange()" class="w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs">
+                  <i class="fas fa-file-csv mr-1"></i>Download Range
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 pt-3 border-t">
             <button onclick="exportBackup()" class="py-2.5 rounded-xl bg-slate-100 text-xs font-bold"><i class="fas fa-download mr-1"></i>JSON Backup</button>
             <label class="py-2.5 rounded-xl bg-slate-100 text-xs font-bold text-center cursor-pointer">
               <i class="fas fa-upload mr-1"></i>Restore<input type="file" accept=".json" onchange="importBackup(event)" class="hidden">
@@ -718,7 +772,7 @@
 
 </div>
 
-<!-- TODAY CASH-IN / CASH-OUT DETAILS MODAL (OPENS WHEN TAPPING CASH-IN OR CASH-OUT CARD) -->
+<!-- TODAY CASH-IN / CASH-OUT DETAILS MODAL -->
 <div id="todayCashModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-3 sm:p-4">
   <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl border border-slate-200 flex flex-col max-h-[85dvh]">
     <div class="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between">
@@ -737,14 +791,14 @@
   </div>
 </div>
 
-<!-- ALL PENDING DETAILS MODAL (WITH INDIVIDUAL BILL IMAGE SEND BUTTON) -->
+<!-- ALL PENDING DETAILS MODAL -->
 <div id="pendingModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-3 sm:p-4">
   <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl border border-slate-200 flex flex-col max-h-[85dvh]">
     <div class="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between">
       <div>
         <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
           <i class="fas fa-clock text-amber-500"></i>
-          <span>All Pending Payments (மொத்த பாக்கி விவரம்)</span>
+          <span>All Pending Payments</span>
         </h3>
         <p id="pendingModalTotalText" class="text-xs font-bold text-amber-700 mt-0.5">Total Pending: ₹0</p>
       </div>
@@ -819,7 +873,7 @@
       <button onclick="closeCloudModal()" class="text-slate-400 hover:text-slate-700"><i class="fas fa-times text-lg"></i></button>
     </div>
     <p class="text-xs text-slate-600 leading-relaxed">
-      Paste your free <b>Firebase Realtime Database URL</b> below on Owner, Manager, and Staff (iPhone) devices so entries sync live across all phones:
+      Paste your free <b>Firebase Realtime Database URL</b> below on Staff 1, Staff 2, and Staff 3 devices so entries sync live across all phones:
     </p>
     <input type="url" id="firebaseUrlInput" placeholder="https://your-project-default-rtdb.firebaseio.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
     <div class="flex gap-2">
@@ -860,7 +914,7 @@
   document.getElementById('billLogoSlot').innerHTML = HIMALAYAS_LOGO_SVG;
   document.getElementById('pendingBillLogoSlot').innerHTML = HIMALAYAS_LOGO_SVG;
 
-  // STANDALONE WEBPK PWA SETUP
+  // REGISTER REAL SERVICE WORKER FOR OFFLINE OPEN & FULL-SIZE LOGO APP ICON
   let deferredInstallPrompt = null;
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
@@ -877,7 +931,10 @@
     document.getElementById('installAppBox').classList.add('hidden');
   }
 
-  (function enableStandalonePwa() {
+  (function setupOfflineAndIcons() {
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
     const iconSvg = `<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
       <rect width="512" height="512" fill="#ffffff"/>
       <g transform="translate(8, 112) scale(0.95)">
@@ -900,53 +957,44 @@
     </svg>`;
     const img = new Image();
     img.onload = function () {
-      const c512 = document.createElement('canvas');
-      c512.width = 512; c512.height = 512;
-      c512.getContext('2d').drawImage(img, 0, 0, 512, 512);
-      const png512 = c512.toDataURL('image/png');
-
-      const c192 = document.createElement('canvas');
-      c192.width = 192; c192.height = 192;
-      c192.getContext('2d').drawImage(img, 0, 0, 192, 192);
-      const png192 = c192.toDataURL('image/png');
-
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 512;
+      c.getContext('2d').drawImage(img, 0, 0, 512, 512);
+      const pngUrl = c.toDataURL('image/png');
       const appleIcon = document.getElementById('appleTouchIcon');
-      if (appleIcon) appleIcon.href = png512;
+      if (appleIcon) appleIcon.href = pngUrl;
       const favIcon = document.getElementById('faviconLink');
-      if (favIcon) favIcon.href = png192;
-
-      const manifestData = {
-        id: window.location.pathname,
-        name: 'Himalayas Cooling System',
-        short_name: 'Himalayas',
-        start_url: window.location.href,
-        scope: window.location.origin + window.location.pathname,
-        display: 'standalone',
-        orientation: 'portrait',
-        background_color: '#ffffff',
-        theme_color: '#0066b2',
-        icons: [
-          { src: png192, sizes: '192x192', type: 'image/png', purpose: 'any' },
-          { src: png512, sizes: '512x512', type: 'image/png', purpose: 'any' },
-          { src: png512, sizes: '512x512', type: 'image/png', purpose: 'maskable' }
-        ]
-      };
-      const blob = new Blob([JSON.stringify(manifestData)], { type: 'application/manifest+json' });
-      const mLink = document.getElementById('pwaManifest');
-      if (mLink) mLink.href = URL.createObjectURL(blob);
-
-      if ('serviceWorker' in navigator) {
-        const swCode = `
-          self.addEventListener('install', e => self.skipWaiting());
-          self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
-          self.addEventListener('fetch', e => {});
-        `;
-        const swBlob = new Blob([swCode], { type: 'application/javascript' });
-        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
-      }
+      if (favIcon) favIcon.href = pngUrl;
     };
     img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
   })();
+
+  // LIVE NOTIFICATIONS (IN-APP BANNER + BROWSER/SYSTEM NOTIFICATION)
+  let notifTimer = null;
+  function requestNotifPermission() {
+    if ('Notification' in window && Notification.permission === 'default') {
+      Notification.requestPermission().catch(() => {});
+    }
+  }
+
+  function showLiveNotification(title, body) {
+    const banner = document.getElementById('liveNotifBanner');
+    document.getElementById('liveNotifTitle').textContent = title;
+    document.getElementById('liveNotifBody').textContent = body;
+    banner.classList.remove('hidden');
+    if (notifTimer) clearTimeout(notifTimer);
+    notifTimer = setTimeout(hideLiveNotif, 5000);
+
+    if ('Notification' in window && Notification.permission === 'granted') {
+      try {
+        new Notification(title, { body });
+      } catch (e) {}
+    }
+  }
+
+  function hideLiveNotif() {
+    document.getElementById('liveNotifBanner').classList.add('hidden');
+  }
 
   // WRITE YOUR OWN DROPDOWN HANDLER
   function toggleCustomInput(selectId, inputId) {
@@ -963,11 +1011,13 @@
     }
   }
 
-  // STATE & STORAGE
+  // STATE & PERSISTENT SESSION STORAGE
   const STORAGE_KEY = 'hcs_app_data_v4';
   const FB_URL_KEY = 'hcs_firebase_url';
-  let currentUser = 'Owner';
-  let selectedLoginRole = 'Admin';
+  const SESSION_USER_KEY = 'hcs_logged_in_user_v1';
+
+  let currentUser = 'Staff 1';
+  let selectedLoginRole = 'Staff1';
   let currentLang = 'en';
   let lastDeletedAction = null;
   let undoTimer = null;
@@ -1020,14 +1070,21 @@
     }
   }
 
-  async function pullFromCloud() {
+  async function pullFromCloud(isManual = false) {
     const fbUrl = localStorage.getItem(FB_URL_KEY);
-    if (!fbUrl) return;
+    if (!fbUrl) {
+      if (isManual) showLiveNotification('Offline / Local Mode', 'Showing latest saved data on this device.');
+      return;
+    }
     try {
       const res = await fetch(`${fbUrl.replace(/\/$/, '')}/himalayas_data.json`);
       if (!res.ok) return;
       const cloudData = await res.json();
       if (cloudData && cloudData.updatedAt && cloudData.updatedAt > (appData.updatedAt || 0)) {
+        const prevSrvCount = (appData.services || []).length;
+        const prevPurCount = (appData.purchases || []).length;
+        const prevCashCount = (appData.cash || []).length;
+
         appData = {
           cash: cloudData.cash || [],
           services: cloudData.services || [],
@@ -1038,9 +1095,38 @@
         };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
         refreshAllViews();
+
+        if (!isManual) {
+          if (appData.services.length > prevSrvCount && appData.services[0]) {
+            const s = appData.services[0];
+            showLiveNotification('New Service Entry Synced', `${s.customer} - ${s.work} (${s.by || 'Staff'})`);
+          } else if (appData.purchases.length > prevPurCount && appData.purchases[0]) {
+            const p = appData.purchases[0];
+            showLiveNotification('New Purchase Entry Synced', `${p.supplier} - ₹${p.amount}`);
+          } else if (appData.cash.length > prevCashCount && appData.cash[0]) {
+            const c = appData.cash[0];
+            showLiveNotification(`New Cash-${c.type} Synced`, `${c.desc} - ₹${c.amount}`);
+          }
+        }
       }
       updateSyncBadge('connected');
-    } catch (e) { updateSyncBadge('error'); }
+      if (isManual) showLiveNotification('Refreshed', 'All entries are up to date.');
+    } catch (e) {
+      updateSyncBadge('error');
+      if (isManual) showLiveNotification('Offline Mode', 'No internet — showing saved data.');
+    }
+  }
+
+  // DEDICATED REFRESH BUTTON (REFRESHES DATA WITHOUT LOGGING OUT)
+  async function manualRefreshData() {
+    const icon = document.getElementById('refreshIcon');
+    if (icon) icon.classList.add('fa-spin');
+    loadLocalData();
+    refreshAllViews();
+    await pullFromCloud(true);
+    setTimeout(() => {
+      if (icon) icon.classList.remove('fa-spin');
+    }, 500);
   }
 
   function updateSyncBadge(status) {
@@ -1085,7 +1171,7 @@
     }
   }
 
-  // TODAY CASH-IN & CASH-OUT MODAL (OPENS DIRECTLY FROM DASHBOARD CARDS)
+  // TODAY CASH-IN & CASH-OUT MODAL
   function openTodayCashModal(type) {
     const today = todayStr();
     const titleEl = document.getElementById('todayCashModalTitle');
@@ -1096,11 +1182,11 @@
     const total = entries.reduce((sum, c) => sum + (parseFloat(c.amount) || 0), 0);
 
     if (type === 'In') {
-      titleEl.innerHTML = `<i class="fas fa-arrow-down-left text-emerald-600"></i><span>Today Cash-In List (இன்றைய வரவு)</span>`;
+      titleEl.innerHTML = `<i class="fas fa-arrow-down-left text-emerald-600"></i><span>Today Cash-In List</span>`;
       subEl.className = 'text-xs font-bold text-emerald-700 mt-0.5';
       subEl.textContent = `Date: ${today} • Total Cash-In: ₹${total}`;
     } else {
-      titleEl.innerHTML = `<i class="fas fa-arrow-up-right text-rose-600"></i><span>Today Cash-Out List (இன்றைய செலவு)</span>`;
+      titleEl.innerHTML = `<i class="fas fa-arrow-up-right text-rose-600"></i><span>Today Cash-Out List</span>`;
       subEl.className = 'text-xs font-bold text-rose-700 mt-0.5';
       subEl.textContent = `Date: ${today} • Total Cash-Out: ₹${total}`;
     }
@@ -1110,7 +1196,6 @@
         <div class="py-10 text-center text-slate-400">
           <i class="fas fa-receipt text-3xl mb-2 opacity-60"></i>
           <p class="text-sm font-bold text-slate-700">No ${type === 'In' ? 'Cash-In' : 'Cash-Out'} entries today</p>
-          <p class="text-xs">இன்றைய தேதியில் (${today}) பதிவுகள் எதுவும் இல்லை.</p>
         </div>
       `;
     } else {
@@ -1208,7 +1293,6 @@
         <div class="py-10 text-center text-slate-400">
           <i class="fas fa-check-circle text-3xl text-emerald-500 mb-2"></i>
           <p class="text-sm font-bold text-slate-700">No Pending Payments!</p>
-          <p class="text-xs">எல்லா கணக்கும் வரவு வைக்கப்பட்டுவிட்டது.</p>
         </div>
       `;
     } else {
@@ -1280,7 +1364,7 @@
     document.getElementById('pendingModal').classList.add('hidden');
   }
 
-  // LOGIN
+  // LOGIN & PERSISTENT SESSION (NEVER LOGS OUT ON REFRESH)
   function selectRole(role) {
     selectedLoginRole = role;
     document.querySelectorAll('.role-btn').forEach(b => {
@@ -1288,30 +1372,39 @@
       b.classList.add('border-slate-200', 'bg-white');
     });
     const activeBtn = document.getElementById('roleBtn' + role);
-    activeBtn.classList.remove('border-slate-200', 'bg-white');
-    activeBtn.classList.add('border-[#0066b2]', 'bg-sky-50');
-    const names = { Admin: 'Owner / Admin', Manager: 'Manager', Staff: 'Staff' };
-    document.getElementById('selectedRoleDisplay').value = names[role];
+    if (activeBtn) {
+      activeBtn.classList.remove('border-slate-200', 'bg-white');
+      activeBtn.classList.add('border-[#0066b2]', 'bg-sky-50');
+    }
+    const names = { Staff1: 'Staff 1', Staff2: 'Staff 2', Staff3: 'Staff 3' };
+    document.getElementById('selectedRoleDisplay').value = names[role] || 'Staff 1';
+  }
+
+  function enterLoggedInApp(userLabel) {
+    currentUser = userLabel;
+    localStorage.setItem(SESSION_USER_KEY, userLabel);
+    document.getElementById('activeUserBadge').textContent = currentUser;
+    document.getElementById('loginScreen').classList.add('hidden');
+    document.getElementById('appShell').classList.remove('hidden');
+    document.getElementById('loginError').classList.add('hidden');
+    requestNotifPermission();
+    initAppWorkspace();
   }
 
   function handleLogin(e) {
     e.preventDefault();
     const pin = document.getElementById('loginPin').value.trim();
-    const validPins = { Admin: '1111', Manager: '2222', Staff: '3333' };
+    const validPins = { Staff1: '1111', Staff2: '2222', Staff3: '3333' };
     if (pin === validPins[selectedLoginRole]) {
-      const names = { Admin: 'Owner', Manager: 'Manager', Staff: 'Staff' };
-      currentUser = names[selectedLoginRole];
-      document.getElementById('activeUserBadge').textContent = currentUser;
-      document.getElementById('loginScreen').classList.add('hidden');
-      document.getElementById('appShell').classList.remove('hidden');
-      document.getElementById('loginError').classList.add('hidden');
-      initAppWorkspace();
+      const names = { Staff1: 'Staff 1', Staff2: 'Staff 2', Staff3: 'Staff 3' };
+      enterLoggedInApp(names[selectedLoginRole]);
     } else {
       document.getElementById('loginError').classList.remove('hidden');
     }
   }
 
   function logout() {
+    localStorage.removeItem(SESSION_USER_KEY);
     document.getElementById('loginPin').value = '';
     document.getElementById('appShell').classList.add('hidden');
     document.getElementById('loginScreen').classList.remove('hidden');
@@ -1349,14 +1442,13 @@
     active.classList.add('bg-[#0066b2]', 'text-white');
   }
 
-  // UNDO SYSTEM (ALSO SYNCS LINKED CASH ENTRIES)
+  // UNDO SYSTEM
   function deleteWithUndo(collection, id, label) {
     const idx = appData[collection].findIndex(item => item.id === id);
     if (idx === -1) return;
     const removedItem = appData[collection][idx];
     appData[collection].splice(idx, 1);
 
-    // Also remove linked cash entry if deleting a purchase or service
     let removedLinkedCash = [];
     if (collection === 'purchases' || collection === 'services') {
       appData.cash = appData.cash.filter(c => {
@@ -1393,22 +1485,27 @@
 
   function hideUndo() { document.getElementById('undoToast').classList.add('hidden'); }
 
-  // CASH ENTRY
+  // CASH ENTRY (WITH NOTIFICATION)
   function addCashEntry(e) {
     e.preventDefault();
     const amt = parseFloat(document.getElementById('cashAmount').value);
     if (!amt) return;
+    const cType = document.getElementById('cashType').value;
+    const cDesc = document.getElementById('cashDesc').value.trim();
+    const cDate = document.getElementById('cashDate').value;
+
     appData.cash.unshift({
       id: Date.now().toString(),
-      date: document.getElementById('cashDate').value,
-      type: document.getElementById('cashType').value,
-      desc: document.getElementById('cashDesc').value.trim(),
+      date: cDate,
+      type: cType,
+      desc: cDesc,
       amount: amt,
       by: currentUser
     });
     document.getElementById('cashDesc').value = '';
     document.getElementById('cashAmount').value = '';
     saveAllData();
+    showLiveNotification(`Cash-${cType} Saved (₹${amt})`, `${cDesc} • ${cDate}`);
   }
 
   function renderCash() {
@@ -1416,7 +1513,7 @@
     document.getElementById('cashTableBody').innerHTML = sortedCash.map(c => `
       <tr>
         <td class="p-2 whitespace-nowrap">${c.date}</td>
-        <td class="p-2"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${c.type === 'In' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">${c.type === 'In' ? 'வரவு +' : 'செலவு -'}</span></td>
+        <td class="p-2"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${c.type === 'In' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">${c.type === 'In' ? 'Cash-In +' : 'Cash-Out -'}</span></td>
         <td class="p-2 font-medium">${c.desc}</td>
         <td class="p-2 font-bold ${c.type === 'In' ? 'text-emerald-600' : 'text-rose-600'}">₹${c.amount}</td>
         <td class="p-2 text-right">
@@ -1426,7 +1523,7 @@
     `).join('');
   }
 
-  // SERVICE JOB ADD & EDIT SYSTEM (LINKED SYNC WITH DASHBOARD CASH-IN)
+  // SERVICE JOB ADD & EDIT SYSTEM (WITH NOTIFICATION)
   function resetServiceForm() {
     document.getElementById('srvEditId').value = '';
     document.getElementById('srvDate').value = todayStr();
@@ -1559,7 +1656,6 @@
           editedBy: currentUser
         };
 
-        // Sync linked Cash-In entry (update date, name, amount in-place)
         const linkedIdx = appData.cash.findIndex(c =>
           c.linkedId === editId ||
           (c.type === 'In' && c.date === oldSrv.date && c.desc === `Service: ${oldSrv.customer}`)
@@ -1586,6 +1682,7 @@
           });
         }
       }
+      showLiveNotification('Service Job Updated', `${cust} • ${workFinal}`);
     } else {
       const newSrvId = Date.now().toString();
       appData.services.unshift({
@@ -1618,6 +1715,7 @@
           by: currentUser
         });
       }
+      showLiveNotification('Service Entry Saved', `${cust} • ${workFinal} (Received: ₹${totalCollected})`);
     }
 
     clearServiceFilter(false);
@@ -1762,6 +1860,7 @@
     }
     ['saleCustomer', 'saleItem', 'saleWarranty', 'saleTotal', 'salePaid'].forEach(id => document.getElementById(id).value = '');
     saveAllData();
+    showLiveNotification('Sale Entry Saved', `${cust} • Total: ₹${total}`);
   }
 
   function renderSales() {
@@ -1779,12 +1878,12 @@
     `).join('');
   }
 
-  // PURCHASES ADD & EDIT (DIRECTLY LINKED TO DASHBOARD CASH-OUT)
+  // PURCHASES ADD & EDIT (WITH NOTIFICATION + LINKED DASHBOARD SYNC)
   function resetPurchaseForm() {
     document.getElementById('purEditId').value = '';
     document.getElementById('purDate').value = todayStr();
     ['purSupplier', 'purItems', 'purQty', 'purAmount'].forEach(id => document.getElementById(id).value = '');
-    document.getElementById('purFormTitle').innerHTML = `<i class="fas fa-cart-shopping text-[#0066b2] mr-2"></i><span data-i18n="pur_title">Purchases (பர்ச்சேஸ் பதிவு)</span>`;
+    document.getElementById('purFormTitle').innerHTML = `<i class="fas fa-cart-shopping text-[#0066b2] mr-2"></i><span>Purchases</span>`;
     document.getElementById('purSubmitBtn').innerHTML = `<i class="fas fa-check-circle mr-1.5"></i>Save Purchase Entry`;
     document.getElementById('cancelPurEditBtn').classList.add('hidden');
   }
@@ -1831,7 +1930,6 @@
           amount: amt
         };
 
-        // Find linked Cash-Out entry (by linkedId OR legacy match by old supplier/date/amount)
         const linkedIdx = appData.cash.findIndex(c =>
           c.linkedId === editId ||
           (c.type === 'Out' && c.date === oldPur.date && c.desc && c.desc.startsWith(`Purchase: ${oldPur.supplier}`) && (parseFloat(c.amount) === parseFloat(oldPur.amount)))
@@ -1859,6 +1957,7 @@
           });
         }
       }
+      showLiveNotification('Purchase Updated', `${sup} • ₹${amt} (${pDate})`);
     } else {
       const newPurId = Date.now().toString();
       appData.purchases.unshift({
@@ -1880,6 +1979,7 @@
           by: currentUser
         });
       }
+      showLiveNotification('Purchase Entry Saved', `${sup} • ${itemsVal} (₹${amt})`);
     }
 
     resetPurchaseForm();
@@ -2027,33 +2127,128 @@
     renderCash(); renderServices(); renderSales(); renderStock(); renderPurchases();
   }
 
-  function downloadExcelReport(period) {
-    const today = new Date();
-    const cutoff = new Date();
-    if (period === 'daily') cutoff.setDate(today.getDate() - 1);
-    else if (period === 'weekly') cutoff.setDate(today.getDate() - 7);
-    else cutoff.setFullYear(2000);
+  // UNIFIED DATE-WISE DESCENDING EXCEL GENERATOR (ALL CATEGORIES TOGETHER BY DATE)
+  function generateUnifiedExcel(filterFn, labelName) {
+    const rows = [];
 
-    let csv = 'Date,Category,Customer/Party,Machine/Brand,Details,Spares/Qty,Amount In,Amount Out,Pending\n';
     appData.services.forEach(s => {
-      if (new Date(s.date) >= cutoff) {
-        csv += `"${s.date}","Service","${s.customer} (${s.place})","${s.machine} - ${s.brand}","${s.work}","${s.spares || ''}","${(s.varavu||0)+(s.advance||0)}","0","${s.pending||0}"\n`;
-      }
+      if (!filterFn(s.date)) return;
+      rows.push({
+        date: s.date || '',
+        id: s.id || '0',
+        category: 'Service',
+        party: `${s.customer || ''} (${s.place || ''})`,
+        machine: `${s.machine || ''} - ${s.brand || ''}`,
+        details: s.work || '',
+        sparesQty: s.spares || '',
+        cashIn: (parseFloat(s.varavu) || 0) + (parseFloat(s.advance) || 0),
+        cashOut: 0,
+        pending: parseFloat(s.pending) || 0
+      });
     });
+
     appData.purchases.forEach(p => {
-      if (new Date(p.date) >= cutoff) {
-        csv += `"${p.date}","Purchase","${p.supplier}","","${p.items}","${p.qty || ''}","0","${p.amount}","0"\n`;
-      }
+      if (!filterFn(p.date)) return;
+      rows.push({
+        date: p.date || '',
+        id: p.id || '0',
+        category: 'Purchase',
+        party: p.supplier || '',
+        machine: '',
+        details: p.items || '',
+        sparesQty: p.qty || '',
+        cashIn: 0,
+        cashOut: parseFloat(p.amount) || 0,
+        pending: 0
+      });
     });
+
+    appData.sales.forEach(sl => {
+      if (!filterFn(sl.date)) return;
+      rows.push({
+        date: sl.date || '',
+        id: sl.id || '0',
+        category: 'Sale',
+        party: sl.customer || '',
+        machine: sl.item || '',
+        details: sl.warranty || 'Sale',
+        sparesQty: '',
+        cashIn: parseFloat(sl.paid) || 0,
+        cashOut: 0,
+        pending: parseFloat(sl.balance) || 0
+      });
+    });
+
+    // Include standalone manual Cash-In / Cash-Out entries (avoid duplicating linked ones already listed above)
     appData.cash.forEach(c => {
-      if (new Date(c.date) >= cutoff) {
-        csv += `"${c.date}","Cash ${c.type}","${c.desc}","","","","${c.type==='In'?c.amount:0}","${c.type==='Out'?c.amount:0}","0"\n`;
-      }
+      if (!filterFn(c.date)) return;
+      if (c.linkedId) return;
+      if (c.desc && (c.desc.startsWith('Service: ') || c.desc.startsWith('Purchase: ') || c.desc.startsWith('Sale: '))) return;
+      rows.push({
+        date: c.date || '',
+        id: c.id || '0',
+        category: c.type === 'In' ? 'Cash-In' : 'Cash-Out',
+        party: c.desc || '',
+        machine: '',
+        details: `Manual Cash ${c.type}`,
+        sparesQty: '',
+        cashIn: c.type === 'In' ? (parseFloat(c.amount) || 0) : 0,
+        cashOut: c.type === 'Out' ? (parseFloat(c.amount) || 0) : 0,
+        pending: 0
+      });
     });
+
+    // STRICT DESCENDING DATE ORDER (Newest date first, with all its Service, Purchase, Cash-In, Cash-Out grouped together)
+    rows.sort((a, b) => {
+      if (b.date !== a.date) return b.date.localeCompare(a.date);
+      return String(b.id).localeCompare(String(a.id));
+    });
+
+    let csv = 'Date,Category,Customer / Supplier,Machine / Brand,Work / Item Details,Spares / Qty,Cash In (₹),Cash Out (₹),Pending (₹)\n';
+    rows.forEach(r => {
+      const esc = (v) => `"${String(v || '').replace(/"/g, '""')}"`;
+      csv += `${esc(r.date)},${esc(r.category)},${esc(r.party)},${esc(r.machine)},${esc(r.details)},${esc(r.sparesQty)},${r.cashIn},${r.cashOut},${r.pending}\n`;
+    });
+
     const link = document.createElement('a');
     link.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
-    link.download = `Himalayas_${period}_Report_${todayStr()}.csv`;
+    link.download = `Himalayas_${labelName}_${todayStr()}.csv`;
     link.click();
+  }
+
+  function downloadExcelReport(period) {
+    const today = todayStr();
+    if (period === 'daily') {
+      generateUnifiedExcel((d) => d === today, 'Today_Report');
+    } else if (period === 'weekly') {
+      const d = new Date();
+      d.setDate(d.getDate() - 7);
+      const cutoff = d.toISOString().split('T')[0];
+      generateUnifiedExcel((dt) => dt >= cutoff, 'Weekly_Report');
+    } else {
+      generateUnifiedExcel(() => true, 'All_Monthly_Report');
+    }
+  }
+
+  function downloadExcelSingleDate() {
+    const targetDate = document.getElementById('excelSingleDate').value;
+    if (!targetDate) {
+      showLiveNotification('Select Date', 'Please select a date first.');
+      return;
+    }
+    generateUnifiedExcel((d) => d === targetDate, `Date_${targetDate}`);
+  }
+
+  function downloadExcelDateRange() {
+    const fromDate = document.getElementById('excelFromDate').value;
+    const toDate = document.getElementById('excelToDate').value;
+    if (!fromDate || !toDate) {
+      showLiveNotification('Select Date Range', 'Please select both From Date and To Date.');
+      return;
+    }
+    const start = fromDate <= toDate ? fromDate : toDate;
+    const end = fromDate <= toDate ? toDate : fromDate;
+    generateUnifiedExcel((d) => d >= start && d <= end, `${start}_to_${end}`);
   }
 
   function exportBackup() {
@@ -2073,18 +2268,25 @@
     reader.readAsText(file);
   }
 
+  // PURE ENGLISH IN ENGLISH MODE, TAMIL WHEN SWITCHED TO TAMIL
   const i18nDict = {
     en: {
       bnav_dash: 'Dashboard', bnav_srv: 'Services', bnav_add: 'Add', bnav_stk: 'Stock', bnav_pur: 'Purchases', bnav_more: 'Bills',
-      kpi_cash_in: 'Today Cash-In (இன்றைய வரவு)', kpi_cash_out: 'Today Cash-Out (இன்றைய செலவு)', kpi_pending: 'Pending (மொத்த பாக்கி)', kpi_low_stock: 'Low Stock',
-      btn_new_service: '+ Add New Service Job Entry', quick_cash_title: 'Daily Cash-In / Cash-Out (தினசரி வரவு-செலவு)',
-      add_service_title: 'New Service Job Entry', pur_title: 'Purchases (பர்ச்சேஸ் பதிவு)'
+      kpi_cash_in: 'Today Cash-In', kpi_cash_out: 'Today Cash-Out', kpi_pending: 'Pending', kpi_low_stock: 'Low Stock',
+      tap_list: 'Tap to view list →', tap_pending: 'Tap to view & send →', view_stock: 'View stock →',
+      btn_new_service: '+ Add New Service Job Entry', quick_cash_title: 'Daily Cash-In / Cash-Out',
+      add_service_title: 'New Service Job Entry', pur_title: 'Purchases',
+      lbl_spares: 'Spares Changed', lbl_received: 'Received ₹', lbl_advance: 'Advance ₹', lbl_pending: 'Pending ₹',
+      th_received: 'Received / Adv', lbl_qty: 'Quantity *'
     },
     ta: {
       bnav_dash: 'முகப்பு', bnav_srv: 'சர்வீஸ்', bnav_add: 'புதியது', bnav_stk: 'ஸ்டாக்', bnav_pur: 'பர்ச்சேஸ்', bnav_more: 'பில்',
       kpi_cash_in: 'இன்றைய வரவு', kpi_cash_out: 'இன்றைய செலவு', kpi_pending: 'மொத்த பாக்கி', kpi_low_stock: 'குறைந்த ஸ்டாக்',
+      tap_list: 'லிஸ்ட் பார்க்க தட்டவும் →', tap_pending: 'விவரம் & அனுப்ப →', view_stock: 'ஸ்டாக் பார்க்க →',
       btn_new_service: '+ புதிய சர்வீஸ் வேலை பதிவு செய்', quick_cash_title: 'தினசரி வரவு / செலவு பதிவு',
-      add_service_title: 'புதிய சர்வீஸ் வேலை பதிவு', pur_title: 'பர்ச்சேஸ் பதிவு (Purchases)'
+      add_service_title: 'புதிய சர்வீஸ் வேலை பதிவு', pur_title: 'பர்ச்சேஸ் பதிவு',
+      lbl_spares: 'மாற்றிய உதிரிபாகங்கள்', lbl_received: 'வரவு ₹', lbl_advance: 'அட்வான்ஸ் ₹', lbl_pending: 'பாக்கி ₹',
+      th_received: 'வரவு / அட்வான்ஸ்', lbl_qty: 'எண்ணிக்கை *'
     }
   };
 
@@ -2099,7 +2301,7 @@
 
   function initAppWorkspace() {
     const t = todayStr();
-    ['cashDate', 'srvDate', 'saleDate', 'purDate'].forEach(id => {
+    ['cashDate', 'srvDate', 'saleDate', 'purDate', 'excelSingleDate', 'excelFromDate', 'excelToDate'].forEach(id => {
       const el = document.getElementById(id);
       if (el && !el.value) el.value = t;
     });
@@ -2109,6 +2311,14 @@
     renderQuotePreview();
     startCloudPolling();
   }
+
+  // AUTO-RESTORE LOGIN SESSION ON APP OPEN / REFRESH (NEVER LOGS OUT UNLESS LOGOUT CLICKED)
+  window.addEventListener('DOMContentLoaded', () => {
+    const savedUser = localStorage.getItem(SESSION_USER_KEY);
+    if (savedUser) {
+      enterLoggedInApp(savedUser);
+    }
+  });
 </script>
 </body>
 </html>
