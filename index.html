@@ -43,12 +43,9 @@
       #printArea, #printArea * { visibility: visible; }
       #printArea { position: absolute; left: 0; top: 0; width: 100%; background: white; }
     }
-    .undo-toast {
-      animation: slideUp 0.25s ease-out;
-    }
-    .notif-banner {
-      animation: slideDown 0.3s ease-out;
-    }
+    .undo-toast { animation: slideUp 0.25s ease-out; }
+    .notif-banner { animation: slideDown 0.3s ease-out; }
+    .drawer-slide { animation: slideRight 0.22s ease-out; }
     @keyframes slideUp {
       from { transform: translate(-50%, 100%); opacity: 0; }
       to { transform: translate(-50%, 0); opacity: 1; }
@@ -57,12 +54,16 @@
       from { transform: translate(-50%, -120%); opacity: 0; }
       to { transform: translate(-50%, 0); opacity: 1; }
     }
+    @keyframes slideRight {
+      from { transform: translateX(-100%); }
+      to { transform: translateX(0); }
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-sky-200">
 
 <!-- LIVE ENTRY NOTIFICATION BANNER -->
-<div id="liveNotifBanner" class="hidden fixed top-3 left-1/2 -translate-x-1/2 z-[110] bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl border border-sky-400/50 flex items-center gap-3 min-w-[290px] max-w-[92vw] notif-banner">
+<div id="liveNotifBanner" class="hidden fixed top-3 left-1/2 -translate-x-1/2 z-[120] bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl border border-sky-400/50 flex items-center gap-3 min-w-[290px] max-w-[92vw] notif-banner">
   <div class="w-8 h-8 rounded-full bg-[#0066b2] flex items-center justify-center shrink-0">
     <i class="fas fa-bell text-white text-xs"></i>
   </div>
@@ -74,7 +75,7 @@
 </div>
 
 <!-- UNDO TOAST NOTIFICATION -->
-<div id="undoToast" class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 z-[100] bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-3 min-w-[290px] max-w-[92vw] undo-toast">
+<div id="undoToast" class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 z-[110] bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-3 min-w-[290px] max-w-[92vw] undo-toast">
   <div class="flex items-center gap-2 flex-1">
     <i class="fas fa-trash-restore text-amber-400"></i>
     <span id="undoMessage" class="text-xs sm:text-sm font-medium">Deleted</span>
@@ -83,6 +84,70 @@
     <i class="fas fa-undo mr-1"></i>Undo
   </button>
   <button onclick="hideUndo()" class="text-slate-400 hover:text-white text-sm px-1"><i class="fas fa-times"></i></button>
+</div>
+
+<!-- HAMBURGER SIDE DRAWER MENU (TOP-LEFT 3 LINES) -->
+<div id="sideDrawerOverlay" onclick="closeSideDrawer()" class="hidden fixed inset-0 z-[90] bg-slate-950/60">
+  <div onclick="event.stopPropagation()" class="w-72 max-w-[82vw] h-full bg-white shadow-2xl flex flex-col drawer-slide">
+    <div class="p-4 border-b border-slate-200 flex items-center justify-between bg-sky-50/60">
+      <div class="w-32" id="drawerLogoSlot"></div>
+      <button onclick="closeSideDrawer()" class="w-8 h-8 rounded-full bg-white text-slate-600 border border-slate-200 flex items-center justify-center">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <div class="p-3 space-y-1.5 flex-1 overflow-y-auto">
+      <p class="px-3 pt-1 pb-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Daily Operations</p>
+
+      <button onclick="openDrawerTab('xl-tracker')" class="drawer-item w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-left hover:bg-sky-50 text-slate-800 font-bold text-xs transition">
+        <div class="w-8 h-8 rounded-xl bg-sky-100 text-[#0066b2] flex items-center justify-center shrink-0"><i class="fas fa-motorcycle"></i></div>
+        <div>
+          <div>TVS XL KM Tracker</div>
+          <div class="text-[10px] font-medium text-slate-500">Morning & Evening KM</div>
+        </div>
+      </button>
+
+      <button onclick="openDrawerTab('eb-tracker')" class="drawer-item w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-left hover:bg-amber-50 text-slate-800 font-bold text-xs transition">
+        <div class="w-8 h-8 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0"><i class="fas fa-bolt"></i></div>
+        <div>
+          <div>EB Unit Tracker</div>
+          <div class="text-[10px] font-medium text-slate-500">Morning & Evening Units</div>
+        </div>
+      </button>
+
+      <button onclick="openDrawerTab('attendance')" class="drawer-item w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-left hover:bg-emerald-50 text-slate-800 font-bold text-xs transition">
+        <div class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0"><i class="fas fa-user-clock"></i></div>
+        <div>
+          <div>Staff Attendance</div>
+          <div class="text-[10px] font-medium text-slate-500">Sakthi • Srini • Varshini</div>
+        </div>
+      </button>
+
+      <div class="border-t border-slate-100 my-2"></div>
+      <p class="px-3 pb-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Settings & Analytics</p>
+
+      <button onclick="openDrawerTab('change-pin')" class="drawer-item w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-left hover:bg-indigo-50 text-slate-800 font-bold text-xs transition">
+        <div class="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0"><i class="fas fa-key"></i></div>
+        <div>
+          <div>Change Staff PIN</div>
+          <div class="text-[10px] font-medium text-slate-500">Update Login Passwords</div>
+        </div>
+      </button>
+
+      <button onclick="openDrawerTab('pnl-chart')" class="drawer-item w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-left hover:bg-rose-50 text-slate-800 font-bold text-xs transition">
+        <div class="w-8 h-8 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0"><i class="fas fa-chart-column"></i></div>
+        <div>
+          <div>Profit & Loss Chart</div>
+          <div class="text-[10px] font-medium text-slate-500">Daily • Weekly • Monthly</div>
+        </div>
+      </button>
+    </div>
+
+    <div class="p-3 border-t border-slate-100 bg-slate-50 text-[11px] text-slate-500 flex items-center justify-between">
+      <span>Logged in: <b id="drawerUserLabel" class="text-[#0066b2]">Staff 1</b></span>
+      <button onclick="closeSideDrawer(); switchTab('dashboard')" class="text-[#0066b2] font-bold">Home</button>
+    </div>
+  </div>
 </div>
 
 <!-- LOGIN SCREEN (STAFF 1, STAFF 2, STAFF 3 - NO PIN HINT) -->
@@ -99,21 +164,24 @@
         <button type="button" onclick="selectRole('Staff1')" id="roleBtnStaff1" class="role-btn p-3 rounded-2xl border-2 border-[#0066b2] bg-sky-50 text-center transition">
           <i class="fas fa-user-check text-[#0066b2] text-lg mb-1"></i>
           <div class="text-xs font-bold text-slate-900">Staff 1</div>
+          <div class="text-[10px] font-semibold text-slate-500">Sakthi</div>
         </button>
         <button type="button" onclick="selectRole('Staff2')" id="roleBtnStaff2" class="role-btn p-3 rounded-2xl border-2 border-slate-200 bg-white text-center transition">
           <i class="fas fa-user-check text-indigo-600 text-lg mb-1"></i>
           <div class="text-xs font-bold text-slate-900">Staff 2</div>
+          <div class="text-[10px] font-semibold text-slate-500">Srini</div>
         </button>
         <button type="button" onclick="selectRole('Staff3')" id="roleBtnStaff3" class="role-btn p-3 rounded-2xl border-2 border-slate-200 bg-white text-center transition">
           <i class="fas fa-user-check text-teal-600 text-lg mb-1"></i>
           <div class="text-xs font-bold text-slate-900">Staff 3</div>
+          <div class="text-[10px] font-semibold text-slate-500">Varshini</div>
         </button>
       </div>
     </div>
 
     <form onsubmit="handleLogin(event)" class="space-y-4">
       <div>
-        <input type="text" id="selectedRoleDisplay" value="Staff 1" readonly class="w-full px-4 py-2.5 rounded-xl bg-slate-100 border border-slate-200 font-bold text-slate-800 text-center">
+        <input type="text" id="selectedRoleDisplay" value="Staff 1 (Sakthi)" readonly class="w-full px-4 py-2.5 rounded-xl bg-slate-100 border border-slate-200 font-bold text-slate-800 text-center">
       </div>
       <div>
         <label class="block text-xs font-bold text-slate-600 mb-1 text-center">Enter 4-Digit PIN</label>
@@ -125,7 +193,6 @@
       </button>
     </form>
 
-    <!-- STANDALONE APP INSTALL BANNER -->
     <div id="installAppBox" class="hidden mt-4 pt-3 border-t border-slate-100 text-center">
       <button type="button" onclick="triggerNativeInstall()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm flex items-center justify-center gap-2">
         <i class="fas fa-mobile-screen-button"></i>
@@ -138,21 +205,25 @@
 <!-- MAIN APP SHELL -->
 <div id="appShell" class="hidden min-h-[100dvh] flex flex-col">
 
-  <!-- TOP HEADER WITH DEDICATED REFRESH BUTTON (NEVER LOGS OUT) -->
-  <header class="bg-white border-b border-slate-200 px-3 sm:px-5 py-2.5 flex items-center justify-between sticky top-0 z-30 shadow-sm">
+  <!-- TOP HEADER WITH TOP-LEFT 3-LINE HAMBURGER MENU & REFRESH BUTTON -->
+  <header class="bg-white border-b border-slate-200 px-2.5 sm:px-5 py-2.5 flex items-center justify-between sticky top-0 z-30 shadow-sm">
     <div class="flex items-center gap-2">
-      <div class="w-28 sm:w-36" id="headerLogoSlot"></div>
-      <span id="activeUserBadge" class="px-2 py-0.5 rounded-full bg-sky-50 border border-sky-200 text-[#0066b2] text-[10px] font-bold">Staff 1</span>
+      <!-- TOP-LEFT 3-LINE HAMBURGER MENU BUTTON -->
+      <button onclick="openSideDrawer()" aria-label="Menu" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-sky-50 text-slate-800 hover:text-[#0066b2] border border-slate-200 flex items-center justify-center active:scale-95 shrink-0">
+        <i class="fas fa-bars text-base"></i>
+      </button>
+      <div onclick="switchTab('dashboard')" class="w-24 sm:w-32 cursor-pointer" id="headerLogoSlot"></div>
+      <span id="activeUserBadge" class="px-2 py-0.5 rounded-full bg-sky-50 border border-sky-200 text-[#0066b2] text-[10px] font-bold truncate max-w-[85px]">Staff 1</span>
     </div>
 
     <div class="flex items-center gap-1.5">
-      <button onclick="manualRefreshData()" id="refreshBtn" title="Refresh Data" class="px-2.5 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-[#0066b2] border border-sky-200 text-[11px] font-bold flex items-center gap-1 active:scale-95">
+      <button onclick="manualRefreshData()" id="refreshBtn" title="Refresh Data" class="px-2 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-[#0066b2] border border-sky-200 text-[11px] font-bold flex items-center gap-1 active:scale-95">
         <i id="refreshIcon" class="fas fa-arrows-rotate"></i><span class="hidden sm:inline">Refresh</span>
       </button>
-      <button onclick="openCloudModal()" id="syncStatusPill" class="px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-[11px] font-bold flex items-center gap-1">
+      <button onclick="openCloudModal()" id="syncStatusPill" class="px-2 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-[11px] font-bold flex items-center gap-1">
         <i class="fas fa-cloud"></i><span id="headerSyncText">Sync</span>
       </button>
-      <button onclick="toggleLanguage()" class="px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-800 text-[11px] font-bold border border-slate-200">
+      <button onclick="toggleLanguage()" class="px-2 py-1.5 rounded-xl bg-slate-100 text-slate-800 text-[11px] font-bold border border-slate-200">
         <span id="langLabel">தமிழ்</span>
       </button>
       <button onclick="logout()" title="Logout" class="p-2 rounded-xl bg-rose-50 text-rose-600 text-xs">
@@ -164,7 +235,7 @@
   <!-- MAIN CONTENT AREA -->
   <main class="flex-1 p-3 sm:p-5 max-w-5xl w-full mx-auto pb-28 space-y-5">
 
-    <!-- 1. DASHBOARD (PURE ENGLISH IN ENGLISH MODE + CLICKABLE CARDS) -->
+    <!-- 1. DASHBOARD -->
     <section id="tab-dashboard" class="tab-section space-y-5">
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <!-- CLICKABLE TODAY CASH-IN CARD -->
@@ -235,6 +306,7 @@
                 <th class="p-2">Type</th>
                 <th class="p-2">Description</th>
                 <th class="p-2">Amount</th>
+                <th class="p-2">Staff</th>
                 <th class="p-2 text-right">Del</th>
               </tr>
             </thead>
@@ -244,7 +316,7 @@
       </div>
     </section>
 
-    <!-- 2. + ADD / EDIT SERVICE JOB -->
+    <!-- 2. + ADD / EDIT SERVICE JOB (WITH REFERENCE & CUSTOMER AUTO-SUGGESTION) -->
     <section id="tab-add-service" class="tab-section hidden space-y-4">
       <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm">
         <div class="flex items-center justify-between mb-4 border-b border-slate-100 pb-2.5">
@@ -259,14 +331,21 @@
             <label class="text-[11px] font-bold text-slate-500">Date *</label>
             <input type="date" id="srvDate" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
           </div>
-          <div>
+
+          <!-- REFERENCE WITH AUTO-SUGGESTION -->
+          <div class="relative">
             <label class="text-[11px] font-bold text-slate-500">Reference / Call No</label>
-            <input type="text" id="srvRef" placeholder="e.g. Call / Walk-in / Ref" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
+            <input type="text" id="srvRef" autocomplete="off" oninput="showSuggestions('srvRef', 'refSuggestBox', 'ref')" onfocus="showSuggestions('srvRef', 'refSuggestBox', 'ref')" placeholder="Type e.g. Arun..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
+            <div id="refSuggestBox" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border border-slate-300 rounded-xl shadow-xl z-30 max-h-40 overflow-y-auto divide-y divide-slate-100"></div>
           </div>
-          <div>
+
+          <!-- CUSTOMER NAME WITH AUTO-SUGGESTION -->
+          <div class="relative">
             <label class="text-[11px] font-bold text-slate-500">Customer Name & Phone *</label>
-            <input type="text" id="srvCustomer" placeholder="Name & Mobile Number" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
+            <input type="text" id="srvCustomer" autocomplete="off" oninput="showSuggestions('srvCustomer', 'custSuggestBox', 'customer')" onfocus="showSuggestions('srvCustomer', 'custSuggestBox', 'customer')" placeholder="Type e.g. Subbu Restaurant..." required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
+            <div id="custSuggestBox" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border border-slate-300 rounded-xl shadow-xl z-30 max-h-40 overflow-y-auto divide-y divide-slate-100"></div>
           </div>
+
           <div>
             <label class="text-[11px] font-bold text-slate-500">Place / Town *</label>
             <input type="text" id="srvPlace" placeholder="e.g. Nambiyur, Gobi, Sathy" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
@@ -373,7 +452,7 @@
             </select>
           </div>
 
-          <!-- AMOUNTS (PURE ENGLISH LABELS IN ENGLISH MODE) -->
+          <!-- AMOUNTS -->
           <div class="grid grid-cols-3 gap-2 sm:col-span-2">
             <div>
               <label class="text-[11px] font-bold text-emerald-700" data-i18n="lbl_received">Received ₹</label>
@@ -396,28 +475,57 @@
       </div>
     </section>
 
-    <!-- 3. SERVICES HISTORY LIST -->
+    <!-- 3. SERVICES HISTORY LIST (WITH SEPARATE INDIVIDUAL FILTERS FOR EVERY FIELD) -->
     <section id="tab-services" class="tab-section hidden space-y-4">
       <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-        <div class="flex flex-col gap-2.5 mb-3">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <h3 class="text-base font-extrabold text-slate-900">Service Jobs List</h3>
-              <span id="srvCountBadge" class="px-2 py-0.5 rounded-full bg-sky-50 text-[#0066b2] text-[11px] font-bold">0</span>
-            </div>
-            <button type="button" onclick="clearServiceFilter()" id="srvClearSearchBtn" class="hidden px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 text-xs font-bold">
-              <i class="fas fa-times mr-1"></i>Reset Filter
-            </button>
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <h3 class="text-base font-extrabold text-slate-900">Service Jobs List</h3>
+            <span id="srvCountBadge" class="px-2.5 py-0.5 rounded-full bg-sky-50 text-[#0066b2] text-xs font-extrabold">0</span>
           </div>
+          <button type="button" onclick="clearServiceFilters()" id="srvClearSearchBtn" class="hidden px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 text-xs font-bold">
+            <i class="fas fa-times mr-1"></i>Clear Filters
+          </button>
+        </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <div class="relative sm:col-span-2">
-              <i class="fas fa-search text-slate-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-              <input type="text" id="srvSearch" oninput="renderServices()" onkeyup="renderServices()" placeholder="Filter Customer, Phone, Job Work, Machine, Spares, Place..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-300 focus:border-[#0066b2] focus:outline-none">
-            </div>
-            <div class="relative">
-              <input type="date" id="srvDateFilter" onchange="renderServices()" oninput="renderServices()" title="Filter by Date" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#0066b2] focus:outline-none text-slate-700 font-medium">
-            </div>
+        <!-- SEPARATE MULTI-FIELD FILTERS -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3 bg-slate-50 p-2.5 rounded-2xl border border-slate-200">
+          <div>
+            <label class="text-[10px] font-bold text-slate-500">Date</label>
+            <input type="date" id="fltSrvDate" onchange="renderServices()" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs">
+          </div>
+          <div>
+            <label class="text-[10px] font-bold text-slate-500">Reference</label>
+            <input type="text" id="fltSrvRef" oninput="renderServices()" placeholder="Filter Ref..." class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs">
+          </div>
+          <div>
+            <label class="text-[10px] font-bold text-slate-500">Customer Name</label>
+            <input type="text" id="fltSrvCust" oninput="renderServices()" placeholder="Filter Customer..." class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs">
+          </div>
+          <div>
+            <label class="text-[10px] font-bold text-slate-500">Job Work</label>
+            <input type="text" id="fltSrvWork" oninput="renderServices()" placeholder="e.g. Thermostat..." class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs">
+          </div>
+          <div>
+            <label class="text-[10px] font-bold text-slate-500">Machine / Brand</label>
+            <input type="text" id="fltSrvMachine" oninput="renderServices()" placeholder="Filter Machine..." class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs">
+          </div>
+          <div>
+            <label class="text-[10px] font-bold text-slate-500">Spares Changed</label>
+            <input type="text" id="fltSrvSpares" oninput="renderServices()" placeholder="Filter Spares..." class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs">
+          </div>
+          <div>
+            <label class="text-[10px] font-bold text-slate-500">Place / Town</label>
+            <input type="text" id="fltSrvPlace" oninput="renderServices()" placeholder="Filter Place..." class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs">
+          </div>
+          <div>
+            <label class="text-[10px] font-bold text-slate-500">Entered By</label>
+            <select id="fltSrvStaff" onchange="renderServices()" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs">
+              <option value="">All Staff</option>
+              <option value="Staff 1">Staff 1 (Sakthi)</option>
+              <option value="Staff 2">Staff 2 (Srini)</option>
+              <option value="Staff 3">Staff 3 (Varshini)</option>
+            </select>
           </div>
         </div>
 
@@ -432,7 +540,7 @@
                 <th class="p-2.5">Spares Changed</th>
                 <th class="p-2.5" data-i18n="th_received">Received / Adv</th>
                 <th class="p-2.5">Pending</th>
-                <th class="p-2.5">Status</th>
+                <th class="p-2.5">Staff / Status</th>
                 <th class="p-2.5 text-right">Edit / Del</th>
               </tr>
             </thead>
@@ -478,7 +586,7 @@
       </div>
     </section>
 
-    <!-- 5. PURCHASES -->
+    <!-- 5. PURCHASES (WITH SEPARATE DATE RANGE, SUPPLIER, ITEMS FILTERS & ENTERED BY) -->
     <section id="tab-purchases" class="tab-section hidden space-y-4">
       <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
         <div class="flex items-center justify-between mb-3">
@@ -494,7 +602,7 @@
           </div>
           <div>
             <label class="text-[11px] font-bold text-slate-500">Supplier / Shop Name *</label>
-            <input type="text" id="purSupplier" placeholder="Supplier Name *" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
+            <input type="text" id="purSupplier" placeholder="e.g. KCS *" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
           </div>
           <div>
             <label class="text-[11px] font-bold text-slate-500">Purchased Materials *</label>
@@ -502,7 +610,7 @@
           </div>
           <div>
             <label class="text-[11px] font-bold text-slate-500" data-i18n="lbl_qty">Quantity *</label>
-            <input type="text" id="purQty" placeholder="e.g. 2 Nos / 10 Kg / 1 Roll *" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
+            <input type="text" id="purQty" placeholder="e.g. 2 Nos / 10 Kg *" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
           </div>
           <div>
             <label class="text-[11px] font-bold text-slate-500">Bill Amount ₹ *</label>
@@ -515,16 +623,37 @@
       </div>
 
       <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+        <div class="flex items-center justify-between gap-2 mb-3">
           <div class="flex items-center gap-2">
             <h4 class="text-sm font-extrabold text-slate-800">Purchase History</h4>
-            <span id="purCountBadge" class="px-2 py-0.5 rounded-full bg-sky-50 text-[#0066b2] text-[11px] font-bold">0</span>
+            <span id="purCountBadge" class="px-2.5 py-0.5 rounded-full bg-sky-50 text-[#0066b2] text-xs font-extrabold">0</span>
+            <span id="purFilteredTotalBadge" class="px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 text-xs font-extrabold">₹0</span>
           </div>
-          <div class="relative w-full sm:w-72">
-            <input type="text" id="purSearch" oninput="renderPurchases()" onkeyup="renderPurchases()" placeholder="Filter by Supplier, Items, Date..." class="w-full pl-3.5 pr-8 py-2 rounded-xl border border-slate-300 focus:border-[#0066b2] focus:outline-none">
-            <button type="button" onclick="clearPurchaseFilter()" id="purClearSearchBtn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"><i class="fas fa-times-circle"></i></button>
+          <button type="button" onclick="clearPurchaseFilters()" id="purClearSearchBtn" class="hidden px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 text-xs font-bold">
+            <i class="fas fa-times mr-1"></i>Clear Filters
+          </button>
+        </div>
+
+        <!-- SEPARATE PURCHASE FILTERS (FROM DATE, TO DATE, SUPPLIER, ITEMS) -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3 bg-slate-50 p-2.5 rounded-2xl border border-slate-200">
+          <div>
+            <label class="text-[10px] font-bold text-slate-500">From Date</label>
+            <input type="date" id="fltPurFrom" onchange="renderPurchases()" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs">
+          </div>
+          <div>
+            <label class="text-[10px] font-bold text-slate-500">To Date</label>
+            <input type="date" id="fltPurTo" onchange="renderPurchases()" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs">
+          </div>
+          <div>
+            <label class="text-[10px] font-bold text-slate-500">Supplier (e.g. KCS)</label>
+            <input type="text" id="fltPurSup" oninput="renderPurchases()" placeholder="Filter Supplier..." class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs">
+          </div>
+          <div>
+            <label class="text-[10px] font-bold text-slate-500">Items</label>
+            <input type="text" id="fltPurItems" oninput="renderPurchases()" placeholder="Filter Items..." class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs">
           </div>
         </div>
+
         <table class="w-full text-left text-xs">
           <thead>
             <tr class="bg-slate-50 border-b border-slate-200 text-slate-600">
@@ -533,6 +662,7 @@
               <th class="p-2.5">Items</th>
               <th class="p-2.5">Qty</th>
               <th class="p-2.5">Amount</th>
+              <th class="p-2.5">Staff</th>
               <th class="p-2.5 text-right">Edit / Del</th>
             </tr>
           </thead>
@@ -541,7 +671,7 @@
       </div>
     </section>
 
-    <!-- 6. BILLS, QUOTATIONS, SALES & EXCEL REPORTS -->
+    <!-- 6. BILLS, QUOTATIONS, SALES (WITH EDIT + HD IMAGE SHARE) & EXCEL REPORTS -->
     <section id="tab-more" class="tab-section hidden space-y-5">
       <div class="flex gap-2 overflow-x-auto pb-1">
         <button onclick="switchSubMore('quotes')" id="subBtn-quotes" class="sub-more-btn px-3.5 py-2 rounded-xl bg-[#0066b2] text-white text-xs font-bold shrink-0">Quotations & Bills</button>
@@ -658,44 +788,57 @@
         </div>
       </div>
 
-      <!-- SUB B: SALES -->
+      <!-- SUB B: SALES (WITH EDIT OPTION + DIRECT HD IMAGE SHARE) -->
       <div id="subMore-sales" class="sub-more-section hidden space-y-4">
         <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-          <h3 class="text-sm font-extrabold mb-3">Add Machine / Spare Sale</h3>
-          <form onsubmit="addSaleEntry(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div class="flex items-center justify-between mb-3">
+            <h3 id="saleFormTitle" class="text-sm font-extrabold text-slate-900">Add Machine / Spare Sale</h3>
+            <button type="button" onclick="cancelEditSale()" id="cancelSaleEditBtn" class="hidden px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">Cancel Edit</button>
+          </div>
+          <form onsubmit="saveSaleEntry(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <input type="hidden" id="saleEditId" value="">
             <input type="date" id="saleDate" required class="px-3 py-2.5 rounded-xl border border-slate-300">
             <input type="text" id="saleCustomer" placeholder="Customer Name & Phone *" required class="px-3 py-2.5 rounded-xl border border-slate-300">
             <input type="text" id="saleItem" placeholder="Product / Model *" required class="px-3 py-2.5 rounded-xl border border-slate-300">
             <input type="text" id="saleWarranty" placeholder="Warranty Details" class="px-3 py-2.5 rounded-xl border border-slate-300">
             <input type="number" id="saleTotal" placeholder="Total Amount ₹ *" min="1" step="any" required class="px-3 py-2.5 rounded-xl border border-slate-300">
             <input type="number" id="salePaid" placeholder="Paid Amount ₹" min="0" step="any" class="px-3 py-2.5 rounded-xl border border-slate-300">
-            <button type="submit" class="sm:col-span-2 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm">Save Sale</button>
+            <button type="submit" id="saleSubmitBtn" class="sm:col-span-2 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm">Save Sale</button>
           </form>
         </div>
         <div class="bg-white p-4 rounded-2xl border border-slate-200 overflow-x-auto">
           <table class="w-full text-left text-xs">
-            <thead><tr class="bg-slate-50 border-b"><th class="p-2">Date</th><th class="p-2">Customer</th><th class="p-2">Item</th><th class="p-2">Total</th><th class="p-2">Paid</th><th class="p-2">Balance</th><th class="p-2 text-right">Del</th></tr></thead>
+            <thead>
+              <tr class="bg-slate-50 border-b">
+                <th class="p-2">Date</th>
+                <th class="p-2">Customer</th>
+                <th class="p-2">Item</th>
+                <th class="p-2">Total</th>
+                <th class="p-2">Paid</th>
+                <th class="p-2">Balance</th>
+                <th class="p-2">Staff</th>
+                <th class="p-2 text-right">Share / Edit / Del</th>
+              </tr>
+            </thead>
             <tbody id="saleTableBody" class="divide-y"></tbody>
           </table>
         </div>
       </div>
 
-      <!-- SUB C: EXCEL REPORTS (DAILY / WEEKLY / MONTHLY / SINGLE DATE / DATE RANGE - DESCENDING ORDER) & BACKUP -->
+      <!-- SUB C: EXCEL REPORTS & BACKUP -->
       <div id="subMore-reports" class="sub-more-section hidden space-y-4">
         <div class="bg-white p-4 rounded-2xl border border-slate-200 space-y-4">
           <div>
             <h3 class="text-sm font-extrabold text-slate-900"><i class="fas fa-file-excel text-emerald-600 mr-1.5"></i>Download Excel (.CSV) Reports</h3>
-            <p class="text-[11px] text-slate-500 mt-0.5">All entries (Service, Purchase, Cash-In, Cash-Out) combined in Date Descending Order</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">All entries combined in Date Descending Order</p>
           </div>
 
-          <!-- Quick Period Buttons -->
           <div class="grid grid-cols-3 gap-2">
             <button onclick="downloadExcelReport('daily')" class="p-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-xs font-bold text-emerald-900">Today</button>
             <button onclick="downloadExcelReport('weekly')" class="p-3 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-xs font-bold text-sky-900">Weekly</button>
             <button onclick="downloadExcelReport('monthly')" class="p-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-xs font-bold text-indigo-900">All / Monthly</button>
           </div>
 
-          <!-- Particular Single Date Download -->
           <div class="pt-3 border-t border-slate-100">
             <label class="block text-xs font-bold text-slate-700 mb-1.5">Single Date Excel Download</label>
             <div class="flex gap-2">
@@ -706,7 +849,6 @@
             </div>
           </div>
 
-          <!-- Custom Date Range Download (From Date - To Date) -->
           <div class="pt-3 border-t border-slate-100">
             <label class="block text-xs font-bold text-slate-700 mb-1.5">Custom Date Range (From Date → To Date)</label>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -733,6 +875,211 @@
             </label>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- 7. HAMBURGER SECTION A: TVS XL KM TRACKER -->
+    <section id="tab-xl-tracker" class="tab-section hidden space-y-4">
+      <div class="grid grid-cols-3 gap-2.5">
+        <div class="bg-sky-50 border border-sky-200 p-3 rounded-2xl">
+          <p class="text-[10px] font-bold text-sky-800">Today KM</p>
+          <p id="xlTodayTotal" class="text-lg sm:text-xl font-extrabold text-[#0066b2] mt-0.5">0 km</p>
+        </div>
+        <div class="bg-indigo-50 border border-indigo-200 p-3 rounded-2xl">
+          <p class="text-[10px] font-bold text-indigo-800">Weekly KM</p>
+          <p id="xlWeekTotal" class="text-lg sm:text-xl font-extrabold text-indigo-700 mt-0.5">0 km</p>
+        </div>
+        <div class="bg-emerald-50 border border-emerald-200 p-3 rounded-2xl">
+          <p class="text-[10px] font-bold text-emerald-800">Monthly KM</p>
+          <p id="xlMonthTotal" class="text-lg sm:text-xl font-extrabold text-emerald-700 mt-0.5">0 km</p>
+        </div>
+      </div>
+
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+        <h3 class="text-sm font-extrabold text-slate-900 mb-3"><i class="fas fa-motorcycle text-[#0066b2] mr-2"></i>TVS XL Kilometer Entry (Morning & Evening)</h3>
+        <form onsubmit="saveXlEntry(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+          <div>
+            <label class="text-[11px] font-bold text-slate-500">Date</label>
+            <input type="date" id="xlDate" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-slate-500">Morning Start KM</label>
+            <input type="number" id="xlStart" placeholder="Morning KM" min="0" step="any" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-slate-500">Evening End KM (Optional)</label>
+            <input type="number" id="xlEnd" placeholder="Evening KM" min="0" step="any" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
+          </div>
+          <div class="flex items-end">
+            <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-[#0066b2] text-white font-bold text-sm">Save / Update KM</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead>
+            <tr class="bg-slate-50 border-b text-slate-600">
+              <th class="p-2">Date</th>
+              <th class="p-2">Morning KM</th>
+              <th class="p-2">Evening KM</th>
+              <th class="p-2">Run KM</th>
+              <th class="p-2">Staff</th>
+              <th class="p-2 text-right">Edit / Del</th>
+            </tr>
+          </thead>
+          <tbody id="xlTableBody" class="divide-y"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 8. HAMBURGER SECTION B: EB UNIT TRACKER -->
+    <section id="tab-eb-tracker" class="tab-section hidden space-y-4">
+      <div class="grid grid-cols-3 gap-2.5">
+        <div class="bg-amber-50 border border-amber-200 p-3 rounded-2xl">
+          <p class="text-[10px] font-bold text-amber-800">Today Units</p>
+          <p id="ebTodayTotal" class="text-lg sm:text-xl font-extrabold text-amber-600 mt-0.5">0 U</p>
+        </div>
+        <div class="bg-sky-50 border border-sky-200 p-3 rounded-2xl">
+          <p class="text-[10px] font-bold text-sky-800">Weekly Units</p>
+          <p id="ebWeekTotal" class="text-lg sm:text-xl font-extrabold text-[#0066b2] mt-0.5">0 U</p>
+        </div>
+        <div class="bg-rose-50 border border-rose-200 p-3 rounded-2xl">
+          <p class="text-[10px] font-bold text-rose-800">Monthly Units</p>
+          <p id="ebMonthTotal" class="text-lg sm:text-xl font-extrabold text-rose-600 mt-0.5">0 U</p>
+        </div>
+      </div>
+
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+        <h3 class="text-sm font-extrabold text-slate-900 mb-3"><i class="fas fa-bolt text-amber-500 mr-2"></i>EB Meter Unit Entry (Morning & Evening)</h3>
+        <form onsubmit="saveEbEntry(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+          <div>
+            <label class="text-[11px] font-bold text-slate-500">Date</label>
+            <input type="date" id="ebDate" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-slate-500">Morning Unit</label>
+            <input type="number" id="ebStart" placeholder="Morning Reading" min="0" step="any" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-slate-500">Evening Unit (Optional)</label>
+            <input type="number" id="ebEnd" placeholder="Evening Reading" min="0" step="any" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
+          </div>
+          <div class="flex items-end">
+            <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-amber-600 text-white font-bold text-sm">Save / Update Unit</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead>
+            <tr class="bg-slate-50 border-b text-slate-600">
+              <th class="p-2">Date</th>
+              <th class="p-2">Morning</th>
+              <th class="p-2">Evening</th>
+              <th class="p-2">Consumed Units</th>
+              <th class="p-2">Staff</th>
+              <th class="p-2 text-right">Edit / Del</th>
+            </tr>
+          </thead>
+          <tbody id="ebTableBody" class="divide-y"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 9. HAMBURGER SECTION C: STAFF ATTENDANCE (SAKTHI, SRINI, VARSHINI - DAY IN / DAY OUT & HOURS) -->
+    <section id="tab-attendance" class="tab-section hidden space-y-4">
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+        <h3 class="text-sm font-extrabold text-slate-900 mb-3"><i class="fas fa-user-clock text-emerald-600 mr-2"></i>Staff Attendance (Day In / Day Out)</h3>
+        <form onsubmit="saveAttendanceEntry(event)" class="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
+          <div>
+            <label class="text-[11px] font-bold text-slate-500">Date</label>
+            <input type="date" id="attDate" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-slate-500">Staff Name</label>
+            <select id="attStaff" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5 font-bold">
+              <option value="Sakthi">1. Sakthi</option>
+              <option value="Srini">2. Srini</option>
+              <option value="Varshini">3. Varshini</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-slate-500">Day In Time</label>
+            <input type="time" id="attIn" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-slate-500">Day Out Time</label>
+            <input type="time" id="attOut" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
+          </div>
+          <div class="flex items-end">
+            <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 text-white font-bold text-sm">Save Time</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- DAILY, WEEKLY, MONTHLY WORKING HOURS SUMMARY PER STAFF -->
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+        <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2.5">Working Hours Summary (Daily • Weekly • Monthly)</h4>
+        <div id="attSummaryGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+      </div>
+
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead>
+            <tr class="bg-slate-50 border-b text-slate-600">
+              <th class="p-2">Date</th>
+              <th class="p-2">Staff</th>
+              <th class="p-2">Day In</th>
+              <th class="p-2">Day Out</th>
+              <th class="p-2">Worked Hours</th>
+              <th class="p-2 text-right">Edit / Del</th>
+            </tr>
+          </thead>
+          <tbody id="attTableBody" class="divide-y"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 10. HAMBURGER SECTION D: CHANGE STAFF PIN -->
+    <section id="tab-change-pin" class="tab-section hidden space-y-4">
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm max-w-md mx-auto space-y-4">
+        <h3 class="text-base font-extrabold text-slate-900"><i class="fas fa-key text-indigo-600 mr-2"></i>Change Login PIN</h3>
+        <p class="text-xs text-slate-500">Select staff account and set a new 4-digit PIN. Changes sync across all connected devices.</p>
+        <form onsubmit="updateStaffPin(event)" class="space-y-3">
+          <div>
+            <label class="text-xs font-bold text-slate-600">Select Account</label>
+            <select id="pinChangeRole" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 mt-1 font-bold">
+              <option value="Staff1">Staff 1 (Sakthi)</option>
+              <option value="Staff2">Staff 2 (Srini)</option>
+              <option value="Staff3">Staff 3 (Varshini)</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs font-bold text-slate-600">Current 4-Digit PIN</label>
+            <input type="password" id="pinOldVal" inputmode="numeric" maxlength="4" placeholder="••••" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 mt-1 tracking-[0.4em] font-bold text-center">
+          </div>
+          <div>
+            <label class="text-xs font-bold text-slate-600">New 4-Digit PIN</label>
+            <input type="password" id="pinNewVal" inputmode="numeric" maxlength="4" pattern="\d{4}" placeholder="••••" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 mt-1 tracking-[0.4em] font-bold text-center">
+          </div>
+          <p id="pinChangeMsg" class="text-xs font-bold text-center hidden"></p>
+          <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm">Update PIN</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 11. HAMBURGER SECTION E: PROFIT & LOSS CHART (DAILY / WEEKLY / MONTHLY) -->
+    <section id="tab-pnl-chart" class="tab-section hidden space-y-4">
+      <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900"><i class="fas fa-chart-column text-[#0066b2] mr-2"></i>Profit & Loss Chart</h3>
+            <p class="text-[11px] text-slate-500">Cash-In vs Cash-Out (Purchases & Expenses)</p>
+          </div>
+        </div>
+        <div id="pnlCardsContainer" class="grid grid-cols-1 md:grid-cols-3 gap-3.5"></div>
       </div>
     </section>
 
@@ -791,9 +1138,9 @@
   </div>
 </div>
 
-<!-- ALL PENDING DETAILS MODAL -->
+<!-- ALL PENDING DETAILS MODAL (CUSTOMER NAME FIRST + REFERENCE + SEPARATE FILTERS) -->
 <div id="pendingModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-3 sm:p-4">
-  <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl border border-slate-200 flex flex-col max-h-[85dvh]">
+  <div class="bg-white w-full max-w-xl rounded-3xl shadow-2xl border border-slate-200 flex flex-col max-h-[88dvh]">
     <div class="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between">
       <div>
         <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
@@ -806,14 +1153,28 @@
         <i class="fas fa-times"></i>
       </button>
     </div>
+
+    <!-- SEPARATE FILTERS INSIDE PENDING LIST -->
+    <div class="p-3 bg-slate-50 border-b border-slate-200 grid grid-cols-2 sm:grid-cols-4 gap-2">
+      <input type="text" id="fltPenCust" oninput="renderPendingModalList()" placeholder="Customer Name..." class="px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs">
+      <input type="text" id="fltPenRef" oninput="renderPendingModalList()" placeholder="Reference..." class="px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs">
+      <input type="date" id="fltPenDate" onchange="renderPendingModalList()" class="px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs">
+      <select id="fltPenType" onchange="renderPendingModalList()" class="px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs">
+        <option value="">All Types</option>
+        <option value="SERVICE">Service Only</option>
+        <option value="SALE">Sale Only</option>
+      </select>
+    </div>
+
     <div id="pendingModalList" class="p-4 overflow-y-auto space-y-2.5 flex-1"></div>
-    <div class="p-3 border-t border-slate-100 bg-slate-50 rounded-b-3xl text-right">
+    <div class="p-3 border-t border-slate-100 bg-slate-50 rounded-b-3xl flex items-center justify-between">
+      <button onclick="clearPendingFilters()" class="px-3 py-1.5 rounded-xl bg-slate-200 text-slate-700 text-xs font-bold">Reset Filters</button>
       <button onclick="closePendingModal()" class="px-5 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">Close</button>
     </div>
   </div>
 </div>
 
-<!-- HIDDEN OFFSCREEN PENDING BILL IMAGE GENERATOR -->
+<!-- HIDDEN OFFSCREEN BILL IMAGE GENERATOR (USED FOR PENDING & SALES HD IMAGE SHARE) -->
 <div style="position:fixed; left:-9999px; top:0; pointer-events:none;">
   <div id="pendingBillRenderBox" class="bg-white p-5 w-[440px] border-2 border-[#0066b2] text-slate-900 font-sans">
     <div class="flex items-start justify-between border-b-2 border-[#0066b2] pb-2.5 mb-3 gap-2">
@@ -825,8 +1186,8 @@
         <p class="font-bold text-[#0066b2]">Ph: 6382280003</p>
       </div>
     </div>
-    <div class="flex justify-between items-center bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-lg mb-3">
-      <span class="text-xs font-extrabold text-amber-800">PENDING PAYMENT BILL</span>
+    <div class="flex justify-between items-center bg-sky-50 border border-sky-200 px-3 py-1.5 rounded-lg mb-3">
+      <span id="pbHeaderTag" class="text-xs font-extrabold text-[#0066b2]">INVOICE / RECEIPT</span>
       <span id="pbDate" class="text-[10px] font-bold text-slate-700"></span>
     </div>
     <div class="mb-3 text-xs bg-slate-50 p-2.5 rounded-xl border border-slate-200">
@@ -837,14 +1198,14 @@
     <table class="w-full text-left border-collapse text-xs mb-3">
       <thead>
         <tr class="bg-slate-900 text-white text-[10px]">
-          <th class="p-2">Service / Item Details</th>
-          <th class="p-2 text-right">Pending Due</th>
+          <th class="p-2">Description / Details</th>
+          <th id="pbColRightTitle" class="p-2 text-right">Amount</th>
         </tr>
       </thead>
       <tbody>
         <tr class="border-b border-slate-300">
           <td id="pbDetails" class="p-2 font-medium"></td>
-          <td id="pbAmountRow" class="p-2 text-right font-extrabold text-amber-700"></td>
+          <td id="pbAmountRow" class="p-2 text-right font-extrabold text-slate-900"></td>
         </tr>
       </tbody>
     </table>
@@ -858,8 +1219,8 @@
         </div>
       </div>
       <div class="text-right">
-        <p class="text-[10px] font-bold text-slate-500">BALANCE DUE</p>
-        <p id="pbGrandTotal" class="text-xl font-extrabold text-amber-600"></p>
+        <p id="pbFooterLabel" class="text-[10px] font-bold text-slate-500">TOTAL DUE</p>
+        <p id="pbGrandTotal" class="text-xl font-extrabold text-[#0066b2]"></p>
       </div>
     </div>
   </div>
@@ -911,10 +1272,11 @@
 
   document.getElementById('loginLogoSlot').innerHTML = HIMALAYAS_LOGO_SVG;
   document.getElementById('headerLogoSlot').innerHTML = HIMALAYAS_LOGO_SVG;
+  document.getElementById('drawerLogoSlot').innerHTML = HIMALAYAS_LOGO_SVG;
   document.getElementById('billLogoSlot').innerHTML = HIMALAYAS_LOGO_SVG;
   document.getElementById('pendingBillLogoSlot').innerHTML = HIMALAYAS_LOGO_SVG;
 
-  // REGISTER REAL SERVICE WORKER FOR OFFLINE OPEN & FULL-SIZE LOGO APP ICON
+  // PWA & SERVICE WORKER
   let deferredInstallPrompt = null;
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
@@ -969,14 +1331,26 @@
     img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
   })();
 
-  // LIVE NOTIFICATIONS (IN-APP BANNER + BROWSER/SYSTEM NOTIFICATION)
+  // HAMBURGER SIDE DRAWER
+  function openSideDrawer() {
+    document.getElementById('drawerUserLabel').textContent = currentUser;
+    document.getElementById('sideDrawerOverlay').classList.remove('hidden');
+  }
+  function closeSideDrawer() {
+    document.getElementById('sideDrawerOverlay').classList.add('hidden');
+  }
+  function openDrawerTab(tabName) {
+    closeSideDrawer();
+    switchTab(tabName);
+  }
+
+  // LIVE NOTIFICATIONS
   let notifTimer = null;
   function requestNotifPermission() {
     if ('Notification' in window && Notification.permission === 'default') {
       Notification.requestPermission().catch(() => {});
     }
   }
-
   function showLiveNotification(title, body) {
     const banner = document.getElementById('liveNotifBanner');
     document.getElementById('liveNotifTitle').textContent = title;
@@ -984,17 +1358,11 @@
     banner.classList.remove('hidden');
     if (notifTimer) clearTimeout(notifTimer);
     notifTimer = setTimeout(hideLiveNotif, 5000);
-
     if ('Notification' in window && Notification.permission === 'granted') {
-      try {
-        new Notification(title, { body });
-      } catch (e) {}
+      try { new Notification(title, { body }); } catch (e) {}
     }
   }
-
-  function hideLiveNotif() {
-    document.getElementById('liveNotifBanner').classList.add('hidden');
-  }
+  function hideLiveNotif() { document.getElementById('liveNotifBanner').classList.add('hidden'); }
 
   // WRITE YOUR OWN DROPDOWN HANDLER
   function toggleCustomInput(selectId, inputId) {
@@ -1011,12 +1379,61 @@
     }
   }
 
+  // REFERENCE & CUSTOMER NAME AUTO-SUGGESTION
+  function showSuggestions(inputId, boxId, fieldKey) {
+    const inp = document.getElementById(inputId);
+    const box = document.getElementById(boxId);
+    const val = (inp.value || '').trim().toLowerCase();
+    if (!val) {
+      box.classList.add('hidden');
+      return;
+    }
+
+    const uniqueMap = new Map();
+    appData.services.forEach(s => {
+      const itemVal = (s[fieldKey] || '').trim();
+      if (itemVal && itemVal.toLowerCase().includes(val) && !uniqueMap.has(itemVal.toLowerCase())) {
+        uniqueMap.set(itemVal.toLowerCase(), itemVal);
+      }
+    });
+
+    const matches = Array.from(uniqueMap.values()).slice(0, 8);
+    if (matches.length === 0) {
+      box.classList.add('hidden');
+      return;
+    }
+
+    box.innerHTML = matches.map(m => `
+      <button type="button" onmousedown="pickSuggestion('${inputId}', '${boxId}', '${m.replace(/'/g, "\\'")}')" class="w-full text-left px-3.5 py-2.5 text-xs font-bold text-slate-800 hover:bg-sky-50 flex items-center gap-2">
+        <i class="fas fa-history text-[#0066b2] text-[10px]"></i>
+        <span>${m}</span>
+      </button>
+    `).join('');
+    box.classList.remove('hidden');
+  }
+
+  function pickSuggestion(inputId, boxId, chosenValue) {
+    document.getElementById(inputId).value = chosenValue;
+    document.getElementById(boxId).classList.add('hidden');
+  }
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('#srvRef') && !e.target.closest('#refSuggestBox')) {
+      const b = document.getElementById('refSuggestBox');
+      if (b) b.classList.add('hidden');
+    }
+    if (!e.target.closest('#srvCustomer') && !e.target.closest('#custSuggestBox')) {
+      const b = document.getElementById('custSuggestBox');
+      if (b) b.classList.add('hidden');
+    }
+  });
+
   // STATE & PERSISTENT SESSION STORAGE
   const STORAGE_KEY = 'hcs_app_data_v4';
   const FB_URL_KEY = 'hcs_firebase_url';
   const SESSION_USER_KEY = 'hcs_logged_in_user_v1';
 
-  let currentUser = 'Staff 1';
+  let currentUser = 'Staff 1 (Sakthi)';
   let selectedLoginRole = 'Staff1';
   let currentLang = 'en';
   let lastDeletedAction = null;
@@ -1029,6 +1446,10 @@
     sales: [],
     stock: [],
     purchases: [],
+    xlLogs: [],
+    ebLogs: [],
+    attendance: [],
+    pins: { Staff1: '1111', Staff2: '2222', Staff3: '3333' },
     updatedAt: 0
   };
 
@@ -1042,10 +1463,30 @@
     return `${y}-${m}-${day}`;
   }
 
+  function weekCutoffStr() {
+    const d = new Date();
+    d.setDate(d.getDate() - 6);
+    return d.toISOString().split('T')[0];
+  }
+
+  function monthPrefixStr() {
+    return todayStr().slice(0, 7); // YYYY-MM
+  }
+
   function loadLocalData() {
     try {
       const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('hcs_app_data_v3');
-      if (saved) appData = { ...appData, ...JSON.parse(saved) };
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        appData = {
+          ...appData,
+          ...parsed,
+          xlLogs: parsed.xlLogs || [],
+          ebLogs: parsed.ebLogs || [],
+          attendance: parsed.attendance || [],
+          pins: { Staff1: '1111', Staff2: '2222', Staff3: '3333', ...(parsed.pins || {}) }
+        };
+      }
     } catch (e) {}
   }
 
@@ -1073,7 +1514,7 @@
   async function pullFromCloud(isManual = false) {
     const fbUrl = localStorage.getItem(FB_URL_KEY);
     if (!fbUrl) {
-      if (isManual) showLiveNotification('Offline / Local Mode', 'Showing latest saved data on this device.');
+      if (isManual) showLiveNotification('Local Mode', 'Showing latest saved data on this device.');
       return;
     }
     try {
@@ -1091,6 +1532,10 @@
           sales: cloudData.sales || [],
           stock: cloudData.stock || [],
           purchases: cloudData.purchases || [],
+          xlLogs: cloudData.xlLogs || [],
+          ebLogs: cloudData.ebLogs || [],
+          attendance: cloudData.attendance || [],
+          pins: { Staff1: '1111', Staff2: '2222', Staff3: '3333', ...(cloudData.pins || {}) },
           updatedAt: cloudData.updatedAt
         };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
@@ -1099,13 +1544,13 @@
         if (!isManual) {
           if (appData.services.length > prevSrvCount && appData.services[0]) {
             const s = appData.services[0];
-            showLiveNotification('New Service Entry Synced', `${s.customer} - ${s.work} (${s.by || 'Staff'})`);
+            showLiveNotification('New Service Entry', `${s.customer} - ${s.work} (${s.by || 'Staff'})`);
           } else if (appData.purchases.length > prevPurCount && appData.purchases[0]) {
             const p = appData.purchases[0];
-            showLiveNotification('New Purchase Entry Synced', `${p.supplier} - ₹${p.amount}`);
+            showLiveNotification('New Purchase Entry', `${p.supplier} - ₹${p.amount} (${p.by || 'Staff'})`);
           } else if (appData.cash.length > prevCashCount && appData.cash[0]) {
             const c = appData.cash[0];
-            showLiveNotification(`New Cash-${c.type} Synced`, `${c.desc} - ₹${c.amount}`);
+            showLiveNotification(`New Cash-${c.type}`, `${c.desc} - ₹${c.amount} (${c.by || 'Staff'})`);
           }
         }
       }
@@ -1117,28 +1562,25 @@
     }
   }
 
-  // DEDICATED REFRESH BUTTON (REFRESHES DATA WITHOUT LOGGING OUT)
   async function manualRefreshData() {
     const icon = document.getElementById('refreshIcon');
     if (icon) icon.classList.add('fa-spin');
     loadLocalData();
     refreshAllViews();
     await pullFromCloud(true);
-    setTimeout(() => {
-      if (icon) icon.classList.remove('fa-spin');
-    }, 500);
+    setTimeout(() => { if (icon) icon.classList.remove('fa-spin'); }, 500);
   }
 
   function updateSyncBadge(status) {
     const hdrText = document.getElementById('headerSyncText');
     const pill = document.getElementById('syncStatusPill');
     if (status === 'connected') {
-      pill.className = 'px-2.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold flex items-center gap-1';
+      pill.className = 'px-2 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold flex items-center gap-1';
       hdrText.textContent = 'Live';
     } else if (status === 'syncing') {
       hdrText.textContent = '...';
     } else {
-      pill.className = 'px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-[11px] font-bold flex items-center gap-1';
+      pill.className = 'px-2 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-[11px] font-bold flex items-center gap-1';
       hdrText.textContent = 'Sync';
     }
   }
@@ -1192,12 +1634,7 @@
     }
 
     if (entries.length === 0) {
-      listEl.innerHTML = `
-        <div class="py-10 text-center text-slate-400">
-          <i class="fas fa-receipt text-3xl mb-2 opacity-60"></i>
-          <p class="text-sm font-bold text-slate-700">No ${type === 'In' ? 'Cash-In' : 'Cash-Out'} entries today</p>
-        </div>
-      `;
+      listEl.innerHTML = `<div class="py-10 text-center text-slate-400"><i class="fas fa-receipt text-3xl mb-2 opacity-60"></i><p class="text-sm font-bold text-slate-700">No ${type === 'In' ? 'Cash-In' : 'Cash-Out'} entries today</p></div>`;
     } else {
       listEl.innerHTML = entries.map((c, idx) => `
         <div class="p-3 rounded-2xl border ${type === 'In' ? 'border-emerald-200 bg-emerald-50/40' : 'border-rose-200 bg-rose-50/40'} flex items-center justify-between gap-2">
@@ -1205,23 +1642,17 @@
             <div class="flex items-center gap-2">
               <span class="px-1.5 py-0.5 rounded ${type === 'In' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'} text-[9px] font-bold">#${idx + 1}</span>
               <span class="text-[11px] font-semibold text-slate-500">${c.date}</span>
-              ${c.by ? `<span class="text-[10px] text-slate-400">• ${c.by}</span>` : ''}
+              ${c.by ? `<span class="px-1.5 py-0.5 rounded bg-slate-200/70 text-slate-700 text-[9px] font-bold">${c.by}</span>` : ''}
             </div>
             <p class="text-sm font-extrabold text-slate-900 mt-0.5">${c.desc}</p>
           </div>
-          <p class="text-base font-extrabold ${type === 'In' ? 'text-emerald-600' : 'text-rose-600'} shrink-0">
-            ${type === 'In' ? '+' : '-'}₹${c.amount}
-          </p>
+          <p class="text-base font-extrabold ${type === 'In' ? 'text-emerald-600' : 'text-rose-600'} shrink-0">${type === 'In' ? '+' : '-'}₹${c.amount}</p>
         </div>
       `).join('');
     }
-
     document.getElementById('todayCashModal').classList.remove('hidden');
   }
-
-  function closeTodayCashModal() {
-    document.getElementById('todayCashModal').classList.add('hidden');
-  }
+  function closeTodayCashModal() { document.getElementById('todayCashModal').classList.add('hidden'); }
 
   // SHARE IMAGE FILE HELPER
   async function shareElementAsImage(element, fileName, titleText) {
@@ -1245,126 +1676,165 @@
     });
   }
 
-  // SEND INDIVIDUAL PENDING BILL AS HD IMAGE FILE TO CUSTOMER
-  async function sendIndividualPendingImage(customerRaw, placeRaw, date, details, pendingAmt) {
+  // SEND PENDING OR SALE BILL AS HD IMAGE FILE (.PNG)
+  async function sendBillCardAsImage(tagTitle, customerRaw, placeRaw, date, details, amountText, footerLabel, dueForQr) {
+    document.getElementById('pbHeaderTag').textContent = tagTitle;
     document.getElementById('pbDate').textContent = `Date: ${date}`;
     document.getElementById('pbCustName').textContent = customerRaw;
     document.getElementById('pbPlace').textContent = placeRaw || '';
     document.getElementById('pbDetails').textContent = details;
-    document.getElementById('pbAmountRow').textContent = `₹${pendingAmt}`;
-    document.getElementById('pbGrandTotal').textContent = `₹${pendingAmt}`;
+    document.getElementById('pbColRightTitle').textContent = footerLabel;
+    document.getElementById('pbAmountRow').textContent = amountText;
+    document.getElementById('pbFooterLabel').textContent = footerLabel;
+    document.getElementById('pbGrandTotal').textContent = amountText;
 
     const qrDiv = document.getElementById('pbQrCode');
     qrDiv.innerHTML = '';
     new QRCode(qrDiv, {
-      text: `upi://pay?pa=sakthiimech3@okicici&pn=Himalayas%20Cooling%20System&am=${pendingAmt}&cu=INR`,
+      text: `upi://pay?pa=sakthiimech3@okicici&pn=Himalayas%20Cooling%20System&am=${dueForQr > 0 ? dueForQr : ''}&cu=INR`,
       width: 58,
       height: 58
     });
 
     await new Promise(r => setTimeout(r, 120));
     const safeName = (customerRaw || 'Customer').replace(/[^a-zA-Z0-9]/g, '_');
-    const fileName = `Himalayas_Pending_Bill_${safeName}.png`;
+    const fileName = `Himalayas_${safeName}_${date}.png`;
     const renderBox = document.getElementById('pendingBillRenderBox');
-    await shareElementAsImage(renderBox, fileName, `Pending Bill - ${customerRaw}`);
+    await shareElementAsImage(renderBox, fileName, `Himalayas Cooling System - ${customerRaw}`);
   }
 
-  // PENDING DETAILS MODAL
+  function shareSaleAsImage(id) {
+    const s = appData.sales.find(item => item.id === id);
+    if (!s) return;
+    const details = `${s.item}${s.warranty ? ' (Warranty: ' + s.warranty + ')' : ''} | Total: ₹${s.total} | Paid: ₹${s.paid}`;
+    const bal = parseFloat(s.balance) || 0;
+    const amtText = bal > 0 ? `Bal: ₹${bal}` : `Paid: ₹${s.total}`;
+    sendBillCardAsImage('SALES & WARRANTY BILL', s.customer, '', s.date, details, amtText, bal > 0 ? 'BALANCE DUE' : 'PAID IN FULL', bal);
+  }
+
+  // PENDING DETAILS MODAL (CUSTOMER NAME FIRST + REFERENCE + SEPARATE FILTERS)
   function openPendingModal() {
+    renderPendingModalList();
+    document.getElementById('pendingModal').classList.remove('hidden');
+  }
+
+  function clearPendingFilters() {
+    ['fltPenCust', 'fltPenRef', 'fltPenDate'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+    const tEl = document.getElementById('fltPenType');
+    if (tEl) tEl.value = '';
+    renderPendingModalList();
+  }
+
+  function renderPendingModalList() {
     const listEl = document.getElementById('pendingModalList');
     const totalEl = document.getElementById('pendingModalTotalText');
 
+    const qCust = (document.getElementById('fltPenCust')?.value || '').trim().toLowerCase();
+    const qRef = (document.getElementById('fltPenRef')?.value || '').trim().toLowerCase();
+    const qDate = document.getElementById('fltPenDate')?.value || '';
+    const qType = document.getElementById('fltPenType')?.value || '';
+
     const pendingServices = [...appData.services]
       .filter(s => (parseFloat(s.pending) || 0) > 0)
+      .filter(s => !qType || qType === 'SERVICE')
+      .filter(s => !qDate || s.date === qDate)
+      .filter(s => !qCust || (s.customer || '').toLowerCase().includes(qCust))
+      .filter(s => !qRef || (s.ref || '').toLowerCase().includes(qRef))
       .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 
     const pendingSales = [...appData.sales]
       .filter(s => (parseFloat(s.balance) || 0) > 0)
+      .filter(s => !qType || qType === 'SALE')
+      .filter(s => !qDate || s.date === qDate)
+      .filter(s => !qCust || (s.customer || '').toLowerCase().includes(qCust))
+      .filter(s => !qRef)
       .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 
     const totalPending =
       pendingServices.reduce((sum, s) => sum + (parseFloat(s.pending) || 0), 0) +
       pendingSales.reduce((sum, s) => sum + (parseFloat(s.balance) || 0), 0);
 
-    totalEl.textContent = `Total Pending: ₹${totalPending}`;
+    totalEl.textContent = `Filtered Pending Total: ₹${totalPending} (${pendingServices.length + pendingSales.length} items)`;
 
     if (pendingServices.length === 0 && pendingSales.length === 0) {
-      listEl.innerHTML = `
-        <div class="py-10 text-center text-slate-400">
-          <i class="fas fa-check-circle text-3xl text-emerald-500 mb-2"></i>
-          <p class="text-sm font-bold text-slate-700">No Pending Payments!</p>
-        </div>
-      `;
-    } else {
-      let html = '';
-      pendingServices.forEach(s => {
-        const safeCust = (s.customer || '').replace(/'/g, "\\'");
-        const safePlace = (s.place || '').replace(/'/g, "\\'");
-        const safeDetails = `${s.machine || ''} (${s.brand || ''}) - ${s.work || ''}`.replace(/'/g, "\\'");
-        html += `
-          <div class="p-3 rounded-2xl border border-amber-200 bg-amber-50/40 flex flex-col gap-2">
-            <div class="flex items-start justify-between gap-2">
-              <div>
-                <div class="flex items-center gap-2">
-                  <span class="px-1.5 py-0.5 rounded bg-sky-100 text-[#0066b2] text-[9px] font-bold">SERVICE</span>
-                  <span class="text-[11px] font-bold text-slate-500">${s.date}</span>
-                </div>
-                <p class="text-sm font-extrabold text-slate-900 mt-0.5">${s.customer}</p>
-                <p class="text-[11px] text-slate-600">${s.place} • ${s.machine} (${s.work})</p>
-              </div>
-              <p class="text-base font-extrabold text-amber-600 shrink-0">₹${s.pending}</p>
-            </div>
-            <div class="flex items-center justify-end gap-2 pt-1.5 border-t border-amber-200/60">
-              <button onclick="sendIndividualPendingImage('${safeCust}', '${safePlace}', '${s.date}', '${safeDetails}', '${s.pending}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold flex items-center gap-1">
-                <i class="fas fa-image"></i>Send Bill Image
-              </button>
-              <button onclick="closePendingModal(); editServiceJob('${s.id}')" class="px-3 py-1.5 rounded-xl bg-[#0066b2] hover:bg-[#004f8a] text-white text-[11px] font-bold flex items-center gap-1">
-                <i class="fas fa-pen"></i>Edit / Collect
-              </button>
-            </div>
-          </div>
-        `;
-      });
-
-      pendingSales.forEach(s => {
-        const safeCust = (s.customer || '').replace(/'/g, "\\'");
-        const safeItem = `${s.item || ''} (Total: ₹${s.total}, Paid: ₹${s.paid})`.replace(/'/g, "\\'");
-        html += `
-          <div class="p-3 rounded-2xl border border-amber-200 bg-amber-50/40 flex flex-col gap-2">
-            <div class="flex items-start justify-between gap-2">
-              <div>
-                <div class="flex items-center gap-2">
-                  <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 text-[9px] font-bold">SALE</span>
-                  <span class="text-[11px] font-bold text-slate-500">${s.date}</span>
-                </div>
-                <p class="text-sm font-extrabold text-slate-900 mt-0.5">${s.customer}</p>
-                <p class="text-[11px] text-slate-600">${s.item} (Total: ₹${s.total} | Paid: ₹${s.paid})</p>
-              </div>
-              <p class="text-base font-extrabold text-amber-600 shrink-0">₹${s.balance}</p>
-            </div>
-            <div class="flex items-center justify-end gap-2 pt-1.5 border-t border-amber-200/60">
-              <button onclick="sendIndividualPendingImage('${safeCust}', '', '${s.date}', '${safeItem}', '${s.balance}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold flex items-center gap-1">
-                <i class="fas fa-image"></i>Send Bill Image
-              </button>
-              <button onclick="closePendingModal(); switchTab('more'); switchSubMore('sales')" class="px-3 py-1.5 rounded-xl bg-slate-800 text-white text-[11px] font-bold">
-                View Sale
-              </button>
-            </div>
-          </div>
-        `;
-      });
-
-      listEl.innerHTML = html;
+      listEl.innerHTML = `<div class="py-10 text-center text-slate-400"><i class="fas fa-check-circle text-3xl text-emerald-500 mb-2"></i><p class="text-sm font-bold text-slate-700">No Matching Pending Payments</p></div>`;
+      return;
     }
 
-    document.getElementById('pendingModal').classList.remove('hidden');
+    let html = '';
+    pendingServices.forEach(s => {
+      const safeCust = (s.customer || '').replace(/'/g, "\\'");
+      const safePlace = (s.place || '').replace(/'/g, "\\'");
+      const safeDetails = `${s.machine || ''} (${s.brand || ''}) - ${s.work || ''}`.replace(/'/g, "\\'");
+      html += `
+        <div class="p-3 rounded-2xl border border-amber-200 bg-amber-50/40 flex flex-col gap-2">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <p class="text-sm sm:text-base font-extrabold text-slate-900">${s.customer}</p>
+              <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
+                <span class="px-1.5 py-0.5 rounded bg-sky-100 text-[#0066b2] text-[9px] font-bold">SERVICE</span>
+                ${s.ref ? `<span class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[9px] font-bold">Ref: ${s.ref}</span>` : ''}
+                <span class="text-[11px] font-bold text-slate-500">${s.date}</span>
+              </div>
+              <p class="text-[11px] text-slate-600 mt-1">${s.place} • ${s.machine} (${s.work})</p>
+            </div>
+            <p class="text-base font-extrabold text-amber-600 shrink-0">₹${s.pending}</p>
+          </div>
+          <div class="flex items-center justify-end gap-2 pt-1.5 border-t border-amber-200/60">
+            <button onclick="sendBillCardAsImage('PENDING PAYMENT BILL', '${safeCust}', '${safePlace}', '${s.date}', '${safeDetails}', '₹${s.pending}', 'BALANCE DUE', ${s.pending})" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold flex items-center gap-1">
+              <i class="fas fa-image"></i>Send Bill Image
+            </button>
+            <button onclick="closePendingModal(); editServiceJob('${s.id}')" class="px-3 py-1.5 rounded-xl bg-[#0066b2] hover:bg-[#004f8a] text-white text-[11px] font-bold flex items-center gap-1">
+              <i class="fas fa-pen"></i>Edit / Collect
+            </button>
+          </div>
+        </div>
+      `;
+    });
+
+    pendingSales.forEach(s => {
+      const safeCust = (s.customer || '').replace(/'/g, "\\'");
+      const safeItem = `${s.item || ''} (Total: ₹${s.total}, Paid: ₹${s.paid})`.replace(/'/g, "\\'");
+      html += `
+        <div class="p-3 rounded-2xl border border-amber-200 bg-amber-50/40 flex flex-col gap-2">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <p class="text-sm sm:text-base font-extrabold text-slate-900">${s.customer}</p>
+              <div class="flex items-center gap-2 mt-0.5">
+                <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 text-[9px] font-bold">SALE</span>
+                <span class="text-[11px] font-bold text-slate-500">${s.date}</span>
+              </div>
+              <p class="text-[11px] text-slate-600 mt-1">${s.item} (Total: ₹${s.total} | Paid: ₹${s.paid})</p>
+            </div>
+            <p class="text-base font-extrabold text-amber-600 shrink-0">₹${s.balance}</p>
+          </div>
+          <div class="flex items-center justify-end gap-2 pt-1.5 border-t border-amber-200/60">
+            <button onclick="sendBillCardAsImage('PENDING SALE BILL', '${safeCust}', '', '${s.date}', '${safeItem}', '₹${s.balance}', 'BALANCE DUE', ${s.balance})" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold flex items-center gap-1">
+              <i class="fas fa-image"></i>Send Bill Image
+            </button>
+            <button onclick="closePendingModal(); switchTab('more'); switchSubMore('sales')" class="px-3 py-1.5 rounded-xl bg-slate-800 text-white text-[11px] font-bold">
+              View Sale
+            </button>
+          </div>
+        </div>
+      `;
+    });
+
+    listEl.innerHTML = html;
   }
 
-  function closePendingModal() {
-    document.getElementById('pendingModal').classList.add('hidden');
-  }
+  function closePendingModal() { document.getElementById('pendingModal').classList.add('hidden'); }
 
-  // LOGIN & PERSISTENT SESSION (NEVER LOGS OUT ON REFRESH)
+  // LOGIN & PERSISTENT SESSION + CHANGE PIN
+  const ROLE_LABELS = {
+    Staff1: 'Staff 1 (Sakthi)',
+    Staff2: 'Staff 2 (Srini)',
+    Staff3: 'Staff 3 (Varshini)'
+  };
+
   function selectRole(role) {
     selectedLoginRole = role;
     document.querySelectorAll('.role-btn').forEach(b => {
@@ -1376,8 +1846,7 @@
       activeBtn.classList.remove('border-slate-200', 'bg-white');
       activeBtn.classList.add('border-[#0066b2]', 'bg-sky-50');
     }
-    const names = { Staff1: 'Staff 1', Staff2: 'Staff 2', Staff3: 'Staff 3' };
-    document.getElementById('selectedRoleDisplay').value = names[role] || 'Staff 1';
+    document.getElementById('selectedRoleDisplay').value = ROLE_LABELS[role] || 'Staff 1 (Sakthi)';
   }
 
   function enterLoggedInApp(userLabel) {
@@ -1393,14 +1862,43 @@
 
   function handleLogin(e) {
     e.preventDefault();
+    loadLocalData();
     const pin = document.getElementById('loginPin').value.trim();
-    const validPins = { Staff1: '1111', Staff2: '2222', Staff3: '3333' };
-    if (pin === validPins[selectedLoginRole]) {
-      const names = { Staff1: 'Staff 1', Staff2: 'Staff 2', Staff3: 'Staff 3' };
-      enterLoggedInApp(names[selectedLoginRole]);
+    const activePins = appData.pins || { Staff1: '1111', Staff2: '2222', Staff3: '3333' };
+    if (pin === activePins[selectedLoginRole]) {
+      enterLoggedInApp(ROLE_LABELS[selectedLoginRole]);
     } else {
       document.getElementById('loginError').classList.remove('hidden');
     }
+  }
+
+  function updateStaffPin(e) {
+    e.preventDefault();
+    const role = document.getElementById('pinChangeRole').value;
+    const oldP = document.getElementById('pinOldVal').value.trim();
+    const newP = document.getElementById('pinNewVal').value.trim();
+    const msg = document.getElementById('pinChangeMsg');
+
+    if (oldP !== (appData.pins[role] || '')) {
+      msg.textContent = 'Incorrect current PIN!';
+      msg.className = 'text-xs font-bold text-rose-600 text-center';
+      msg.classList.remove('hidden');
+      return;
+    }
+    if (!/^\d{4}$/.test(newP)) {
+      msg.textContent = 'New PIN must be 4 digits!';
+      msg.className = 'text-xs font-bold text-rose-600 text-center';
+      msg.classList.remove('hidden');
+      return;
+    }
+    appData.pins[role] = newP;
+    saveAllData();
+    document.getElementById('pinOldVal').value = '';
+    document.getElementById('pinNewVal').value = '';
+    msg.textContent = `${ROLE_LABELS[role]} PIN updated successfully!`;
+    msg.className = 'text-xs font-bold text-emerald-600 text-center';
+    msg.classList.remove('hidden');
+    showLiveNotification('PIN Updated', `${ROLE_LABELS[role]} password changed.`);
   }
 
   function logout() {
@@ -1410,10 +1908,11 @@
     document.getElementById('loginScreen').classList.remove('hidden');
   }
 
-  // BOTTOM NAV SWITCHING
+  // NAVIGATION
   function switchTab(tabName) {
     document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
-    document.getElementById('tab-' + tabName).classList.remove('hidden');
+    const target = document.getElementById('tab-' + tabName);
+    if (target) target.classList.remove('hidden');
 
     document.querySelectorAll('.bnav-btn').forEach(btn => {
       if (btn.getAttribute('data-tab') === 'add-service') return;
@@ -1427,6 +1926,7 @@
     }
     if (tabName === 'services') renderServices();
     if (tabName === 'purchases') renderPurchases();
+    if (tabName === 'pnl-chart') renderPnlChart();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -1450,7 +1950,7 @@
     appData[collection].splice(idx, 1);
 
     let removedLinkedCash = [];
-    if (collection === 'purchases' || collection === 'services') {
+    if (collection === 'purchases' || collection === 'services' || collection === 'sales') {
       appData.cash = appData.cash.filter(c => {
         const isLinked = c.linkedId === id ||
           (collection === 'purchases' && c.type === 'Out' && c.date === removedItem.date && c.desc && c.desc.startsWith(`Purchase: ${removedItem.supplier}`));
@@ -1475,17 +1975,14 @@
     if (!lastDeletedAction) return;
     const { collection, item, index, linkedCash } = lastDeletedAction;
     appData[collection].splice(index, 0, item);
-    if (linkedCash && linkedCash.length > 0) {
-      appData.cash.unshift(...linkedCash);
-    }
+    if (linkedCash && linkedCash.length > 0) appData.cash.unshift(...linkedCash);
     lastDeletedAction = null;
     hideUndo();
     saveAllData();
   }
-
   function hideUndo() { document.getElementById('undoToast').classList.add('hidden'); }
 
-  // CASH ENTRY (WITH NOTIFICATION)
+  // CASH ENTRY
   function addCashEntry(e) {
     e.preventDefault();
     const amt = parseFloat(document.getElementById('cashAmount').value);
@@ -1505,7 +2002,7 @@
     document.getElementById('cashDesc').value = '';
     document.getElementById('cashAmount').value = '';
     saveAllData();
-    showLiveNotification(`Cash-${cType} Saved (₹${amt})`, `${cDesc} • ${cDate}`);
+    showLiveNotification(`Cash-${cType} Saved (₹${amt})`, `${cDesc} • ${currentUser}`);
   }
 
   function renderCash() {
@@ -1516,6 +2013,7 @@
         <td class="p-2"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${c.type === 'In' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">${c.type === 'In' ? 'Cash-In +' : 'Cash-Out -'}</span></td>
         <td class="p-2 font-medium">${c.desc}</td>
         <td class="p-2 font-bold ${c.type === 'In' ? 'text-emerald-600' : 'text-rose-600'}">₹${c.amount}</td>
+        <td class="p-2"><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-bold">${c.by || '-'}</span></td>
         <td class="p-2 text-right">
           <button onclick="deleteWithUndo('cash', '${c.id}', '${c.desc.replace(/'/g, '')}')" class="text-rose-500 p-1"><i class="fas fa-trash"></i></button>
         </td>
@@ -1523,7 +2021,7 @@
     `).join('');
   }
 
-  // SERVICE JOB ADD & EDIT SYSTEM (WITH NOTIFICATION)
+  // SERVICE JOB ADD & EDIT SYSTEM
   function resetServiceForm() {
     document.getElementById('srvEditId').value = '';
     document.getElementById('srvDate').value = todayStr();
@@ -1569,42 +2067,23 @@
 
     const mSel = document.getElementById('srvMachine');
     const mOpt = Array.from(mSel.options).find(o => o.value === s.machine);
-    if (mOpt) {
-      mSel.value = s.machine;
-      toggleCustomInput('srvMachine', 'srvMachineCustom');
-    } else {
-      mSel.value = '__CUSTOM__';
-      toggleCustomInput('srvMachine', 'srvMachineCustom');
-      document.getElementById('srvMachineCustom').value = s.machine || '';
-    }
+    if (mOpt) { mSel.value = s.machine; toggleCustomInput('srvMachine', 'srvMachineCustom'); }
+    else { mSel.value = '__CUSTOM__'; toggleCustomInput('srvMachine', 'srvMachineCustom'); document.getElementById('srvMachineCustom').value = s.machine || ''; }
 
     const bSel = document.getElementById('srvBrand');
     const bOpt = Array.from(bSel.options).find(o => o.value === s.brand);
-    if (bOpt) {
-      bSel.value = s.brand;
-      toggleCustomInput('srvBrand', 'srvBrandCustom');
-    } else {
-      bSel.value = '__CUSTOM__';
-      toggleCustomInput('srvBrand', 'srvBrandCustom');
-      document.getElementById('srvBrandCustom').value = s.brand || '';
-    }
+    if (bOpt) { bSel.value = s.brand; toggleCustomInput('srvBrand', 'srvBrandCustom'); }
+    else { bSel.value = '__CUSTOM__'; toggleCustomInput('srvBrand', 'srvBrandCustom'); document.getElementById('srvBrandCustom').value = s.brand || ''; }
 
     const wSel = document.getElementById('srvWorkSelect');
     const wOpt = Array.from(wSel.options).find(o => o.value.toLowerCase() === (s.work || '').toLowerCase());
-    if (wOpt) {
-      wSel.value = wOpt.value;
-      toggleCustomInput('srvWorkSelect', 'srvWorkCustom');
-    } else {
-      wSel.value = '__CUSTOM__';
-      toggleCustomInput('srvWorkSelect', 'srvWorkCustom');
-      document.getElementById('srvWorkCustom').value = s.work || '';
-    }
+    if (wOpt) { wSel.value = wOpt.value; toggleCustomInput('srvWorkSelect', 'srvWorkCustom'); }
+    else { wSel.value = '__CUSTOM__'; toggleCustomInput('srvWorkSelect', 'srvWorkCustom'); document.getElementById('srvWorkCustom').value = s.work || ''; }
 
     document.getElementById('serviceFormTitle').innerHTML = `<i class="fas fa-pen-to-square text-amber-600 mr-2"></i><span>Edit Service Job</span>`;
     document.getElementById('srvSubmitBtn').innerHTML = `<i class="fas fa-save mr-1.5"></i>Update Service Job`;
     document.getElementById('cancelEditBtn').classList.remove('hidden');
     document.getElementById('viewAllSrvBtn').classList.add('hidden');
-
     switchTab('add-service');
   }
 
@@ -1619,10 +2098,8 @@
     const sDate = document.getElementById('srvDate').value;
     const mSel = document.getElementById('srvMachine').value;
     const machineFinal = mSel === '__CUSTOM__' ? document.getElementById('srvMachineCustom').value.trim() : mSel;
-
     const bSel = document.getElementById('srvBrand').value;
     const brandFinal = bSel === '__CUSTOM__' ? document.getElementById('srvBrandCustom').value.trim() : bSel;
-
     const wSel = document.getElementById('srvWorkSelect').value;
     const workFinal = wSel === '__CUSTOM__' ? document.getElementById('srvWorkCustom').value.trim() : wSel;
 
@@ -1649,40 +2126,26 @@
           work: workFinal,
           spares: sparesVal,
           payMode: document.getElementById('srvPayMode').value,
-          varavu,
-          advance,
-          pending,
+          varavu, advance, pending,
           status: document.getElementById('srvStatus').value,
           editedBy: currentUser
         };
 
         const linkedIdx = appData.cash.findIndex(c =>
-          c.linkedId === editId ||
-          (c.type === 'In' && c.date === oldSrv.date && c.desc === `Service: ${oldSrv.customer}`)
+          c.linkedId === editId || (c.type === 'In' && c.date === oldSrv.date && c.desc === `Service: ${oldSrv.customer}`)
         );
-
         if (linkedIdx !== -1) {
           if (totalCollected > 0) {
             appData.cash[linkedIdx].linkedId = editId;
             appData.cash[linkedIdx].date = sDate;
             appData.cash[linkedIdx].desc = `Service: ${cust}`;
             appData.cash[linkedIdx].amount = totalCollected;
-          } else {
-            appData.cash.splice(linkedIdx, 1);
-          }
+          } else { appData.cash.splice(linkedIdx, 1); }
         } else if (totalCollected > 0) {
-          appData.cash.unshift({
-            id: (Date.now() + 1).toString(),
-            linkedId: editId,
-            date: sDate,
-            type: 'In',
-            desc: `Service: ${cust}`,
-            amount: totalCollected,
-            by: currentUser
-          });
+          appData.cash.unshift({ id: (Date.now() + 1).toString(), linkedId: editId, date: sDate, type: 'In', desc: `Service: ${cust}`, amount: totalCollected, by: currentUser });
         }
       }
-      showLiveNotification('Service Job Updated', `${cust} • ${workFinal}`);
+      showLiveNotification('Service Updated', `${cust} • ${workFinal}`);
     } else {
       const newSrvId = Date.now().toString();
       appData.services.unshift({
@@ -1697,51 +2160,46 @@
         work: workFinal,
         spares: sparesVal,
         payMode: document.getElementById('srvPayMode').value,
-        varavu,
-        advance,
-        pending,
+        varavu, advance, pending,
         status: document.getElementById('srvStatus').value,
         by: currentUser
       });
-
       if (totalCollected > 0) {
-        appData.cash.unshift({
-          id: (Date.now() + 1).toString(),
-          linkedId: newSrvId,
-          date: sDate,
-          type: 'In',
-          desc: `Service: ${cust}`,
-          amount: totalCollected,
-          by: currentUser
-        });
+        appData.cash.unshift({ id: (Date.now() + 1).toString(), linkedId: newSrvId, date: sDate, type: 'In', desc: `Service: ${cust}`, amount: totalCollected, by: currentUser });
       }
-      showLiveNotification('Service Entry Saved', `${cust} • ${workFinal} (Received: ₹${totalCollected})`);
+      showLiveNotification('Service Entry Saved', `${cust} • ${workFinal} (${currentUser})`);
     }
 
-    clearServiceFilter(false);
+    clearServiceFilters(false);
     resetServiceForm();
     saveAllData();
     switchTab('services');
   }
 
-  function clearServiceFilter(shouldRender = true) {
-    const el = document.getElementById('srvSearch');
-    const dateEl = document.getElementById('srvDateFilter');
-    if (el) el.value = '';
-    if (dateEl) dateEl.value = '';
+  function clearServiceFilters(shouldRender = true) {
+    ['fltSrvDate', 'fltSrvRef', 'fltSrvCust', 'fltSrvWork', 'fltSrvMachine', 'fltSrvSpares', 'fltSrvPlace'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+    const stEl = document.getElementById('fltSrvStaff');
+    if (stEl) stEl.value = '';
     if (shouldRender) renderServices();
   }
 
   function renderServices() {
-    const searchEl = document.getElementById('srvSearch');
-    const dateEl = document.getElementById('srvDateFilter');
+    const fDate = document.getElementById('fltSrvDate')?.value || '';
+    const fRef = (document.getElementById('fltSrvRef')?.value || '').trim().toLowerCase();
+    const fCust = (document.getElementById('fltSrvCust')?.value || '').trim().toLowerCase();
+    const fWork = (document.getElementById('fltSrvWork')?.value || '').trim().toLowerCase();
+    const fMach = (document.getElementById('fltSrvMachine')?.value || '').trim().toLowerCase();
+    const fSpar = (document.getElementById('fltSrvSpares')?.value || '').trim().toLowerCase();
+    const fPlac = (document.getElementById('fltSrvPlace')?.value || '').trim().toLowerCase();
+    const fStaf = (document.getElementById('fltSrvStaff')?.value || '').trim();
+
+    const hasAnyFilter = fDate || fRef || fCust || fWork || fMach || fSpar || fPlac || fStaf;
     const clearBtn = document.getElementById('srvClearSearchBtn');
-
-    const q = (searchEl ? searchEl.value : '').trim().toLowerCase();
-    const dateFilter = dateEl ? dateEl.value : '';
-
     if (clearBtn) {
-      if (q.length > 0 || dateFilter) clearBtn.classList.remove('hidden');
+      if (hasAnyFilter) clearBtn.classList.remove('hidden');
       else clearBtn.classList.add('hidden');
     }
 
@@ -1753,22 +2211,15 @@
     });
 
     const filtered = sorted.filter(s => {
-      if (dateFilter && (s.date || '').trim() !== dateFilter) return false;
-      if (q === '') return true;
-      const searchable = [
-        s.customer,
-        s.place,
-        s.machine,
-        s.brand,
-        s.capacity,
-        s.work,
-        s.spares,
-        s.ref,
-        s.date,
-        s.status,
-        s.payMode
-      ].map(v => (v || '').toString().toLowerCase()).join(' ');
-      return searchable.includes(q);
+      if (fDate && (s.date || '').trim() !== fDate) return false;
+      if (fRef && !(s.ref || '').toLowerCase().includes(fRef)) return false;
+      if (fCust && !(s.customer || '').toLowerCase().includes(fCust)) return false;
+      if (fWork && !(s.work || '').toLowerCase().includes(fWork)) return false;
+      if (fMach && !`${s.machine || ''} ${s.brand || ''}`.toLowerCase().includes(fMach)) return false;
+      if (fSpar && !(s.spares || '').toLowerCase().includes(fSpar)) return false;
+      if (fPlac && !(s.place || '').toLowerCase().includes(fPlac)) return false;
+      if (fStaf && !(s.by || '').startsWith(fStaf)) return false;
+      return true;
     });
 
     const badge = document.getElementById('srvCountBadge');
@@ -1782,14 +2233,17 @@
 
     tbody.innerHTML = filtered.map(s => `
       <tr>
-        <td class="p-2 whitespace-nowrap"><b>${s.date}</b><br><span class="text-slate-400">${s.ref || '-'}</span></td>
+        <td class="p-2 whitespace-nowrap"><b>${s.date}</b><br><span class="text-[#0066b2] font-semibold">${s.ref || '-'}</span></td>
         <td class="p-2"><b>${s.customer}</b><br><span class="text-slate-500">${s.place}</span></td>
         <td class="p-2">${s.machine}<br><span class="text-[#0066b2] font-semibold">${s.brand} ${s.capacity ? '('+s.capacity+')' : ''}</span></td>
         <td class="p-2 font-medium">${s.work}<br><span class="text-[10px] text-slate-400">${s.payMode}</span></td>
         <td class="p-2 text-indigo-700 font-medium">${s.spares ? s.spares : '<span class="text-slate-300">-</span>'}</td>
         <td class="p-2 font-bold text-emerald-600">₹${s.varavu || 0} ${s.advance ? `<br><span class="text-[10px] text-slate-500">Adv: ₹${s.advance}</span>` : ''}</td>
         <td class="p-2 font-bold ${s.pending > 0 ? 'text-amber-600' : 'text-slate-400'}">₹${s.pending || 0}</td>
-        <td class="p-2"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${s.status === 'Completed' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">${s.status}</span></td>
+        <td class="p-2">
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${s.status === 'Completed' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">${s.status}</span>
+          ${s.by ? `<div class="mt-1"><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 text-[9px] font-bold">${s.by}</span></div>` : ''}
+        </td>
         <td class="p-2 text-right whitespace-nowrap space-x-1">
           <button onclick="editServiceJob('${s.id}')" title="Edit" class="px-2 py-1 rounded-lg bg-sky-50 text-[#0066b2] border border-sky-200 font-bold"><i class="fas fa-pen"></i></button>
           <button onclick="deleteWithUndo('services', '${s.id}', '${(s.customer || '').replace(/'/g, '')}')" title="Delete" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600"><i class="fas fa-trash"></i></button>
@@ -1840,45 +2294,106 @@
     }).join('');
   }
 
-  // SALES
-  function addSaleEntry(e) {
+  // SALES (WITH ADD, EDIT & HD IMAGE SHARE)
+  function resetSaleForm() {
+    document.getElementById('saleEditId').value = '';
+    document.getElementById('saleDate').value = todayStr();
+    ['saleCustomer', 'saleItem', 'saleWarranty', 'saleTotal', 'salePaid'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('saleFormTitle').textContent = 'Add Machine / Spare Sale';
+    document.getElementById('saleSubmitBtn').textContent = 'Save Sale';
+    document.getElementById('cancelSaleEditBtn').classList.add('hidden');
+  }
+
+  function editSaleEntry(id) {
+    const s = appData.sales.find(item => item.id === id);
+    if (!s) return;
+    document.getElementById('saleEditId').value = s.id;
+    document.getElementById('saleDate').value = s.date || todayStr();
+    document.getElementById('saleCustomer').value = s.customer || '';
+    document.getElementById('saleItem').value = s.item || '';
+    document.getElementById('saleWarranty').value = s.warranty || '';
+    document.getElementById('saleTotal').value = s.total || '';
+    document.getElementById('salePaid').value = s.paid || '';
+
+    document.getElementById('saleFormTitle').textContent = 'Edit Sale Entry';
+    document.getElementById('saleSubmitBtn').textContent = 'Update Sale';
+    document.getElementById('cancelSaleEditBtn').classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function cancelEditSale() { resetSaleForm(); }
+
+  function saveSaleEntry(e) {
     e.preventDefault();
+    const editId = document.getElementById('saleEditId').value;
+    const sDate = document.getElementById('saleDate').value;
     const total = parseFloat(document.getElementById('saleTotal').value) || 0;
     const paid = parseFloat(document.getElementById('salePaid').value) || 0;
     const cust = document.getElementById('saleCustomer').value.trim();
-    const saleId = Date.now().toString();
-    appData.sales.unshift({
-      id: saleId,
-      date: document.getElementById('saleDate').value,
-      customer: cust,
-      item: document.getElementById('saleItem').value.trim(),
-      warranty: document.getElementById('saleWarranty').value.trim(),
-      total, paid, balance: Math.max(0, total - paid)
-    });
-    if (paid > 0) {
-      appData.cash.unshift({ id: (Date.now()+1).toString(), linkedId: saleId, date: document.getElementById('saleDate').value, type: 'In', desc: `Sale: ${cust}`, amount: paid, by: currentUser });
+    const itemVal = document.getElementById('saleItem').value.trim();
+    const warVal = document.getElementById('saleWarranty').value.trim();
+    const bal = Math.max(0, total - paid);
+
+    if (editId) {
+      const idx = appData.sales.findIndex(item => item.id === editId);
+      if (idx !== -1) {
+        const oldSale = appData.sales[idx];
+        appData.sales[idx] = { ...oldSale, date: sDate, customer: cust, item: itemVal, warranty: warVal, total, paid, balance: bal };
+
+        const linkedIdx = appData.cash.findIndex(c => c.linkedId === editId || (c.type === 'In' && c.date === oldSale.date && c.desc === `Sale: ${oldSale.customer}`));
+        if (linkedIdx !== -1) {
+          if (paid > 0) {
+            appData.cash[linkedIdx].linkedId = editId;
+            appData.cash[linkedIdx].date = sDate;
+            appData.cash[linkedIdx].desc = `Sale: ${cust}`;
+            appData.cash[linkedIdx].amount = paid;
+          } else { appData.cash.splice(linkedIdx, 1); }
+        } else if (paid > 0) {
+          appData.cash.unshift({ id: (Date.now()+1).toString(), linkedId: editId, date: sDate, type: 'In', desc: `Sale: ${cust}`, amount: paid, by: currentUser });
+        }
+      }
+      showLiveNotification('Sale Updated', `${cust} • ₹${total}`);
+    } else {
+      const saleId = Date.now().toString();
+      appData.sales.unshift({
+        id: saleId,
+        date: sDate,
+        customer: cust,
+        item: itemVal,
+        warranty: warVal,
+        total, paid, balance: bal,
+        by: currentUser
+      });
+      if (paid > 0) {
+        appData.cash.unshift({ id: (Date.now()+1).toString(), linkedId: saleId, date: sDate, type: 'In', desc: `Sale: ${cust}`, amount: paid, by: currentUser });
+      }
+      showLiveNotification('Sale Entry Saved', `${cust} • ₹${total} (${currentUser})`);
     }
-    ['saleCustomer', 'saleItem', 'saleWarranty', 'saleTotal', 'salePaid'].forEach(id => document.getElementById(id).value = '');
+    resetSaleForm();
     saveAllData();
-    showLiveNotification('Sale Entry Saved', `${cust} • Total: ₹${total}`);
   }
 
   function renderSales() {
     const sortedSales = [...appData.sales].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
     document.getElementById('saleTableBody').innerHTML = sortedSales.map(s => `
       <tr>
-        <td class="p-2">${s.date}</td>
+        <td class="p-2 whitespace-nowrap">${s.date}</td>
         <td class="p-2 font-bold">${s.customer}</td>
-        <td class="p-2">${s.item}</td>
+        <td class="p-2">${s.item}${s.warranty ? `<br><span class="text-[10px] text-slate-500">W: ${s.warranty}</span>` : ''}</td>
         <td class="p-2 font-bold">₹${s.total}</td>
         <td class="p-2 text-emerald-600 font-bold">₹${s.paid}</td>
         <td class="p-2 font-bold ${s.balance > 0 ? 'text-amber-600' : 'text-slate-400'}">₹${s.balance || 0}</td>
-        <td class="p-2 text-right"><button onclick="deleteWithUndo('sales', '${s.id}', '${s.customer.replace(/'/g, '')}')" class="text-rose-500 p-1"><i class="fas fa-trash"></i></button></td>
+        <td class="p-2"><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-bold">${s.by || '-'}</span></td>
+        <td class="p-2 text-right whitespace-nowrap space-x-1">
+          <button onclick="shareSaleAsImage('${s.id}')" title="Share Bill Image" class="px-2 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold"><i class="fas fa-image"></i></button>
+          <button onclick="editSaleEntry('${s.id}')" title="Edit" class="px-2 py-1 rounded-lg bg-sky-50 text-[#0066b2] border border-sky-200 font-bold"><i class="fas fa-pen"></i></button>
+          <button onclick="deleteWithUndo('sales', '${s.id}', '${s.customer.replace(/'/g, '')}')" title="Delete" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600"><i class="fas fa-trash"></i></button>
+        </td>
       </tr>
     `).join('');
   }
 
-  // PURCHASES ADD & EDIT (WITH NOTIFICATION + LINKED DASHBOARD SYNC)
+  // PURCHASES ADD & EDIT (WITH SEPARATE FILTERS & STAFF BADGE)
   function resetPurchaseForm() {
     document.getElementById('purEditId').value = '';
     document.getElementById('purDate').value = todayStr();
@@ -1904,9 +2419,7 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  function cancelEditPurchase() {
-    resetPurchaseForm();
-  }
+  function cancelEditPurchase() { resetPurchaseForm(); }
 
   function savePurchaseEntry(e) {
     e.preventDefault();
@@ -1921,20 +2434,11 @@
       const idx = appData.purchases.findIndex(item => item.id === editId);
       if (idx !== -1) {
         const oldPur = appData.purchases[idx];
-        appData.purchases[idx] = {
-          ...oldPur,
-          date: pDate,
-          supplier: sup,
-          items: itemsVal,
-          qty: qtyVal,
-          amount: amt
-        };
+        appData.purchases[idx] = { ...oldPur, date: pDate, supplier: sup, items: itemsVal, qty: qtyVal, amount: amt };
 
         const linkedIdx = appData.cash.findIndex(c =>
-          c.linkedId === editId ||
-          (c.type === 'Out' && c.date === oldPur.date && c.desc && c.desc.startsWith(`Purchase: ${oldPur.supplier}`) && (parseFloat(c.amount) === parseFloat(oldPur.amount)))
+          c.linkedId === editId || (c.type === 'Out' && c.date === oldPur.date && c.desc && c.desc.startsWith(`Purchase: ${oldPur.supplier}`) && (parseFloat(c.amount) === parseFloat(oldPur.amount)))
         );
-
         if (linkedIdx !== -1) {
           if (amt > 0) {
             appData.cash[linkedIdx].linkedId = editId;
@@ -1942,22 +2446,12 @@
             appData.cash[linkedIdx].type = 'Out';
             appData.cash[linkedIdx].desc = `Purchase: ${sup} (${qtyVal})`;
             appData.cash[linkedIdx].amount = amt;
-          } else {
-            appData.cash.splice(linkedIdx, 1);
-          }
+          } else { appData.cash.splice(linkedIdx, 1); }
         } else if (amt > 0) {
-          appData.cash.unshift({
-            id: (Date.now() + 1).toString(),
-            linkedId: editId,
-            date: pDate,
-            type: 'Out',
-            desc: `Purchase: ${sup} (${qtyVal})`,
-            amount: amt,
-            by: currentUser
-          });
+          appData.cash.unshift({ id: (Date.now() + 1).toString(), linkedId: editId, date: pDate, type: 'Out', desc: `Purchase: ${sup} (${qtyVal})`, amount: amt, by: currentUser });
         }
       }
-      showLiveNotification('Purchase Updated', `${sup} • ₹${amt} (${pDate})`);
+      showLiveNotification('Purchase Updated', `${sup} • ₹${amt}`);
     } else {
       const newPurId = Date.now().toString();
       appData.purchases.unshift({
@@ -1966,55 +2460,58 @@
         supplier: sup,
         items: itemsVal,
         qty: qtyVal,
-        amount: amt
+        amount: amt,
+        by: currentUser
       });
       if (amt > 0) {
-        appData.cash.unshift({
-          id: (Date.now() + 1).toString(),
-          linkedId: newPurId,
-          date: pDate,
-          type: 'Out',
-          desc: `Purchase: ${sup} (${qtyVal})`,
-          amount: amt,
-          by: currentUser
-        });
+        appData.cash.unshift({ id: (Date.now() + 1).toString(), linkedId: newPurId, date: pDate, type: 'Out', desc: `Purchase: ${sup} (${qtyVal})`, amount: amt, by: currentUser });
       }
-      showLiveNotification('Purchase Entry Saved', `${sup} • ${itemsVal} (₹${amt})`);
+      showLiveNotification('Purchase Saved', `${sup} • ₹${amt} (${currentUser})`);
     }
 
     resetPurchaseForm();
-    clearPurchaseFilter();
+    clearPurchaseFilters();
     saveAllData();
   }
 
-  function clearPurchaseFilter() {
-    const el = document.getElementById('purSearch');
-    if (el) el.value = '';
+  function clearPurchaseFilters() {
+    ['fltPurFrom', 'fltPurTo', 'fltPurSup', 'fltPurItems'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = '';
+    });
     renderPurchases();
   }
 
   function renderPurchases() {
-    const searchEl = document.getElementById('purSearch');
-    const clearBtn = document.getElementById('purClearSearchBtn');
-    const q = (searchEl ? searchEl.value : '').trim().toLowerCase();
+    const fFrom = document.getElementById('fltPurFrom')?.value || '';
+    const fTo = document.getElementById('fltPurTo')?.value || '';
+    const fSup = (document.getElementById('fltPurSup')?.value || '').trim().toLowerCase();
+    const fItm = (document.getElementById('fltPurItems')?.value || '').trim().toLowerCase();
 
+    const clearBtn = document.getElementById('purClearSearchBtn');
     if (clearBtn) {
-      if (q.length > 0) clearBtn.classList.remove('hidden');
+      if (fFrom || fTo || fSup || fItm) clearBtn.classList.remove('hidden');
       else clearBtn.classList.add('hidden');
     }
 
     const sortedPur = [...appData.purchases].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-    const filtered = q === '' ? sortedPur : sortedPur.filter(p => {
-      const searchable = [p.date, p.supplier, p.items, p.qty].map(v => (v || '').toString().toLowerCase()).join(' ');
-      return searchable.includes(q);
+    const filtered = sortedPur.filter(p => {
+      if (fFrom && (p.date || '') < fFrom) return false;
+      if (fTo && (p.date || '') > fTo) return false;
+      if (fSup && !(p.supplier || '').toLowerCase().includes(fSup)) return false;
+      if (fItm && !(p.items || '').toLowerCase().includes(fItm)) return false;
+      return true;
     });
 
+    const totalAmt = filtered.reduce((s, p) => s + (parseFloat(p.amount) || 0), 0);
     const badge = document.getElementById('purCountBadge');
     if (badge) badge.textContent = `${filtered.length}`;
+    const amtBadge = document.getElementById('purFilteredTotalBadge');
+    if (amtBadge) amtBadge.textContent = `₹${totalAmt}`;
 
     const tbody = document.getElementById('purTableBody');
     if (filtered.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-slate-400 font-medium">No matching purchases found.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-slate-400 font-medium">No matching purchases found.</td></tr>`;
       return;
     }
 
@@ -2025,12 +2522,272 @@
         <td class="p-2">${p.items}</td>
         <td class="p-2 font-semibold text-[#0066b2]">${p.qty || '-'}</td>
         <td class="p-2 font-bold text-rose-600">₹${p.amount}</td>
+        <td class="p-2"><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-bold">${p.by || '-'}</span></td>
         <td class="p-2 text-right whitespace-nowrap space-x-1">
           <button onclick="editPurchaseEntry('${p.id}')" title="Edit" class="px-2 py-1 rounded-lg bg-sky-50 text-[#0066b2] border border-sky-200 font-bold"><i class="fas fa-pen"></i></button>
           <button onclick="deleteWithUndo('purchases', '${p.id}', '${(p.supplier || '').replace(/'/g, '')}')" title="Delete" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600"><i class="fas fa-trash"></i></button>
         </td>
       </tr>
     `).join('');
+  }
+
+  // TVS XL KM TRACKER (MORNING & EVENING + DAILY, WEEKLY, MONTHLY)
+  function saveXlEntry(e) {
+    e.preventDefault();
+    const dt = document.getElementById('xlDate').value;
+    const st = parseFloat(document.getElementById('xlStart').value);
+    const enRaw = document.getElementById('xlEnd').value;
+    const en = enRaw !== '' ? parseFloat(enRaw) : null;
+    const diff = (en !== null && !isNaN(st)) ? Math.max(0, en - st) : 0;
+
+    const existingIdx = appData.xlLogs.findIndex(x => x.date === dt);
+    if (existingIdx !== -1) {
+      appData.xlLogs[existingIdx] = { ...appData.xlLogs[existingIdx], start: st, end: en, km: diff, by: currentUser };
+    } else {
+      appData.xlLogs.unshift({ id: Date.now().toString(), date: dt, start: st, end: en, km: diff, by: currentUser });
+    }
+    document.getElementById('xlStart').value = '';
+    document.getElementById('xlEnd').value = '';
+    saveAllData();
+    showLiveNotification('TVS XL KM Saved', `${dt} • ${diff > 0 ? diff + ' km' : 'Morning KM saved'}`);
+  }
+
+  function editXlRow(date) {
+    const row = appData.xlLogs.find(x => x.date === date);
+    if (!row) return;
+    document.getElementById('xlDate').value = row.date;
+    document.getElementById('xlStart').value = row.start;
+    document.getElementById('xlEnd').value = row.end !== null ? row.end : '';
+  }
+
+  function renderXlLogs() {
+    const today = todayStr();
+    const wk = weekCutoffStr();
+    const mo = monthPrefixStr();
+
+    const dSum = appData.xlLogs.filter(x => x.date === today).reduce((s, x) => s + (x.km || 0), 0);
+    const wSum = appData.xlLogs.filter(x => x.date >= wk).reduce((s, x) => s + (x.km || 0), 0);
+    const mSum = appData.xlLogs.filter(x => (x.date || '').startsWith(mo)).reduce((s, x) => s + (x.km || 0), 0);
+
+    document.getElementById('xlTodayTotal').textContent = `${dSum} km`;
+    document.getElementById('xlWeekTotal').textContent = `${wSum} km`;
+    document.getElementById('xlMonthTotal').textContent = `${mSum} km`;
+
+    const sorted = [...appData.xlLogs].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    document.getElementById('xlTableBody').innerHTML = sorted.map(x => `
+      <tr>
+        <td class="p-2 font-bold">${x.date}</td>
+        <td class="p-2">${x.start}</td>
+        <td class="p-2">${x.end !== null ? x.end : '<span class="text-amber-600 font-semibold">Pending</span>'}</td>
+        <td class="p-2 font-extrabold text-[#0066b2]">${x.end !== null ? x.km + ' km' : '-'}</td>
+        <td class="p-2"><span class="px-1.5 py-0.5 rounded bg-slate-100 text-[10px] font-bold">${x.by || '-'}</span></td>
+        <td class="p-2 text-right space-x-1">
+          <button onclick="editXlRow('${x.date}')" class="px-2 py-1 rounded bg-sky-50 text-[#0066b2]"><i class="fas fa-pen"></i></button>
+          <button onclick="deleteWithUndo('xlLogs', '${x.id}', '${x.date} XL KM')" class="px-2 py-1 rounded bg-rose-50 text-rose-600"><i class="fas fa-trash"></i></button>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  // EB UNIT TRACKER (MORNING & EVENING + DAILY, WEEKLY, MONTHLY)
+  function saveEbEntry(e) {
+    e.preventDefault();
+    const dt = document.getElementById('ebDate').value;
+    const st = parseFloat(document.getElementById('ebStart').value);
+    const enRaw = document.getElementById('ebEnd').value;
+    const en = enRaw !== '' ? parseFloat(enRaw) : null;
+    const diff = (en !== null && !isNaN(st)) ? Math.max(0, Number((en - st).toFixed(2))) : 0;
+
+    const existingIdx = appData.ebLogs.findIndex(x => x.date === dt);
+    if (existingIdx !== -1) {
+      appData.ebLogs[existingIdx] = { ...appData.ebLogs[existingIdx], start: st, end: en, units: diff, by: currentUser };
+    } else {
+      appData.ebLogs.unshift({ id: Date.now().toString(), date: dt, start: st, end: en, units: diff, by: currentUser });
+    }
+    document.getElementById('ebStart').value = '';
+    document.getElementById('ebEnd').value = '';
+    saveAllData();
+    showLiveNotification('EB Reading Saved', `${dt} • ${diff > 0 ? diff + ' Units' : 'Morning unit saved'}`);
+  }
+
+  function editEbRow(date) {
+    const row = appData.ebLogs.find(x => x.date === date);
+    if (!row) return;
+    document.getElementById('ebDate').value = row.date;
+    document.getElementById('ebStart').value = row.start;
+    document.getElementById('ebEnd').value = row.end !== null ? row.end : '';
+  }
+
+  function renderEbLogs() {
+    const today = todayStr();
+    const wk = weekCutoffStr();
+    const mo = monthPrefixStr();
+
+    const dSum = appData.ebLogs.filter(x => x.date === today).reduce((s, x) => s + (x.units || 0), 0);
+    const wSum = appData.ebLogs.filter(x => x.date >= wk).reduce((s, x) => s + (x.units || 0), 0);
+    const mSum = appData.ebLogs.filter(x => (x.date || '').startsWith(mo)).reduce((s, x) => s + (x.units || 0), 0);
+
+    document.getElementById('ebTodayTotal').textContent = `${Number(dSum.toFixed(1))} U`;
+    document.getElementById('ebWeekTotal').textContent = `${Number(wSum.toFixed(1))} U`;
+    document.getElementById('ebMonthTotal').textContent = `${Number(mSum.toFixed(1))} U`;
+
+    const sorted = [...appData.ebLogs].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    document.getElementById('ebTableBody').innerHTML = sorted.map(x => `
+      <tr>
+        <td class="p-2 font-bold">${x.date}</td>
+        <td class="p-2">${x.start}</td>
+        <td class="p-2">${x.end !== null ? x.end : '<span class="text-amber-600 font-semibold">Pending</span>'}</td>
+        <td class="p-2 font-extrabold text-amber-600">${x.end !== null ? x.units + ' Units' : '-'}</td>
+        <td class="p-2"><span class="px-1.5 py-0.5 rounded bg-slate-100 text-[10px] font-bold">${x.by || '-'}</span></td>
+        <td class="p-2 text-right space-x-1">
+          <button onclick="editEbRow('${x.date}')" class="px-2 py-1 rounded bg-sky-50 text-[#0066b2]"><i class="fas fa-pen"></i></button>
+          <button onclick="deleteWithUndo('ebLogs', '${x.id}', '${x.date} EB Unit')" class="px-2 py-1 rounded bg-rose-50 text-rose-600"><i class="fas fa-trash"></i></button>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  // STAFF ATTENDANCE (SAKTHI, SRINI, VARSHINI - DAY IN / DAY OUT + DAILY/WEEKLY/MONTHLY HOURS)
+  function calcWorkedMinutes(inTime, outTime) {
+    if (!inTime || !outTime) return 0;
+    const [ih, im] = inTime.split(':').map(Number);
+    const [oh, om] = outTime.split(':').map(Number);
+    const diff = (oh * 60 + om) - (ih * 60 + im);
+    return diff > 0 ? diff : 0;
+  }
+
+  function formatHours(mins) {
+    const h = Math.floor(mins / 60);
+    const m = mins % 60;
+    return `${h}h ${m}m`;
+  }
+
+  function saveAttendanceEntry(e) {
+    e.preventDefault();
+    const dt = document.getElementById('attDate').value;
+    const staff = document.getElementById('attStaff').value;
+    const tIn = document.getElementById('attIn').value;
+    const tOut = document.getElementById('attOut').value;
+    const mins = calcWorkedMinutes(tIn, tOut);
+
+    const existingIdx = appData.attendance.findIndex(a => a.date === dt && a.staff === staff);
+    if (existingIdx !== -1) {
+      appData.attendance[existingIdx] = { ...appData.attendance[existingIdx], timeIn: tIn, timeOut: tOut, minutes: mins };
+    } else {
+      appData.attendance.unshift({ id: Date.now().toString(), date: dt, staff, timeIn: tIn, timeOut: tOut, minutes: mins });
+    }
+    document.getElementById('attOut').value = '';
+    saveAllData();
+    showLiveNotification('Attendance Updated', `${staff} (${dt}) • In: ${tIn}${tOut ? ' Out: ' + tOut : ''}`);
+  }
+
+  function editAttRow(id) {
+    const a = appData.attendance.find(x => x.id === id);
+    if (!a) return;
+    document.getElementById('attDate').value = a.date;
+    document.getElementById('attStaff').value = a.staff;
+    document.getElementById('attIn').value = a.timeIn;
+    document.getElementById('attOut').value = a.timeOut || '';
+  }
+
+  function renderAttendance() {
+    const today = todayStr();
+    const wk = weekCutoffStr();
+    const mo = monthPrefixStr();
+    const staffList = ['Sakthi', 'Srini', 'Varshini'];
+
+    document.getElementById('attSummaryGrid').innerHTML = staffList.map(st => {
+      const dMins = appData.attendance.filter(a => a.staff === st && a.date === today).reduce((s, a) => s + (a.minutes || 0), 0);
+      const wMins = appData.attendance.filter(a => a.staff === st && a.date >= wk).reduce((s, a) => s + (a.minutes || 0), 0);
+      const mMins = appData.attendance.filter(a => a.staff === st && (a.date || '').startsWith(mo)).reduce((s, a) => s + (a.minutes || 0), 0);
+
+      return `
+        <div class="p-3 rounded-2xl border border-slate-200 bg-slate-50/70">
+          <p class="text-xs font-extrabold text-[#0066b2] mb-1.5"><i class="fas fa-user mr-1"></i>${st}</p>
+          <div class="grid grid-cols-3 gap-1 text-center text-[10px]">
+            <div class="bg-white p-1.5 rounded-lg border"><span class="text-slate-400 block">Daily</span><b class="text-slate-900">${formatHours(dMins)}</b></div>
+            <div class="bg-white p-1.5 rounded-lg border"><span class="text-slate-400 block">Weekly</span><b class="text-indigo-700">${formatHours(wMins)}</b></div>
+            <div class="bg-white p-1.5 rounded-lg border"><span class="text-slate-400 block">Monthly</span><b class="text-emerald-700">${formatHours(mMins)}</b></div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    const sorted = [...appData.attendance].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    document.getElementById('attTableBody').innerHTML = sorted.map(a => `
+      <tr>
+        <td class="p-2 font-bold">${a.date}</td>
+        <td class="p-2 font-extrabold text-[#0066b2]">${a.staff}</td>
+        <td class="p-2 text-emerald-700 font-bold">${a.timeIn || '-'}</td>
+        <td class="p-2 text-rose-600 font-bold">${a.timeOut || '<span class="text-amber-600">Working</span>'}</td>
+        <td class="p-2 font-extrabold">${a.timeOut ? formatHours(a.minutes || 0) : '-'}</td>
+        <td class="p-2 text-right space-x-1">
+          <button onclick="editAttRow('${a.id}')" class="px-2 py-1 rounded bg-sky-50 text-[#0066b2]"><i class="fas fa-pen"></i></button>
+          <button onclick="deleteWithUndo('attendance', '${a.id}', '${a.staff} Attendance')" class="px-2 py-1 rounded bg-rose-50 text-rose-600"><i class="fas fa-trash"></i></button>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  // PROFIT & LOSS CHART (DAILY, WEEKLY, MONTHLY)
+  function renderPnlChart() {
+    const today = todayStr();
+    const wk = weekCutoffStr();
+    const mo = monthPrefixStr();
+
+    const periods = [
+      { title: 'Daily (Today)', filter: (d) => d === today },
+      { title: 'Weekly (Last 7 Days)', filter: (d) => d >= wk },
+      { title: 'Monthly (This Month)', filter: (d) => (d || '').startsWith(mo) }
+    ];
+
+    document.getElementById('pnlCardsContainer').innerHTML = periods.map(p => {
+      const cashIn = appData.cash.filter(c => c.type === 'In' && p.filter(c.date)).reduce((s, c) => s + (parseFloat(c.amount) || 0), 0);
+      const cashOut = appData.cash.filter(c => c.type === 'Out' && p.filter(c.date)).reduce((s, c) => s + (parseFloat(c.amount) || 0), 0);
+      const net = cashIn - cashOut;
+      const isProfit = net >= 0;
+      const maxBar = Math.max(cashIn, cashOut, 1);
+      const inPct = Math.round((cashIn / maxBar) * 100);
+      const outPct = Math.round((cashOut / maxBar) * 100);
+
+      return `
+        <div class="p-4 rounded-2xl border-2 ${isProfit ? 'border-emerald-200 bg-emerald-50/30' : 'border-rose-200 bg-rose-50/30'} flex flex-col justify-between space-y-3">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-slate-700">${p.title}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${isProfit ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                ${isProfit ? 'PROFIT' : 'LOSS'}
+              </span>
+            </div>
+            <p class="text-2xl font-extrabold mt-1 ${isProfit ? 'text-emerald-600' : 'text-rose-600'}">
+              ${isProfit ? '+' : '-'}₹${Math.abs(net)}
+            </p>
+          </div>
+
+          <!-- VISUAL BAR CHART -->
+          <div class="space-y-2 pt-2 border-t border-slate-200/70">
+            <div>
+              <div class="flex justify-between text-[11px] font-bold mb-0.5">
+                <span class="text-emerald-700">Cash-In</span>
+                <span class="text-emerald-700">₹${cashIn}</span>
+              </div>
+              <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+                <div class="h-full bg-emerald-500 rounded-full transition-all" style="width:${inPct}%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px] font-bold mb-0.5">
+                <span class="text-rose-700">Cash-Out</span>
+                <span class="text-rose-700">₹${cashOut}</span>
+              </div>
+              <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+                <div class="h-full bg-rose-500 rounded-full transition-all" style="width:${outPct}%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
   }
 
   // QUOTES & BILLS
@@ -2087,9 +2844,7 @@
     if (document.getElementById('docTermsToggle').value === 'yes') {
       termsBox.classList.remove('hidden');
       document.getElementById('prevTermsContent').textContent = document.getElementById('docTermsText').value;
-    } else {
-      termsBox.classList.add('hidden');
-    }
+    } else { termsBox.classList.add('hidden'); }
   }
 
   async function downloadBillImage(shareWhatsApp = false) {
@@ -2108,13 +2863,8 @@
 
   function refreshAllViews() {
     const today = todayStr();
-    const todayCashIn = appData.cash
-      .filter(c => c.type === 'In' && c.date === today)
-      .reduce((s, c) => s + (parseFloat(c.amount) || 0), 0);
-    const todayCashOut = appData.cash
-      .filter(c => c.type === 'Out' && c.date === today)
-      .reduce((s, c) => s + (parseFloat(c.amount) || 0), 0);
-
+    const todayCashIn = appData.cash.filter(c => c.type === 'In' && c.date === today).reduce((s, c) => s + (parseFloat(c.amount) || 0), 0);
+    const todayCashOut = appData.cash.filter(c => c.type === 'Out' && c.date === today).reduce((s, c) => s + (parseFloat(c.amount) || 0), 0);
     const srvPending = appData.services.reduce((s, x) => s + (parseFloat(x.pending) || 0), 0);
     const salePending = appData.sales.reduce((s, x) => s + (parseFloat(x.balance) || 0), 0);
     const lowCount = appData.stock.filter(s => s.qty <= s.min).length;
@@ -2125,89 +2875,36 @@
     document.getElementById('kpiLowStock').textContent = `${lowCount}`;
 
     renderCash(); renderServices(); renderSales(); renderStock(); renderPurchases();
+    renderXlLogs(); renderEbLogs(); renderAttendance(); renderPnlChart();
   }
 
-  // UNIFIED DATE-WISE DESCENDING EXCEL GENERATOR (ALL CATEGORIES TOGETHER BY DATE)
+  // UNIFIED DATE-WISE DESCENDING EXCEL GENERATOR
   function generateUnifiedExcel(filterFn, labelName) {
     const rows = [];
-
     appData.services.forEach(s => {
       if (!filterFn(s.date)) return;
-      rows.push({
-        date: s.date || '',
-        id: s.id || '0',
-        category: 'Service',
-        party: `${s.customer || ''} (${s.place || ''})`,
-        machine: `${s.machine || ''} - ${s.brand || ''}`,
-        details: s.work || '',
-        sparesQty: s.spares || '',
-        cashIn: (parseFloat(s.varavu) || 0) + (parseFloat(s.advance) || 0),
-        cashOut: 0,
-        pending: parseFloat(s.pending) || 0
-      });
+      rows.push({ date: s.date || '', id: s.id || '0', category: 'Service', party: `${s.customer || ''} (${s.place || ''})`, machine: `${s.machine || ''} - ${s.brand || ''}`, details: s.work || '', sparesQty: s.spares || '', cashIn: (parseFloat(s.varavu) || 0) + (parseFloat(s.advance) || 0), cashOut: 0, pending: parseFloat(s.pending) || 0, staff: s.by || '' });
     });
-
     appData.purchases.forEach(p => {
       if (!filterFn(p.date)) return;
-      rows.push({
-        date: p.date || '',
-        id: p.id || '0',
-        category: 'Purchase',
-        party: p.supplier || '',
-        machine: '',
-        details: p.items || '',
-        sparesQty: p.qty || '',
-        cashIn: 0,
-        cashOut: parseFloat(p.amount) || 0,
-        pending: 0
-      });
+      rows.push({ date: p.date || '', id: p.id || '0', category: 'Purchase', party: p.supplier || '', machine: '', details: p.items || '', sparesQty: p.qty || '', cashIn: 0, cashOut: parseFloat(p.amount) || 0, pending: 0, staff: p.by || '' });
     });
-
     appData.sales.forEach(sl => {
       if (!filterFn(sl.date)) return;
-      rows.push({
-        date: sl.date || '',
-        id: sl.id || '0',
-        category: 'Sale',
-        party: sl.customer || '',
-        machine: sl.item || '',
-        details: sl.warranty || 'Sale',
-        sparesQty: '',
-        cashIn: parseFloat(sl.paid) || 0,
-        cashOut: 0,
-        pending: parseFloat(sl.balance) || 0
-      });
+      rows.push({ date: sl.date || '', id: sl.id || '0', category: 'Sale', party: sl.customer || '', machine: sl.item || '', details: sl.warranty || 'Sale', sparesQty: '', cashIn: parseFloat(sl.paid) || 0, cashOut: 0, pending: parseFloat(sl.balance) || 0, staff: sl.by || '' });
     });
-
-    // Include standalone manual Cash-In / Cash-Out entries (avoid duplicating linked ones already listed above)
     appData.cash.forEach(c => {
-      if (!filterFn(c.date)) return;
-      if (c.linkedId) return;
+      if (!filterFn(c.date) || c.linkedId) return;
       if (c.desc && (c.desc.startsWith('Service: ') || c.desc.startsWith('Purchase: ') || c.desc.startsWith('Sale: '))) return;
-      rows.push({
-        date: c.date || '',
-        id: c.id || '0',
-        category: c.type === 'In' ? 'Cash-In' : 'Cash-Out',
-        party: c.desc || '',
-        machine: '',
-        details: `Manual Cash ${c.type}`,
-        sparesQty: '',
-        cashIn: c.type === 'In' ? (parseFloat(c.amount) || 0) : 0,
-        cashOut: c.type === 'Out' ? (parseFloat(c.amount) || 0) : 0,
-        pending: 0
-      });
+      rows.push({ date: c.date || '', id: c.id || '0', category: c.type === 'In' ? 'Cash-In' : 'Cash-Out', party: c.desc || '', machine: '', details: `Manual Cash ${c.type}`, sparesQty: '', cashIn: c.type === 'In' ? (parseFloat(c.amount) || 0) : 0, cashOut: c.type === 'Out' ? (parseFloat(c.amount) || 0) : 0, pending: 0, staff: c.by || '' });
     });
 
-    // STRICT DESCENDING DATE ORDER (Newest date first, with all its Service, Purchase, Cash-In, Cash-Out grouped together)
-    rows.sort((a, b) => {
-      if (b.date !== a.date) return b.date.localeCompare(a.date);
-      return String(b.id).localeCompare(String(a.id));
-    });
+    rows.sort((a, b) => b.date !== a.date ? b.date.localeCompare(a.date) : String(b.id).localeCompare(String(a.id)));
 
-    let csv = 'Date,Category,Customer / Supplier,Machine / Brand,Work / Item Details,Spares / Qty,Cash In (₹),Cash Out (₹),Pending (₹)\n';
+    let csv = 'Date,Category,Customer / Supplier,Machine / Brand,Work / Item Details,Spares / Qty,Cash In (₹),Cash Out (₹),Pending (₹),Entered By\n';
     rows.forEach(r => {
       const esc = (v) => `"${String(v || '').replace(/"/g, '""')}"`;
-      csv += `${esc(r.date)},${esc(r.category)},${esc(r.party)},${esc(r.machine)},${esc(r.details)},${esc(r.sparesQty)},${r.cashIn},${r.cashOut},${r.pending}\n`;
+      csv += `${esc(r.date)},${esc(r.category)},${esc(r.party)},${esc(r.machine)},${esc(r.details)},${esc(r.sparesQty)},${r.cashIn},${r.cashOut},${r.pending},${esc(r.staff)}\n`;
     });
 
     const link = document.createElement('a');
@@ -2218,34 +2915,24 @@
 
   function downloadExcelReport(period) {
     const today = todayStr();
-    if (period === 'daily') {
-      generateUnifiedExcel((d) => d === today, 'Today_Report');
-    } else if (period === 'weekly') {
-      const d = new Date();
-      d.setDate(d.getDate() - 7);
+    if (period === 'daily') generateUnifiedExcel((d) => d === today, 'Today_Report');
+    else if (period === 'weekly') {
+      const d = new Date(); d.setDate(d.getDate() - 7);
       const cutoff = d.toISOString().split('T')[0];
       generateUnifiedExcel((dt) => dt >= cutoff, 'Weekly_Report');
-    } else {
-      generateUnifiedExcel(() => true, 'All_Monthly_Report');
-    }
+    } else generateUnifiedExcel(() => true, 'All_Monthly_Report');
   }
 
   function downloadExcelSingleDate() {
     const targetDate = document.getElementById('excelSingleDate').value;
-    if (!targetDate) {
-      showLiveNotification('Select Date', 'Please select a date first.');
-      return;
-    }
+    if (!targetDate) { showLiveNotification('Select Date', 'Please select a date first.'); return; }
     generateUnifiedExcel((d) => d === targetDate, `Date_${targetDate}`);
   }
 
   function downloadExcelDateRange() {
     const fromDate = document.getElementById('excelFromDate').value;
     const toDate = document.getElementById('excelToDate').value;
-    if (!fromDate || !toDate) {
-      showLiveNotification('Select Date Range', 'Please select both From Date and To Date.');
-      return;
-    }
+    if (!fromDate || !toDate) { showLiveNotification('Select Date Range', 'Please select From Date and To Date.'); return; }
     const start = fromDate <= toDate ? fromDate : toDate;
     const end = fromDate <= toDate ? toDate : fromDate;
     generateUnifiedExcel((d) => d >= start && d <= end, `${start}_to_${end}`);
@@ -2262,9 +2949,7 @@
     const file = e.target.files[0];
     if (!file) return;
     const reader = new FileReader();
-    reader.onload = (ev) => {
-      try { appData = JSON.parse(ev.target.result); saveAllData(); } catch (err) {}
-    };
+    reader.onload = (ev) => { try { appData = JSON.parse(ev.target.result); saveAllData(); } catch (err) {} };
     reader.readAsText(file);
   }
 
@@ -2301,7 +2986,7 @@
 
   function initAppWorkspace() {
     const t = todayStr();
-    ['cashDate', 'srvDate', 'saleDate', 'purDate', 'excelSingleDate', 'excelFromDate', 'excelToDate'].forEach(id => {
+    ['cashDate', 'srvDate', 'saleDate', 'purDate', 'excelSingleDate', 'excelFromDate', 'excelToDate', 'xlDate', 'ebDate', 'attDate'].forEach(id => {
       const el = document.getElementById(id);
       if (el && !el.value) el.value = t;
     });
@@ -2312,12 +2997,9 @@
     startCloudPolling();
   }
 
-  // AUTO-RESTORE LOGIN SESSION ON APP OPEN / REFRESH (NEVER LOGS OUT UNLESS LOGOUT CLICKED)
   window.addEventListener('DOMContentLoaded', () => {
     const savedUser = localStorage.getItem(SESSION_USER_KEY);
-    if (savedUser) {
-      enterLoggedInApp(savedUser);
-    }
+    if (savedUser) enterLoggedInApp(savedUser);
   });
 </script>
 </body>
