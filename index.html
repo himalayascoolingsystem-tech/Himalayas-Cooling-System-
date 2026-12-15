@@ -91,7 +91,7 @@
 </div>
 
 <!-- EXCEL-STYLE MULTI-SELECT CHECKBOX FILTER MODAL -->
-<div id="excelCheckboxModal" onclick="closeExcelCheckboxModal()" class="hidden fixed inset-0 z-[105] bg-slate-950/65 flex items-center justify-center p-3">
+<div id="excelCheckboxModal" onclick="closeExcelCheckboxModal()" class="hidden fixed inset-0 z-[115] bg-slate-950/65 flex items-center justify-center p-3">
   <div onclick="event.stopPropagation()" class="bg-white w-full max-w-sm rounded-3xl shadow-2xl border border-slate-200 flex flex-col max-h-[82dvh]">
     <div class="p-4 border-b border-slate-100 flex items-center justify-between">
       <div>
@@ -130,7 +130,7 @@
         </div>
         <div>
           <h3 class="text-sm font-extrabold">Himalayas Voice AI Assistant</h3>
-          <p class="text-[10px] text-sky-100">Ask Pending, Cash-In, Cash-Out, Purchase, KM, EB</p>
+          <p class="text-[10px] text-sky-100">Ask Pending, Cash-In, Cash-Out, Petrol, Purchase, KM, EB</p>
         </div>
       </div>
       <div class="flex items-center gap-1.5">
@@ -145,15 +145,15 @@
 
     <div class="px-3 py-2 bg-slate-50 border-b border-slate-200 flex gap-1.5 overflow-x-auto">
       <button onclick="askAiQuery('Total pending evlo irukku?')" class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 text-[11px] font-bold shrink-0">Total Pending?</button>
-      <button onclick="askAiQuery('Indha maasam cash in evlo, cash out evlo?')" class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 text-[11px] font-bold shrink-0">This Month Cash-In/Out?</button>
-      <button onclick="askAiQuery('Innaikku profit evlo?')" class="px-2.5 py-1 rounded-full bg-sky-100 text-[#0066b2] text-[11px] font-bold shrink-0">Today Profit?</button>
-      <button onclick="askAiQuery('Low stock enna irukku?')" class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-900 text-[11px] font-bold shrink-0">Low Stock?</button>
+      <button onclick="askAiQuery('Indha maasam cash in evlo, cash out evlo?')" class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 text-[11px] font-bold shrink-0">Month Cash-In/Out?</button>
+      <button onclick="askAiQuery('Petrol selavu evlo?')" class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-900 text-[11px] font-bold shrink-0">Petrol Expense?</button>
+      <button onclick="askAiQuery('Indha vaaram profit evlo?')" class="px-2.5 py-1 rounded-full bg-sky-100 text-[#0066b2] text-[11px] font-bold shrink-0">This Week Profit?</button>
     </div>
 
     <div id="aiChatMessages" class="p-4 overflow-y-auto space-y-3 flex-1 bg-slate-50/50">
       <div class="bg-white p-3 rounded-2xl border border-slate-200 text-xs text-slate-700 shadow-sm">
         <p class="font-extrabold text-[#0066b2] mb-1">வணக்கம் நண்பா! 👋</p>
-        <p>Mic பட்டனைத் தட்டிப் பேசு (எ.கா. <i>"Arun pending evlo?"</i>, <i>"This month cash in evlo?"</i>, <i>"KCS purchase evlo?"</i>) — உடனே கணக்குப் பார்த்துப் பதில் சொல்கிறேன்!</p>
+        <p>Mic பட்டனைத் தட்டிப் பேசு அல்லது டைப் செய் (எ.கா. <i>"Arun pending evlo?"</i>, <i>"Petrol selavu evlo?"</i>, <i>"Indha vaaram cash in evlo?"</i>) — உடனே கணக்குப் பார்த்துப் பதில் சொல்கிறேன்!</p>
       </div>
     </div>
 
@@ -188,7 +188,7 @@
         <div class="w-8 h-8 rounded-xl bg-sky-100 text-[#0066b2] flex items-center justify-center shrink-0"><i class="fas fa-motorcycle"></i></div>
         <div>
           <div>TVS XL KM Tracker</div>
-          <div class="text-[10px] font-medium text-slate-500">Day (9AM-6PM) & Night KM</div>
+          <div class="text-[10px] font-medium text-slate-500">9 AM & 6 PM Auto Day/Night</div>
         </div>
       </button>
 
@@ -196,7 +196,7 @@
         <div class="w-8 h-8 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0"><i class="fas fa-bolt"></i></div>
         <div>
           <div>EB Unit Tracker</div>
-          <div class="text-[10px] font-medium text-slate-500">Day (9AM-6PM) & Night Units</div>
+          <div class="text-[10px] font-medium text-slate-500">9 AM & 6 PM Auto Day/Night</div>
         </div>
       </button>
 
@@ -223,7 +223,7 @@
         <div class="w-8 h-8 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0"><i class="fas fa-chart-column"></i></div>
         <div>
           <div>Profit & Loss Chart</div>
-          <div class="text-[10px] font-medium text-slate-500">Profit • Pending • Stock</div>
+          <div class="text-[10px] font-medium text-slate-500">Sun-Sat Week • Pending • Stock</div>
         </div>
       </button>
     </div>
@@ -325,7 +325,7 @@
   <!-- MAIN CONTENT AREA -->
   <main class="flex-1 p-3 sm:p-5 max-w-5xl w-full mx-auto pb-28 space-y-5">
 
-    <!-- 1. DASHBOARD -->
+    <!-- 1. DASHBOARD (WITH CASH-IN / CASH-OUT FULL FILTER & SUMMARY) -->
     <section id="tab-dashboard" class="tab-section space-y-5">
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div onclick="openTodayCashModal('In')" role="button" tabindex="0" class="bg-emerald-50/60 hover:bg-emerald-100/70 active:scale-[0.98] transition cursor-pointer p-3.5 rounded-2xl border-2 border-emerald-200 shadow-sm relative">
@@ -367,23 +367,80 @@
         <span data-i18n="btn_new_service">+ Add New Service Job Entry</span>
       </button>
 
-      <!-- Quick Daily Cash Entry -->
-      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-        <h3 class="text-sm font-extrabold text-slate-800 mb-3"><i class="fas fa-wallet text-[#0066b2] mr-2"></i><span data-i18n="quick_cash_title">Daily Cash-In / Cash-Out</span></h3>
-        <form onsubmit="addCashEntry(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
-          <input type="date" id="cashDate" required class="px-3 py-2.5 rounded-xl border border-slate-300">
-          <select id="cashType" class="px-3 py-2.5 rounded-xl border border-slate-300 font-semibold">
-            <option value="In">Cash-In (+)</option>
-            <option value="Out">Cash-Out (-)</option>
-          </select>
-          <input type="text" id="cashDesc" placeholder="Details / Party Name" required class="px-3 py-2.5 rounded-xl border border-slate-300">
-          <input type="number" id="cashAmount" placeholder="Amount ₹" min="1" step="any" required class="px-3 py-2.5 rounded-xl border border-slate-300">
-          <button type="submit" class="py-2.5 px-4 rounded-xl bg-slate-900 text-white font-bold text-sm">
-            <i class="fas fa-check mr-1"></i>Save
-          </button>
-        </form>
+      <!-- Quick Daily Cash Entry & Full Filter -->
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+        <div>
+          <h3 class="text-sm font-extrabold text-slate-800 mb-3"><i class="fas fa-wallet text-[#0066b2] mr-2"></i><span data-i18n="quick_cash_title">Daily Cash-In / Cash-Out</span></h3>
+          <form onsubmit="addCashEntry(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+            <input type="date" id="cashDate" required class="px-3 py-2.5 rounded-xl border border-slate-300">
+            <select id="cashType" class="px-3 py-2.5 rounded-xl border border-slate-300 font-semibold">
+              <option value="In">Cash-In (+)</option>
+              <option value="Out">Cash-Out (-)</option>
+            </select>
+            <input type="text" id="cashDesc" placeholder="Details / Party Name (e.g. Petrol)" required class="px-3 py-2.5 rounded-xl border border-slate-300">
+            <input type="number" id="cashAmount" placeholder="Amount ₹" min="1" step="any" required class="px-3 py-2.5 rounded-xl border border-slate-300">
+            <button type="submit" class="py-2.5 px-4 rounded-xl bg-slate-900 text-white font-bold text-sm">
+              <i class="fas fa-check mr-1"></i>Save
+            </button>
+          </form>
+        </div>
 
-        <div class="mt-4 overflow-x-auto">
+        <!-- CASH FILTER BAR & FILTERED TOTALS SUMMARY -->
+        <div class="pt-3 border-t border-slate-100 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-slate-700">Cash-In / Cash-Out Filter & Totals</span>
+            <button type="button" onclick="clearCashFilters()" id="cashClearFilterBtn" class="hidden px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 text-xs font-bold">
+              <i class="fas fa-times mr-1"></i>Reset Filter
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 bg-slate-50 p-2.5 rounded-2xl border border-slate-200">
+            <div>
+              <label class="text-[10px] font-bold text-slate-500">From Date</label>
+              <input type="date" id="fltCashFrom" onchange="renderCash()" class="w-full px-2 py-1.5 rounded-xl border border-slate-300 bg-white text-xs">
+            </div>
+            <div>
+              <label class="text-[10px] font-bold text-slate-500">To Date</label>
+              <input type="date" id="fltCashTo" onchange="renderCash()" class="w-full px-2 py-1.5 rounded-xl border border-slate-300 bg-white text-xs">
+            </div>
+            <div>
+              <label class="text-[10px] font-bold text-slate-500">Type</label>
+              <select id="fltCashType" onchange="renderCash()" class="w-full px-2 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold">
+                <option value="">All (In & Out)</option>
+                <option value="In">Cash-In (+) Only</option>
+                <option value="Out">Cash-Out (-) Only</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-[10px] font-bold text-slate-500">Details (Tick/Untick)</label>
+              <button type="button" id="btnExCashDesc" onclick="openExcelCheckboxModal('cash', 'desc', 'Details / Expense Filter')" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold text-left flex items-center justify-between">
+                <span class="truncate">All Selected</span><i class="fas fa-filter text-[10px] text-[#0066b2]"></i>
+              </button>
+            </div>
+            <div>
+              <label class="text-[10px] font-bold text-slate-500">Search Keyword</label>
+              <input type="text" id="fltCashKeyword" oninput="renderCash()" placeholder="e.g. Petrol..." class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs">
+            </div>
+          </div>
+
+          <!-- FILTERED CASH TOTALS -->
+          <div class="grid grid-cols-3 gap-2">
+            <div class="px-3 py-2 rounded-xl bg-slate-100 border border-slate-200">
+              <span class="text-[10px] font-bold text-slate-500 block">Filtered Entries</span>
+              <b id="cashFilteredCount" class="text-sm text-slate-900">0</b>
+            </div>
+            <div class="px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200">
+              <span class="text-[10px] font-bold text-emerald-700 block">Filtered Cash-In</span>
+              <b id="cashFilteredInTotal" class="text-sm text-emerald-700">₹0</b>
+            </div>
+            <div class="px-3 py-2 rounded-xl bg-rose-50 border border-rose-200">
+              <span class="text-[10px] font-bold text-rose-700 block">Filtered Cash-Out</span>
+              <b id="cashFilteredOutTotal" class="text-sm text-rose-700">₹0</b>
+            </div>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-xs">
             <thead>
               <tr class="border-b border-slate-200 text-slate-500 bg-slate-50">
@@ -553,10 +610,10 @@
       </div>
     </section>
 
-    <!-- 3. SERVICES HISTORY LIST (WITH DATE-TO-DATE + EXCEL MULTI-SELECT + SERVICE BILL SHARE) -->
+    <!-- 3. SERVICES HISTORY LIST (WITH FILTERED CASH-IN & PENDING SUMMARY + DIRECT SHARE) -->
     <section id="tab-services" class="tab-section hidden space-y-4">
-      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-        <div class="flex items-center justify-between mb-3">
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
             <h3 class="text-base font-extrabold text-slate-900">Service Jobs List</h3>
             <span id="srvCountBadge" class="px-2.5 py-0.5 rounded-full bg-sky-50 text-[#0066b2] text-xs font-extrabold">0</span>
@@ -567,7 +624,7 @@
         </div>
 
         <!-- DATE-TO-DATE + EXCEL MULTI-SELECT CHECKBOX FILTER BUTTONS -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 mb-3 bg-slate-50 p-2.5 rounded-2xl border border-slate-200">
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 bg-slate-50 p-2.5 rounded-2xl border border-slate-200">
           <div>
             <label class="text-[10px] font-bold text-slate-500">From Date</label>
             <input type="date" id="fltSrvFrom" onchange="renderServices()" class="w-full px-2 py-1.5 rounded-xl border border-slate-300 bg-white text-xs">
@@ -608,6 +665,22 @@
           </div>
         </div>
 
+        <!-- FILTERED SERVICE TOTALS SUMMARY (CASH-IN & PENDING) -->
+        <div class="grid grid-cols-3 gap-2">
+          <div class="px-3 py-2 rounded-xl bg-sky-50 border border-sky-200">
+            <span class="text-[10px] font-bold text-[#0066b2] block">Filtered Jobs</span>
+            <b id="srvFilteredJobsCount" class="text-sm text-slate-900">0</b>
+          </div>
+          <div class="px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200">
+            <span class="text-[10px] font-bold text-emerald-700 block">Filtered Cash-In</span>
+            <b id="srvFilteredCashIn" class="text-sm text-emerald-700">₹0</b>
+          </div>
+          <div class="px-3 py-2 rounded-xl bg-amber-50 border border-amber-200">
+            <span class="text-[10px] font-bold text-amber-800 block">Filtered Pending</span>
+            <b id="srvFilteredPending" class="text-sm text-amber-700">₹0</b>
+          </div>
+        </div>
+
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-xs">
             <thead>
@@ -620,7 +693,7 @@
                 <th class="p-2.5" data-i18n="th_received">Received / Adv</th>
                 <th class="p-2.5">Pending</th>
                 <th class="p-2.5">Staff / Status</th>
-                <th class="p-2.5 text-right">Bill / Edit / Del</th>
+                <th class="p-2.5 text-right">Share / Edit / Del</th>
               </tr>
             </thead>
             <tbody id="srvTableBody" class="divide-y divide-slate-100"></tbody>
@@ -669,7 +742,7 @@
       </div>
     </section>
 
-    <!-- 5. PURCHASES -->
+    <!-- 5. PURCHASES (WITH FILTERED PAID AMOUNT SUMMARY CARD) -->
     <section id="tab-purchases" class="tab-section hidden space-y-4">
       <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
         <div class="flex items-center justify-between mb-3">
@@ -705,19 +778,18 @@
         </form>
       </div>
 
-      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
-        <div class="flex items-center justify-between gap-2 mb-3">
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm overflow-x-auto space-y-3">
+        <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <h4 class="text-sm font-extrabold text-slate-800">Purchase History</h4>
             <span id="purCountBadge" class="px-2.5 py-0.5 rounded-full bg-sky-50 text-[#0066b2] text-xs font-extrabold">0</span>
-            <span id="purFilteredTotalBadge" class="px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 text-xs font-extrabold">₹0</span>
           </div>
           <button type="button" onclick="clearPurchaseFilters()" id="purClearSearchBtn" class="hidden px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 text-xs font-bold">
             <i class="fas fa-times mr-1"></i>Reset Filters
           </button>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3 bg-slate-50 p-2.5 rounded-2xl border border-slate-200">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-slate-50 p-2.5 rounded-2xl border border-slate-200">
           <div>
             <label class="text-[10px] font-bold text-slate-500">From Date</label>
             <input type="date" id="fltPurFrom" onchange="renderPurchases()" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs">
@@ -740,6 +812,18 @@
           </div>
         </div>
 
+        <!-- FILTERED PURCHASE TOTAL CARD -->
+        <div class="grid grid-cols-2 gap-2">
+          <div class="px-3 py-2 rounded-xl bg-sky-50 border border-sky-200">
+            <span class="text-[10px] font-bold text-[#0066b2] block">Filtered Bills</span>
+            <b id="purFilteredBillsCount" class="text-sm text-slate-900">0</b>
+          </div>
+          <div class="px-3 py-2 rounded-xl bg-rose-50 border border-rose-200">
+            <span class="text-[10px] font-bold text-rose-700 block">Filtered Total Paid Amount</span>
+            <b id="purFilteredTotalBadge" class="text-sm text-rose-700">₹0</b>
+          </div>
+        </div>
+
         <table class="w-full text-left text-xs">
           <thead>
             <tr class="bg-slate-50 border-b border-slate-200 text-slate-600">
@@ -757,7 +841,7 @@
       </div>
     </section>
 
-    <!-- 6. BILLS, QUOTATIONS, SALES (WITH DATE-TO-DATE) & EXCEL REPORTS -->
+    <!-- 6. BILLS, QUOTATIONS, SALES & EXCEL REPORTS -->
     <section id="tab-more" class="tab-section hidden space-y-5">
       <div class="flex gap-2 overflow-x-auto pb-1">
         <button onclick="switchSubMore('quotes')" id="subBtn-quotes" class="sub-more-btn px-3.5 py-2 rounded-xl bg-[#0066b2] text-white text-xs font-bold shrink-0">Quotations & Bills</button>
@@ -765,7 +849,7 @@
         <button onclick="switchSubMore('reports')" id="subBtn-reports" class="sub-more-btn px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-bold shrink-0">Excel & Backup</button>
       </div>
 
-      <!-- SUB A: QUOTES & BILLS (MATCHING OLD FORMAT) -->
+      <!-- SUB A: QUOTES & BILLS -->
       <div id="subMore-quotes" class="sub-more-section grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-3">
           <h3 class="text-sm font-extrabold text-slate-800">Create Quotation / Service Bill</h3>
@@ -794,12 +878,9 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-2 gap-2 pt-2">
-            <button type="button" onclick="downloadBillImage(false)" class="py-3 px-3 rounded-xl bg-[#0066b2] text-white font-bold text-xs">
-              <i class="fas fa-download mr-1"></i>Download Image
-            </button>
-            <button type="button" onclick="downloadBillImage(true)" class="py-3 px-3 rounded-xl bg-emerald-600 text-white font-bold text-xs">
-              <i class="fab fa-whatsapp mr-1"></i>Send Bill Image
+          <div class="pt-2">
+            <button type="button" onclick="downloadBillImage(true)" class="w-full py-3 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm">
+              <i class="fas fa-share-nodes mr-1.5"></i>Share Bill Image
             </button>
           </div>
         </div>
@@ -874,7 +955,7 @@
         </div>
       </div>
 
-      <!-- SUB B: SALES (WITH FROM DATE - TO DATE + EXCEL MULTI-SELECT + EDIT + IMAGE SHARE) -->
+      <!-- SUB B: SALES (WITH FILTERED TOTALS + DIRECT SHARE) -->
       <div id="subMore-sales" class="sub-more-section hidden space-y-4">
         <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
           <div class="flex items-center justify-between mb-3">
@@ -893,8 +974,8 @@
           </form>
         </div>
 
-        <div class="bg-white p-4 rounded-2xl border border-slate-200 overflow-x-auto">
-          <div class="flex items-center justify-between mb-3">
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 overflow-x-auto space-y-3">
+          <div class="flex items-center justify-between">
             <div class="flex items-center gap-2">
               <h4 class="text-sm font-extrabold text-slate-800">Sales History</h4>
               <span id="saleCountBadge" class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-extrabold">0</span>
@@ -904,7 +985,7 @@
             </button>
           </div>
 
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3 bg-slate-50 p-2.5 rounded-2xl border border-slate-200">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-slate-50 p-2.5 rounded-2xl border border-slate-200">
             <div>
               <label class="text-[10px] font-bold text-slate-500">From Date</label>
               <input type="date" id="fltSaleFrom" onchange="renderSales()" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs">
@@ -927,6 +1008,22 @@
             </div>
           </div>
 
+          <!-- FILTERED SALES TOTALS -->
+          <div class="grid grid-cols-3 gap-2">
+            <div class="px-3 py-2 rounded-xl bg-slate-100 border border-slate-200">
+              <span class="text-[10px] font-bold text-slate-600 block">Filtered Sales</span>
+              <b id="saleFilteredTotal" class="text-sm text-slate-900">₹0</b>
+            </div>
+            <div class="px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200">
+              <span class="text-[10px] font-bold text-emerald-700 block">Filtered Paid</span>
+              <b id="saleFilteredPaid" class="text-sm text-emerald-700">₹0</b>
+            </div>
+            <div class="px-3 py-2 rounded-xl bg-amber-50 border border-amber-200">
+              <span class="text-[10px] font-bold text-amber-800 block">Filtered Balance</span>
+              <b id="saleFilteredBal" class="text-sm text-amber-700">₹0</b>
+            </div>
+          </div>
+
           <table class="w-full text-left text-xs">
             <thead>
               <tr class="bg-slate-50 border-b">
@@ -945,18 +1042,18 @@
         </div>
       </div>
 
-      <!-- SUB C: EXCEL REPORTS & BACKUP -->
+      <!-- SUB C: EXCEL REPORTS & BACKUP (WEEKLY = SUNDAY TO SATURDAY) -->
       <div id="subMore-reports" class="sub-more-section hidden space-y-4">
         <div class="bg-white p-4 rounded-2xl border border-slate-200 space-y-4">
           <div>
             <h3 class="text-sm font-extrabold text-slate-900"><i class="fas fa-file-excel text-emerald-600 mr-1.5"></i>Download Excel (.CSV) Reports</h3>
-            <p class="text-[11px] text-slate-500 mt-0.5">All entries combined in Date Descending Order</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">Weekly = This Week (Sunday to Saturday) • Monthly = 1st to End</p>
           </div>
 
           <div class="grid grid-cols-3 gap-2">
             <button onclick="downloadExcelReport('daily')" class="p-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-xs font-bold text-emerald-900">Today</button>
-            <button onclick="downloadExcelReport('weekly')" class="p-3 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-xs font-bold text-sky-900">Weekly</button>
-            <button onclick="downloadExcelReport('monthly')" class="p-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-xs font-bold text-indigo-900">All / Monthly</button>
+            <button onclick="downloadExcelReport('weekly')" class="p-3 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-xs font-bold text-sky-900">This Week (Sun–Sat)</button>
+            <button onclick="downloadExcelReport('monthly')" class="p-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-xs font-bold text-indigo-900">This Month (1st–31st)</button>
           </div>
 
           <div class="pt-3 border-t border-slate-100">
@@ -998,7 +1095,7 @@
       </div>
     </section>
 
-    <!-- 7. HAMBURGER SECTION A: TVS XL KM TRACKER (DAY 9AM-6PM & NIGHT 6PM-9AM + 0.1 DIGIT) -->
+    <!-- 7. HAMBURGER SECTION A: TVS XL KM TRACKER (SINGLE MORNING 9AM & EVENING 6PM + AUTO NIGHT + DATE FILTER) -->
     <section id="tab-xl-tracker" class="tab-section hidden space-y-4">
       <div class="grid grid-cols-3 gap-2.5">
         <div class="bg-sky-50 border border-sky-200 p-3 rounded-2xl">
@@ -1007,70 +1104,69 @@
           <p id="xlTodaySplit" class="text-[9px] font-bold text-slate-500 mt-0.5">Day: 0.0 • Night: 0.0</p>
         </div>
         <div class="bg-indigo-50 border border-indigo-200 p-3 rounded-2xl">
-          <p class="text-[10px] font-bold text-indigo-800">Weekly KM</p>
+          <p class="text-[10px] font-bold text-indigo-800">This Week (Sun–Sat)</p>
           <p id="xlWeekTotal" class="text-base sm:text-xl font-extrabold text-indigo-700 mt-0.5">0.0 km</p>
           <p id="xlWeekSplit" class="text-[9px] font-bold text-slate-500 mt-0.5">Day: 0.0 • Night: 0.0</p>
         </div>
         <div class="bg-emerald-50 border border-emerald-200 p-3 rounded-2xl">
-          <p class="text-[10px] font-bold text-emerald-800">Monthly KM</p>
+          <p class="text-[10px] font-bold text-emerald-800">This Month (1st–End)</p>
           <p id="xlMonthTotal" class="text-base sm:text-xl font-extrabold text-emerald-700 mt-0.5">0.0 km</p>
           <p id="xlMonthSplit" class="text-[9px] font-bold text-slate-500 mt-0.5">Day: 0.0 • Night: 0.0</p>
         </div>
       </div>
 
       <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-        <h3 class="text-sm font-extrabold text-slate-900"><i class="fas fa-motorcycle text-[#0066b2] mr-2"></i>TVS XL Kilometer Entry (Day & Night Shift)</h3>
-        <form onsubmit="saveXlEntry(event)" class="space-y-3">
+        <div>
+          <h3 class="text-sm font-extrabold text-slate-900"><i class="fas fa-motorcycle text-[#0066b2] mr-2"></i>TVS XL Kilometer Entry (Morning 9:00 AM & Evening 6:00 PM)</h3>
+          <p class="text-[11px] text-slate-500 mt-0.5">Day = Evening 6 PM − Morning 9 AM • Night = Next Morning 9 AM − Previous Evening 6 PM (Auto Calculated)</p>
+        </div>
+        <form onsubmit="saveXlEntry(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
           <div>
             <label class="text-[11px] font-bold text-slate-500">Date</label>
-            <input type="date" id="xlDate" required class="w-full sm:w-56 px-3 py-2 rounded-xl border border-slate-300 mt-0.5 block">
+            <input type="date" id="xlDate" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
           </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <!-- DAY SHIFT: 9:00 AM TO 6:00 PM -->
-            <div class="p-3 rounded-2xl bg-sky-50/50 border border-sky-200 space-y-2">
-              <p class="text-xs font-extrabold text-[#0066b2]"><i class="fas fa-sun mr-1"></i>Morning / Day Reading (9:00 AM → 6:00 PM)</p>
-              <div class="grid grid-cols-2 gap-2">
-                <div>
-                  <label class="text-[10px] font-bold text-slate-600">9:00 AM Start KM</label>
-                  <input type="number" id="xlDayStart" placeholder="e.g. 1240.0" min="0" step="0.1" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-white mt-0.5">
-                </div>
-                <div>
-                  <label class="text-[10px] font-bold text-slate-600">6:00 PM End KM</label>
-                  <input type="number" id="xlDayEnd" placeholder="e.g. 1265.5" min="0" step="0.1" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-white mt-0.5">
-                </div>
-              </div>
-            </div>
-
-            <!-- NIGHT SHIFT: 6:00 PM TO NEXT DAY 9:00 AM -->
-            <div class="p-3 rounded-2xl bg-indigo-50/50 border border-indigo-200 space-y-2">
-              <p class="text-xs font-extrabold text-indigo-800"><i class="fas fa-moon mr-1"></i>Night Reading (6:00 PM → Next 9:00 AM)</p>
-              <div class="grid grid-cols-2 gap-2">
-                <div>
-                  <label class="text-[10px] font-bold text-slate-600">6:00 PM Start KM</label>
-                  <input type="number" id="xlNightStart" placeholder="e.g. 1265.5" min="0" step="0.1" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-white mt-0.5">
-                </div>
-                <div>
-                  <label class="text-[10px] font-bold text-slate-600">Next 9:00 AM KM</label>
-                  <input type="number" id="xlNightEnd" placeholder="e.g. 1272.0" min="0" step="0.1" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-white mt-0.5">
-                </div>
-              </div>
-            </div>
+          <div>
+            <label class="text-[11px] font-bold text-slate-500">Morning 9:00 AM KM</label>
+            <input type="number" id="xlMorning" placeholder="e.g. 1240.0" min="0" step="0.1" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
           </div>
-
-          <button type="submit" class="w-full sm:w-auto py-2.5 px-6 rounded-xl bg-[#0066b2] text-white font-bold text-sm">Save / Update KM</button>
+          <div>
+            <label class="text-[11px] font-bold text-slate-500">Evening 6:00 PM KM</label>
+            <input type="number" id="xlEvening" placeholder="e.g. 1265.5" min="0" step="0.1" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
+          </div>
+          <div class="flex items-end">
+            <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-[#0066b2] text-white font-bold text-sm">Save / Update KM</button>
+          </div>
         </form>
       </div>
 
-      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+      <!-- DATE-TO-DATE FILTER FOR TVS XL KM -->
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm overflow-x-auto space-y-3">
+        <div class="flex flex-wrap items-end justify-between gap-2 bg-slate-50 p-2.5 rounded-2xl border border-slate-200">
+          <div class="flex items-center gap-2">
+            <div>
+              <label class="text-[10px] font-bold text-slate-500">From Date</label>
+              <input type="date" id="fltXlFrom" onchange="renderXlLogs()" class="px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs block">
+            </div>
+            <div>
+              <label class="text-[10px] font-bold text-slate-500">To Date</label>
+              <input type="date" id="fltXlTo" onchange="renderXlLogs()" class="px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs block">
+            </div>
+            <button type="button" onclick="clearXlFilter()" id="xlClearFltBtn" class="hidden mt-4 px-2.5 py-1.5 rounded-xl bg-rose-50 text-rose-600 text-xs font-bold">Reset</button>
+          </div>
+          <div class="text-right">
+            <span class="text-[10px] font-bold text-slate-500 block">Filtered KM Total</span>
+            <b id="xlFilteredSummary" class="text-xs sm:text-sm text-[#0066b2]">Day: 0.0 • Night: 0.0 • Total: 0.0 km</b>
+          </div>
+        </div>
+
         <table class="w-full text-left text-xs">
           <thead>
             <tr class="bg-slate-50 border-b text-slate-600">
               <th class="p-2">Date</th>
-              <th class="p-2">Day (9AM→6PM)</th>
+              <th class="p-2">9:00 AM</th>
+              <th class="p-2">6:00 PM</th>
               <th class="p-2">Day KM</th>
-              <th class="p-2">Night (6PM→9AM)</th>
-              <th class="p-2">Night KM</th>
+              <th class="p-2">Night KM (Auto)</th>
               <th class="p-2">Total KM</th>
               <th class="p-2 text-right">Edit / Del</th>
             </tr>
@@ -1080,7 +1176,7 @@
       </div>
     </section>
 
-    <!-- 8. HAMBURGER SECTION B: EB UNIT TRACKER (DAY 9AM-6PM & NIGHT 6PM-9AM + 0.1 DIGIT) -->
+    <!-- 8. HAMBURGER SECTION B: EB UNIT TRACKER (SINGLE MORNING 9AM & EVENING 6PM + AUTO NIGHT + DATE FILTER) -->
     <section id="tab-eb-tracker" class="tab-section hidden space-y-4">
       <div class="grid grid-cols-3 gap-2.5">
         <div class="bg-amber-50 border border-amber-200 p-3 rounded-2xl">
@@ -1089,70 +1185,69 @@
           <p id="ebTodaySplit" class="text-[9px] font-bold text-slate-500 mt-0.5">Day: 0.0 • Night: 0.0</p>
         </div>
         <div class="bg-sky-50 border border-sky-200 p-3 rounded-2xl">
-          <p class="text-[10px] font-bold text-sky-800">Weekly Units</p>
+          <p class="text-[10px] font-bold text-sky-800">This Week (Sun–Sat)</p>
           <p id="ebWeekTotal" class="text-base sm:text-xl font-extrabold text-[#0066b2] mt-0.5">0.0 U</p>
           <p id="ebWeekSplit" class="text-[9px] font-bold text-slate-500 mt-0.5">Day: 0.0 • Night: 0.0</p>
         </div>
         <div class="bg-rose-50 border border-rose-200 p-3 rounded-2xl">
-          <p class="text-[10px] font-bold text-rose-800">Monthly Units</p>
+          <p class="text-[10px] font-bold text-rose-800">This Month (1st–End)</p>
           <p id="ebMonthTotal" class="text-base sm:text-xl font-extrabold text-rose-600 mt-0.5">0.0 U</p>
           <p id="ebMonthSplit" class="text-[9px] font-bold text-slate-500 mt-0.5">Day: 0.0 • Night: 0.0</p>
         </div>
       </div>
 
       <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-        <h3 class="text-sm font-extrabold text-slate-900"><i class="fas fa-bolt text-amber-500 mr-2"></i>EB Meter Unit Entry (Day & Night Shift)</h3>
-        <form onsubmit="saveEbEntry(event)" class="space-y-3">
+        <div>
+          <h3 class="text-sm font-extrabold text-slate-900"><i class="fas fa-bolt text-amber-500 mr-2"></i>EB Meter Unit Entry (Morning 9:00 AM & Evening 6:00 PM)</h3>
+          <p class="text-[11px] text-slate-500 mt-0.5">Day = Evening 6 PM − Morning 9 AM • Night = Next Morning 9 AM − Previous Evening 6 PM (Auto Calculated)</p>
+        </div>
+        <form onsubmit="saveEbEntry(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
           <div>
             <label class="text-[11px] font-bold text-slate-500">Date</label>
-            <input type="date" id="ebDate" required class="w-full sm:w-56 px-3 py-2 rounded-xl border border-slate-300 mt-0.5 block">
+            <input type="date" id="ebDate" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
           </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <!-- DAY SHIFT: 9:00 AM TO 6:00 PM -->
-            <div class="p-3 rounded-2xl bg-amber-50/50 border border-amber-200 space-y-2">
-              <p class="text-xs font-extrabold text-amber-800"><i class="fas fa-sun mr-1"></i>Morning / Day Units (9:00 AM → 6:00 PM)</p>
-              <div class="grid grid-cols-2 gap-2">
-                <div>
-                  <label class="text-[10px] font-bold text-slate-600">9:00 AM Unit</label>
-                  <input type="number" id="ebDayStart" placeholder="e.g. 540.0" min="0" step="0.1" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-white mt-0.5">
-                </div>
-                <div>
-                  <label class="text-[10px] font-bold text-slate-600">6:00 PM Unit</label>
-                  <input type="number" id="ebDayEnd" placeholder="e.g. 548.4" min="0" step="0.1" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-white mt-0.5">
-                </div>
-              </div>
-            </div>
-
-            <!-- NIGHT SHIFT: 6:00 PM TO NEXT DAY 9:00 AM -->
-            <div class="p-3 rounded-2xl bg-slate-100/80 border border-slate-300 space-y-2">
-              <p class="text-xs font-extrabold text-slate-800"><i class="fas fa-moon mr-1"></i>Night Units (6:00 PM → Next 9:00 AM)</p>
-              <div class="grid grid-cols-2 gap-2">
-                <div>
-                  <label class="text-[10px] font-bold text-slate-600">6:00 PM Unit</label>
-                  <input type="number" id="ebNightStart" placeholder="e.g. 548.4" min="0" step="0.1" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-white mt-0.5">
-                </div>
-                <div>
-                  <label class="text-[10px] font-bold text-slate-600">Next 9:00 AM Unit</label>
-                  <input type="number" id="ebNightEnd" placeholder="e.g. 551.2" min="0" step="0.1" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-white mt-0.5">
-                </div>
-              </div>
-            </div>
+          <div>
+            <label class="text-[11px] font-bold text-slate-500">Morning 9:00 AM Unit</label>
+            <input type="number" id="ebMorning" placeholder="e.g. 540.0" min="0" step="0.1" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
           </div>
-
-          <button type="submit" class="w-full sm:w-auto py-2.5 px-6 rounded-xl bg-amber-600 text-white font-bold text-sm">Save / Update Units</button>
+          <div>
+            <label class="text-[11px] font-bold text-slate-500">Evening 6:00 PM Unit</label>
+            <input type="number" id="ebEvening" placeholder="e.g. 548.4" min="0" step="0.1" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
+          </div>
+          <div class="flex items-end">
+            <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-amber-600 text-white font-bold text-sm">Save / Update Units</button>
+          </div>
         </form>
       </div>
 
-      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+      <!-- DATE-TO-DATE FILTER FOR EB UNITS -->
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm overflow-x-auto space-y-3">
+        <div class="flex flex-wrap items-end justify-between gap-2 bg-slate-50 p-2.5 rounded-2xl border border-slate-200">
+          <div class="flex items-center gap-2">
+            <div>
+              <label class="text-[10px] font-bold text-slate-500">From Date</label>
+              <input type="date" id="fltEbFrom" onchange="renderEbLogs()" class="px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs block">
+            </div>
+            <div>
+              <label class="text-[10px] font-bold text-slate-500">To Date</label>
+              <input type="date" id="fltEbTo" onchange="renderEbLogs()" class="px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs block">
+            </div>
+            <button type="button" onclick="clearEbFilter()" id="ebClearFltBtn" class="hidden mt-4 px-2.5 py-1.5 rounded-xl bg-rose-50 text-rose-600 text-xs font-bold">Reset</button>
+          </div>
+          <div class="text-right">
+            <span class="text-[10px] font-bold text-slate-500 block">Filtered Units Total</span>
+            <b id="ebFilteredSummary" class="text-xs sm:text-sm text-amber-700">Day: 0.0 • Night: 0.0 • Total: 0.0 U</b>
+          </div>
+        </div>
+
         <table class="w-full text-left text-xs">
           <thead>
             <tr class="bg-slate-50 border-b text-slate-600">
               <th class="p-2">Date</th>
-              <th class="p-2">Day (9AM→6PM)</th>
+              <th class="p-2">9:00 AM</th>
+              <th class="p-2">6:00 PM</th>
               <th class="p-2">Day Units</th>
-              <th class="p-2">Night (6PM→9AM)</th>
-              <th class="p-2">Night Units</th>
+              <th class="p-2">Night Units (Auto)</th>
               <th class="p-2">Total Units</th>
               <th class="p-2 text-right">Edit / Del</th>
             </tr>
@@ -1194,7 +1289,7 @@
       </div>
 
       <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-        <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2.5">Working Hours Summary (Daily • Weekly • Monthly)</h4>
+        <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2.5">Working Hours Summary (Daily • Sun–Sat Week • Monthly)</h4>
         <div id="attSummaryGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
       </div>
 
@@ -1248,7 +1343,7 @@
       <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
         <div>
           <h3 class="text-base font-extrabold text-slate-900"><i class="fas fa-chart-column text-[#0066b2] mr-2"></i>Business Analytics Chart</h3>
-          <p class="text-[11px] text-slate-500">Daily • Weekly • Monthly Profit/Loss + Overall Pending & Stock</p>
+          <p class="text-[11px] text-slate-500">Daily • This Week (Sun–Sat) • Monthly Profit/Loss + Overall Pending & Stock</p>
         </div>
 
         <div id="overallPendingStockChart" class="p-4 rounded-2xl border-2 border-sky-200 bg-sky-50/40 space-y-3"></div>
@@ -1311,7 +1406,7 @@
   </div>
 </div>
 
-<!-- ALL PENDING DETAILS MODAL (WITH FROM DATE - TO DATE + REFERENCE TOTAL) -->
+<!-- ALL PENDING DETAILS MODAL (WITH EXCEL MULTI-SELECT CHECKBOX FOR CUSTOMER & REFERENCE) -->
 <div id="pendingModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-3 sm:p-4">
   <div class="bg-white w-full max-w-xl rounded-3xl shadow-2xl border border-slate-200 flex flex-col max-h-[88dvh]">
     <div class="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between">
@@ -1330,23 +1425,27 @@
     <div class="p-3 bg-slate-50 border-b border-slate-200 grid grid-cols-2 sm:grid-cols-5 gap-2">
       <div>
         <label class="text-[9px] font-bold text-slate-500">From Date</label>
-        <input type="date" id="fltPenFrom" onchange="renderPendingModalList()" class="w-full px-2 py-1 rounded-xl border border-slate-300 bg-white text-xs">
+        <input type="date" id="fltPenFrom" onchange="renderPendingModalList()" class="w-full px-2 py-1.5 rounded-xl border border-slate-300 bg-white text-xs">
       </div>
       <div>
         <label class="text-[9px] font-bold text-slate-500">To Date</label>
-        <input type="date" id="fltPenTo" onchange="renderPendingModalList()" class="w-full px-2 py-1 rounded-xl border border-slate-300 bg-white text-xs">
+        <input type="date" id="fltPenTo" onchange="renderPendingModalList()" class="w-full px-2 py-1.5 rounded-xl border border-slate-300 bg-white text-xs">
       </div>
       <div>
-        <label class="text-[9px] font-bold text-slate-500">Customer</label>
-        <input type="text" id="fltPenCust" oninput="renderPendingModalList()" placeholder="Customer..." class="w-full px-2 py-1 rounded-xl border border-slate-300 bg-white text-xs">
+        <label class="text-[9px] font-bold text-slate-500">Customer (Tick/Untick)</label>
+        <button type="button" id="btnExPenCust" onclick="openExcelCheckboxModal('pending', 'customer', 'Pending Customer Filter')" class="w-full px-2 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold text-left flex items-center justify-between">
+          <span class="truncate">All Selected</span><i class="fas fa-filter text-[10px] text-[#0066b2]"></i>
+        </button>
       </div>
       <div>
-        <label class="text-[9px] font-bold text-slate-500">Reference</label>
-        <input type="text" id="fltPenRef" oninput="renderPendingModalList()" placeholder="e.g. Arun..." class="w-full px-2 py-1 rounded-xl border border-slate-300 bg-white text-xs">
+        <label class="text-[9px] font-bold text-slate-500">Reference (Tick/Untick)</label>
+        <button type="button" id="btnExPenRef" onclick="openExcelCheckboxModal('pending', 'ref', 'Pending Reference Filter')" class="w-full px-2 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold text-left flex items-center justify-between">
+          <span class="truncate">All Selected</span><i class="fas fa-filter text-[10px] text-[#0066b2]"></i>
+        </button>
       </div>
       <div>
         <label class="text-[9px] font-bold text-slate-500">Type</label>
-        <select id="fltPenType" onchange="renderPendingModalList()" class="w-full px-2 py-1 rounded-xl border border-slate-300 bg-white text-xs">
+        <select id="fltPenType" onchange="renderPendingModalList()" class="w-full px-2 py-1.5 rounded-xl border border-slate-300 bg-white text-xs">
           <option value="">All</option>
           <option value="SERVICE">Service</option>
           <option value="SALE">Sale</option>
@@ -1493,9 +1592,35 @@
     if (isNaN(n)) return 0;
     return Number(n.toFixed(1));
   }
-  function fmt1(val) {
-    return round1(val).toFixed(1);
+  function fmt1(val) { return round1(val).toFixed(1); }
+
+  // CALENDAR WEEK (THIS WEEK'S SUNDAY TO SATURDAY) & MONTH HELPERS
+  function todayStr() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
   }
+
+  function currentWeekRange() {
+    const now = new Date();
+    const dayOfWeek = now.getDay(); // 0 = Sunday, 6 = Saturday
+    const sun = new Date(now);
+    sun.setDate(now.getDate() - dayOfWeek);
+    const sat = new Date(sun);
+    sat.setDate(sun.getDate() + 6);
+    const toYMD = (dt) => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+    return { start: toYMD(sun), end: toYMD(sat) };
+  }
+
+  function isInCurrentWeek(dateStr) {
+    if (!dateStr) return false;
+    const { start, end } = currentWeekRange();
+    return dateStr >= start && dateStr <= end;
+  }
+
+  function monthPrefixStr() { return todayStr().slice(0, 7); }
 
   // PWA & SERVICE WORKER
   let deferredInstallPrompt = null;
@@ -1580,11 +1705,13 @@
   }
   function hideLiveNotif() { document.getElementById('liveNotifBanner').classList.add('hidden'); }
 
-  // EXCEL-STYLE MULTI-SELECT CHECKBOX FILTER ENGINE
+  // EXCEL-STYLE MULTI-SELECT CHECKBOX FILTER ENGINE (CASH, SERVICES, PURCHASES, SALES, PENDING)
   const excelExclusions = {
+    cash: { desc: new Set() },
     services: { ref: new Set(), customer: new Set(), work: new Set(), machine: new Set(), place: new Set() },
     purchases: { supplier: new Set(), items: new Set() },
-    sales: { customer: new Set(), item: new Set() }
+    sales: { customer: new Set(), item: new Set() },
+    pending: { customer: new Set(), ref: new Set() }
   };
 
   let activeExModal = { collection: '', field: '', allValues: [], tempExcluded: new Set() };
@@ -1594,8 +1721,20 @@
     return t === '' ? '(Blank)' : t;
   }
 
+  function getPendingCombinedRows() {
+    const srv = appData.services.filter(s => (parseFloat(s.pending) || 0) > 0).map(s => ({
+      customer: s.customer || '',
+      ref: s.ref || ''
+    }));
+    const sal = appData.sales.filter(s => (parseFloat(s.balance) || 0) > 0).map(s => ({
+      customer: s.customer || '',
+      ref: 'SALE'
+    }));
+    return [...srv, ...sal];
+  }
+
   function openExcelCheckboxModal(collection, field, title) {
-    const list = appData[collection] || [];
+    const list = collection === 'pending' ? getPendingCombinedRows() : (appData[collection] || []);
     const uniq = Array.from(new Set(list.map(row => normVal(row[field])))).sort((a, b) => a.localeCompare(b));
     activeExModal = { collection, field, allValues: uniq, tempExcluded: new Set(excelExclusions[collection][field]) };
     document.getElementById('exChkTitle').textContent = title;
@@ -1653,13 +1792,16 @@
     excelExclusions[collection][field] = new Set(tempExcluded);
     closeExcelCheckboxModal();
     updateExcelFilterButtonBadges();
+    if (collection === 'cash') renderCash();
     if (collection === 'services') renderServices();
     if (collection === 'purchases') renderPurchases();
     if (collection === 'sales') renderSales();
+    if (collection === 'pending') renderPendingModalList();
   }
 
   function updateExcelFilterButtonBadges() {
     const mapBtns = [
+      ['btnExCashDesc', 'cash', 'desc'],
       ['btnExSrvRef', 'services', 'ref'],
       ['btnExSrvCust', 'services', 'customer'],
       ['btnExSrvWork', 'services', 'work'],
@@ -1668,7 +1810,9 @@
       ['btnExPurSup', 'purchases', 'supplier'],
       ['btnExPurItems', 'purchases', 'items'],
       ['btnExSaleCust', 'sales', 'customer'],
-      ['btnExSaleItem', 'sales', 'item']
+      ['btnExSaleItem', 'sales', 'item'],
+      ['btnExPenCust', 'pending', 'customer'],
+      ['btnExPenRef', 'pending', 'ref']
     ];
     mapBtns.forEach(([btnId, col, fld]) => {
       const btn = document.getElementById(btnId);
@@ -1687,7 +1831,7 @@
     });
   }
 
-  // VOICE + TEXT AI BUSINESS ASSISTANT
+  // UPGRADED VOICE + TEXT AI BUSINESS ASSISTANT
   let aiVoiceEnabled = true;
   let recognitionObj = null;
 
@@ -1732,73 +1876,101 @@
   }
   function startVoiceRecognition() {
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SpeechRec) { appendAiMessage('ai', 'Voice mic is not supported in this browser. Type below!'); return; }
+    if (!SpeechRec) { appendAiMessage('ai', 'Voice mic is not supported in this browser. Type your question below!'); return; }
     const micBtn = document.getElementById('aiMicBtn');
     recognitionObj = new SpeechRec();
-    recognitionObj.lang = 'ta-IN';
+    recognitionObj.lang = 'en-IN';
     micBtn.classList.add('mic-pulse');
     recognitionObj.onresult = (event) => {
       micBtn.classList.remove('mic-pulse');
       askAiQuery(event.results[0][0].transcript);
     };
-    recognitionObj.onerror = () => { micBtn.classList.remove('mic-pulse'); };
+    recognitionObj.onerror = () => {
+      micBtn.classList.remove('mic-pulse');
+      appendAiMessage('ai', 'Voice clear-aa kekkala nanba, thirumba mic thatti pesu alladhu type pannu.');
+    };
     recognitionObj.onend = () => { micBtn.classList.remove('mic-pulse'); };
     recognitionObj.start();
   }
+
   function askAiQuery(rawQuery) {
     appendAiMessage('user', rawQuery);
     const q = rawQuery.toLowerCase();
     const today = todayStr();
-    const wk = weekCutoffStr();
     const mo = monthPrefixStr();
 
     const isToday = q.includes('today') || q.includes('innaikku') || q.includes('இன்னைக்கு') || q.includes('இன்று');
     const isWeek = q.includes('week') || q.includes('vaaram') || q.includes('வாரம்');
     const isMonth = q.includes('month') || q.includes('maasam') || q.includes('மாதம்') || q.includes('மாசம்');
 
-    const dateFilter = isToday ? (d) => d === today : isWeek ? (d) => d >= wk : isMonth ? (d) => (d || '').startsWith(mo) : () => true;
-    const periodLabel = isToday ? 'Today' : isWeek ? 'This Week' : isMonth ? 'This Month' : 'Overall';
+    const dateFilter = isToday ? (d) => d === today : isWeek ? (d) => isInCurrentWeek(d) : isMonth ? (d) => (d || '').startsWith(mo) : () => true;
+    const periodLabel = isToday ? 'Today' : isWeek ? 'This Week (Sun–Sat)' : isMonth ? 'This Month' : 'Overall';
 
     let reply = '';
     const allRefs = Array.from(new Set(appData.services.map(s => (s.ref || '').trim()).filter(Boolean)));
     const matchedRef = allRefs.find(r => r.length >= 2 && q.includes(r.toLowerCase()));
 
-    if (matchedRef && (q.includes('pending') || q.includes('baakki') || q.includes('பாக்கி') || q.includes('service'))) {
+    // 1. Petrol / specific expense keyword in Cash-Out
+    if (q.includes('petrol') || q.includes('diesel') || q.includes('பெட்ரோல்')) {
+      const pList = appData.cash.filter(c => c.type === 'Out' && dateFilter(c.date) && (c.desc || '').toLowerCase().includes('petrol'));
+      const pTot = pList.reduce((s, c) => s + (parseFloat(c.amount) || 0), 0);
+      reply = `${periodLabel} Petrol Expense:\n• Total Entries: ${pList.length}\n• Total Petrol Amount: Rs ${pTot}`;
+    }
+    // 2. Specific Reference / Tag query
+    else if (matchedRef) {
       const refSrvs = appData.services.filter(s => (s.ref || '').toLowerCase() === matchedRef.toLowerCase() && dateFilter(s.date));
       const refPending = refSrvs.reduce((s, x) => s + (parseFloat(x.pending) || 0), 0);
       const refRec = refSrvs.reduce((s, x) => s + (parseFloat(x.varavu) || 0) + (parseFloat(x.advance) || 0), 0);
-      reply = `${matchedRef} (${periodLabel}):\n• Total Services: ${refSrvs.length}\n• Received: Rs ${refRec}\n• Pending Balance: Rs ${refPending}`;
-    } else if (q.includes('pending') || q.includes('baakki') || q.includes('பாக்கி')) {
+      reply = `${matchedRef} (${periodLabel}):\n• Total Services: ${refSrvs.length}\n• Cash-In Received: Rs ${refRec}\n• Pending Balance: Rs ${refPending}`;
+    }
+    // 3. Pending Query
+    else if (q.includes('pending') || q.includes('baakki') || q.includes('பாக்கி')) {
       const srvPen = appData.services.filter(s => dateFilter(s.date)).reduce((s, x) => s + (parseFloat(x.pending) || 0), 0);
       const salePen = appData.sales.filter(s => dateFilter(s.date)).reduce((s, x) => s + (parseFloat(x.balance) || 0), 0);
       reply = `${periodLabel} Pending:\n• Service Pending: Rs ${srvPen}\n• Sales Pending: Rs ${salePen}\n• Total Pending: Rs ${srvPen + salePen}`;
-    } else if (q.includes('purchase') || q.includes('பர்சேஸ்') || q.includes('பர்ச்சேஸ்') || q.includes('vaang')) {
+    }
+    // 4. Purchase Query (with optional supplier name like KCS)
+    else if (q.includes('purchase') || q.includes('பர்சேஸ்') || q.includes('பர்ச்சேஸ்') || q.includes('vaang')) {
       const allSups = Array.from(new Set(appData.purchases.map(p => (p.supplier || '').trim()).filter(Boolean)));
       const matchedSup = allSups.find(sup => sup.length >= 2 && q.includes(sup.toLowerCase()));
       const list = appData.purchases.filter(p => dateFilter(p.date) && (!matchedSup || (p.supplier || '').toLowerCase().includes(matchedSup.toLowerCase())));
       const tot = list.reduce((s, p) => s + (parseFloat(p.amount) || 0), 0);
-      reply = `${matchedSup ? matchedSup + ' ' : ''}${periodLabel} Purchase:\n• Bills: ${list.length}\n• Total Amount: Rs ${tot}`;
-    } else if (q.includes('cash') || q.includes('profit') || q.includes('loss') || q.includes('வரவு') || q.includes('செலவு') || q.includes('லாபம்')) {
+      reply = `${matchedSup ? matchedSup + ' ' : ''}${periodLabel} Purchase:\n• Total Bills: ${list.length}\n• Total Paid Amount: Rs ${tot}`;
+    }
+    // 5. Cash-In / Cash-Out / Profit / Loss Query
+    else if (q.includes('cash') || q.includes('profit') || q.includes('loss') || q.includes('வரவு') || q.includes('செலவு') || q.includes('லாபம்')) {
       const pFilter = (isToday || isWeek || isMonth) ? dateFilter : (d) => (d || '').startsWith(mo);
       const pName = (isToday || isWeek || isMonth) ? periodLabel : 'This Month';
       const cIn = appData.cash.filter(c => c.type === 'In' && pFilter(c.date)).reduce((s, c) => s + (parseFloat(c.amount) || 0), 0);
       const cOut = appData.cash.filter(c => c.type === 'Out' && pFilter(c.date)).reduce((s, c) => s + (parseFloat(c.amount) || 0), 0);
       const net = cIn - cOut;
       reply = `${pName} Summary:\n• Cash-In: Rs ${cIn}\n• Cash-Out: Rs ${cOut}\n• Net ${net >= 0 ? 'Profit' : 'Loss'}: Rs ${Math.abs(net)}`;
-    } else if (q.includes('xl') || q.includes('km') || q.includes('kilometer') || q.includes('கிலோமீட்டர்')) {
+    }
+    // 6. TVS XL KM Query
+    else if (q.includes('xl') || q.includes('km') || q.includes('kilometer') || q.includes('கிலோமீட்டர்')) {
       const pFilter = (isToday || isWeek || isMonth) ? dateFilter : (d) => (d || '').startsWith(mo);
       const pName = (isToday || isWeek || isMonth) ? periodLabel : 'This Month';
-      const km = appData.xlLogs.filter(x => pFilter(x.date)).reduce((s, x) => s + round1(x.totalKm ?? x.km ?? 0), 0);
-      reply = `${pName} TVS XL Running: ${fmt1(km)} km.`;
-    } else if (q.includes('eb') || q.includes('unit') || q.includes('current') || q.includes('யூனிட்')) {
+      const rows = getComputedXlRows().filter(x => pFilter(x.date));
+      const dSum = rows.reduce((s, x) => s + x.dayKm, 0);
+      const nSum = rows.reduce((s, x) => s + x.nightKm, 0);
+      reply = `${pName} TVS XL KM:\n• Day KM: ${fmt1(dSum)} km\n• Night KM: ${fmt1(nSum)} km\n• Total: ${fmt1(dSum + nSum)} km`;
+    }
+    // 7. EB Unit Query
+    else if (q.includes('eb') || q.includes('unit') || q.includes('current') || q.includes('யூனிட்')) {
       const pFilter = (isToday || isWeek || isMonth) ? dateFilter : (d) => (d || '').startsWith(mo);
       const pName = (isToday || isWeek || isMonth) ? periodLabel : 'This Month';
-      const u = appData.ebLogs.filter(x => pFilter(x.date)).reduce((s, x) => s + round1(x.totalUnits ?? x.units ?? 0), 0);
-      reply = `${pName} EB Units Consumed: ${fmt1(u)} Units.`;
-    } else if (q.includes('stock') || q.includes('ஸ்டாக்')) {
+      const rows = getComputedEbRows().filter(x => pFilter(x.date));
+      const dSum = rows.reduce((s, x) => s + x.dayUnits, 0);
+      const nSum = rows.reduce((s, x) => s + x.nightUnits, 0);
+      reply = `${pName} EB Units:\n• Day Units: ${fmt1(dSum)} U\n• Night Units: ${fmt1(nSum)} U\n• Total: ${fmt1(dSum + nSum)} U`;
+    }
+    // 8. Stock Query
+    else if (q.includes('stock') || q.includes('ஸ்டாக்')) {
       const lowItems = appData.stock.filter(s => s.qty <= s.min);
       reply = lowItems.length === 0 ? `All ${appData.stock.length} stock items are in good quantity!` : `Low Stock (${lowItems.length}):\n` + lowItems.map(i => `• ${i.name}: ${i.qty} left`).join('\n');
-    } else {
+    }
+    // 9. Default Overview
+    else {
       const srvPen = appData.services.reduce((s, x) => s + (parseFloat(x.pending) || 0), 0);
       const salePen = appData.sales.reduce((s, x) => s + (parseFloat(x.balance) || 0), 0);
       const cIn = appData.cash.filter(c => c.type === 'In' && c.date === today).reduce((s, c) => s + (parseFloat(c.amount) || 0), 0);
@@ -1878,20 +2050,6 @@
   };
 
   let quoteRows = [{ desc: 'Rockwell Freezer (500 ltr) - Relay OLP changed', spare: '10w', rate: '1600' }];
-
-  function todayStr() {
-    const d = new Date();
-    const y = d.getFullYear();
-    const m = String(d.getMonth() + 1).padStart(2, '0');
-    const day = String(d.getDate()).padStart(2, '0');
-    return `${y}-${m}-${day}`;
-  }
-  function weekCutoffStr() {
-    const d = new Date();
-    d.setDate(d.getDate() - 6);
-    return d.toISOString().split('T')[0];
-  }
-  function monthPrefixStr() { return todayStr().slice(0, 7); }
 
   function loadLocalData() {
     try {
@@ -2068,19 +2226,31 @@
   }
   function closeTodayCashModal() { document.getElementById('todayCashModal').classList.add('hidden'); }
 
-  // SHARE IMAGE FILE HELPER & EXACT OLD BILL FORMAT GENERATOR
+  // DIRECT SHARE BILL IMAGE HELPER (NO DOWNLOAD FOLDER SAVING)
   async function shareElementAsImage(element, fileName, titleText) {
     const canvas = await html2canvas(element, { scale: 2.5, backgroundColor: '#ffffff', useCORS: true });
     return new Promise((resolve) => {
       canvas.toBlob(async (blob) => {
         const file = new File([blob], fileName, { type: 'image/png' });
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          try { await navigator.share({ files: [file], title: titleText }); resolve(true); return; } catch (err) {}
+          try {
+            await navigator.share({ files: [file], title: titleText });
+            resolve(true);
+            return;
+          } catch (err) {
+            resolve(false);
+            return;
+          }
         }
-        const link = document.createElement('a');
-        link.download = fileName;
-        link.href = canvas.toDataURL('image/png');
-        link.click();
+        // Fallback only if browser does not support file sharing API
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: titleText, text: titleText });
+            resolve(true);
+            return;
+          } catch (e) {}
+        }
+        showLiveNotification('Share Ready', 'Please open in Chrome mobile to share image directly.');
         resolve(false);
       }, 'image/png');
     });
@@ -2150,17 +2320,21 @@
     });
   }
 
-  // PENDING DETAILS MODAL (WITH FROM DATE - TO DATE + REFERENCE TOTAL)
+  // PENDING DETAILS MODAL (WITH EXCEL MULTI-SELECT CHECKBOX FOR CUSTOMER & REFERENCE)
   function openPendingModal() {
+    updateExcelFilterButtonBadges();
     renderPendingModalList();
     document.getElementById('pendingModal').classList.remove('hidden');
   }
 
   function clearPendingFilters() {
-    ['fltPenFrom', 'fltPenTo', 'fltPenCust', 'fltPenRef'].forEach(id => {
+    ['fltPenFrom', 'fltPenTo'].forEach(id => {
       const el = document.getElementById(id); if (el) el.value = '';
     });
     const tEl = document.getElementById('fltPenType'); if (tEl) tEl.value = '';
+    excelExclusions.pending.customer.clear();
+    excelExclusions.pending.ref.clear();
+    updateExcelFilterButtonBadges();
     renderPendingModalList();
   }
 
@@ -2170,19 +2344,17 @@
 
     const qFrom = document.getElementById('fltPenFrom')?.value || '';
     const qTo = document.getElementById('fltPenTo')?.value || '';
-    const rawCust = (document.getElementById('fltPenCust')?.value || '').trim();
-    const rawRef = (document.getElementById('fltPenRef')?.value || '').trim();
-    const qCust = rawCust.toLowerCase();
-    const qRef = rawRef.toLowerCase();
     const qType = document.getElementById('fltPenType')?.value || '';
+    const exCust = excelExclusions.pending.customer;
+    const exRef = excelExclusions.pending.ref;
 
     const pendingServices = [...appData.services]
       .filter(s => (parseFloat(s.pending) || 0) > 0)
       .filter(s => !qType || qType === 'SERVICE')
       .filter(s => !qFrom || (s.date || '') >= qFrom)
       .filter(s => !qTo || (s.date || '') <= qTo)
-      .filter(s => !qCust || (s.customer || '').toLowerCase().includes(qCust))
-      .filter(s => !qRef || (s.ref || '').toLowerCase().includes(qRef))
+      .filter(s => !exCust.has(normVal(s.customer)))
+      .filter(s => !exRef.has(normVal(s.ref)))
       .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 
     const pendingSales = [...appData.sales]
@@ -2190,16 +2362,15 @@
       .filter(s => !qType || qType === 'SALE')
       .filter(s => !qFrom || (s.date || '') >= qFrom)
       .filter(s => !qTo || (s.date || '') <= qTo)
-      .filter(s => !qCust || (s.customer || '').toLowerCase().includes(qCust))
-      .filter(s => !qRef)
+      .filter(s => !exCust.has(normVal(s.customer)))
+      .filter(s => !exRef.has('SALE'))
       .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 
     const totalPending =
       pendingServices.reduce((sum, s) => sum + (parseFloat(s.pending) || 0), 0) +
       pendingSales.reduce((sum, s) => sum + (parseFloat(s.balance) || 0), 0);
 
-    const filterLabel = rawRef ? `${rawRef} Total Pending` : rawCust ? `${rawCust} Total Pending` : 'Total Pending';
-    totalEl.textContent = `${filterLabel}: ₹${totalPending} (${pendingServices.length + pendingSales.length} items)`;
+    totalEl.textContent = `Filtered Total Pending: ₹${totalPending} (${pendingServices.length + pendingSales.length} items)`;
 
     if (pendingServices.length === 0 && pendingSales.length === 0) {
       listEl.innerHTML = `<div class="py-10 text-center text-slate-400"><i class="fas fa-check-circle text-3xl text-emerald-500 mb-2"></i><p class="text-sm font-bold text-slate-700">No Matching Pending Payments</p></div>`;
@@ -2224,7 +2395,7 @@
           </div>
           <div class="flex items-center justify-end gap-2 pt-1.5 border-t border-amber-200/60">
             <button onclick="shareServiceBillImage('${s.id}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold flex items-center gap-1">
-              <i class="fas fa-image"></i>Send Bill Image
+              <i class="fas fa-share-nodes"></i>Share Bill
             </button>
             <button onclick="closePendingModal(); editServiceJob('${s.id}')" class="px-3 py-1.5 rounded-xl bg-[#0066b2] hover:bg-[#004f8a] text-white text-[11px] font-bold flex items-center gap-1">
               <i class="fas fa-pen"></i>Edit / Collect
@@ -2250,7 +2421,7 @@
           </div>
           <div class="flex items-center justify-end gap-2 pt-1.5 border-t border-amber-200/60">
             <button onclick="shareSaleAsImage('${s.id}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold flex items-center gap-1">
-              <i class="fas fa-image"></i>Send Bill Image
+              <i class="fas fa-share-nodes"></i>Share Bill
             </button>
             <button onclick="closePendingModal(); switchTab('more'); switchSubMore('sales')" class="px-3 py-1.5 rounded-xl bg-slate-800 text-white text-[11px] font-bold">
               View Sale
@@ -2406,7 +2577,7 @@
   }
   function hideUndo() { document.getElementById('undoToast').classList.add('hidden'); }
 
-  // CASH ENTRY
+  // CASH ENTRY & FULL FILTER + FILTERED TOTALS
   function addCashEntry(e) {
     e.preventDefault();
     const amt = parseFloat(document.getElementById('cashAmount').value);
@@ -2422,9 +2593,53 @@
     showLiveNotification(`Cash-${cType} Saved (₹${amt})`, `${cDesc} • ${currentUser}`);
   }
 
+  function clearCashFilters() {
+    ['fltCashFrom', 'fltCashTo', 'fltCashKeyword'].forEach(id => {
+      const el = document.getElementById(id); if (el) el.value = '';
+    });
+    const tEl = document.getElementById('fltCashType'); if (tEl) tEl.value = '';
+    excelExclusions.cash.desc.clear();
+    updateExcelFilterButtonBadges();
+    renderCash();
+  }
+
   function renderCash() {
+    const fFrom = document.getElementById('fltCashFrom')?.value || '';
+    const fTo = document.getElementById('fltCashTo')?.value || '';
+    const fType = document.getElementById('fltCashType')?.value || '';
+    const fKey = (document.getElementById('fltCashKeyword')?.value || '').trim().toLowerCase();
+    const exDesc = excelExclusions.cash.desc;
+
+    const hasAnyFilter = fFrom || fTo || fType || fKey || exDesc.size > 0;
+    const clearBtn = document.getElementById('cashClearFilterBtn');
+    if (clearBtn) {
+      if (hasAnyFilter) clearBtn.classList.remove('hidden');
+      else clearBtn.classList.add('hidden');
+    }
+
     const sortedCash = [...appData.cash].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-    document.getElementById('cashTableBody').innerHTML = sortedCash.map(c => `
+    const filtered = sortedCash.filter(c => {
+      if (fFrom && (c.date || '') < fFrom) return false;
+      if (fTo && (c.date || '') > fTo) return false;
+      if (fType && c.type !== fType) return false;
+      if (exDesc.has(normVal(c.desc))) return false;
+      if (fKey && !`${c.desc || ''} ${c.by || ''}`.toLowerCase().includes(fKey)) return false;
+      return true;
+    });
+
+    const fIn = filtered.filter(c => c.type === 'In').reduce((s, c) => s + (parseFloat(c.amount) || 0), 0);
+    const fOut = filtered.filter(c => c.type === 'Out').reduce((s, c) => s + (parseFloat(c.amount) || 0), 0);
+    document.getElementById('cashFilteredCount').textContent = `${filtered.length}`;
+    document.getElementById('cashFilteredInTotal').textContent = `₹${fIn}`;
+    document.getElementById('cashFilteredOutTotal').textContent = `₹${fOut}`;
+
+    const tbody = document.getElementById('cashTableBody');
+    if (filtered.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-slate-400 font-medium">No matching cash entries found.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = filtered.map(c => `
       <tr>
         <td class="p-2 whitespace-nowrap">${c.date}</td>
         <td class="p-2"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${c.type === 'In' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">${c.type === 'In' ? 'Cash-In +' : 'Cash-Out -'}</span></td>
@@ -2624,8 +2839,13 @@
       return true;
     });
 
-    const badge = document.getElementById('srvCountBadge');
-    if (badge) badge.textContent = `${filtered.length}`;
+    const fCashIn = filtered.reduce((sum, s) => sum + (parseFloat(s.varavu) || 0) + (parseFloat(s.advance) || 0), 0);
+    const fPend = filtered.reduce((sum, s) => sum + (parseFloat(s.pending) || 0), 0);
+
+    document.getElementById('srvCountBadge').textContent = `${filtered.length}`;
+    document.getElementById('srvFilteredJobsCount').textContent = `${filtered.length}`;
+    document.getElementById('srvFilteredCashIn').textContent = `₹${fCashIn}`;
+    document.getElementById('srvFilteredPending').textContent = `₹${fPend}`;
 
     const tbody = document.getElementById('srvTableBody');
     if (filtered.length === 0) {
@@ -2647,7 +2867,7 @@
           ${s.by ? `<div class="mt-1"><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 text-[9px] font-bold">${s.by}</span></div>` : ''}
         </td>
         <td class="p-2 text-right whitespace-nowrap space-x-1">
-          <button onclick="shareServiceBillImage('${s.id}')" title="Send Service Bill Image" class="px-2 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold"><i class="fas fa-file-image"></i></button>
+          <button onclick="shareServiceBillImage('${s.id}')" title="Share Service Bill" class="px-2 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold"><i class="fas fa-share-nodes"></i></button>
           <button onclick="editServiceJob('${s.id}')" title="Edit" class="px-2 py-1 rounded-lg bg-sky-50 text-[#0066b2] border border-sky-200 font-bold"><i class="fas fa-pen"></i></button>
           <button onclick="deleteWithUndo('services', '${s.id}', '${(s.customer || '').replace(/'/g, '')}')" title="Delete" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600"><i class="fas fa-trash"></i></button>
         </td>
@@ -2697,13 +2917,7 @@
       }
       showLiveNotification('Stock Updated', `${nameVal} (Qty: ${isNaN(qty) ? 0 : qty})`);
     } else {
-      appData.stock.unshift({
-        id: Date.now().toString(),
-        name: nameVal,
-        category: catVal,
-        qty: isNaN(qty) ? 0 : qty,
-        min: isNaN(min) ? 2 : min
-      });
+      appData.stock.unshift({ id: Date.now().toString(), name: nameVal, category: catVal, qty: isNaN(qty) ? 0 : qty, min: isNaN(min) ? 2 : min });
       showLiveNotification('Stock Added', `${nameVal} (Qty: ${isNaN(qty) ? 0 : qty})`);
     }
     resetStockForm();
@@ -2837,8 +3051,14 @@
       return true;
     });
 
-    const badge = document.getElementById('saleCountBadge');
-    if (badge) badge.textContent = `${filtered.length}`;
+    const fTot = filtered.reduce((s, x) => s + (parseFloat(x.total) || 0), 0);
+    const fPaid = filtered.reduce((s, x) => s + (parseFloat(x.paid) || 0), 0);
+    const fBal = filtered.reduce((s, x) => s + (parseFloat(x.balance) || 0), 0);
+
+    document.getElementById('saleCountBadge').textContent = `${filtered.length}`;
+    document.getElementById('saleFilteredTotal').textContent = `₹${fTot}`;
+    document.getElementById('saleFilteredPaid').textContent = `₹${fPaid}`;
+    document.getElementById('saleFilteredBal').textContent = `₹${fBal}`;
 
     document.getElementById('saleTableBody').innerHTML = filtered.map(s => `
       <tr>
@@ -2850,7 +3070,7 @@
         <td class="p-2 font-bold ${s.balance > 0 ? 'text-amber-600' : 'text-slate-400'}">₹${s.balance || 0}</td>
         <td class="p-2"><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-bold">${s.by || '-'}</span></td>
         <td class="p-2 text-right whitespace-nowrap space-x-1">
-          <button onclick="shareSaleAsImage('${s.id}')" title="Share Bill Image" class="px-2 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold"><i class="fas fa-image"></i></button>
+          <button onclick="shareSaleAsImage('${s.id}')" title="Share Bill" class="px-2 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold"><i class="fas fa-share-nodes"></i></button>
           <button onclick="editSaleEntry('${s.id}')" title="Edit" class="px-2 py-1 rounded-lg bg-sky-50 text-[#0066b2] border border-sky-200 font-bold"><i class="fas fa-pen"></i></button>
           <button onclick="deleteWithUndo('sales', '${s.id}', '${s.customer.replace(/'/g, '')}')" title="Delete" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600"><i class="fas fa-trash"></i></button>
         </td>
@@ -2961,10 +3181,9 @@
     });
 
     const totalAmt = filtered.reduce((s, p) => s + (parseFloat(p.amount) || 0), 0);
-    const badge = document.getElementById('purCountBadge');
-    if (badge) badge.textContent = `${filtered.length}`;
-    const amtBadge = document.getElementById('purFilteredTotalBadge');
-    if (amtBadge) amtBadge.textContent = `₹${totalAmt}`;
+    document.getElementById('purCountBadge').textContent = `${filtered.length}`;
+    document.getElementById('purFilteredBillsCount').textContent = `${filtered.length}`;
+    document.getElementById('purFilteredTotalBadge').textContent = `₹${totalAmt}`;
 
     const tbody = document.getElementById('purTableBody');
     if (filtered.length === 0) {
@@ -2988,61 +3207,86 @@
     `).join('');
   }
 
-  // TVS XL KM TRACKER (DAY 9AM-6PM & NIGHT 6PM-9AM + 0.1 DIGIT)
+  // TVS XL KM TRACKER (SINGLE MORNING 9AM & EVENING 6PM + AUTO NEXT-MORNING NIGHT CALCULATION)
   function saveXlEntry(e) {
     e.preventDefault();
     const dt = document.getElementById('xlDate').value;
-    const dStRaw = document.getElementById('xlDayStart').value;
-    const dEnRaw = document.getElementById('xlDayEnd').value;
-    const nStRaw = document.getElementById('xlNightStart').value;
-    const nEnRaw = document.getElementById('xlNightEnd').value;
+    const mRaw = document.getElementById('xlMorning').value;
+    const eRaw = document.getElementById('xlEvening').value;
+    if (mRaw === '' && eRaw === '') return;
 
-    const dSt = dStRaw !== '' ? round1(dStRaw) : null;
-    const dEn = dEnRaw !== '' ? round1(dEnRaw) : null;
-    const nSt = nStRaw !== '' ? round1(nStRaw) : null;
-    const nEn = nEnRaw !== '' ? round1(nEnRaw) : null;
-
-    const dayKm = (dSt !== null && dEn !== null) ? round1(Math.max(0, dEn - dSt)) : 0;
-    const nightKm = (nSt !== null && nEn !== null) ? round1(Math.max(0, nEn - nSt)) : 0;
-    const totalKm = round1(dayKm + nightKm);
+    const mVal = mRaw !== '' ? round1(mRaw) : null;
+    const eVal = eRaw !== '' ? round1(eRaw) : null;
 
     const existingIdx = appData.xlLogs.findIndex(x => x.date === dt);
-    const payload = { id: existingIdx !== -1 ? appData.xlLogs[existingIdx].id : Date.now().toString(), date: dt, dayStart: dSt, dayEnd: dEn, dayKm, nightStart: nSt, nightEnd: nEn, nightKm, totalKm, by: currentUser };
+    if (existingIdx !== -1) {
+      const old = appData.xlLogs[existingIdx];
+      appData.xlLogs[existingIdx] = {
+        ...old,
+        morning: mVal !== null ? mVal : (old.morning ?? old.dayStart ?? old.start ?? null),
+        evening: eVal !== null ? eVal : (old.evening ?? old.dayEnd ?? old.end ?? null),
+        by: currentUser
+      };
+    } else {
+      appData.xlLogs.unshift({ id: Date.now().toString(), date: dt, morning: mVal, evening: eVal, by: currentUser });
+    }
 
-    if (existingIdx !== -1) appData.xlLogs[existingIdx] = payload;
-    else appData.xlLogs.unshift(payload);
-
-    ['xlDayStart', 'xlDayEnd', 'xlNightStart', 'xlNightEnd'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('xlMorning').value = '';
+    document.getElementById('xlEvening').value = '';
     saveAllData();
-    showLiveNotification('TVS XL KM Saved', `${dt} • Day: ${fmt1(dayKm)} km | Night: ${fmt1(nightKm)} km`);
+    showLiveNotification('TVS XL KM Saved', `${dt} reading updated.`);
   }
 
   function editXlRow(date) {
     const row = appData.xlLogs.find(x => x.date === date);
     if (!row) return;
     document.getElementById('xlDate').value = row.date;
-    document.getElementById('xlDayStart').value = row.dayStart ?? row.start ?? '';
-    document.getElementById('xlDayEnd').value = row.dayEnd ?? row.end ?? '';
-    document.getElementById('xlNightStart').value = row.nightStart ?? '';
-    document.getElementById('xlNightEnd').value = row.nightEnd ?? '';
+    const m = row.morning ?? row.dayStart ?? row.start;
+    const ev = row.evening ?? row.dayEnd ?? row.end;
+    document.getElementById('xlMorning').value = (m !== null && m !== undefined) ? m : '';
+    document.getElementById('xlEvening').value = (ev !== null && ev !== undefined) ? ev : '';
+  }
+
+  function clearXlFilter() {
+    document.getElementById('fltXlFrom').value = '';
+    document.getElementById('fltXlTo').value = '';
+    renderXlLogs();
+  }
+
+  function getComputedXlRows() {
+    // Sort ascending by date so we can compute Night = Next Day Morning 9AM - Previous Day Evening 6PM
+    const asc = [...appData.xlLogs].sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+    const computed = asc.map((x, idx) => {
+      const m = x.morning ?? x.dayStart ?? x.start ?? null;
+      const ev = x.evening ?? x.dayEnd ?? x.end ?? null;
+      const dayKm = (m !== null && ev !== null) ? round1(Math.max(0, round1(ev) - round1(m))) : round1(x.dayKm ?? x.km ?? 0);
+
+      let nightKm = 0;
+      if (ev !== null && idx + 1 < asc.length) {
+        const nextRow = asc[idx + 1];
+        const nextM = nextRow.morning ?? nextRow.dayStart ?? nextRow.start ?? null;
+        if (nextM !== null) {
+          nightKm = round1(Math.max(0, round1(nextM) - round1(ev)));
+        }
+      }
+      return { ...x, m, ev, dayKm, nightKm, totalKm: round1(dayKm + nightKm) };
+    });
+    return computed.reverse(); // Descending for display
   }
 
   function renderXlLogs() {
     const today = todayStr();
-    const wk = weekCutoffStr();
     const mo = monthPrefixStr();
+    const allRows = getComputedXlRows();
 
     const calcSum = (fn) => {
       let d = 0, n = 0;
-      appData.xlLogs.filter(x => fn(x.date)).forEach(x => {
-        d += round1(x.dayKm ?? x.km ?? 0);
-        n += round1(x.nightKm ?? 0);
-      });
+      allRows.filter(x => fn(x.date)).forEach(x => { d += x.dayKm; n += x.nightKm; });
       return { day: round1(d), night: round1(n), total: round1(d + n) };
     };
 
     const tS = calcSum(d => d === today);
-    const wS = calcSum(d => d >= wk);
+    const wS = calcSum(d => isInCurrentWeek(d));
     const mS = calcSum(d => (d || '').startsWith(mo));
 
     document.getElementById('xlTodayTotal').textContent = `${fmt1(tS.total)} km`;
@@ -3052,85 +3296,111 @@
     document.getElementById('xlMonthTotal').textContent = `${fmt1(mS.total)} km`;
     document.getElementById('xlMonthSplit').textContent = `Day: ${fmt1(mS.day)} • Night: ${fmt1(mS.night)}`;
 
-    const sorted = [...appData.xlLogs].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-    document.getElementById('xlTableBody').innerHTML = sorted.map(x => {
-      const dSt = x.dayStart ?? x.start;
-      const dEn = x.dayEnd ?? x.end;
-      const dKm = round1(x.dayKm ?? x.km ?? 0);
-      const nKm = round1(x.nightKm ?? 0);
-      const tot = round1(dKm + nKm);
-      return `
-        <tr>
-          <td class="p-2 font-bold whitespace-nowrap">${x.date}</td>
-          <td class="p-2 text-[11px]">${dSt !== null && dSt !== undefined ? fmt1(dSt) : '-'} → ${dEn !== null && dEn !== undefined ? fmt1(dEn) : '<span class="text-amber-600">...</span>'}</td>
-          <td class="p-2 font-bold text-[#0066b2]">${fmt1(dKm)}</td>
-          <td class="p-2 text-[11px]">${x.nightStart !== null && x.nightStart !== undefined ? fmt1(x.nightStart) : '-'} → ${x.nightEnd !== null && x.nightEnd !== undefined ? fmt1(x.nightEnd) : '<span class="text-amber-600">...</span>'}</td>
-          <td class="p-2 font-bold text-indigo-700">${fmt1(nKm)}</td>
-          <td class="p-2 font-extrabold text-emerald-700">${fmt1(tot)} km</td>
-          <td class="p-2 text-right whitespace-nowrap space-x-1">
-            <button onclick="editXlRow('${x.date}')" class="px-2 py-1 rounded bg-sky-50 text-[#0066b2]"><i class="fas fa-pen"></i></button>
-            <button onclick="deleteWithUndo('xlLogs', '${x.id}', '${x.date} XL KM')" class="px-2 py-1 rounded bg-rose-50 text-rose-600"><i class="fas fa-trash"></i></button>
-          </td>
-        </tr>
-      `;
-    }).join('');
+    const fFrom = document.getElementById('fltXlFrom')?.value || '';
+    const fTo = document.getElementById('fltXlTo')?.value || '';
+    const clrBtn = document.getElementById('xlClearFltBtn');
+    if (clrBtn) { if (fFrom || fTo) clrBtn.classList.remove('hidden'); else clrBtn.classList.add('hidden'); }
+
+    const filtered = allRows.filter(x => (!fFrom || x.date >= fFrom) && (!fTo || x.date <= fTo));
+    const fD = round1(filtered.reduce((s, x) => s + x.dayKm, 0));
+    const fN = round1(filtered.reduce((s, x) => s + x.nightKm, 0));
+    document.getElementById('xlFilteredSummary').textContent = `Day: ${fmt1(fD)} • Night: ${fmt1(fN)} • Total: ${fmt1(fD + fN)} km`;
+
+    document.getElementById('xlTableBody').innerHTML = filtered.map(x => `
+      <tr>
+        <td class="p-2 font-bold whitespace-nowrap">${x.date}</td>
+        <td class="p-2">${x.m !== null ? fmt1(x.m) : '-'}</td>
+        <td class="p-2">${x.ev !== null ? fmt1(x.ev) : '<span class="text-amber-600">...</span>'}</td>
+        <td class="p-2 font-bold text-[#0066b2]">${fmt1(x.dayKm)}</td>
+        <td class="p-2 font-bold text-indigo-700">${fmt1(x.nightKm)}</td>
+        <td class="p-2 font-extrabold text-emerald-700">${fmt1(x.totalKm)} km</td>
+        <td class="p-2 text-right whitespace-nowrap space-x-1">
+          <button onclick="editXlRow('${x.date}')" class="px-2 py-1 rounded bg-sky-50 text-[#0066b2]"><i class="fas fa-pen"></i></button>
+          <button onclick="deleteWithUndo('xlLogs', '${x.id}', '${x.date} XL KM')" class="px-2 py-1 rounded bg-rose-50 text-rose-600"><i class="fas fa-trash"></i></button>
+        </td>
+      </tr>
+    `).join('');
   }
 
-  // EB UNIT TRACKER (DAY 9AM-6PM & NIGHT 6PM-9AM + 0.1 DIGIT)
+  // EB UNIT TRACKER (SINGLE MORNING 9AM & EVENING 6PM + AUTO NEXT-MORNING NIGHT CALCULATION)
   function saveEbEntry(e) {
     e.preventDefault();
     const dt = document.getElementById('ebDate').value;
-    const dStRaw = document.getElementById('ebDayStart').value;
-    const dEnRaw = document.getElementById('ebDayEnd').value;
-    const nStRaw = document.getElementById('ebNightStart').value;
-    const nEnRaw = document.getElementById('ebNightEnd').value;
+    const mRaw = document.getElementById('ebMorning').value;
+    const eRaw = document.getElementById('ebEvening').value;
+    if (mRaw === '' && eRaw === '') return;
 
-    const dSt = dStRaw !== '' ? round1(dStRaw) : null;
-    const dEn = dEnRaw !== '' ? round1(dEnRaw) : null;
-    const nSt = nStRaw !== '' ? round1(nStRaw) : null;
-    const nEn = nEnRaw !== '' ? round1(nEnRaw) : null;
-
-    const dayUnits = (dSt !== null && dEn !== null) ? round1(Math.max(0, dEn - dSt)) : 0;
-    const nightUnits = (nSt !== null && nEn !== null) ? round1(Math.max(0, nEn - nSt)) : 0;
-    const totalUnits = round1(dayUnits + nightUnits);
+    const mVal = mRaw !== '' ? round1(mRaw) : null;
+    const eVal = eRaw !== '' ? round1(eRaw) : null;
 
     const existingIdx = appData.ebLogs.findIndex(x => x.date === dt);
-    const payload = { id: existingIdx !== -1 ? appData.ebLogs[existingIdx].id : Date.now().toString(), date: dt, dayStart: dSt, dayEnd: dEn, dayUnits, nightStart: nSt, nightEnd: nEn, nightUnits, totalUnits, by: currentUser };
+    if (existingIdx !== -1) {
+      const old = appData.ebLogs[existingIdx];
+      appData.ebLogs[existingIdx] = {
+        ...old,
+        morning: mVal !== null ? mVal : (old.morning ?? old.dayStart ?? old.start ?? null),
+        evening: eVal !== null ? eVal : (old.evening ?? old.dayEnd ?? old.end ?? null),
+        by: currentUser
+      };
+    } else {
+      appData.ebLogs.unshift({ id: Date.now().toString(), date: dt, morning: mVal, evening: eVal, by: currentUser });
+    }
 
-    if (existingIdx !== -1) appData.ebLogs[existingIdx] = payload;
-    else appData.ebLogs.unshift(payload);
-
-    ['ebDayStart', 'ebDayEnd', 'ebNightStart', 'ebNightEnd'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('ebMorning').value = '';
+    document.getElementById('ebEvening').value = '';
     saveAllData();
-    showLiveNotification('EB Units Saved', `${dt} • Day: ${fmt1(dayUnits)} U | Night: ${fmt1(nightUnits)} U`);
+    showLiveNotification('EB Units Saved', `${dt} reading updated.`);
   }
 
   function editEbRow(date) {
     const row = appData.ebLogs.find(x => x.date === date);
     if (!row) return;
     document.getElementById('ebDate').value = row.date;
-    document.getElementById('ebDayStart').value = row.dayStart ?? row.start ?? '';
-    document.getElementById('ebDayEnd').value = row.dayEnd ?? row.end ?? '';
-    document.getElementById('ebNightStart').value = row.nightStart ?? '';
-    document.getElementById('ebNightEnd').value = row.nightEnd ?? '';
+    const m = row.morning ?? row.dayStart ?? row.start;
+    const ev = row.evening ?? row.dayEnd ?? row.end;
+    document.getElementById('ebMorning').value = (m !== null && m !== undefined) ? m : '';
+    document.getElementById('ebEvening').value = (ev !== null && ev !== undefined) ? ev : '';
+  }
+
+  function clearEbFilter() {
+    document.getElementById('fltEbFrom').value = '';
+    document.getElementById('fltEbTo').value = '';
+    renderEbLogs();
+  }
+
+  function getComputedEbRows() {
+    const asc = [...appData.ebLogs].sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+    const computed = asc.map((x, idx) => {
+      const m = x.morning ?? x.dayStart ?? x.start ?? null;
+      const ev = x.evening ?? x.dayEnd ?? x.end ?? null;
+      const dayUnits = (m !== null && ev !== null) ? round1(Math.max(0, round1(ev) - round1(m))) : round1(x.dayUnits ?? x.units ?? 0);
+
+      let nightUnits = 0;
+      if (ev !== null && idx + 1 < asc.length) {
+        const nextRow = asc[idx + 1];
+        const nextM = nextRow.morning ?? nextRow.dayStart ?? nextRow.start ?? null;
+        if (nextM !== null) {
+          nightUnits = round1(Math.max(0, round1(nextM) - round1(ev)));
+        }
+      }
+      return { ...x, m, ev, dayUnits, nightUnits, totalUnits: round1(dayUnits + nightUnits) };
+    });
+    return computed.reverse();
   }
 
   function renderEbLogs() {
     const today = todayStr();
-    const wk = weekCutoffStr();
     const mo = monthPrefixStr();
+    const allRows = getComputedEbRows();
 
     const calcSum = (fn) => {
       let d = 0, n = 0;
-      appData.ebLogs.filter(x => fn(x.date)).forEach(x => {
-        d += round1(x.dayUnits ?? x.units ?? 0);
-        n += round1(x.nightUnits ?? 0);
-      });
+      allRows.filter(x => fn(x.date)).forEach(x => { d += x.dayUnits; n += x.nightUnits; });
       return { day: round1(d), night: round1(n), total: round1(d + n) };
     };
 
     const tS = calcSum(d => d === today);
-    const wS = calcSum(d => d >= wk);
+    const wS = calcSum(d => isInCurrentWeek(d));
     const mS = calcSum(d => (d || '').startsWith(mo));
 
     document.getElementById('ebTodayTotal').textContent = `${fmt1(tS.total)} U`;
@@ -3140,31 +3410,33 @@
     document.getElementById('ebMonthTotal').textContent = `${fmt1(mS.total)} U`;
     document.getElementById('ebMonthSplit').textContent = `Day: ${fmt1(mS.day)} • Night: ${fmt1(mS.night)}`;
 
-    const sorted = [...appData.ebLogs].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-    document.getElementById('ebTableBody').innerHTML = sorted.map(x => {
-      const dSt = x.dayStart ?? x.start;
-      const dEn = x.dayEnd ?? x.end;
-      const dU = round1(x.dayUnits ?? x.units ?? 0);
-      const nU = round1(x.nightUnits ?? 0);
-      const tot = round1(dU + nU);
-      return `
-        <tr>
-          <td class="p-2 font-bold whitespace-nowrap">${x.date}</td>
-          <td class="p-2 text-[11px]">${dSt !== null && dSt !== undefined ? fmt1(dSt) : '-'} → ${dEn !== null && dEn !== undefined ? fmt1(dEn) : '<span class="text-amber-600">...</span>'}</td>
-          <td class="p-2 font-bold text-amber-600">${fmt1(dU)}</td>
-          <td class="p-2 text-[11px]">${x.nightStart !== null && x.nightStart !== undefined ? fmt1(x.nightStart) : '-'} → ${x.nightEnd !== null && x.nightEnd !== undefined ? fmt1(x.nightEnd) : '<span class="text-amber-600">...</span>'}</td>
-          <td class="p-2 font-bold text-slate-700">${fmt1(nU)}</td>
-          <td class="p-2 font-extrabold text-rose-600">${fmt1(tot)} U</td>
-          <td class="p-2 text-right whitespace-nowrap space-x-1">
-            <button onclick="editEbRow('${x.date}')" class="px-2 py-1 rounded bg-sky-50 text-[#0066b2]"><i class="fas fa-pen"></i></button>
-            <button onclick="deleteWithUndo('ebLogs', '${x.id}', '${x.date} EB Unit')" class="px-2 py-1 rounded bg-rose-50 text-rose-600"><i class="fas fa-trash"></i></button>
-          </td>
-        </tr>
-      `;
-    }).join('');
+    const fFrom = document.getElementById('fltEbFrom')?.value || '';
+    const fTo = document.getElementById('fltEbTo')?.value || '';
+    const clrBtn = document.getElementById('ebClearFltBtn');
+    if (clrBtn) { if (fFrom || fTo) clrBtn.classList.remove('hidden'); else clrBtn.classList.add('hidden'); }
+
+    const filtered = allRows.filter(x => (!fFrom || x.date >= fFrom) && (!fTo || x.date <= fTo));
+    const fD = round1(filtered.reduce((s, x) => s + x.dayUnits, 0));
+    const fN = round1(filtered.reduce((s, x) => s + x.nightUnits, 0));
+    document.getElementById('ebFilteredSummary').textContent = `Day: ${fmt1(fD)} • Night: ${fmt1(fN)} • Total: ${fmt1(fD + fN)} U`;
+
+    document.getElementById('ebTableBody').innerHTML = filtered.map(x => `
+      <tr>
+        <td class="p-2 font-bold whitespace-nowrap">${x.date}</td>
+        <td class="p-2">${x.m !== null ? fmt1(x.m) : '-'}</td>
+        <td class="p-2">${x.ev !== null ? fmt1(x.ev) : '<span class="text-amber-600">...</span>'}</td>
+        <td class="p-2 font-bold text-amber-600">${fmt1(x.dayUnits)}</td>
+        <td class="p-2 font-bold text-slate-700">${fmt1(x.nightUnits)}</td>
+        <td class="p-2 font-extrabold text-rose-600">${fmt1(x.totalUnits)} U</td>
+        <td class="p-2 text-right whitespace-nowrap space-x-1">
+          <button onclick="editEbRow('${x.date}')" class="px-2 py-1 rounded bg-sky-50 text-[#0066b2]"><i class="fas fa-pen"></i></button>
+          <button onclick="deleteWithUndo('ebLogs', '${x.id}', '${x.date} EB Unit')" class="px-2 py-1 rounded bg-rose-50 text-rose-600"><i class="fas fa-trash"></i></button>
+        </td>
+      </tr>
+    `).join('');
   }
 
-  // STAFF ATTENDANCE
+  // STAFF ATTENDANCE (WEEKLY = SUNDAY TO SATURDAY)
   function calcWorkedMinutes(inTime, outTime) {
     if (!inTime || !outTime) return 0;
     const [ih, im] = inTime.split(':').map(Number);
@@ -3203,13 +3475,12 @@
   }
   function renderAttendance() {
     const today = todayStr();
-    const wk = weekCutoffStr();
     const mo = monthPrefixStr();
     const staffList = ['Sakthi', 'Srini', 'Varshini'];
 
     document.getElementById('attSummaryGrid').innerHTML = staffList.map(st => {
       const dMins = appData.attendance.filter(a => a.staff === st && a.date === today).reduce((s, a) => s + (a.minutes || 0), 0);
-      const wMins = appData.attendance.filter(a => a.staff === st && a.date >= wk).reduce((s, a) => s + (a.minutes || 0), 0);
+      const wMins = appData.attendance.filter(a => a.staff === st && isInCurrentWeek(a.date)).reduce((s, a) => s + (a.minutes || 0), 0);
       const mMins = appData.attendance.filter(a => a.staff === st && (a.date || '').startsWith(mo)).reduce((s, a) => s + (a.minutes || 0), 0);
 
       return `
@@ -3217,7 +3488,7 @@
           <p class="text-xs font-extrabold text-[#0066b2] mb-1.5"><i class="fas fa-user mr-1"></i>${st}</p>
           <div class="grid grid-cols-3 gap-1 text-center text-[10px]">
             <div class="bg-white p-1.5 rounded-lg border"><span class="text-slate-400 block">Daily</span><b class="text-slate-900">${formatHours(dMins)}</b></div>
-            <div class="bg-white p-1.5 rounded-lg border"><span class="text-slate-400 block">Weekly</span><b class="text-indigo-700">${formatHours(wMins)}</b></div>
+            <div class="bg-white p-1.5 rounded-lg border"><span class="text-slate-400 block">Sun–Sat</span><b class="text-indigo-700">${formatHours(wMins)}</b></div>
             <div class="bg-white p-1.5 rounded-lg border"><span class="text-slate-400 block">Monthly</span><b class="text-emerald-700">${formatHours(mMins)}</b></div>
           </div>
         </div>
@@ -3240,10 +3511,9 @@
     `).join('');
   }
 
-  // PROFIT & LOSS + PENDING + STOCK BAR CHART
+  // PROFIT & LOSS + PENDING + STOCK BAR CHART (WEEKLY = SUNDAY TO SATURDAY)
   function renderPnlChart() {
     const today = todayStr();
-    const wk = weekCutoffStr();
     const mo = monthPrefixStr();
 
     const srvPending = appData.services.reduce((s, x) => s + (parseFloat(x.pending) || 0), 0);
@@ -3284,8 +3554,8 @@
 
     const periods = [
       { title: 'Daily (Today)', filter: (d) => d === today },
-      { title: 'Weekly (Last 7 Days)', filter: (d) => d >= wk },
-      { title: 'Monthly (This Month)', filter: (d) => (d || '').startsWith(mo) }
+      { title: 'This Week (Sun–Sat)', filter: (d) => isInCurrentWeek(d) },
+      { title: 'Monthly (1st–End)', filter: (d) => (d || '').startsWith(mo) }
     ];
 
     document.getElementById('pnlCardsContainer').innerHTML = periods.map(p => {
@@ -3330,12 +3600,12 @@
     }).join('');
   }
 
-  // QUOTES & BILLS (MATCHING OLD FORMAT)
+  // QUOTES & BILLS
   function renderQuoteRowsEditor() {
     document.getElementById('quoteItemsContainer').innerHTML = quoteRows.map((row, idx) => `
       <div class="grid grid-cols-12 gap-1.5 items-center">
         <input type="text" value="${row.desc}" placeholder="Machine & Job Work" oninput="updateQuoteRow(${idx}, 'desc', this.value)" class="col-span-6 px-2.5 py-2 rounded-lg border border-slate-300">
-        <input type="text" value="${row.spare}" placeholder="Spare & Spec" oninput="updateQuoteRow(${idx}, 'spare', this.value)" class="col-span-3 px-2 py-2 rounded-lg border border-slate-300">
+        <input type="text" value="${row.spare}" placeholder="Spare & Spec" oninput="updateQuoteRow(${idx}, 'spare', this.value)" class="col-span-3 px-2.5 py-2 rounded-lg border border-slate-300">
         <input type="number" value="${row.rate}" placeholder="Amount ₹" min="0" step="any" oninput="updateQuoteRow(${idx}, 'rate', this.value)" class="col-span-2 px-2 py-2 rounded-lg border border-slate-300">
         <button type="button" onclick="removeQuoteRow(${idx})" class="col-span-1 text-rose-500 text-center"><i class="fas fa-times"></i></button>
       </div>
@@ -3374,17 +3644,10 @@
     new QRCode(qrDiv, { text: `upi://pay?pa=sakthiimech3@okicici&pn=Himalayas%20Cooling%20System&am=${qrAmt > 0 ? qrAmt : ''}&cu=INR`, width: 56, height: 56 });
   }
 
-  async function downloadBillImage(shareWhatsApp = false) {
+  async function downloadBillImage(shareWhatsApp = true) {
     const el = document.getElementById('printArea');
     const fileName = `${document.getElementById('docNo').value || 'Himalayas-Bill'}.png`;
-    if (shareWhatsApp) await shareElementAsImage(el, fileName, 'Himalayas Cooling System Bill');
-    else {
-      const canvas = await html2canvas(el, { scale: 2.5, backgroundColor: '#ffffff', useCORS: true });
-      const link = document.createElement('a');
-      link.download = fileName;
-      link.href = canvas.toDataURL('image/png');
-      link.click();
-    }
+    await shareElementAsImage(el, fileName, 'Himalayas Cooling System Bill');
   }
 
   function refreshAllViews() {
@@ -3405,7 +3668,7 @@
     renderXlLogs(); renderEbLogs(); renderAttendance(); renderPnlChart();
   }
 
-  // UNIFIED DATE-WISE DESCENDING EXCEL GENERATOR
+  // UNIFIED DATE-WISE DESCENDING EXCEL GENERATOR (WEEKLY = THIS WEEK SUNDAY TO SATURDAY)
   function generateUnifiedExcel(filterFn, labelName) {
     const rows = [];
     appData.services.forEach(s => {
@@ -3442,12 +3705,12 @@
 
   function downloadExcelReport(period) {
     const today = todayStr();
+    const mo = monthPrefixStr();
     if (period === 'daily') generateUnifiedExcel((d) => d === today, 'Today_Report');
     else if (period === 'weekly') {
-      const d = new Date(); d.setDate(d.getDate() - 7);
-      const cutoff = d.toISOString().split('T')[0];
-      generateUnifiedExcel((dt) => dt >= cutoff, 'Weekly_Report');
-    } else generateUnifiedExcel(() => true, 'All_Monthly_Report');
+      const { start, end } = currentWeekRange();
+      generateUnifiedExcel((dt) => isInCurrentWeek(dt), `Week_${start}_to_${end}`);
+    } else generateUnifiedExcel((dt) => (dt || '').startsWith(mo), `Month_${mo}`);
   }
 
   function downloadExcelSingleDate() {
