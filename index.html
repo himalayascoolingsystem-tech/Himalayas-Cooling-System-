@@ -35,9 +35,7 @@
     @media (min-width: 768px) {
       input, select, textarea { font-size: 14px !important; }
     }
-    .bottom-nav {
-      padding-bottom: calc(6px + var(--sab));
-    }
+    .bottom-nav { padding-bottom: calc(6px + var(--sab)); }
     @media print {
       body * { visibility: hidden; }
       #printArea, #printArea * { visibility: visible; }
@@ -46,6 +44,7 @@
     .undo-toast { animation: slideUp 0.25s ease-out; }
     .notif-banner { animation: slideDown 0.3s ease-out; }
     .drawer-slide { animation: slideRight 0.22s ease-out; }
+    .mic-pulse { animation: pulseRing 1.4s infinite; }
     @keyframes slideUp {
       from { transform: translate(-50%, 100%); opacity: 0; }
       to { transform: translate(-50%, 0); opacity: 1; }
@@ -57,6 +56,11 @@
     @keyframes slideRight {
       from { transform: translateX(-100%); }
       to { transform: translateX(0); }
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.65); }
+      70% { box-shadow: 0 0 0 14px rgba(225, 29, 72, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); }
     }
   </style>
 </head>
@@ -86,7 +90,91 @@
   <button onclick="hideUndo()" class="text-slate-400 hover:text-white text-sm px-1"><i class="fas fa-times"></i></button>
 </div>
 
-<!-- HAMBURGER SIDE DRAWER MENU (TOP-LEFT 3 LINES) -->
+<!-- EXCEL-STYLE MULTI-SELECT CHECKBOX FILTER MODAL -->
+<div id="excelCheckboxModal" onclick="closeExcelCheckboxModal()" class="hidden fixed inset-0 z-[105] bg-slate-950/65 flex items-center justify-center p-3">
+  <div onclick="event.stopPropagation()" class="bg-white w-full max-w-sm rounded-3xl shadow-2xl border border-slate-200 flex flex-col max-h-[82dvh]">
+    <div class="p-4 border-b border-slate-100 flex items-center justify-between">
+      <div>
+        <h4 id="exChkTitle" class="text-sm font-extrabold text-slate-900">Filter Values</h4>
+        <p class="text-[10px] text-slate-500">Tick / Untick items like Excel</p>
+      </div>
+      <button onclick="closeExcelCheckboxModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <div class="p-3 border-b border-slate-100 space-y-2 bg-slate-50">
+      <input type="text" id="exChkSearch" oninput="renderExcelCheckboxOptions()" placeholder="Search inside list..." class="w-full px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs">
+      <label class="flex items-center gap-2.5 px-2 py-1.5 rounded-xl bg-sky-50 border border-sky-200 cursor-pointer">
+        <input type="checkbox" id="exChkSelectAll" onchange="toggleExcelSelectAll(this.checked)" class="w-4 h-4 accent-[#0066b2] rounded">
+        <span class="text-xs font-extrabold text-[#0066b2]">(Select All)</span>
+      </label>
+    </div>
+
+    <div id="exChkListContainer" class="p-3 overflow-y-auto space-y-1 flex-1"></div>
+
+    <div class="p-3 border-t border-slate-100 bg-slate-50 rounded-b-3xl flex items-center justify-between gap-2">
+      <button onclick="resetCurrentExcelCheckbox()" class="px-3 py-2 rounded-xl bg-slate-200 text-slate-700 text-xs font-bold">Reset</button>
+      <button onclick="applyExcelCheckboxFilter()" class="flex-1 py-2 rounded-xl bg-[#0066b2] text-white text-xs font-bold shadow-sm">Apply Filter</button>
+    </div>
+  </div>
+</div>
+
+<!-- VOICE + TEXT AI BUSINESS ASSISTANT MODAL -->
+<div id="aiAssistantModal" onclick="closeAiModal()" class="hidden fixed inset-0 z-[105] bg-slate-950/70 flex items-end sm:items-center justify-center p-0 sm:p-4">
+  <div onclick="event.stopPropagation()" class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 flex flex-col max-h-[88dvh]">
+    <div class="p-4 border-b border-slate-100 flex items-center justify-between bg-gradient-to-r from-[#004f8a] to-[#0066b2] text-white rounded-t-3xl">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center">
+          <i class="fas fa-microphone-lines text-base"></i>
+        </div>
+        <div>
+          <h3 class="text-sm font-extrabold">Himalayas Voice AI Assistant</h3>
+          <p class="text-[10px] text-sky-100">Ask Pending, Cash-In, Cash-Out, Purchase, KM, EB</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button onclick="toggleVoiceMute()" id="aiMuteBtn" title="Voice Reply On/Off" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-xs">
+          <i id="aiMuteIcon" class="fas fa-volume-high"></i>
+        </button>
+        <button onclick="closeAiModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-xs">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- QUICK SUGGESTION CHIPS -->
+    <div class="px-3 py-2 bg-slate-50 border-b border-slate-200 flex gap-1.5 overflow-x-auto">
+      <button onclick="askAiQuery('Total pending evlo irukku?')" class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 text-[11px] font-bold shrink-0">Total Pending?</button>
+      <button onclick="askAiQuery('Indha maasam cash in evlo, cash out evlo?')" class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 text-[11px] font-bold shrink-0">This Month Cash-In/Out?</button>
+      <button onclick="askAiQuery('Innaikku profit evlo?')" class="px-2.5 py-1 rounded-full bg-sky-100 text-[#0066b2] text-[11px] font-bold shrink-0">Today Profit?</button>
+      <button onclick="askAiQuery('Low stock enna irukku?')" class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-900 text-[11px] font-bold shrink-0">Low Stock?</button>
+    </div>
+
+    <!-- CHAT MESSAGES -->
+    <div id="aiChatMessages" class="p-4 overflow-y-auto space-y-3 flex-1 bg-slate-50/50">
+      <div class="bg-white p-3 rounded-2xl border border-slate-200 text-xs text-slate-700 shadow-sm">
+        <p class="font-extrabold text-[#0066b2] mb-1">Vanakkam Maapla! 👋</p>
+        <p>Mic button-a thatti pesu (e.g., <i>"Arun pending evlo?"</i>, <i>"This month cash in evlo?"</i>, <i>"KCS purchase evlo?"</i>) — naan udane kanakku paathu solren!</p>
+      </div>
+    </div>
+
+    <!-- INPUT & MIC CONTROLS -->
+    <div class="p-3 border-t border-slate-200 bg-white rounded-b-3xl flex items-center gap-2">
+      <button type="button" onclick="startVoiceRecognition()" id="aiMicBtn" class="w-11 h-11 rounded-full bg-rose-600 hover:bg-rose-700 text-white flex items-center justify-center shrink-0 shadow-md">
+        <i class="fas fa-microphone text-base"></i>
+      </button>
+      <form onsubmit="handleAiFormSubmit(event)" class="flex-1 flex gap-2">
+        <input type="text" id="aiTextInput" placeholder="Ask in Tamil / English..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#0066b2] focus:outline-none text-xs">
+        <button type="submit" class="px-4 py-2.5 rounded-xl bg-[#0066b2] text-white font-bold text-xs shrink-0">
+          <i class="fas fa-paper-plane"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- HAMBURGER SIDE DRAWER MENU -->
 <div id="sideDrawerOverlay" onclick="closeSideDrawer()" class="hidden fixed inset-0 z-[90] bg-slate-950/60">
   <div onclick="event.stopPropagation()" class="w-72 max-w-[82vw] h-full bg-white shadow-2xl flex flex-col drawer-slide">
     <div class="p-4 border-b border-slate-200 flex items-center justify-between bg-sky-50/60">
@@ -138,7 +226,7 @@
         <div class="w-8 h-8 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0"><i class="fas fa-chart-column"></i></div>
         <div>
           <div>Profit & Loss Chart</div>
-          <div class="text-[10px] font-medium text-slate-500">Daily • Weekly • Monthly</div>
+          <div class="text-[10px] font-medium text-slate-500">Profit • Pending • Stock</div>
         </div>
       </button>
     </div>
@@ -150,7 +238,7 @@
   </div>
 </div>
 
-<!-- LOGIN SCREEN (STAFF 1, STAFF 2, STAFF 3 - NO PIN HINT) -->
+<!-- LOGIN SCREEN -->
 <div id="loginScreen" class="min-h-[100dvh] flex items-center justify-center p-4 bg-gradient-to-br from-[#003b6f] via-[#005a9e] to-slate-900">
   <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl p-6 sm:p-8 border border-slate-100">
     <div class="flex flex-col items-center text-center mb-6">
@@ -205,10 +293,9 @@
 <!-- MAIN APP SHELL -->
 <div id="appShell" class="hidden min-h-[100dvh] flex flex-col">
 
-  <!-- TOP HEADER WITH TOP-LEFT 3-LINE HAMBURGER MENU & REFRESH BUTTON -->
+  <!-- TOP HEADER -->
   <header class="bg-white border-b border-slate-200 px-2.5 sm:px-5 py-2.5 flex items-center justify-between sticky top-0 z-30 shadow-sm">
     <div class="flex items-center gap-2">
-      <!-- TOP-LEFT 3-LINE HAMBURGER MENU BUTTON -->
       <button onclick="openSideDrawer()" aria-label="Menu" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-sky-50 text-slate-800 hover:text-[#0066b2] border border-slate-200 flex items-center justify-center active:scale-95 shrink-0">
         <i class="fas fa-bars text-base"></i>
       </button>
@@ -232,13 +319,18 @@
     </div>
   </header>
 
+  <!-- FLOATING VOICE AI ASSISTANT BUTTON -->
+  <button onclick="openAiModal()" title="Ask Voice AI" class="fixed bottom-20 right-3.5 z-40 px-3.5 py-2.5 rounded-full bg-gradient-to-r from-[#004f8a] to-[#0066b2] text-white shadow-xl shadow-sky-900/30 border-2 border-white flex items-center gap-2 active:scale-95">
+    <i class="fas fa-microphone text-sm"></i>
+    <span class="text-xs font-extrabold">Ask AI</span>
+  </button>
+
   <!-- MAIN CONTENT AREA -->
   <main class="flex-1 p-3 sm:p-5 max-w-5xl w-full mx-auto pb-28 space-y-5">
 
     <!-- 1. DASHBOARD -->
     <section id="tab-dashboard" class="tab-section space-y-5">
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <!-- CLICKABLE TODAY CASH-IN CARD -->
         <div onclick="openTodayCashModal('In')" role="button" tabindex="0" class="bg-emerald-50/60 hover:bg-emerald-100/70 active:scale-[0.98] transition cursor-pointer p-3.5 rounded-2xl border-2 border-emerald-200 shadow-sm relative">
           <div class="flex items-center justify-between">
             <p class="text-[11px] font-bold text-emerald-800" data-i18n="kpi_cash_in">Today Cash-In</p>
@@ -248,7 +340,6 @@
           <p class="text-[9px] font-bold text-emerald-700 mt-0.5" data-i18n="tap_list">Tap to view list →</p>
         </div>
 
-        <!-- CLICKABLE TODAY CASH-OUT CARD -->
         <div onclick="openTodayCashModal('Out')" role="button" tabindex="0" class="bg-rose-50/60 hover:bg-rose-100/70 active:scale-[0.98] transition cursor-pointer p-3.5 rounded-2xl border-2 border-rose-200 shadow-sm relative">
           <div class="flex items-center justify-between">
             <p class="text-[11px] font-bold text-rose-800" data-i18n="kpi_cash_out">Today Cash-Out</p>
@@ -258,7 +349,6 @@
           <p class="text-[9px] font-bold text-rose-700 mt-0.5" data-i18n="tap_list">Tap to view list →</p>
         </div>
 
-        <!-- CLICKABLE PENDING CARD -->
         <div onclick="openPendingModal()" role="button" tabindex="0" class="bg-amber-50/70 hover:bg-amber-100/70 active:scale-[0.98] transition cursor-pointer p-3.5 rounded-2xl border-2 border-amber-300 shadow-sm relative">
           <div class="flex items-center justify-between">
             <p class="text-[11px] font-bold text-amber-800" data-i18n="kpi_pending">Pending</p>
@@ -268,7 +358,6 @@
           <p class="text-[9px] font-bold text-amber-700 mt-0.5" data-i18n="tap_pending">Tap to view & send →</p>
         </div>
 
-        <!-- LOW STOCK -->
         <div onclick="switchTab('stock')" role="button" class="bg-white hover:bg-sky-50/40 cursor-pointer p-3.5 rounded-2xl border border-slate-200 shadow-sm">
           <p class="text-[11px] font-semibold text-slate-500" data-i18n="kpi_low_stock">Low Stock</p>
           <p id="kpiLowStock" class="text-lg sm:text-2xl font-extrabold text-[#0066b2] mt-0.5">0</p>
@@ -276,7 +365,6 @@
         </div>
       </div>
 
-      <!-- Quick Add Service CTA on Dashboard -->
       <button onclick="openNewServiceForm()" class="w-full py-3.5 px-4 rounded-2xl bg-[#0066b2] hover:bg-[#004f8a] text-white font-bold text-sm shadow-md flex items-center justify-center gap-2 active:scale-[0.99]">
         <i class="fas fa-plus-circle text-lg"></i>
         <span data-i18n="btn_new_service">+ Add New Service Job Entry</span>
@@ -316,7 +404,7 @@
       </div>
     </section>
 
-    <!-- 2. + ADD / EDIT SERVICE JOB (WITH REFERENCE & CUSTOMER AUTO-SUGGESTION) -->
+    <!-- 2. + ADD / EDIT SERVICE JOB -->
     <section id="tab-add-service" class="tab-section hidden space-y-4">
       <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm">
         <div class="flex items-center justify-between mb-4 border-b border-slate-100 pb-2.5">
@@ -332,14 +420,12 @@
             <input type="date" id="srvDate" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
           </div>
 
-          <!-- REFERENCE WITH AUTO-SUGGESTION -->
           <div class="relative">
             <label class="text-[11px] font-bold text-slate-500">Reference / Call No</label>
             <input type="text" id="srvRef" autocomplete="off" oninput="showSuggestions('srvRef', 'refSuggestBox', 'ref')" onfocus="showSuggestions('srvRef', 'refSuggestBox', 'ref')" placeholder="Type e.g. Arun..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
             <div id="refSuggestBox" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border border-slate-300 rounded-xl shadow-xl z-30 max-h-40 overflow-y-auto divide-y divide-slate-100"></div>
           </div>
 
-          <!-- CUSTOMER NAME WITH AUTO-SUGGESTION -->
           <div class="relative">
             <label class="text-[11px] font-bold text-slate-500">Customer Name & Phone *</label>
             <input type="text" id="srvCustomer" autocomplete="off" oninput="showSuggestions('srvCustomer', 'custSuggestBox', 'customer')" onfocus="showSuggestions('srvCustomer', 'custSuggestBox', 'customer')" placeholder="Type e.g. Subbu Restaurant..." required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
@@ -351,7 +437,6 @@
             <input type="text" id="srvPlace" placeholder="e.g. Nambiyur, Gobi, Sathy" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
           </div>
 
-          <!-- TYPE OF MACHINE -->
           <div>
             <label class="text-[11px] font-bold text-slate-500">Type of Machine *</label>
             <select id="srvMachine" onchange="toggleCustomInput('srvMachine', 'srvMachineCustom')" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5 font-medium">
@@ -373,7 +458,6 @@
             <input type="text" id="srvMachineCustom" placeholder="Type machine name here..." class="hidden w-full px-3 py-2.5 rounded-xl border-2 border-[#0066b2] bg-sky-50/40 mt-2">
           </div>
 
-          <!-- BRAND / BRANCH -->
           <div>
             <label class="text-[11px] font-bold text-slate-500">Brand / Branch *</label>
             <select id="srvBrand" onchange="toggleCustomInput('srvBrand', 'srvBrandCustom')" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5 font-medium">
@@ -406,7 +490,6 @@
             <input type="text" id="srvCapacity" placeholder="e.g. 1.5 Ton / 300 Ltr / 200 LPH" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
           </div>
 
-          <!-- 14 EXACT JOB WORK OPTIONS -->
           <div>
             <label class="text-[11px] font-bold text-slate-500">Job Work / Complaint *</label>
             <select id="srvWorkSelect" onchange="toggleCustomInput('srvWorkSelect', 'srvWorkCustom')" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5 font-medium">
@@ -428,7 +511,6 @@
             <input type="text" id="srvWorkCustom" placeholder="Type job work / complaint here..." class="hidden w-full px-3 py-2.5 rounded-xl border-2 border-[#0066b2] bg-sky-50/40 mt-2">
           </div>
 
-          <!-- SPARES CHANGED -->
           <div class="sm:col-span-2">
             <label class="text-[11px] font-bold text-indigo-700" data-i18n="lbl_spares"><i class="fas fa-cogs mr-1"></i>Spares Changed</label>
             <input type="text" id="srvSpares" placeholder="e.g. R32 Gas, Outdoor Fan Motor, Relay OLP, 35mfd Capacitor..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
@@ -452,7 +534,6 @@
             </select>
           </div>
 
-          <!-- AMOUNTS -->
           <div class="grid grid-cols-3 gap-2 sm:col-span-2">
             <div>
               <label class="text-[11px] font-bold text-emerald-700" data-i18n="lbl_received">Received ₹</label>
@@ -475,7 +556,7 @@
       </div>
     </section>
 
-    <!-- 3. SERVICES HISTORY LIST (WITH SEPARATE INDIVIDUAL FILTERS FOR EVERY FIELD) -->
+    <!-- 3. SERVICES HISTORY LIST (WITH EXCEL-STYLE MULTI-SELECT CHECKBOX FILTERS) -->
     <section id="tab-services" class="tab-section hidden space-y-4">
       <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
         <div class="flex items-center justify-between mb-3">
@@ -484,48 +565,45 @@
             <span id="srvCountBadge" class="px-2.5 py-0.5 rounded-full bg-sky-50 text-[#0066b2] text-xs font-extrabold">0</span>
           </div>
           <button type="button" onclick="clearServiceFilters()" id="srvClearSearchBtn" class="hidden px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 text-xs font-bold">
-            <i class="fas fa-times mr-1"></i>Clear Filters
+            <i class="fas fa-times mr-1"></i>Reset All Filters
           </button>
         </div>
 
-        <!-- SEPARATE MULTI-FIELD FILTERS -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3 bg-slate-50 p-2.5 rounded-2xl border border-slate-200">
+        <!-- EXCEL MULTI-SELECT CHECKBOX FILTER BUTTONS + DATE -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 mb-3 bg-slate-50 p-2.5 rounded-2xl border border-slate-200">
           <div>
             <label class="text-[10px] font-bold text-slate-500">Date</label>
             <input type="date" id="fltSrvDate" onchange="renderServices()" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs">
           </div>
           <div>
-            <label class="text-[10px] font-bold text-slate-500">Reference</label>
-            <input type="text" id="fltSrvRef" oninput="renderServices()" placeholder="Filter Ref..." class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs">
+            <label class="text-[10px] font-bold text-slate-500">Reference (Tick/Untick)</label>
+            <button type="button" id="btnExSrvRef" onclick="openExcelCheckboxModal('services', 'ref', 'Reference Filter')" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold text-left flex items-center justify-between">
+              <span class="truncate">All Selected</span><i class="fas fa-filter text-[10px] text-[#0066b2]"></i>
+            </button>
           </div>
           <div>
-            <label class="text-[10px] font-bold text-slate-500">Customer Name</label>
-            <input type="text" id="fltSrvCust" oninput="renderServices()" placeholder="Filter Customer..." class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs">
+            <label class="text-[10px] font-bold text-slate-500">Customer (Tick/Untick)</label>
+            <button type="button" id="btnExSrvCust" onclick="openExcelCheckboxModal('services', 'customer', 'Customer Filter')" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold text-left flex items-center justify-between">
+              <span class="truncate">All Selected</span><i class="fas fa-filter text-[10px] text-[#0066b2]"></i>
+            </button>
           </div>
           <div>
-            <label class="text-[10px] font-bold text-slate-500">Job Work</label>
-            <input type="text" id="fltSrvWork" oninput="renderServices()" placeholder="e.g. Thermostat..." class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs">
+            <label class="text-[10px] font-bold text-slate-500">Job Work (Tick/Untick)</label>
+            <button type="button" id="btnExSrvWork" onclick="openExcelCheckboxModal('services', 'work', 'Job Work Filter')" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold text-left flex items-center justify-between">
+              <span class="truncate">All Selected</span><i class="fas fa-filter text-[10px] text-[#0066b2]"></i>
+            </button>
           </div>
           <div>
-            <label class="text-[10px] font-bold text-slate-500">Machine / Brand</label>
-            <input type="text" id="fltSrvMachine" oninput="renderServices()" placeholder="Filter Machine..." class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs">
+            <label class="text-[10px] font-bold text-slate-500">Machine (Tick/Untick)</label>
+            <button type="button" id="btnExSrvMachine" onclick="openExcelCheckboxModal('services', 'machine', 'Machine Filter')" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold text-left flex items-center justify-between">
+              <span class="truncate">All Selected</span><i class="fas fa-filter text-[10px] text-[#0066b2]"></i>
+            </button>
           </div>
           <div>
-            <label class="text-[10px] font-bold text-slate-500">Spares Changed</label>
-            <input type="text" id="fltSrvSpares" oninput="renderServices()" placeholder="Filter Spares..." class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs">
-          </div>
-          <div>
-            <label class="text-[10px] font-bold text-slate-500">Place / Town</label>
-            <input type="text" id="fltSrvPlace" oninput="renderServices()" placeholder="Filter Place..." class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs">
-          </div>
-          <div>
-            <label class="text-[10px] font-bold text-slate-500">Entered By</label>
-            <select id="fltSrvStaff" onchange="renderServices()" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs">
-              <option value="">All Staff</option>
-              <option value="Staff 1">Staff 1 (Sakthi)</option>
-              <option value="Staff 2">Staff 2 (Srini)</option>
-              <option value="Staff 3">Staff 3 (Varshini)</option>
-            </select>
+            <label class="text-[10px] font-bold text-slate-500">Place (Tick/Untick)</label>
+            <button type="button" id="btnExSrvPlace" onclick="openExcelCheckboxModal('services', 'place', 'Place Filter')" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold text-left flex items-center justify-between">
+              <span class="truncate">All Selected</span><i class="fas fa-filter text-[10px] text-[#0066b2]"></i>
+            </button>
           </div>
         </div>
 
@@ -586,7 +664,7 @@
       </div>
     </section>
 
-    <!-- 5. PURCHASES (WITH SEPARATE DATE RANGE, SUPPLIER, ITEMS FILTERS & ENTERED BY) -->
+    <!-- 5. PURCHASES (WITH EXCEL MULTI-SELECT CHECKBOX FILTERS) -->
     <section id="tab-purchases" class="tab-section hidden space-y-4">
       <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
         <div class="flex items-center justify-between mb-3">
@@ -630,11 +708,11 @@
             <span id="purFilteredTotalBadge" class="px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 text-xs font-extrabold">₹0</span>
           </div>
           <button type="button" onclick="clearPurchaseFilters()" id="purClearSearchBtn" class="hidden px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 text-xs font-bold">
-            <i class="fas fa-times mr-1"></i>Clear Filters
+            <i class="fas fa-times mr-1"></i>Reset Filters
           </button>
         </div>
 
-        <!-- SEPARATE PURCHASE FILTERS (FROM DATE, TO DATE, SUPPLIER, ITEMS) -->
+        <!-- EXCEL MULTI-SELECT CHECKBOX FILTERS + DATE RANGE FOR PURCHASES -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3 bg-slate-50 p-2.5 rounded-2xl border border-slate-200">
           <div>
             <label class="text-[10px] font-bold text-slate-500">From Date</label>
@@ -645,12 +723,16 @@
             <input type="date" id="fltPurTo" onchange="renderPurchases()" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs">
           </div>
           <div>
-            <label class="text-[10px] font-bold text-slate-500">Supplier (e.g. KCS)</label>
-            <input type="text" id="fltPurSup" oninput="renderPurchases()" placeholder="Filter Supplier..." class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs">
+            <label class="text-[10px] font-bold text-slate-500">Supplier (Tick/Untick)</label>
+            <button type="button" id="btnExPurSup" onclick="openExcelCheckboxModal('purchases', 'supplier', 'Supplier Filter')" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold text-left flex items-center justify-between">
+              <span class="truncate">All Selected</span><i class="fas fa-filter text-[10px] text-[#0066b2]"></i>
+            </button>
           </div>
           <div>
-            <label class="text-[10px] font-bold text-slate-500">Items</label>
-            <input type="text" id="fltPurItems" oninput="renderPurchases()" placeholder="Filter Items..." class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs">
+            <label class="text-[10px] font-bold text-slate-500">Items (Tick/Untick)</label>
+            <button type="button" id="btnExPurItems" onclick="openExcelCheckboxModal('purchases', 'items', 'Purchased Items Filter')" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold text-left flex items-center justify-between">
+              <span class="truncate">All Selected</span><i class="fas fa-filter text-[10px] text-[#0066b2]"></i>
+            </button>
           </div>
         </div>
 
@@ -671,7 +753,7 @@
       </div>
     </section>
 
-    <!-- 6. BILLS, QUOTATIONS, SALES (WITH EDIT + HD IMAGE SHARE) & EXCEL REPORTS -->
+    <!-- 6. BILLS, QUOTATIONS, SALES (WITH EXCEL MULTI-SELECT CHECKBOX FILTERS) & EXCEL REPORTS -->
     <section id="tab-more" class="tab-section hidden space-y-5">
       <div class="flex gap-2 overflow-x-auto pb-1">
         <button onclick="switchSubMore('quotes')" id="subBtn-quotes" class="sub-more-btn px-3.5 py-2 rounded-xl bg-[#0066b2] text-white text-xs font-bold shrink-0">Quotations & Bills</button>
@@ -788,7 +870,7 @@
         </div>
       </div>
 
-      <!-- SUB B: SALES (WITH EDIT OPTION + DIRECT HD IMAGE SHARE) -->
+      <!-- SUB B: SALES (WITH EXCEL MULTI-SELECT CHECKBOX FILTERS + EDIT + IMAGE SHARE) -->
       <div id="subMore-sales" class="sub-more-section hidden space-y-4">
         <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
           <div class="flex items-center justify-between mb-3">
@@ -806,7 +888,38 @@
             <button type="submit" id="saleSubmitBtn" class="sm:col-span-2 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm">Save Sale</button>
           </form>
         </div>
+
         <div class="bg-white p-4 rounded-2xl border border-slate-200 overflow-x-auto">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2">
+              <h4 class="text-sm font-extrabold text-slate-800">Sales History</h4>
+              <span id="saleCountBadge" class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-extrabold">0</span>
+            </div>
+            <button type="button" onclick="clearSaleFilters()" id="saleClearSearchBtn" class="hidden px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 text-xs font-bold">
+              <i class="fas fa-times mr-1"></i>Reset Filters
+            </button>
+          </div>
+
+          <!-- EXCEL MULTI-SELECT CHECKBOX FILTERS FOR SALES -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-3 bg-slate-50 p-2.5 rounded-2xl border border-slate-200">
+            <div>
+              <label class="text-[10px] font-bold text-slate-500">Date</label>
+              <input type="date" id="fltSaleDate" onchange="renderSales()" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs">
+            </div>
+            <div>
+              <label class="text-[10px] font-bold text-slate-500">Customer (Tick/Untick)</label>
+              <button type="button" id="btnExSaleCust" onclick="openExcelCheckboxModal('sales', 'customer', 'Sales Customer Filter')" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold text-left flex items-center justify-between">
+                <span class="truncate">All Selected</span><i class="fas fa-filter text-[10px] text-[#0066b2]"></i>
+              </button>
+            </div>
+            <div>
+              <label class="text-[10px] font-bold text-slate-500">Product / Item (Tick/Untick)</label>
+              <button type="button" id="btnExSaleItem" onclick="openExcelCheckboxModal('sales', 'item', 'Sales Product Filter')" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold text-left flex items-center justify-between">
+                <span class="truncate">All Selected</span><i class="fas fa-filter text-[10px] text-[#0066b2]"></i>
+              </button>
+            </div>
+          </div>
+
           <table class="w-full text-left text-xs">
             <thead>
               <tr class="bg-slate-50 border-b">
@@ -988,7 +1101,7 @@
       </div>
     </section>
 
-    <!-- 9. HAMBURGER SECTION C: STAFF ATTENDANCE (SAKTHI, SRINI, VARSHINI - DAY IN / DAY OUT & HOURS) -->
+    <!-- 9. HAMBURGER SECTION C: STAFF ATTENDANCE -->
     <section id="tab-attendance" class="tab-section hidden space-y-4">
       <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
         <h3 class="text-sm font-extrabold text-slate-900 mb-3"><i class="fas fa-user-clock text-emerald-600 mr-2"></i>Staff Attendance (Day In / Day Out)</h3>
@@ -1019,7 +1132,6 @@
         </form>
       </div>
 
-      <!-- DAILY, WEEKLY, MONTHLY WORKING HOURS SUMMARY PER STAFF -->
       <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
         <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2.5">Working Hours Summary (Daily • Weekly • Monthly)</h4>
         <div id="attSummaryGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
@@ -1070,15 +1182,18 @@
       </div>
     </section>
 
-    <!-- 11. HAMBURGER SECTION E: PROFIT & LOSS CHART (DAILY / WEEKLY / MONTHLY) -->
+    <!-- 11. HAMBURGER SECTION E: PROFIT & LOSS + PENDING + STOCK BAR CHART -->
     <section id="tab-pnl-chart" class="tab-section hidden space-y-4">
       <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-        <div class="flex items-center justify-between">
-          <div>
-            <h3 class="text-base font-extrabold text-slate-900"><i class="fas fa-chart-column text-[#0066b2] mr-2"></i>Profit & Loss Chart</h3>
-            <p class="text-[11px] text-slate-500">Cash-In vs Cash-Out (Purchases & Expenses)</p>
-          </div>
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900"><i class="fas fa-chart-column text-[#0066b2] mr-2"></i>Business Analytics Chart</h3>
+          <p class="text-[11px] text-slate-500">Daily • Weekly • Monthly Profit/Loss + Overall Pending & Stock</p>
         </div>
+
+        <!-- OVERALL PENDING & STOCK BAR SUMMARY -->
+        <div id="overallPendingStockChart" class="p-4 rounded-2xl border-2 border-sky-200 bg-sky-50/40 space-y-3"></div>
+
+        <!-- DAILY / WEEKLY / MONTHLY PROFIT & LOSS CARDS -->
         <div id="pnlCardsContainer" class="grid grid-cols-1 md:grid-cols-3 gap-3.5"></div>
       </div>
     </section>
@@ -1138,7 +1253,7 @@
   </div>
 </div>
 
-<!-- ALL PENDING DETAILS MODAL (CUSTOMER NAME FIRST + REFERENCE + SEPARATE FILTERS) -->
+<!-- ALL PENDING DETAILS MODAL (WITH REFERENCE/CUSTOMER TOTAL CALCULATION) -->
 <div id="pendingModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-3 sm:p-4">
   <div class="bg-white w-full max-w-xl rounded-3xl shadow-2xl border border-slate-200 flex flex-col max-h-[88dvh]">
     <div class="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between">
@@ -1147,17 +1262,16 @@
           <i class="fas fa-clock text-amber-500"></i>
           <span>All Pending Payments</span>
         </h3>
-        <p id="pendingModalTotalText" class="text-xs font-bold text-amber-700 mt-0.5">Total Pending: ₹0</p>
+        <p id="pendingModalTotalText" class="text-xs sm:text-sm font-extrabold text-amber-700 mt-0.5">Total Pending: ₹0</p>
       </div>
       <button onclick="closePendingModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center hover:bg-slate-200">
         <i class="fas fa-times"></i>
       </button>
     </div>
 
-    <!-- SEPARATE FILTERS INSIDE PENDING LIST -->
     <div class="p-3 bg-slate-50 border-b border-slate-200 grid grid-cols-2 sm:grid-cols-4 gap-2">
       <input type="text" id="fltPenCust" oninput="renderPendingModalList()" placeholder="Customer Name..." class="px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs">
-      <input type="text" id="fltPenRef" oninput="renderPendingModalList()" placeholder="Reference..." class="px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs">
+      <input type="text" id="fltPenRef" oninput="renderPendingModalList()" placeholder="Reference (e.g. Arun)..." class="px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs">
       <input type="date" id="fltPenDate" onchange="renderPendingModalList()" class="px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs">
       <select id="fltPenType" onchange="renderPendingModalList()" class="px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs">
         <option value="">All Types</option>
@@ -1174,7 +1288,7 @@
   </div>
 </div>
 
-<!-- HIDDEN OFFSCREEN BILL IMAGE GENERATOR (USED FOR PENDING & SALES HD IMAGE SHARE) -->
+<!-- HIDDEN OFFSCREEN BILL IMAGE GENERATOR -->
 <div style="position:fixed; left:-9999px; top:0; pointer-events:none;">
   <div id="pendingBillRenderBox" class="bg-white p-5 w-[440px] border-2 border-[#0066b2] text-slate-900 font-sans">
     <div class="flex items-start justify-between border-b-2 border-[#0066b2] pb-2.5 mb-3 gap-2">
@@ -1336,13 +1450,8 @@
     document.getElementById('drawerUserLabel').textContent = currentUser;
     document.getElementById('sideDrawerOverlay').classList.remove('hidden');
   }
-  function closeSideDrawer() {
-    document.getElementById('sideDrawerOverlay').classList.add('hidden');
-  }
-  function openDrawerTab(tabName) {
-    closeSideDrawer();
-    switchTab(tabName);
-  }
+  function closeSideDrawer() { document.getElementById('sideDrawerOverlay').classList.add('hidden'); }
+  function openDrawerTab(tabName) { closeSideDrawer(); switchTab(tabName); }
 
   // LIVE NOTIFICATIONS
   let notifTimer = null;
@@ -1364,6 +1473,285 @@
   }
   function hideLiveNotif() { document.getElementById('liveNotifBanner').classList.add('hidden'); }
 
+  // EXCEL-STYLE MULTI-SELECT CHECKBOX FILTER ENGINE (SERVICE, PURCHASE, SALES)
+  // Stores excluded values per collection.field (empty Set = All Selected)
+  const excelExclusions = {
+    services: { ref: new Set(), customer: new Set(), work: new Set(), machine: new Set(), place: new Set() },
+    purchases: { supplier: new Set(), items: new Set() },
+    sales: { customer: new Set(), item: new Set() }
+  };
+
+  let activeExModal = { collection: '', field: '', allValues: [], tempExcluded: new Set() };
+
+  function normVal(v) {
+    const t = (v || '').toString().trim();
+    return t === '' ? '(Blank)' : t;
+  }
+
+  function openExcelCheckboxModal(collection, field, title) {
+    const list = appData[collection] || [];
+    const uniq = Array.from(new Set(list.map(row => normVal(row[field])))).sort((a, b) => a.localeCompare(b));
+    activeExModal = {
+      collection,
+      field,
+      allValues: uniq,
+      tempExcluded: new Set(excelExclusions[collection][field])
+    };
+    document.getElementById('exChkTitle').textContent = title;
+    document.getElementById('exChkSearch').value = '';
+    renderExcelCheckboxOptions();
+    document.getElementById('excelCheckboxModal').classList.remove('hidden');
+  }
+
+  function closeExcelCheckboxModal() {
+    document.getElementById('excelCheckboxModal').classList.add('hidden');
+  }
+
+  function renderExcelCheckboxOptions() {
+    const q = (document.getElementById('exChkSearch').value || '').trim().toLowerCase();
+    const visibleVals = activeExModal.allValues.filter(v => v.toLowerCase().includes(q));
+    const allChecked = visibleVals.length > 0 && visibleVals.every(v => !activeExModal.tempExcluded.has(v));
+    document.getElementById('exChkSelectAll').checked = allChecked;
+
+    const container = document.getElementById('exChkListContainer');
+    if (visibleVals.length === 0) {
+      container.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">No items found</p>`;
+      return;
+    }
+
+    container.innerHTML = visibleVals.map(val => {
+      const isChecked = !activeExModal.tempExcluded.has(val);
+      const safeVal = val.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+      return `
+        <label class="flex items-center gap-2.5 px-2.5 py-2 rounded-xl hover:bg-slate-50 cursor-pointer border border-transparent hover:border-slate-200">
+          <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleExcelSingleItem('${safeVal}', this.checked)" class="w-4 h-4 accent-[#0066b2] rounded">
+          <span class="text-xs font-semibold text-slate-800 truncate">${val}</span>
+        </label>
+      `;
+    }).join('');
+  }
+
+  function toggleExcelSelectAll(checked) {
+    const q = (document.getElementById('exChkSearch').value || '').trim().toLowerCase();
+    const visibleVals = activeExModal.allValues.filter(v => v.toLowerCase().includes(q));
+    visibleVals.forEach(v => {
+      if (checked) activeExModal.tempExcluded.delete(v);
+      else activeExModal.tempExcluded.add(v);
+    });
+    renderExcelCheckboxOptions();
+  }
+
+  function toggleExcelSingleItem(val, checked) {
+    if (checked) activeExModal.tempExcluded.delete(val);
+    else activeExModal.tempExcluded.add(val);
+    renderExcelCheckboxOptions();
+  }
+
+  function resetCurrentExcelCheckbox() {
+    activeExModal.tempExcluded.clear();
+    renderExcelCheckboxOptions();
+  }
+
+  function applyExcelCheckboxFilter() {
+    const { collection, field, tempExcluded } = activeExModal;
+    excelExclusions[collection][field] = new Set(tempExcluded);
+    closeExcelCheckboxModal();
+    updateExcelFilterButtonBadges();
+    if (collection === 'services') renderServices();
+    if (collection === 'purchases') renderPurchases();
+    if (collection === 'sales') renderSales();
+  }
+
+  function updateExcelFilterButtonBadges() {
+    const mapBtns = [
+      ['btnExSrvRef', 'services', 'ref'],
+      ['btnExSrvCust', 'services', 'customer'],
+      ['btnExSrvWork', 'services', 'work'],
+      ['btnExSrvMachine', 'services', 'machine'],
+      ['btnExSrvPlace', 'services', 'place'],
+      ['btnExPurSup', 'purchases', 'supplier'],
+      ['btnExPurItems', 'purchases', 'items'],
+      ['btnExSaleCust', 'sales', 'customer'],
+      ['btnExSaleItem', 'sales', 'item']
+    ];
+    mapBtns.forEach(([btnId, col, fld]) => {
+      const btn = document.getElementById(btnId);
+      if (!btn) return;
+      const exSize = excelExclusions[col][fld].size;
+      const span = btn.querySelector('span');
+      if (exSize === 0) {
+        span.textContent = 'All Selected';
+        btn.classList.remove('border-[#0066b2]', 'bg-sky-50', 'text-[#0066b2]');
+        btn.classList.add('border-slate-300', 'bg-white');
+      } else {
+        span.textContent = `Filtered (-${exSize})`;
+        btn.classList.remove('border-slate-300', 'bg-white');
+        btn.classList.add('border-[#0066b2]', 'bg-sky-50', 'text-[#0066b2]');
+      }
+    });
+  }
+
+  // VOICE + TEXT AI BUSINESS ASSISTANT
+  let aiVoiceEnabled = true;
+  let recognitionObj = null;
+
+  function openAiModal() {
+    document.getElementById('aiAssistantModal').classList.remove('hidden');
+  }
+  function closeAiModal() {
+    document.getElementById('aiAssistantModal').classList.add('hidden');
+    if (recognitionObj) { try { recognitionObj.stop(); } catch (e) {} }
+  }
+
+  function toggleVoiceMute() {
+    aiVoiceEnabled = !aiVoiceEnabled;
+    const icon = document.getElementById('aiMuteIcon');
+    icon.className = aiVoiceEnabled ? 'fas fa-volume-high' : 'fas fa-volume-xmark text-rose-300';
+    if (!aiVoiceEnabled && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+  }
+
+  function speakAiReply(text) {
+    if (!aiVoiceEnabled || !('speechSynthesis' in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const cleanText = text.replace(/[*•₹]/g, ' ').replace(/\s+/g, ' ');
+      const utter = new SpeechSynthesisUtterance(cleanText);
+      utter.lang = 'en-IN';
+      utter.rate = 1.0;
+      window.speechSynthesis.speak(utter);
+    } catch (e) {}
+  }
+
+  function appendAiMessage(sender, text) {
+    const box = document.getElementById('aiChatMessages');
+    const isUser = sender === 'user';
+    const div = document.createElement('div');
+    div.className = isUser
+      ? 'ml-auto max-w-[82%] bg-[#0066b2] text-white p-3 rounded-2xl rounded-br-sm text-xs font-semibold shadow-sm'
+      : 'mr-auto max-w-[88%] bg-white text-slate-800 p-3 rounded-2xl rounded-bl-sm text-xs border border-slate-200 shadow-sm whitespace-pre-line leading-relaxed';
+    div.textContent = text;
+    box.appendChild(div);
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function handleAiFormSubmit(e) {
+    e.preventDefault();
+    const inp = document.getElementById('aiTextInput');
+    const q = inp.value.trim();
+    if (!q) return;
+    inp.value = '';
+    askAiQuery(q);
+  }
+
+  function startVoiceRecognition() {
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRec) {
+      appendAiMessage('ai', 'Voice mic is not supported in this browser. Type your question below!');
+      return;
+    }
+    const micBtn = document.getElementById('aiMicBtn');
+    recognitionObj = new SpeechRec();
+    recognitionObj.lang = 'ta-IN';
+    recognitionObj.interimResults = false;
+    recognitionObj.maxAlternatives = 1;
+
+    micBtn.classList.add('mic-pulse');
+    recognitionObj.onresult = (event) => {
+      const spoken = event.results[0][0].transcript;
+      micBtn.classList.remove('mic-pulse');
+      askAiQuery(spoken);
+    };
+    recognitionObj.onerror = () => {
+      micBtn.classList.remove('mic-pulse');
+      appendAiMessage('ai', 'Mic-la voice kekkala maapla, thirumba try pannu alladhu type pannu.');
+    };
+    recognitionObj.onend = () => { micBtn.classList.remove('mic-pulse'); };
+    recognitionObj.start();
+  }
+
+  function askAiQuery(rawQuery) {
+    appendAiMessage('user', rawQuery);
+    const q = rawQuery.toLowerCase();
+    const today = todayStr();
+    const wk = weekCutoffStr();
+    const mo = monthPrefixStr();
+
+    const isToday = q.includes('today') || q.includes('innaikku') || q.includes('இன்னைக்கு') || q.includes('இன்று');
+    const isWeek = q.includes('week') || q.includes('vaaram') || q.includes('வாரம்');
+    const isMonth = q.includes('month') || q.includes('maasam') || q.includes('மாதம்') || q.includes('மாசம்');
+
+    const dateFilter = isToday ? (d) => d === today : isWeek ? (d) => d >= wk : isMonth ? (d) => (d || '').startsWith(mo) : () => true;
+    const periodLabel = isToday ? 'Today' : isWeek ? 'This Week' : isMonth ? 'This Month' : 'Overall';
+
+    let reply = '';
+
+    // 1. Check if asking about a specific Reference or Customer pending/service
+    const allRefs = Array.from(new Set(appData.services.map(s => (s.ref || '').trim()).filter(Boolean)));
+    const matchedRef = allRefs.find(r => r.length >= 2 && q.includes(r.toLowerCase()));
+
+    if (matchedRef && (q.includes('pending') || q.includes('baakki') || q.includes('பாக்கி') || q.includes('service'))) {
+      const refSrvs = appData.services.filter(s => (s.ref || '').toLowerCase() === matchedRef.toLowerCase() && dateFilter(s.date));
+      const refPending = refSrvs.reduce((s, x) => s + (parseFloat(x.pending) || 0), 0);
+      const refRec = refSrvs.reduce((s, x) => s + (parseFloat(x.varavu) || 0) + (parseFloat(x.advance) || 0), 0);
+      reply = `${matchedRef} (${periodLabel}):\n• Total Services: ${refSrvs.length}\n• Received: Rs ${refRec}\n• Pending Balance: Rs ${refPending}`;
+    }
+    // 2. Pending Query
+    else if (q.includes('pending') || q.includes('baakki') || q.includes('பாக்கி')) {
+      const srvPen = appData.services.filter(s => dateFilter(s.date)).reduce((s, x) => s + (parseFloat(x.pending) || 0), 0);
+      const salePen = appData.sales.filter(s => dateFilter(s.date)).reduce((s, x) => s + (parseFloat(x.balance) || 0), 0);
+      reply = `${periodLabel} Pending Details:\n• Service Pending: Rs ${srvPen}\n• Sales Pending: Rs ${salePen}\n• Total Pending: Rs ${srvPen + salePen}`;
+    }
+    // 3. Purchase Query (with optional supplier name like KCS)
+    else if (q.includes('purchase') || q.includes('பர்சேஸ்') || q.includes('பர்ச்சேஸ்') || q.includes('vaang')) {
+      const allSups = Array.from(new Set(appData.purchases.map(p => (p.supplier || '').trim()).filter(Boolean)));
+      const matchedSup = allSups.find(sup => sup.length >= 2 && q.includes(sup.toLowerCase()));
+      const list = appData.purchases.filter(p => dateFilter(p.date) && (!matchedSup || (p.supplier || '').toLowerCase().includes(matchedSup.toLowerCase())));
+      const tot = list.reduce((s, p) => s + (parseFloat(p.amount) || 0), 0);
+      reply = `${matchedSup ? matchedSup + ' ' : ''}${periodLabel} Purchase:\n• Total Bills: ${list.length}\n• Total Purchase Amount: Rs ${tot}`;
+    }
+    // 4. Cash-In / Cash-Out / Profit / Loss Query
+    else if (q.includes('cash') || q.includes('profit') || q.includes('loss') || q.includes('வரவு') || q.includes('செலவு') || q.includes('லாபம்')) {
+      const pFilter = (isToday || isWeek || isMonth) ? dateFilter : (d) => (d || '').startsWith(mo);
+      const pName = (isToday || isWeek || isMonth) ? periodLabel : 'This Month';
+      const cIn = appData.cash.filter(c => c.type === 'In' && pFilter(c.date)).reduce((s, c) => s + (parseFloat(c.amount) || 0), 0);
+      const cOut = appData.cash.filter(c => c.type === 'Out' && pFilter(c.date)).reduce((s, c) => s + (parseFloat(c.amount) || 0), 0);
+      const net = cIn - cOut;
+      reply = `${pName} Cash Summary:\n• Cash-In: Rs ${cIn}\n• Cash-Out: Rs ${cOut}\n• Net ${net >= 0 ? 'Profit' : 'Loss'}: Rs ${Math.abs(net)}`;
+    }
+    // 5. TVS XL KM Query
+    else if (q.includes('xl') || q.includes('km') || q.includes('kilometer') || q.includes('கிலோமீட்டர்')) {
+      const pFilter = (isToday || isWeek || isMonth) ? dateFilter : (d) => (d || '').startsWith(mo);
+      const pName = (isToday || isWeek || isMonth) ? periodLabel : 'This Month';
+      const km = appData.xlLogs.filter(x => pFilter(x.date)).reduce((s, x) => s + (x.km || 0), 0);
+      reply = `${pName} TVS XL Running: ${km} km.`;
+    }
+    // 6. EB Unit Query
+    else if (q.includes('eb') || q.includes('unit') || q.includes('current') || q.includes('யூனிட்')) {
+      const pFilter = (isToday || isWeek || isMonth) ? dateFilter : (d) => (d || '').startsWith(mo);
+      const pName = (isToday || isWeek || isMonth) ? periodLabel : 'This Month';
+      const u = appData.ebLogs.filter(x => pFilter(x.date)).reduce((s, x) => s + (x.units || 0), 0);
+      reply = `${pName} EB Units Consumed: ${u} Units.`;
+    }
+    // 7. Stock Query
+    else if (q.includes('stock') || q.includes('ஸ்டாக்')) {
+      const lowItems = appData.stock.filter(s => s.qty <= s.min);
+      reply = lowItems.length === 0
+        ? `All ${appData.stock.length} stock items are in good quantity!`
+        : `Low Stock Alert (${lowItems.length} items):\n` + lowItems.map(i => `• ${i.name}: ${i.qty} left`).join('\n');
+    }
+    // 8. Default Overview
+    else {
+      const srvPen = appData.services.reduce((s, x) => s + (parseFloat(x.pending) || 0), 0);
+      const salePen = appData.sales.reduce((s, x) => s + (parseFloat(x.balance) || 0), 0);
+      const cIn = appData.cash.filter(c => c.type === 'In' && c.date === today).reduce((s, c) => s + (parseFloat(c.amount) || 0), 0);
+      const cOut = appData.cash.filter(c => c.type === 'Out' && c.date === today).reduce((s, c) => s + (parseFloat(c.amount) || 0), 0);
+      reply = `Quick Status:\n• Today Cash-In: Rs ${cIn}\n• Today Cash-Out: Rs ${cOut}\n• Total Pending: Rs ${srvPen + salePen}\n• Total Services: ${appData.services.length}`;
+    }
+
+    appendAiMessage('ai', reply);
+    speakAiReply(reply);
+  }
+
   // WRITE YOUR OWN DROPDOWN HANDLER
   function toggleCustomInput(selectId, inputId) {
     const sel = document.getElementById(selectId);
@@ -1379,15 +1767,12 @@
     }
   }
 
-  // REFERENCE & CUSTOMER NAME AUTO-SUGGESTION
+  // REFERENCE & CUSTOMER AUTO-SUGGESTION
   function showSuggestions(inputId, boxId, fieldKey) {
     const inp = document.getElementById(inputId);
     const box = document.getElementById(boxId);
     const val = (inp.value || '').trim().toLowerCase();
-    if (!val) {
-      box.classList.add('hidden');
-      return;
-    }
+    if (!val) { box.classList.add('hidden'); return; }
 
     const uniqueMap = new Map();
     appData.services.forEach(s => {
@@ -1398,10 +1783,7 @@
     });
 
     const matches = Array.from(uniqueMap.values()).slice(0, 8);
-    if (matches.length === 0) {
-      box.classList.add('hidden');
-      return;
-    }
+    if (matches.length === 0) { box.classList.add('hidden'); return; }
 
     box.innerHTML = matches.map(m => `
       <button type="button" onmousedown="pickSuggestion('${inputId}', '${boxId}', '${m.replace(/'/g, "\\'")}')" class="w-full text-left px-3.5 py-2.5 text-xs font-bold text-slate-800 hover:bg-sky-50 flex items-center gap-2">
@@ -1419,12 +1801,10 @@
 
   document.addEventListener('click', (e) => {
     if (!e.target.closest('#srvRef') && !e.target.closest('#refSuggestBox')) {
-      const b = document.getElementById('refSuggestBox');
-      if (b) b.classList.add('hidden');
+      const b = document.getElementById('refSuggestBox'); if (b) b.classList.add('hidden');
     }
     if (!e.target.closest('#srvCustomer') && !e.target.closest('#custSuggestBox')) {
-      const b = document.getElementById('custSuggestBox');
-      if (b) b.classList.add('hidden');
+      const b = document.getElementById('custSuggestBox'); if (b) b.classList.add('hidden');
     }
   });
 
@@ -1469,9 +1849,7 @@
     return d.toISOString().split('T')[0];
   }
 
-  function monthPrefixStr() {
-    return todayStr().slice(0, 7); // YYYY-MM
-  }
+  function monthPrefixStr() { return todayStr().slice(0, 7); }
 
   function loadLocalData() {
     try {
@@ -1505,9 +1883,7 @@
           body: JSON.stringify(appData)
         });
         updateSyncBadge('connected');
-      } catch (err) {
-        updateSyncBadge('error');
-      }
+      } catch (err) { updateSyncBadge('error'); }
     }
   }
 
@@ -1577,9 +1953,8 @@
     if (status === 'connected') {
       pill.className = 'px-2 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold flex items-center gap-1';
       hdrText.textContent = 'Live';
-    } else if (status === 'syncing') {
-      hdrText.textContent = '...';
-    } else {
+    } else if (status === 'syncing') { hdrText.textContent = '...'; }
+    else {
       pill.className = 'px-2 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-[11px] font-bold flex items-center gap-1';
       hdrText.textContent = 'Sync';
     }
@@ -1661,11 +2036,7 @@
       canvas.toBlob(async (blob) => {
         const file = new File([blob], fileName, { type: 'image/png' });
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          try {
-            await navigator.share({ files: [file], title: titleText });
-            resolve(true);
-            return;
-          } catch (err) {}
+          try { await navigator.share({ files: [file], title: titleText }); resolve(true); return; } catch (err) {}
         }
         const link = document.createElement('a');
         link.download = fileName;
@@ -1676,7 +2047,6 @@
     });
   }
 
-  // SEND PENDING OR SALE BILL AS HD IMAGE FILE (.PNG)
   async function sendBillCardAsImage(tagTitle, customerRaw, placeRaw, date, details, amountText, footerLabel, dueForQr) {
     document.getElementById('pbHeaderTag').textContent = tagTitle;
     document.getElementById('pbDate').textContent = `Date: ${date}`;
@@ -1692,15 +2062,13 @@
     qrDiv.innerHTML = '';
     new QRCode(qrDiv, {
       text: `upi://pay?pa=sakthiimech3@okicici&pn=Himalayas%20Cooling%20System&am=${dueForQr > 0 ? dueForQr : ''}&cu=INR`,
-      width: 58,
-      height: 58
+      width: 58, height: 58
     });
 
     await new Promise(r => setTimeout(r, 120));
     const safeName = (customerRaw || 'Customer').replace(/[^a-zA-Z0-9]/g, '_');
     const fileName = `Himalayas_${safeName}_${date}.png`;
-    const renderBox = document.getElementById('pendingBillRenderBox');
-    await shareElementAsImage(renderBox, fileName, `Himalayas Cooling System - ${customerRaw}`);
+    await shareElementAsImage(document.getElementById('pendingBillRenderBox'), fileName, `Himalayas Cooling System - ${customerRaw}`);
   }
 
   function shareSaleAsImage(id) {
@@ -1712,7 +2080,7 @@
     sendBillCardAsImage('SALES & WARRANTY BILL', s.customer, '', s.date, details, amtText, bal > 0 ? 'BALANCE DUE' : 'PAID IN FULL', bal);
   }
 
-  // PENDING DETAILS MODAL (CUSTOMER NAME FIRST + REFERENCE + SEPARATE FILTERS)
+  // PENDING DETAILS MODAL (WITH REFERENCE / CUSTOMER TOTAL CALCULATION)
   function openPendingModal() {
     renderPendingModalList();
     document.getElementById('pendingModal').classList.remove('hidden');
@@ -1720,11 +2088,9 @@
 
   function clearPendingFilters() {
     ['fltPenCust', 'fltPenRef', 'fltPenDate'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.value = '';
+      const el = document.getElementById(id); if (el) el.value = '';
     });
-    const tEl = document.getElementById('fltPenType');
-    if (tEl) tEl.value = '';
+    const tEl = document.getElementById('fltPenType'); if (tEl) tEl.value = '';
     renderPendingModalList();
   }
 
@@ -1732,8 +2098,10 @@
     const listEl = document.getElementById('pendingModalList');
     const totalEl = document.getElementById('pendingModalTotalText');
 
-    const qCust = (document.getElementById('fltPenCust')?.value || '').trim().toLowerCase();
-    const qRef = (document.getElementById('fltPenRef')?.value || '').trim().toLowerCase();
+    const rawCust = (document.getElementById('fltPenCust')?.value || '').trim();
+    const rawRef = (document.getElementById('fltPenRef')?.value || '').trim();
+    const qCust = rawCust.toLowerCase();
+    const qRef = rawRef.toLowerCase();
     const qDate = document.getElementById('fltPenDate')?.value || '';
     const qType = document.getElementById('fltPenType')?.value || '';
 
@@ -1757,7 +2125,8 @@
       pendingServices.reduce((sum, s) => sum + (parseFloat(s.pending) || 0), 0) +
       pendingSales.reduce((sum, s) => sum + (parseFloat(s.balance) || 0), 0);
 
-    totalEl.textContent = `Filtered Pending Total: ₹${totalPending} (${pendingServices.length + pendingSales.length} items)`;
+    const filterLabel = rawRef ? `${rawRef} Total Pending` : rawCust ? `${rawCust} Total Pending` : 'Total Pending';
+    totalEl.textContent = `${filterLabel}: ₹${totalPending} (${pendingServices.length + pendingSales.length} items)`;
 
     if (pendingServices.length === 0 && pendingSales.length === 0) {
       listEl.innerHTML = `<div class="py-10 text-center text-slate-400"><i class="fas fa-check-circle text-3xl text-emerald-500 mb-2"></i><p class="text-sm font-bold text-slate-700">No Matching Pending Payments</p></div>`;
@@ -1825,7 +2194,6 @@
 
     listEl.innerHTML = html;
   }
-
   function closePendingModal() { document.getElementById('pendingModal').classList.add('hidden'); }
 
   // LOGIN & PERSISTENT SESSION + CHANGE PIN
@@ -1865,11 +2233,8 @@
     loadLocalData();
     const pin = document.getElementById('loginPin').value.trim();
     const activePins = appData.pins || { Staff1: '1111', Staff2: '2222', Staff3: '3333' };
-    if (pin === activePins[selectedLoginRole]) {
-      enterLoggedInApp(ROLE_LABELS[selectedLoginRole]);
-    } else {
-      document.getElementById('loginError').classList.remove('hidden');
-    }
+    if (pin === activePins[selectedLoginRole]) enterLoggedInApp(ROLE_LABELS[selectedLoginRole]);
+    else document.getElementById('loginError').classList.remove('hidden');
   }
 
   function updateStaffPin(e) {
@@ -1940,6 +2305,7 @@
     const active = document.getElementById('subBtn-' + sub);
     active.classList.remove('bg-white', 'border', 'border-slate-200', 'text-slate-700');
     active.classList.add('bg-[#0066b2]', 'text-white');
+    if (sub === 'sales') renderSales();
   }
 
   // UNDO SYSTEM
@@ -1954,10 +2320,7 @@
       appData.cash = appData.cash.filter(c => {
         const isLinked = c.linkedId === id ||
           (collection === 'purchases' && c.type === 'Out' && c.date === removedItem.date && c.desc && c.desc.startsWith(`Purchase: ${removedItem.supplier}`));
-        if (isLinked) {
-          removedLinkedCash.push(c);
-          return false;
-        }
+        if (isLinked) { removedLinkedCash.push(c); return false; }
         return true;
       });
     }
@@ -1991,14 +2354,7 @@
     const cDesc = document.getElementById('cashDesc').value.trim();
     const cDate = document.getElementById('cashDate').value;
 
-    appData.cash.unshift({
-      id: Date.now().toString(),
-      date: cDate,
-      type: cType,
-      desc: cDesc,
-      amount: amt,
-      by: currentUser
-    });
+    appData.cash.unshift({ id: Date.now().toString(), date: cDate, type: cType, desc: cDesc, amount: amt, by: currentUser });
     document.getElementById('cashDesc').value = '';
     document.getElementById('cashAmount').value = '';
     saveAllData();
@@ -2043,10 +2399,7 @@
     document.getElementById('viewAllSrvBtn').classList.remove('hidden');
   }
 
-  function openNewServiceForm() {
-    resetServiceForm();
-    switchTab('add-service');
-  }
+  function openNewServiceForm() { resetServiceForm(); switchTab('add-service'); }
 
   function editServiceJob(id) {
     const s = appData.services.find(item => item.id === id);
@@ -2087,10 +2440,7 @@
     switchTab('add-service');
   }
 
-  function cancelEditService() {
-    resetServiceForm();
-    switchTab('services');
-  }
+  function cancelEditService() { resetServiceForm(); switchTab('services'); }
 
   function saveServiceJob(e) {
     e.preventDefault();
@@ -2170,36 +2520,26 @@
       showLiveNotification('Service Entry Saved', `${cust} • ${workFinal} (${currentUser})`);
     }
 
-    clearServiceFilters(false);
     resetServiceForm();
     saveAllData();
     switchTab('services');
   }
 
   function clearServiceFilters(shouldRender = true) {
-    ['fltSrvDate', 'fltSrvRef', 'fltSrvCust', 'fltSrvWork', 'fltSrvMachine', 'fltSrvSpares', 'fltSrvPlace'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.value = '';
-    });
-    const stEl = document.getElementById('fltSrvStaff');
-    if (stEl) stEl.value = '';
+    const dEl = document.getElementById('fltSrvDate');
+    if (dEl) dEl.value = '';
+    Object.keys(excelExclusions.services).forEach(k => excelExclusions.services[k].clear());
+    updateExcelFilterButtonBadges();
     if (shouldRender) renderServices();
   }
 
   function renderServices() {
     const fDate = document.getElementById('fltSrvDate')?.value || '';
-    const fRef = (document.getElementById('fltSrvRef')?.value || '').trim().toLowerCase();
-    const fCust = (document.getElementById('fltSrvCust')?.value || '').trim().toLowerCase();
-    const fWork = (document.getElementById('fltSrvWork')?.value || '').trim().toLowerCase();
-    const fMach = (document.getElementById('fltSrvMachine')?.value || '').trim().toLowerCase();
-    const fSpar = (document.getElementById('fltSrvSpares')?.value || '').trim().toLowerCase();
-    const fPlac = (document.getElementById('fltSrvPlace')?.value || '').trim().toLowerCase();
-    const fStaf = (document.getElementById('fltSrvStaff')?.value || '').trim();
-
-    const hasAnyFilter = fDate || fRef || fCust || fWork || fMach || fSpar || fPlac || fStaf;
+    const ex = excelExclusions.services;
+    const hasAnyEx = Object.values(ex).some(set => set.size > 0);
     const clearBtn = document.getElementById('srvClearSearchBtn');
     if (clearBtn) {
-      if (hasAnyFilter) clearBtn.classList.remove('hidden');
+      if (fDate || hasAnyEx) clearBtn.classList.remove('hidden');
       else clearBtn.classList.add('hidden');
     }
 
@@ -2212,13 +2552,11 @@
 
     const filtered = sorted.filter(s => {
       if (fDate && (s.date || '').trim() !== fDate) return false;
-      if (fRef && !(s.ref || '').toLowerCase().includes(fRef)) return false;
-      if (fCust && !(s.customer || '').toLowerCase().includes(fCust)) return false;
-      if (fWork && !(s.work || '').toLowerCase().includes(fWork)) return false;
-      if (fMach && !`${s.machine || ''} ${s.brand || ''}`.toLowerCase().includes(fMach)) return false;
-      if (fSpar && !(s.spares || '').toLowerCase().includes(fSpar)) return false;
-      if (fPlac && !(s.place || '').toLowerCase().includes(fPlac)) return false;
-      if (fStaf && !(s.by || '').startsWith(fStaf)) return false;
+      if (ex.ref.has(normVal(s.ref))) return false;
+      if (ex.customer.has(normVal(s.customer))) return false;
+      if (ex.work.has(normVal(s.work))) return false;
+      if (ex.machine.has(normVal(s.machine))) return false;
+      if (ex.place.has(normVal(s.place))) return false;
       return true;
     });
 
@@ -2294,7 +2632,7 @@
     }).join('');
   }
 
-  // SALES (WITH ADD, EDIT & HD IMAGE SHARE)
+  // SALES (WITH ADD, EDIT, HD IMAGE SHARE & EXCEL MULTI-SELECT FILTERS)
   function resetSaleForm() {
     document.getElementById('saleEditId').value = '';
     document.getElementById('saleDate').value = todayStr();
@@ -2355,15 +2693,7 @@
       showLiveNotification('Sale Updated', `${cust} • ₹${total}`);
     } else {
       const saleId = Date.now().toString();
-      appData.sales.unshift({
-        id: saleId,
-        date: sDate,
-        customer: cust,
-        item: itemVal,
-        warranty: warVal,
-        total, paid, balance: bal,
-        by: currentUser
-      });
+      appData.sales.unshift({ id: saleId, date: sDate, customer: cust, item: itemVal, warranty: warVal, total, paid, balance: bal, by: currentUser });
       if (paid > 0) {
         appData.cash.unshift({ id: (Date.now()+1).toString(), linkedId: saleId, date: sDate, type: 'In', desc: `Sale: ${cust}`, amount: paid, by: currentUser });
       }
@@ -2373,9 +2703,36 @@
     saveAllData();
   }
 
+  function clearSaleFilters() {
+    const dEl = document.getElementById('fltSaleDate');
+    if (dEl) dEl.value = '';
+    Object.keys(excelExclusions.sales).forEach(k => excelExclusions.sales[k].clear());
+    updateExcelFilterButtonBadges();
+    renderSales();
+  }
+
   function renderSales() {
+    const fDate = document.getElementById('fltSaleDate')?.value || '';
+    const ex = excelExclusions.sales;
+    const hasAnyEx = Object.values(ex).some(set => set.size > 0);
+    const clearBtn = document.getElementById('saleClearSearchBtn');
+    if (clearBtn) {
+      if (fDate || hasAnyEx) clearBtn.classList.remove('hidden');
+      else clearBtn.classList.add('hidden');
+    }
+
     const sortedSales = [...appData.sales].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-    document.getElementById('saleTableBody').innerHTML = sortedSales.map(s => `
+    const filtered = sortedSales.filter(s => {
+      if (fDate && (s.date || '').trim() !== fDate) return false;
+      if (ex.customer.has(normVal(s.customer))) return false;
+      if (ex.item.has(normVal(s.item))) return false;
+      return true;
+    });
+
+    const badge = document.getElementById('saleCountBadge');
+    if (badge) badge.textContent = `${filtered.length}`;
+
+    document.getElementById('saleTableBody').innerHTML = filtered.map(s => `
       <tr>
         <td class="p-2 whitespace-nowrap">${s.date}</td>
         <td class="p-2 font-bold">${s.customer}</td>
@@ -2393,7 +2750,7 @@
     `).join('');
   }
 
-  // PURCHASES ADD & EDIT (WITH SEPARATE FILTERS & STAFF BADGE)
+  // PURCHASES ADD & EDIT (WITH EXCEL MULTI-SELECT CHECKBOX FILTERS)
   function resetPurchaseForm() {
     document.getElementById('purEditId').value = '';
     document.getElementById('purDate').value = todayStr();
@@ -2454,15 +2811,7 @@
       showLiveNotification('Purchase Updated', `${sup} • ₹${amt}`);
     } else {
       const newPurId = Date.now().toString();
-      appData.purchases.unshift({
-        id: newPurId,
-        date: pDate,
-        supplier: sup,
-        items: itemsVal,
-        qty: qtyVal,
-        amount: amt,
-        by: currentUser
-      });
+      appData.purchases.unshift({ id: newPurId, date: pDate, supplier: sup, items: itemsVal, qty: qtyVal, amount: amt, by: currentUser });
       if (amt > 0) {
         appData.cash.unshift({ id: (Date.now() + 1).toString(), linkedId: newPurId, date: pDate, type: 'Out', desc: `Purchase: ${sup} (${qtyVal})`, amount: amt, by: currentUser });
       }
@@ -2470,27 +2819,27 @@
     }
 
     resetPurchaseForm();
-    clearPurchaseFilters();
     saveAllData();
   }
 
   function clearPurchaseFilters() {
-    ['fltPurFrom', 'fltPurTo', 'fltPurSup', 'fltPurItems'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.value = '';
+    ['fltPurFrom', 'fltPurTo'].forEach(id => {
+      const el = document.getElementById(id); if (el) el.value = '';
     });
+    Object.keys(excelExclusions.purchases).forEach(k => excelExclusions.purchases[k].clear());
+    updateExcelFilterButtonBadges();
     renderPurchases();
   }
 
   function renderPurchases() {
     const fFrom = document.getElementById('fltPurFrom')?.value || '';
     const fTo = document.getElementById('fltPurTo')?.value || '';
-    const fSup = (document.getElementById('fltPurSup')?.value || '').trim().toLowerCase();
-    const fItm = (document.getElementById('fltPurItems')?.value || '').trim().toLowerCase();
+    const ex = excelExclusions.purchases;
+    const hasAnyEx = Object.values(ex).some(set => set.size > 0);
 
     const clearBtn = document.getElementById('purClearSearchBtn');
     if (clearBtn) {
-      if (fFrom || fTo || fSup || fItm) clearBtn.classList.remove('hidden');
+      if (fFrom || fTo || hasAnyEx) clearBtn.classList.remove('hidden');
       else clearBtn.classList.add('hidden');
     }
 
@@ -2498,8 +2847,8 @@
     const filtered = sortedPur.filter(p => {
       if (fFrom && (p.date || '') < fFrom) return false;
       if (fTo && (p.date || '') > fTo) return false;
-      if (fSup && !(p.supplier || '').toLowerCase().includes(fSup)) return false;
-      if (fItm && !(p.items || '').toLowerCase().includes(fItm)) return false;
+      if (ex.supplier.has(normVal(p.supplier))) return false;
+      if (ex.items.has(normVal(p.items))) return false;
       return true;
     });
 
@@ -2531,7 +2880,7 @@
     `).join('');
   }
 
-  // TVS XL KM TRACKER (MORNING & EVENING + DAILY, WEEKLY, MONTHLY)
+  // TVS XL KM TRACKER
   function saveXlEntry(e) {
     e.preventDefault();
     const dt = document.getElementById('xlDate').value;
@@ -2541,11 +2890,9 @@
     const diff = (en !== null && !isNaN(st)) ? Math.max(0, en - st) : 0;
 
     const existingIdx = appData.xlLogs.findIndex(x => x.date === dt);
-    if (existingIdx !== -1) {
-      appData.xlLogs[existingIdx] = { ...appData.xlLogs[existingIdx], start: st, end: en, km: diff, by: currentUser };
-    } else {
-      appData.xlLogs.unshift({ id: Date.now().toString(), date: dt, start: st, end: en, km: diff, by: currentUser });
-    }
+    if (existingIdx !== -1) appData.xlLogs[existingIdx] = { ...appData.xlLogs[existingIdx], start: st, end: en, km: diff, by: currentUser };
+    else appData.xlLogs.unshift({ id: Date.now().toString(), date: dt, start: st, end: en, km: diff, by: currentUser });
+
     document.getElementById('xlStart').value = '';
     document.getElementById('xlEnd').value = '';
     saveAllData();
@@ -2565,13 +2912,9 @@
     const wk = weekCutoffStr();
     const mo = monthPrefixStr();
 
-    const dSum = appData.xlLogs.filter(x => x.date === today).reduce((s, x) => s + (x.km || 0), 0);
-    const wSum = appData.xlLogs.filter(x => x.date >= wk).reduce((s, x) => s + (x.km || 0), 0);
-    const mSum = appData.xlLogs.filter(x => (x.date || '').startsWith(mo)).reduce((s, x) => s + (x.km || 0), 0);
-
-    document.getElementById('xlTodayTotal').textContent = `${dSum} km`;
-    document.getElementById('xlWeekTotal').textContent = `${wSum} km`;
-    document.getElementById('xlMonthTotal').textContent = `${mSum} km`;
+    document.getElementById('xlTodayTotal').textContent = `${appData.xlLogs.filter(x => x.date === today).reduce((s, x) => s + (x.km || 0), 0)} km`;
+    document.getElementById('xlWeekTotal').textContent = `${appData.xlLogs.filter(x => x.date >= wk).reduce((s, x) => s + (x.km || 0), 0)} km`;
+    document.getElementById('xlMonthTotal').textContent = `${appData.xlLogs.filter(x => (x.date || '').startsWith(mo)).reduce((s, x) => s + (x.km || 0), 0)} km`;
 
     const sorted = [...appData.xlLogs].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
     document.getElementById('xlTableBody').innerHTML = sorted.map(x => `
@@ -2589,7 +2932,7 @@
     `).join('');
   }
 
-  // EB UNIT TRACKER (MORNING & EVENING + DAILY, WEEKLY, MONTHLY)
+  // EB UNIT TRACKER
   function saveEbEntry(e) {
     e.preventDefault();
     const dt = document.getElementById('ebDate').value;
@@ -2599,11 +2942,9 @@
     const diff = (en !== null && !isNaN(st)) ? Math.max(0, Number((en - st).toFixed(2))) : 0;
 
     const existingIdx = appData.ebLogs.findIndex(x => x.date === dt);
-    if (existingIdx !== -1) {
-      appData.ebLogs[existingIdx] = { ...appData.ebLogs[existingIdx], start: st, end: en, units: diff, by: currentUser };
-    } else {
-      appData.ebLogs.unshift({ id: Date.now().toString(), date: dt, start: st, end: en, units: diff, by: currentUser });
-    }
+    if (existingIdx !== -1) appData.ebLogs[existingIdx] = { ...appData.ebLogs[existingIdx], start: st, end: en, units: diff, by: currentUser };
+    else appData.ebLogs.unshift({ id: Date.now().toString(), date: dt, start: st, end: en, units: diff, by: currentUser });
+
     document.getElementById('ebStart').value = '';
     document.getElementById('ebEnd').value = '';
     saveAllData();
@@ -2623,13 +2964,9 @@
     const wk = weekCutoffStr();
     const mo = monthPrefixStr();
 
-    const dSum = appData.ebLogs.filter(x => x.date === today).reduce((s, x) => s + (x.units || 0), 0);
-    const wSum = appData.ebLogs.filter(x => x.date >= wk).reduce((s, x) => s + (x.units || 0), 0);
-    const mSum = appData.ebLogs.filter(x => (x.date || '').startsWith(mo)).reduce((s, x) => s + (x.units || 0), 0);
-
-    document.getElementById('ebTodayTotal').textContent = `${Number(dSum.toFixed(1))} U`;
-    document.getElementById('ebWeekTotal').textContent = `${Number(wSum.toFixed(1))} U`;
-    document.getElementById('ebMonthTotal').textContent = `${Number(mSum.toFixed(1))} U`;
+    document.getElementById('ebTodayTotal').textContent = `${Number(appData.ebLogs.filter(x => x.date === today).reduce((s, x) => s + (x.units || 0), 0).toFixed(1))} U`;
+    document.getElementById('ebWeekTotal').textContent = `${Number(appData.ebLogs.filter(x => x.date >= wk).reduce((s, x) => s + (x.units || 0), 0).toFixed(1))} U`;
+    document.getElementById('ebMonthTotal').textContent = `${Number(appData.ebLogs.filter(x => (x.date || '').startsWith(mo)).reduce((s, x) => s + (x.units || 0), 0).toFixed(1))} U`;
 
     const sorted = [...appData.ebLogs].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
     document.getElementById('ebTableBody').innerHTML = sorted.map(x => `
@@ -2647,7 +2984,7 @@
     `).join('');
   }
 
-  // STAFF ATTENDANCE (SAKTHI, SRINI, VARSHINI - DAY IN / DAY OUT + DAILY/WEEKLY/MONTHLY HOURS)
+  // STAFF ATTENDANCE
   function calcWorkedMinutes(inTime, outTime) {
     if (!inTime || !outTime) return 0;
     const [ih, im] = inTime.split(':').map(Number);
@@ -2671,11 +3008,9 @@
     const mins = calcWorkedMinutes(tIn, tOut);
 
     const existingIdx = appData.attendance.findIndex(a => a.date === dt && a.staff === staff);
-    if (existingIdx !== -1) {
-      appData.attendance[existingIdx] = { ...appData.attendance[existingIdx], timeIn: tIn, timeOut: tOut, minutes: mins };
-    } else {
-      appData.attendance.unshift({ id: Date.now().toString(), date: dt, staff, timeIn: tIn, timeOut: tOut, minutes: mins });
-    }
+    if (existingIdx !== -1) appData.attendance[existingIdx] = { ...appData.attendance[existingIdx], timeIn: tIn, timeOut: tOut, minutes: mins };
+    else appData.attendance.unshift({ id: Date.now().toString(), date: dt, staff, timeIn: tIn, timeOut: tOut, minutes: mins });
+
     document.getElementById('attOut').value = '';
     saveAllData();
     showLiveNotification('Attendance Updated', `${staff} (${dt}) • In: ${tIn}${tOut ? ' Out: ' + tOut : ''}`);
@@ -2729,11 +3064,49 @@
     `).join('');
   }
 
-  // PROFIT & LOSS CHART (DAILY, WEEKLY, MONTHLY)
+  // PROFIT & LOSS + PENDING + STOCK BAR CHART
   function renderPnlChart() {
     const today = todayStr();
     const wk = weekCutoffStr();
     const mo = monthPrefixStr();
+
+    const srvPending = appData.services.reduce((s, x) => s + (parseFloat(x.pending) || 0), 0);
+    const salePending = appData.sales.reduce((s, x) => s + (parseFloat(x.balance) || 0), 0);
+    const totalPending = srvPending + salePending;
+    const totalStockQty = appData.stock.reduce((s, x) => s + (parseFloat(x.qty) || 0), 0);
+
+    const maxOverall = Math.max(totalPending, totalStockQty, 1);
+    const penPct = Math.round((totalPending / maxOverall) * 100);
+    const stkPct = Math.round((totalStockQty / maxOverall) * 100);
+
+    document.getElementById('overallPendingStockChart').innerHTML = `
+      <div class="flex items-center justify-between">
+        <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Pending & Stock Overview</h4>
+        <span class="text-[11px] font-bold text-[#0066b2]">Live Status</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="bg-white p-3 rounded-xl border border-amber-200">
+          <div class="flex justify-between text-xs font-extrabold mb-1">
+            <span class="text-amber-800">Total Pending Amount</span>
+            <span class="text-amber-600">₹${totalPending}</span>
+          </div>
+          <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full bg-amber-500 rounded-full" style="width:${penPct}%"></div>
+          </div>
+          <p class="text-[10px] text-slate-500 mt-1">Service: ₹${srvPending} • Sales: ₹${salePending}</p>
+        </div>
+        <div class="bg-white p-3 rounded-xl border border-sky-200">
+          <div class="flex justify-between text-xs font-extrabold mb-1">
+            <span class="text-[#0066b2]">Total Stock Quantity</span>
+            <span class="text-[#0066b2]">${totalStockQty} Units (${appData.stock.length} Items)</span>
+          </div>
+          <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full bg-[#0066b2] rounded-full" style="width:${stkPct}%"></div>
+          </div>
+          <p class="text-[10px] text-slate-500 mt-1">Low Stock Alerts: ${appData.stock.filter(s => s.qty <= s.min).length}</p>
+        </div>
+      </div>
+    `;
 
     const periods = [
       { title: 'Daily (Today)', filter: (d) => d === today },
@@ -2744,11 +3117,11 @@
     document.getElementById('pnlCardsContainer').innerHTML = periods.map(p => {
       const cashIn = appData.cash.filter(c => c.type === 'In' && p.filter(c.date)).reduce((s, c) => s + (parseFloat(c.amount) || 0), 0);
       const cashOut = appData.cash.filter(c => c.type === 'Out' && p.filter(c.date)).reduce((s, c) => s + (parseFloat(c.amount) || 0), 0);
+      const periodPending = appData.services.filter(s => p.filter(s.date)).reduce((s, x) => s + (parseFloat(x.pending) || 0), 0) +
+                            appData.sales.filter(s => p.filter(s.date)).reduce((s, x) => s + (parseFloat(x.balance) || 0), 0);
       const net = cashIn - cashOut;
       const isProfit = net >= 0;
-      const maxBar = Math.max(cashIn, cashOut, 1);
-      const inPct = Math.round((cashIn / maxBar) * 100);
-      const outPct = Math.round((cashOut / maxBar) * 100);
+      const maxBar = Math.max(cashIn, cashOut, periodPending, 1);
 
       return `
         <div class="p-4 rounded-2xl border-2 ${isProfit ? 'border-emerald-200 bg-emerald-50/30' : 'border-rose-200 bg-rose-50/30'} flex flex-col justify-between space-y-3">
@@ -2764,15 +3137,14 @@
             </p>
           </div>
 
-          <!-- VISUAL BAR CHART -->
           <div class="space-y-2 pt-2 border-t border-slate-200/70">
             <div>
               <div class="flex justify-between text-[11px] font-bold mb-0.5">
                 <span class="text-emerald-700">Cash-In</span>
                 <span class="text-emerald-700">₹${cashIn}</span>
               </div>
-              <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
-                <div class="h-full bg-emerald-500 rounded-full transition-all" style="width:${inPct}%"></div>
+              <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                <div class="h-full bg-emerald-500 rounded-full" style="width:${Math.round((cashIn/maxBar)*100)}%"></div>
               </div>
             </div>
             <div>
@@ -2780,8 +3152,17 @@
                 <span class="text-rose-700">Cash-Out</span>
                 <span class="text-rose-700">₹${cashOut}</span>
               </div>
-              <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
-                <div class="h-full bg-rose-500 rounded-full transition-all" style="width:${outPct}%"></div>
+              <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                <div class="h-full bg-rose-500 rounded-full" style="width:${Math.round((cashOut/maxBar)*100)}%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px] font-bold mb-0.5">
+                <span class="text-amber-700">Pending</span>
+                <span class="text-amber-700">₹${periodPending}</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                <div class="h-full bg-amber-500 rounded-full" style="width:${Math.round((periodPending/maxBar)*100)}%"></div>
               </div>
             </div>
           </div>
@@ -2850,9 +3231,8 @@
   async function downloadBillImage(shareWhatsApp = false) {
     const el = document.getElementById('printArea');
     const fileName = `${document.getElementById('docNo').value || 'Himalayas-Bill'}.png`;
-    if (shareWhatsApp) {
-      await shareElementAsImage(el, fileName, 'Himalayas Cooling System Bill');
-    } else {
+    if (shareWhatsApp) await shareElementAsImage(el, fileName, 'Himalayas Cooling System Bill');
+    else {
       const canvas = await html2canvas(el, { scale: 2.5, backgroundColor: '#ffffff', useCORS: true });
       const link = document.createElement('a');
       link.download = fileName;
@@ -2874,6 +3254,7 @@
     document.getElementById('kpiPending').textContent = `₹${srvPending + salePending}`;
     document.getElementById('kpiLowStock').textContent = `${lowCount}`;
 
+    updateExcelFilterButtonBadges();
     renderCash(); renderServices(); renderSales(); renderStock(); renderPurchases();
     renderXlLogs(); renderEbLogs(); renderAttendance(); renderPnlChart();
   }
