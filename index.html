@@ -324,7 +324,7 @@
         <i id="refreshIcon" class="fas fa-arrows-rotate"></i><span class="hidden sm:inline">Refresh</span>
       </button>
       <button onclick="openCloudModal()" id="syncStatusPill" class="px-2 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-[11px] font-bold flex items-center gap-1">
-        <i class="fas fa-cloud"></i><span id="headerSyncText">Sync</span>
+        <i class="fas fa-shield-halved text-emerald-600"></i><span id="headerSyncText">Sync</span>
       </button>
       <button onclick="toggleLanguage()" class="px-2 py-1.5 rounded-xl bg-slate-100 text-slate-800 text-[11px] font-bold border border-slate-200">
         <span id="langLabel">தமிழ்</span>
@@ -426,7 +426,6 @@
               <option value="Out">Cash-Out (-)</option>
             </select>
 
-            <!-- DETAILS / PARTY NAME WITH PENDING CUSTOMER AUTO-SUGGESTION -->
             <div class="relative">
               <input type="text" id="cashDesc" autocomplete="off" oninput="onCashDescType()" onfocus="onCashDescType()" placeholder="Details / Type Pending Name (e.g. Ice)..." required class="w-full px-3 py-2.5 rounded-xl border border-slate-300">
               <div id="cashPendingSuggestBox" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border border-amber-300 rounded-xl shadow-2xl z-30 max-h-48 overflow-y-auto divide-y divide-slate-100"></div>
@@ -510,7 +509,7 @@
       </div>
     </section>
 
-    <!-- 2. + ADD / EDIT SERVICE JOB (WITH SEAPLAST, INDICOOL & 3 OR 6 MONTHS REMINDER CHOICE) -->
+    <!-- 2. + ADD / EDIT SERVICE JOB -->
     <section id="tab-add-service" class="tab-section hidden space-y-4">
       <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm">
         <div class="flex items-center justify-between mb-4 border-b border-slate-100 pb-2.5">
@@ -656,7 +655,6 @@
             </div>
           </div>
 
-          <!-- AC SERVICE REMINDER WITH 3 MONTHS OR 6 MONTHS CHOICE -->
           <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-teal-50 border border-teal-200">
             <label class="flex items-center gap-2.5 cursor-pointer">
               <input type="checkbox" id="srvReminderCheck" class="w-4 h-4 accent-teal-600 rounded">
@@ -936,7 +934,7 @@
       <div class="flex gap-2 overflow-x-auto pb-1">
         <button onclick="switchSubMore('quotes')" id="subBtn-quotes" class="sub-more-btn px-3.5 py-2 rounded-xl bg-[#0066b2] text-white text-xs font-bold shrink-0">Quotations & Bills</button>
         <button onclick="switchSubMore('sales')" id="subBtn-sales" class="sub-more-btn px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-bold shrink-0">Sales & Warranties</button>
-        <button onclick="switchSubMore('reports')" id="subBtn-reports" class="sub-more-btn px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-bold shrink-0">Excel & Backup</button>
+        <button onclick="switchSubMore('reports')" id="subBtn-reports" class="sub-more-btn px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-bold shrink-0">Excel & Safe Backup</button>
       </div>
 
       <!-- SUB A: QUOTES & BILLS -->
@@ -1130,7 +1128,7 @@
         </div>
       </div>
 
-      <!-- SUB C: EXCEL REPORTS & BACKUP -->
+      <!-- SUB C: EXCEL REPORTS & 3-LAYER SAFE BACKUP -->
       <div id="subMore-reports" class="sub-more-section hidden space-y-4">
         <div class="bg-white p-4 rounded-2xl border border-slate-200 space-y-4">
           <div>
@@ -1190,11 +1188,26 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-2 gap-2 pt-3 border-t">
-            <button onclick="exportBackup()" class="py-2.5 rounded-xl bg-slate-100 text-xs font-bold"><i class="fas fa-download mr-1"></i>JSON Backup</button>
-            <label class="py-2.5 rounded-xl bg-slate-100 text-xs font-bold text-center cursor-pointer">
-              <i class="fas fa-upload mr-1"></i>Restore<input type="file" accept=".json" onchange="importBackup(event)" class="hidden">
-            </label>
+          <!-- ANTI-OVERWRITE CLOUD SNAPSHOT & JSON BACKUP -->
+          <div class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-extrabold text-emerald-900"><i class="fas fa-shield-halved mr-1.5"></i>Anti-Overwrite Cloud & File Backup</p>
+              <span class="text-[10px] font-bold text-emerald-700">Auto-Protected</span>
+            </div>
+            <p class="text-[11px] text-emerald-800 leading-relaxed">
+              New devices cannot overwrite existing Cloud data with blank data. Every save also updates a separate Cloud Backup Snapshot.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <button onclick="restoreFromCloudSnapshot()" class="py-2.5 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">
+                <i class="fas fa-cloud-arrow-down mr-1"></i>Restore Cloud Backup
+              </button>
+              <button onclick="exportBackup()" class="py-2.5 px-3 rounded-xl bg-white border border-slate-300 text-slate-800 text-xs font-bold">
+                <i class="fas fa-download mr-1"></i>Download JSON
+              </button>
+              <label class="py-2.5 px-3 rounded-xl bg-white border border-slate-300 text-slate-800 text-xs font-bold text-center cursor-pointer">
+                <i class="fas fa-upload mr-1"></i>Import JSON<input type="file" accept=".json" onchange="importBackup(event)" class="hidden">
+              </label>
+            </div>
           </div>
         </div>
       </div>
@@ -1773,19 +1786,19 @@
   </div>
 </div>
 
-<!-- LIVE CLOUD SYNC MODAL -->
+<!-- LIVE CLOUD SYNC MODAL (PROTECTED ANTI-OVERWRITE) -->
 <div id="cloudModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 flex items-center justify-center p-4">
   <div class="bg-white w-full max-w-md rounded-3xl p-6 space-y-4 shadow-2xl">
     <div class="flex items-center justify-between">
-      <h3 class="text-base font-extrabold text-slate-900"><i class="fas fa-cloud text-[#0066b2] mr-2"></i>Live Multi-Phone Sync</h3>
+      <h3 class="text-base font-extrabold text-slate-900"><i class="fas fa-shield-halved text-emerald-600 mr-2"></i>Protected Multi-Device Sync</h3>
       <button onclick="closeCloudModal()" class="text-slate-400 hover:text-slate-700"><i class="fas fa-times text-lg"></i></button>
     </div>
     <p class="text-xs text-slate-600 leading-relaxed">
-      Paste your free <b>Firebase Realtime Database URL</b> below on Staff 1, Staff 2, and Staff 3 devices so entries sync live across all phones:
+      Paste your <b>Firebase Realtime Database URL</b> below. New devices will always pull existing Cloud data first and can never overwrite Cloud data with blank entries:
     </p>
     <input type="url" id="firebaseUrlInput" placeholder="https://your-project-default-rtdb.firebaseio.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
     <div class="flex gap-2">
-      <button onclick="saveFirebaseUrl()" class="flex-1 py-2.5 rounded-xl bg-[#0066b2] text-white font-bold text-xs">Connect & Sync</button>
+      <button onclick="saveFirebaseUrl()" class="flex-1 py-2.5 rounded-xl bg-[#0066b2] text-white font-bold text-xs">Connect & Pull Data</button>
       <button onclick="disconnectFirebase()" class="py-2.5 px-3 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs">Local Only</button>
     </div>
   </div>
@@ -1960,16 +1973,9 @@
     const box = document.getElementById('cashPendingSuggestBox');
     clearCashPendingLink();
 
-    if (cType !== 'In') {
-      box.classList.add('hidden');
-      return;
-    }
-
+    if (cType !== 'In') { box.classList.add('hidden'); return; }
     const q = (inp.value || '').trim().toLowerCase();
-    if (!q) {
-      box.classList.add('hidden');
-      return;
-    }
+    if (!q) { box.classList.add('hidden'); return; }
 
     const srvMatches = appData.services
       .filter(s => (parseFloat(s.pending) || 0) > 0)
@@ -1979,10 +1985,7 @@
       .filter(s => (parseFloat(s.balance) || 0) > 0)
       .filter(s => `${s.customer || ''} ${s.item || ''}`.toLowerCase().includes(q));
 
-    if (srvMatches.length === 0 && saleMatches.length === 0) {
-      box.classList.add('hidden');
-      return;
-    }
+    if (srvMatches.length === 0 && saleMatches.length === 0) { box.classList.add('hidden'); return; }
 
     let html = `<div class="px-3 py-1 bg-amber-50 text-[10px] font-extrabold text-amber-800">Select Pending Customer to Auto-Clear Balance:</div>`;
     srvMatches.forEach(s => {
@@ -2057,10 +2060,7 @@
     const exactKey = Object.keys(PURCHASE_SPARE_MODELS).find(k => k.toLowerCase() === val);
     populatePurModelOptions(exactKey || '');
 
-    if (!val) {
-      box.classList.add('hidden');
-      return;
-    }
+    if (!val) { box.classList.add('hidden'); return; }
 
     const allKeys = Object.keys(PURCHASE_SPARE_MODELS);
     const matches = allKeys.filter(k => k.toLowerCase().startsWith(val) || k.toLowerCase().includes(val));
@@ -2431,7 +2431,9 @@
     document.getElementById(boxId).classList.add('hidden');
   }
 
-  // STATE & PERSISTENT SESSION STORAGE
+  // =========================================================================
+  // 3-LAYER ANTI-OVERWRITE STORAGE & FIREBASE SYNC ENGINE
+  // =========================================================================
   const STORAGE_KEY = 'hcs_app_data_v4';
   const FB_URL_KEY = 'hcs_firebase_url';
   const SESSION_USER_KEY = 'hcs_logged_in_user_v1';
@@ -2442,6 +2444,7 @@
   let lastDeletedAction = null;
   let undoTimer = null;
   let syncInterval = null;
+  let initialCloudSyncCompleted = false;
 
   let appData = {
     cash: [],
@@ -2460,21 +2463,42 @@
 
   let quoteRows = [{ desc: 'Rockwell Freezer (500 ltr) - Relay OLP changed', spare: '10w', rate: '1600' }];
 
+  function countDataRecords(dataObj) {
+    if (!dataObj) return 0;
+    return (dataObj.cash?.length || 0) +
+           (dataObj.services?.length || 0) +
+           (dataObj.sales?.length || 0) +
+           (dataObj.stock?.length || 0) +
+           (dataObj.purchases?.length || 0) +
+           (dataObj.xlLogs?.length || 0) +
+           (dataObj.ebLogs?.length || 0) +
+           (dataObj.attendance?.length || 0) +
+           (dataObj.leaves?.length || 0) +
+           (dataObj.youGive?.length || 0);
+  }
+
+  function normalizeDataset(raw) {
+    return {
+      cash: raw?.cash || [],
+      services: raw?.services || [],
+      sales: raw?.sales || [],
+      stock: raw?.stock || [],
+      purchases: raw?.purchases || [],
+      xlLogs: raw?.xlLogs || [],
+      ebLogs: raw?.ebLogs || [],
+      attendance: raw?.attendance || [],
+      leaves: raw?.leaves || [],
+      youGive: raw?.youGive || [],
+      pins: { Staff1: '1111', Staff2: '2222', Staff3: '3333', ...(raw?.pins || {}) },
+      updatedAt: raw?.updatedAt || 0
+    };
+  }
+
   function loadLocalData() {
     try {
       const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('hcs_app_data_v3');
       if (saved) {
-        const parsed = JSON.parse(saved);
-        appData = {
-          ...appData,
-          ...parsed,
-          xlLogs: parsed.xlLogs || [],
-          ebLogs: parsed.ebLogs || [],
-          attendance: parsed.attendance || [],
-          leaves: parsed.leaves || [],
-          youGive: parsed.youGive || [],
-          pins: { Staff1: '1111', Staff2: '2222', Staff3: '3333', ...(parsed.pins || {}) }
-        };
+        appData = normalizeDataset(JSON.parse(saved));
       }
     } catch (e) {}
   }
@@ -2486,13 +2510,51 @@
 
     const fbUrl = localStorage.getItem(FB_URL_KEY);
     if (fbUrl && !skipCloud) {
+      const cleanUrl = fbUrl.replace(/\/$/, '');
+      const localCount = countDataRecords(appData);
+
+      // SAFETY LOCK 1: Never allow an empty device (0 records) to overwrite non-empty Cloud data
+      if (!initialCloudSyncCompleted && localCount === 0) {
+        await pullFromCloud(false);
+        return;
+      }
+
       updateSyncBadge('syncing');
       try {
-        await fetch(`${fbUrl.replace(/\/$/, '')}/himalayas_data.json`, {
+        // Check Cloud record count before writing if local has very few records
+        if (localCount <= 1) {
+          const checkRes = await fetch(`${cleanUrl}/himalayas_data.json`);
+          if (checkRes.ok) {
+            const existingCloud = await checkRes.json();
+            const cloudCount = countDataRecords(existingCloud);
+            if (cloudCount > localCount + 2) {
+              // Cloud has way more records — pull instead of overwriting!
+              appData = normalizeDataset(existingCloud);
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+              refreshAllViews();
+              updateSyncBadge('connected');
+              showLiveNotification('Protected Sync', 'Restored existing Cloud records safely.');
+              return;
+            }
+          }
+        }
+
+        await fetch(`${cleanUrl}/himalayas_data.json`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(appData)
         });
+
+        // SAFETY LOCK 2: Automatically save a secondary Cloud Backup Snapshot when records exist
+        if (localCount > 0) {
+          fetch(`${cleanUrl}/himalayas_data_backup.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(appData)
+          }).catch(() => {});
+        }
+
+        initialCloudSyncCompleted = true;
         updateSyncBadge('connected');
       } catch (err) { updateSyncBadge('error'); }
     }
@@ -2501,33 +2563,32 @@
   async function pullFromCloud(isManual = false) {
     const fbUrl = localStorage.getItem(FB_URL_KEY);
     if (!fbUrl) { if (isManual) showLiveNotification('Local Mode', 'Showing latest saved data on this device.'); return; }
+    const cleanUrl = fbUrl.replace(/\/$/, '');
     try {
-      const res = await fetch(`${fbUrl.replace(/\/$/, '')}/himalayas_data.json`);
+      const res = await fetch(`${cleanUrl}/himalayas_data.json`);
       if (!res.ok) return;
       const cloudData = await res.json();
-      if (cloudData && cloudData.updatedAt && cloudData.updatedAt > (appData.updatedAt || 0)) {
+      initialCloudSyncCompleted = true;
+
+      if (!cloudData) return;
+      const localCount = countDataRecords(appData);
+      const cloudCount = countDataRecords(cloudData);
+
+      // Pull if Cloud is newer OR if this device is newly cleared (localCount === 0 && cloudCount > 0)
+      const shouldAdoptCloud =
+        (cloudCount > 0 && localCount === 0) ||
+        (cloudData.updatedAt && cloudData.updatedAt > (appData.updatedAt || 0));
+
+      if (shouldAdoptCloud) {
         const prevSrvCount = (appData.services || []).length;
         const prevPurCount = (appData.purchases || []).length;
         const prevCashCount = (appData.cash || []).length;
 
-        appData = {
-          cash: cloudData.cash || [],
-          services: cloudData.services || [],
-          sales: cloudData.sales || [],
-          stock: cloudData.stock || [],
-          purchases: cloudData.purchases || [],
-          xlLogs: cloudData.xlLogs || [],
-          ebLogs: cloudData.ebLogs || [],
-          attendance: cloudData.attendance || [],
-          leaves: cloudData.leaves || [],
-          youGive: cloudData.youGive || [],
-          pins: { Staff1: '1111', Staff2: '2222', Staff3: '3333', ...(cloudData.pins || {}) },
-          updatedAt: cloudData.updatedAt
-        };
+        appData = normalizeDataset(cloudData);
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
         refreshAllViews();
 
-        if (!isManual) {
+        if (!isManual && localCount > 0) {
           if (appData.services.length > prevSrvCount && appData.services[0]) {
             const s = appData.services[0];
             showLiveNotification('New Service Entry', `${s.customer} - ${s.work} (${s.by || 'Staff'})`);
@@ -2548,6 +2609,28 @@
     }
   }
 
+  async function restoreFromCloudSnapshot() {
+    const fbUrl = localStorage.getItem(FB_URL_KEY);
+    if (!fbUrl) {
+      showLiveNotification('No Cloud URL', 'Connect Firebase URL in Sync menu first.');
+      return;
+    }
+    const cleanUrl = fbUrl.replace(/\/$/, '');
+    try {
+      const res = await fetch(`${cleanUrl}/himalayas_data_backup.json`);
+      const snap = res.ok ? await res.json() : null;
+      if (snap && countDataRecords(snap) > 0) {
+        appData = normalizeDataset(snap);
+        await saveAllData();
+        showLiveNotification('Cloud Backup Restored', `Restored ${countDataRecords(appData)} records from snapshot!`);
+      } else {
+        showLiveNotification('No Snapshot Found', 'No backup snapshot available in Cloud yet.');
+      }
+    } catch (e) {
+      showLiveNotification('Restore Failed', 'Check internet connection and try again.');
+    }
+  }
+
   async function manualRefreshData() {
     const icon = document.getElementById('refreshIcon');
     if (icon) icon.classList.add('fa-spin');
@@ -2562,7 +2645,7 @@
     const pill = document.getElementById('syncStatusPill');
     if (status === 'connected') {
       pill.className = 'px-2 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold flex items-center gap-1';
-      hdrText.textContent = 'Live';
+      hdrText.textContent = 'Safe';
     } else if (status === 'syncing') { hdrText.textContent = '...'; }
     else {
       pill.className = 'px-2 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-[11px] font-bold flex items-center gap-1';
@@ -2579,9 +2662,13 @@
     const url = document.getElementById('firebaseUrlInput').value.trim();
     if (!url) return;
     localStorage.setItem(FB_URL_KEY, url);
+    initialCloudSyncCompleted = false;
     closeCloudModal();
-    await pullFromCloud();
-    await saveAllData();
+    // ALWAYS pull from Cloud first when connecting a device so existing data is never overwritten
+    await pullFromCloud(true);
+    if (countDataRecords(appData) > 0) {
+      await saveAllData();
+    }
     startCloudPolling();
   }
   function disconnectFirebase() {
@@ -3139,7 +3226,6 @@
 
     let extraNotif = '';
 
-    // Auto-reduce / cancel pending on linked service or sale
     if (cType === 'In' && linkedSrvId) {
       const srv = appData.services.find(s => s.id === linkedSrvId);
       if (srv) {
@@ -3161,14 +3247,7 @@
       }
     }
 
-    appData.cash.unshift({
-      id: Date.now().toString(),
-      date: cDate,
-      type: cType,
-      desc: cDesc,
-      amount: amt,
-      by: currentUser
-    });
+    appData.cash.unshift({ id: Date.now().toString(), date: cDate, type: cType, desc: cDesc, amount: amt, by: currentUser });
 
     document.getElementById('cashDesc').value = '';
     document.getElementById('cashAmount').value = '';
@@ -3237,7 +3316,7 @@
     `).join('');
   }
 
-  // SERVICE JOB ADD & EDIT SYSTEM (WITH 3 OR 6 MONTH REMINDER CHOICE)
+  // SERVICE JOB ADD & EDIT SYSTEM
   function syncServiceBaseTotal() {
     const v = parseFloat(document.getElementById('srvVaravu').value) || 0;
     const a = parseFloat(document.getElementById('srvAdvance').value) || 0;
@@ -3494,1115 +3573,4 @@
           ${s.by ? `<div class="mt-1"><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 text-[9px] font-bold">${s.by}</span></div>` : ''}
         </td>
         <td class="p-2 text-right whitespace-nowrap space-x-1">
-          <button onclick="shareServiceBillImage('${s.id}')" title="Share Service Bill" class="px-2 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold"><i class="fas fa-share-nodes"></i></button>
-          <button onclick="editServiceJob('${s.id}')" title="Edit" class="px-2 py-1 rounded-lg bg-sky-50 text-[#0066b2] border border-sky-200 font-bold"><i class="fas fa-pen"></i></button>
-          <button onclick="deleteWithUndo('services', '${s.id}', '${(s.customer || '').replace(/'/g, '')}')" title="Delete" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600"><i class="fas fa-trash"></i></button>
-        </td>
-      </tr>
-    `).join('');
-  }
-
-  // AC SERVICE REMINDERS (3 OR 6 MONTHS)
-  function markReminderDone(id) {
-    const s = appData.services.find(x => x.id === id);
-    if (!s) return;
-    s.reminderActive = false;
-    saveAllData();
-    renderReminders();
-    showLiveNotification('Reminder Cleared', `${s.customer} marked as followed up.`);
-  }
-
-  function renderReminders() {
-    const today = todayStr();
-    const dueList = appData.services.filter(s => s.reminderActive && s.reminderDate && s.reminderDate <= today);
-    const upcomingList = appData.services.filter(s => s.reminderActive && s.reminderDate && s.reminderDate > today);
-
-    const badge = document.getElementById('drawerRemBadge');
-    if (badge) badge.textContent = `${dueList.length}`;
-
-    const dashAlert = document.getElementById('dashReminderAlert');
-    if (dashAlert) {
-      if (dueList.length > 0) {
-        dashAlert.classList.remove('hidden');
-        document.getElementById('dashReminderText').textContent = `${dueList.length} customer(s) due for AC service check.`;
-      } else dashAlert.classList.add('hidden');
-    }
-
-    const container = document.getElementById('remindersListContainer');
-    if (!container) return;
-
-    if (dueList.length === 0 && upcomingList.length === 0) {
-      container.innerHTML = `<div class="py-10 text-center text-slate-400"><p class="text-sm font-bold text-slate-700">No Reminders Scheduled</p></div>`;
-      return;
-    }
-
-    let html = '';
-    dueList.forEach(s => {
-      const phoneMatch = (s.customer || '').match(/\d{10}/);
-      const phoneNum = phoneMatch ? phoneMatch[0] : '';
-      const mLabel = s.reminderMonths ? `${s.reminderMonths}-Month` : '3-Month';
-      html += `
-        <div class="p-3 rounded-2xl border-2 border-teal-300 bg-teal-50/50 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded bg-teal-600 text-white text-[9px] font-extrabold">DUE NOW (${mLabel})</span>
-              <span class="text-xs font-extrabold text-slate-900">${s.customer}</span>
-            </div>
-            <p class="text-[11px] text-slate-600 mt-1">${s.place} • ${s.machine} (${s.work}) • Last Service: <b>${s.date}</b></p>
-          </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            ${phoneNum ? `<a href="tel:${phoneNum}" class="px-3 py-1.5 rounded-xl bg-[#0066b2] text-white text-xs font-bold"><i class="fas fa-phone mr-1"></i>Call</a>` : ''}
-            <button onclick="markReminderDone('${s.id}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">Done</button>
-          </div>
-        </div>
-      `;
-    });
-
-    upcomingList.forEach(s => {
-      const mLabel = s.reminderMonths ? `${s.reminderMonths}M` : '3M';
-      html += `
-        <div class="p-3 rounded-2xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-2">
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 text-[9px] font-bold">Due: ${s.reminderDate} (${mLabel})</span>
-              <span class="text-xs font-bold text-slate-800">${s.customer}</span>
-            </div>
-            <p class="text-[11px] text-slate-500 mt-0.5">${s.place} • ${s.machine} (Serviced: ${s.date})</p>
-          </div>
-          <button onclick="markReminderDone('${s.id}')" class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-700 text-[10px] font-bold">Dismiss</button>
-        </div>
-      `;
-    });
-
-    container.innerHTML = html;
-  }
-
-  // STOCK
-  function resetStockForm() {
-    document.getElementById('stkEditId').value = '';
-    ['stkName', 'stkQty', 'stkMin'].forEach(id => document.getElementById(id).value = '');
-    document.getElementById('stkCategory').selectedIndex = 0;
-    document.getElementById('stkFormTitle').innerHTML = `<i class="fas fa-boxes-stacked text-[#0066b2] mr-2"></i>Workshop & Daily Stock`;
-    document.getElementById('stkSubmitBtn').innerHTML = `<i class="fas fa-plus mr-1"></i>Add Stock`;
-    document.getElementById('cancelStkEditBtn').classList.add('hidden');
-  }
-
-  function editStockItem(id) {
-    const s = appData.stock.find(item => item.id === id);
-    if (!s) return;
-    document.getElementById('stkEditId').value = s.id;
-    document.getElementById('stkName').value = s.name || '';
-    document.getElementById('stkCategory').value = s.category || 'Workshop Stock';
-    document.getElementById('stkQty').value = s.qty !== undefined ? s.qty : '';
-    document.getElementById('stkMin').value = s.min !== undefined ? s.min : '';
-
-    document.getElementById('stkFormTitle').innerHTML = `<i class="fas fa-pen-to-square text-amber-600 mr-2"></i>Edit Stock Item`;
-    document.getElementById('stkSubmitBtn').innerHTML = `<i class="fas fa-save mr-1"></i>Update Stock`;
-    document.getElementById('cancelStkEditBtn').classList.remove('hidden');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  function cancelEditStock() { resetStockForm(); }
-
-  function saveStockItem(e) {
-    e.preventDefault();
-    const editId = document.getElementById('stkEditId').value;
-    const nameVal = document.getElementById('stkName').value.trim();
-    const catVal = document.getElementById('stkCategory').value;
-    const qty = parseFloat(document.getElementById('stkQty').value);
-    const min = parseFloat(document.getElementById('stkMin').value);
-
-    if (editId) {
-      const idx = appData.stock.findIndex(s => s.id === editId);
-      if (idx !== -1) {
-        appData.stock[idx] = { ...appData.stock[idx], name: nameVal, category: catVal, qty: isNaN(qty) ? 0 : qty, min: isNaN(min) ? 2 : min };
-      }
-      showLiveNotification('Stock Updated', `${nameVal} (Qty: ${isNaN(qty) ? 0 : qty})`);
-    } else {
-      appData.stock.unshift({ id: Date.now().toString(), name: nameVal, category: catVal, qty: isNaN(qty) ? 0 : qty, min: isNaN(min) ? 2 : min });
-      showLiveNotification('Stock Added', `${nameVal} (Qty: ${isNaN(qty) ? 0 : qty})`);
-    }
-    resetStockForm();
-    saveAllData();
-  }
-
-  function adjustStock(id, delta) {
-    const item = appData.stock.find(s => s.id === id);
-    if (!item) return;
-    item.qty = Math.max(0, (item.qty || 0) + delta);
-    saveAllData();
-  }
-
-  function renderStock() {
-    const qName = (document.getElementById('fltStkSearch')?.value || '').trim().toLowerCase();
-    const qCat = document.getElementById('fltStkCat')?.value || '';
-    const qStat = document.getElementById('fltStkStatus')?.value || '';
-
-    const filtered = appData.stock.filter(s => {
-      const low = s.qty <= s.min;
-      if (qName && !(s.name || '').toLowerCase().includes(qName)) return false;
-      if (qCat && s.category !== qCat) return false;
-      if (qStat === 'LOW' && !low) return false;
-      if (qStat === 'OK' && low) return false;
-      return true;
-    });
-
-    document.getElementById('stkTableBody').innerHTML = filtered.map(s => {
-      const low = s.qty <= s.min;
-      return `
-        <tr>
-          <td class="p-2 font-bold">${s.name}</td>
-          <td class="p-2 text-slate-500">${s.category}</td>
-          <td class="p-2 font-extrabold">${s.qty}</td>
-          <td class="p-2"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${low ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">${low ? 'Low' : 'OK'}</span></td>
-          <td class="p-2 text-right space-x-1 whitespace-nowrap">
-            <button onclick="adjustStock('${s.id}', -1)" class="px-2 py-1 rounded bg-slate-200 font-bold">-1</button>
-            <button onclick="adjustStock('${s.id}', 1)" class="px-2 py-1 rounded bg-sky-100 text-[#0066b2] font-bold">+1</button>
-            <button onclick="editStockItem('${s.id}')" title="Edit" class="px-2 py-1 rounded bg-amber-50 text-amber-700 border border-amber-200 font-bold"><i class="fas fa-pen"></i></button>
-            <button onclick="deleteWithUndo('stock', '${s.id}', '${s.name.replace(/'/g, '')}')" title="Delete" class="px-2 py-1 rounded bg-rose-50 text-rose-600"><i class="fas fa-trash"></i></button>
-          </td>
-        </tr>
-      `;
-    }).join('');
-  }
-
-  // SALES
-  function resetSaleForm() {
-    document.getElementById('saleEditId').value = '';
-    document.getElementById('saleDate').value = todayStr();
-    ['saleCustomer', 'saleItem', 'saleWarranty', 'saleTotal', 'salePaid'].forEach(id => document.getElementById(id).value = '');
-    document.getElementById('saleFormTitle').textContent = 'Add Machine / Spare Sale';
-    document.getElementById('saleSubmitBtn').textContent = 'Save Sale';
-    document.getElementById('cancelSaleEditBtn').classList.add('hidden');
-  }
-
-  function editSaleEntry(id) {
-    const s = appData.sales.find(item => item.id === id);
-    if (!s) return;
-    document.getElementById('saleEditId').value = s.id;
-    document.getElementById('saleDate').value = s.date || todayStr();
-    document.getElementById('saleCustomer').value = s.customer || '';
-    document.getElementById('saleItem').value = s.item || '';
-    document.getElementById('saleWarranty').value = s.warranty || '';
-    document.getElementById('saleTotal').value = s.total || '';
-    document.getElementById('salePaid').value = s.paid || '';
-
-    document.getElementById('saleFormTitle').textContent = 'Edit Sale Entry';
-    document.getElementById('saleSubmitBtn').textContent = 'Update Sale';
-    document.getElementById('cancelSaleEditBtn').classList.remove('hidden');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  function cancelEditSale() { resetSaleForm(); }
-
-  function saveSaleEntry(e) {
-    e.preventDefault();
-    const editId = document.getElementById('saleEditId').value;
-    const sDate = document.getElementById('saleDate').value;
-    const total = parseFloat(document.getElementById('saleTotal').value) || 0;
-    const paid = parseFloat(document.getElementById('salePaid').value) || 0;
-    const cust = document.getElementById('saleCustomer').value.trim();
-    const itemVal = document.getElementById('saleItem').value.trim();
-    const warVal = document.getElementById('saleWarranty').value.trim();
-    const bal = Math.max(0, total - paid);
-
-    if (editId) {
-      const idx = appData.sales.findIndex(item => item.id === editId);
-      if (idx !== -1) {
-        const oldSale = appData.sales[idx];
-        appData.sales[idx] = { ...oldSale, date: sDate, customer: cust, item: itemVal, warranty: warVal, total, paid, balance: bal };
-
-        const linkedIdx = appData.cash.findIndex(c => c.linkedId === editId || (c.type === 'In' && c.date === oldSale.date && c.desc === `Sale: ${oldSale.customer}`));
-        if (linkedIdx !== -1) {
-          if (paid > 0) {
-            appData.cash[linkedIdx].linkedId = editId;
-            appData.cash[linkedIdx].date = sDate;
-            appData.cash[linkedIdx].desc = `Sale: ${cust}`;
-            appData.cash[linkedIdx].amount = paid;
-          } else { appData.cash.splice(linkedIdx, 1); }
-        } else if (paid > 0) {
-          appData.cash.unshift({ id: (Date.now()+1).toString(), linkedId: editId, date: sDate, type: 'In', desc: `Sale: ${cust}`, amount: paid, by: currentUser });
-        }
-      }
-      showLiveNotification('Sale Updated', `${cust} • ₹${total}`);
-    } else {
-      const saleId = Date.now().toString();
-      appData.sales.unshift({ id: saleId, date: sDate, customer: cust, item: itemVal, warranty: warVal, total, paid, balance: bal, by: currentUser });
-      if (paid > 0) {
-        appData.cash.unshift({ id: (Date.now()+1).toString(), linkedId: saleId, date: sDate, type: 'In', desc: `Sale: ${cust}`, amount: paid, by: currentUser });
-      }
-      showLiveNotification('Sale Entry Saved', `${cust} • ₹${total} (${currentUser})`);
-    }
-    resetSaleForm();
-    saveAllData();
-  }
-
-  function clearSaleFilters() {
-    ['fltSaleFrom', 'fltSaleTo'].forEach(id => {
-      const el = document.getElementById(id); if (el) el.value = '';
-    });
-    Object.keys(excelExclusions.sales).forEach(k => excelExclusions.sales[k].clear());
-    updateExcelFilterButtonBadges();
-    renderSales();
-  }
-
-  function renderSales() {
-    const fFrom = document.getElementById('fltSaleFrom')?.value || '';
-    const fTo = document.getElementById('fltSaleTo')?.value || '';
-    const ex = excelExclusions.sales;
-    const hasAnyEx = Object.values(ex).some(set => set.size > 0);
-    const clearBtn = document.getElementById('saleClearSearchBtn');
-    if (clearBtn) {
-      if (fFrom || fTo || hasAnyEx) clearBtn.classList.remove('hidden');
-      else clearBtn.classList.add('hidden');
-    }
-
-    const sortedSales = [...appData.sales].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-    const filtered = sortedSales.filter(s => {
-      if (fFrom && (s.date || '').trim() < fFrom) return false;
-      if (fTo && (s.date || '').trim() > fTo) return false;
-      if (ex.customer.has(normVal(s.customer))) return false;
-      if (ex.item.has(normVal(s.item))) return false;
-      return true;
-    });
-
-    const fTot = filtered.reduce((s, x) => s + (parseFloat(x.total) || 0), 0);
-    const fPaid = filtered.reduce((s, x) => s + (parseFloat(x.paid) || 0), 0);
-    const fBal = filtered.reduce((s, x) => s + (parseFloat(x.balance) || 0), 0);
-
-    document.getElementById('saleCountBadge').textContent = `${filtered.length}`;
-    document.getElementById('saleFilteredTotal').textContent = `₹${fTot}`;
-    document.getElementById('saleFilteredPaid').textContent = `₹${fPaid}`;
-    document.getElementById('saleFilteredBal').textContent = `₹${fBal}`;
-
-    document.getElementById('saleTableBody').innerHTML = filtered.map(s => `
-      <tr>
-        <td class="p-2 whitespace-nowrap">${s.date}</td>
-        <td class="p-2 font-bold">${s.customer}</td>
-        <td class="p-2">${s.item}${s.warranty ? `<br><span class="text-[10px] text-slate-500">W: ${s.warranty}</span>` : ''}</td>
-        <td class="p-2 font-bold">₹${s.total}</td>
-        <td class="p-2 text-emerald-600 font-bold">₹${s.paid}</td>
-        <td class="p-2 font-bold ${s.balance > 0 ? 'text-amber-600' : 'text-slate-400'}">₹${s.balance || 0}</td>
-        <td class="p-2"><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-bold">${s.by || '-'}</span></td>
-        <td class="p-2 text-right whitespace-nowrap space-x-1">
-          <button onclick="shareSaleAsImage('${s.id}')" title="Share Bill" class="px-2 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold"><i class="fas fa-share-nodes"></i></button>
-          <button onclick="editSaleEntry('${s.id}')" title="Edit" class="px-2 py-1 rounded-lg bg-sky-50 text-[#0066b2] border border-sky-200 font-bold"><i class="fas fa-pen"></i></button>
-          <button onclick="deleteWithUndo('sales', '${s.id}', '${s.customer.replace(/'/g, '')}')" title="Delete" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600"><i class="fas fa-trash"></i></button>
-        </td>
-      </tr>
-    `).join('');
-  }
-
-  // PURCHASES ADD & EDIT
-  function resetPurchaseForm() {
-    document.getElementById('purEditId').value = '';
-    document.getElementById('purDate').value = todayStr();
-    ['purSupplier', 'purSpareInput', 'purModelCustom', 'purQty', 'purAmount'].forEach(id => document.getElementById(id).value = '');
-    populatePurModelOptions('');
-    document.getElementById('purFormTitle').innerHTML = `<i class="fas fa-cart-shopping text-[#0066b2] mr-2"></i><span>Purchases</span>`;
-    document.getElementById('purSubmitBtn').innerHTML = `<i class="fas fa-check-circle mr-1.5"></i>Save Purchase Entry`;
-    document.getElementById('cancelPurEditBtn').classList.add('hidden');
-  }
-
-  function editPurchaseEntry(id) {
-    const p = appData.purchases.find(item => item.id === id);
-    if (!p) return;
-    document.getElementById('purEditId').value = p.id;
-    document.getElementById('purDate').value = p.date || todayStr();
-    document.getElementById('purSupplier').value = p.supplier || '';
-    document.getElementById('purSpareInput').value = p.spareName || p.items || '';
-    populatePurModelOptions(p.spareName || '');
-    if (p.modelSize) {
-      const sel = document.getElementById('purModelSelect');
-      const opt = Array.from(sel.options).find(o => o.value === p.modelSize);
-      if (opt) { sel.value = p.modelSize; onPurModelSelectChange(); }
-      else { sel.value = '__CUSTOM__'; onPurModelSelectChange(); document.getElementById('purModelCustom').value = p.modelSize; }
-    }
-    document.getElementById('purQty').value = p.qty || '';
-    document.getElementById('purAmount').value = p.amount || '';
-
-    document.getElementById('purFormTitle').innerHTML = `<i class="fas fa-pen-to-square text-amber-600 mr-2"></i><span>Edit Purchase Entry</span>`;
-    document.getElementById('purSubmitBtn').innerHTML = `<i class="fas fa-save mr-1.5"></i>Update Purchase Entry`;
-    document.getElementById('cancelPurEditBtn').classList.remove('hidden');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  function cancelEditPurchase() { resetPurchaseForm(); }
-
-  function savePurchaseEntry(e) {
-    e.preventDefault();
-    const editId = document.getElementById('purEditId').value;
-    const pDate = document.getElementById('purDate').value;
-    const amt = parseFloat(document.getElementById('purAmount').value) || 0;
-    const sup = document.getElementById('purSupplier').value.trim();
-    const spareVal = document.getElementById('purSpareInput').value.trim();
-    const mSel = document.getElementById('purModelSelect').value;
-    const modelVal = mSel === '__CUSTOM__' ? document.getElementById('purModelCustom').value.trim() : mSel;
-    const itemsCombined = modelVal ? `${spareVal} (${modelVal})` : spareVal;
-    const qtyVal = document.getElementById('purQty').value.trim();
-
-    if (editId) {
-      const idx = appData.purchases.findIndex(item => item.id === editId);
-      if (idx !== -1) {
-        const oldPur = appData.purchases[idx];
-        appData.purchases[idx] = { ...oldPur, date: pDate, supplier: sup, spareName: spareVal, modelSize: modelVal, items: itemsCombined, qty: qtyVal, amount: amt };
-
-        const linkedIdx = appData.cash.findIndex(c =>
-          c.linkedId === editId || (c.type === 'Out' && c.date === oldPur.date && c.desc && c.desc.startsWith(`Purchase: ${oldPur.supplier}`) && (parseFloat(c.amount) === parseFloat(oldPur.amount)))
-        );
-        if (linkedIdx !== -1) {
-          if (amt > 0) {
-            appData.cash[linkedIdx].linkedId = editId;
-            appData.cash[linkedIdx].date = pDate;
-            appData.cash[linkedIdx].type = 'Out';
-            appData.cash[linkedIdx].desc = `Purchase: ${sup} - ${itemsCombined} (${qtyVal})`;
-            appData.cash[linkedIdx].amount = amt;
-          } else { appData.cash.splice(linkedIdx, 1); }
-        } else if (amt > 0) {
-          appData.cash.unshift({ id: (Date.now() + 1).toString(), linkedId: editId, date: pDate, type: 'Out', desc: `Purchase: ${sup} - ${itemsCombined} (${qtyVal})`, amount: amt, by: currentUser });
-        }
-      }
-      showLiveNotification('Purchase Updated', `${sup} • ₹${amt}`);
-    } else {
-      const newPurId = Date.now().toString();
-      appData.purchases.unshift({ id: newPurId, date: pDate, supplier: sup, spareName: spareVal, modelSize: modelVal, items: itemsCombined, qty: qtyVal, amount: amt, by: currentUser });
-      if (amt > 0) {
-        appData.cash.unshift({ id: (Date.now() + 1).toString(), linkedId: newPurId, date: pDate, type: 'Out', desc: `Purchase: ${sup} - ${itemsCombined} (${qtyVal})`, amount: amt, by: currentUser });
-      }
-      showLiveNotification('Purchase Saved', `${sup} • ₹${amt} (${currentUser})`);
-    }
-
-    resetPurchaseForm();
-    saveAllData();
-  }
-
-  function clearPurchaseFilters() {
-    ['fltPurFrom', 'fltPurTo'].forEach(id => {
-      const el = document.getElementById(id); if (el) el.value = '';
-    });
-    Object.keys(excelExclusions.purchases).forEach(k => excelExclusions.purchases[k].clear());
-    updateExcelFilterButtonBadges();
-    renderPurchases();
-  }
-
-  function renderPurchases() {
-    const fFrom = document.getElementById('fltPurFrom')?.value || '';
-    const fTo = document.getElementById('fltPurTo')?.value || '';
-    const ex = excelExclusions.purchases;
-    const hasAnyEx = Object.values(ex).some(set => set.size > 0);
-
-    const clearBtn = document.getElementById('purClearSearchBtn');
-    if (clearBtn) {
-      if (fFrom || fTo || hasAnyEx) clearBtn.classList.remove('hidden');
-      else clearBtn.classList.add('hidden');
-    }
-
-    const sortedPur = [...appData.purchases].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-    const filtered = sortedPur.filter(p => {
-      if (fFrom && (p.date || '') < fFrom) return false;
-      if (fTo && (p.date || '') > fTo) return false;
-      if (ex.supplier.has(normVal(p.supplier))) return false;
-      if (ex.items.has(normVal(p.items))) return false;
-      return true;
-    });
-
-    const totalAmt = filtered.reduce((s, p) => s + (parseFloat(p.amount) || 0), 0);
-    document.getElementById('purCountBadge').textContent = `${filtered.length}`;
-    document.getElementById('purFilteredBillsCount').textContent = `${filtered.length}`;
-    document.getElementById('purFilteredTotalBadge').textContent = `₹${totalAmt}`;
-
-    const tbody = document.getElementById('purTableBody');
-    if (filtered.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-slate-400 font-medium">No matching purchases found.</td></tr>`;
-      return;
-    }
-
-    tbody.innerHTML = filtered.map(p => `
-      <tr>
-        <td class="p-2 whitespace-nowrap">${p.date}</td>
-        <td class="p-2 font-bold">${p.supplier}</td>
-        <td class="p-2 font-medium">${p.items}</td>
-        <td class="p-2 font-semibold text-[#0066b2]">${p.qty || '-'}</td>
-        <td class="p-2 font-bold text-rose-600">₹${p.amount}</td>
-        <td class="p-2"><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-bold">${p.by || '-'}</span></td>
-        <td class="p-2 text-right whitespace-nowrap space-x-1">
-          <button onclick="editPurchaseEntry('${p.id}')" title="Edit" class="px-2 py-1 rounded-lg bg-sky-50 text-[#0066b2] border border-sky-200 font-bold"><i class="fas fa-pen"></i></button>
-          <button onclick="deleteWithUndo('purchases', '${p.id}', '${(p.supplier || '').replace(/'/g, '')}')" title="Delete" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600"><i class="fas fa-trash"></i></button>
-        </td>
-      </tr>
-    `).join('');
-  }
-
-  // TVS XL KM TRACKER
-  function saveXlEntry(e) {
-    e.preventDefault();
-    const dt = document.getElementById('xlDate').value;
-    const mRaw = document.getElementById('xlMorning').value;
-    const eRaw = document.getElementById('xlEvening').value;
-    if (mRaw === '' && eRaw === '') return;
-
-    const mVal = mRaw !== '' ? round1(mRaw) : null;
-    const eVal = eRaw !== '' ? round1(eRaw) : null;
-
-    const existingIdx = appData.xlLogs.findIndex(x => x.date === dt);
-    if (existingIdx !== -1) {
-      const old = appData.xlLogs[existingIdx];
-      appData.xlLogs[existingIdx] = {
-        ...old,
-        morning: mVal !== null ? mVal : (old.morning ?? old.dayStart ?? old.start ?? null),
-        evening: eVal !== null ? eVal : (old.evening ?? old.dayEnd ?? old.end ?? null),
-        by: currentUser
-      };
-    } else {
-      appData.xlLogs.unshift({ id: Date.now().toString(), date: dt, morning: mVal, evening: eVal, by: currentUser });
-    }
-
-    document.getElementById('xlMorning').value = '';
-    document.getElementById('xlEvening').value = '';
-    saveAllData();
-    showLiveNotification('TVS XL KM Saved', `${dt} reading updated.`);
-  }
-
-  function editXlRow(date) {
-    const row = appData.xlLogs.find(x => x.date === date);
-    if (!row) return;
-    document.getElementById('xlDate').value = row.date;
-    const m = row.morning ?? row.dayStart ?? row.start;
-    const ev = row.evening ?? row.dayEnd ?? row.end;
-    document.getElementById('xlMorning').value = (m !== null && m !== undefined) ? m : '';
-    document.getElementById('xlEvening').value = (ev !== null && ev !== undefined) ? ev : '';
-  }
-
-  function clearXlFilter() {
-    document.getElementById('fltXlFrom').value = '';
-    document.getElementById('fltXlTo').value = '';
-    renderXlLogs();
-  }
-
-  function getComputedXlRows() {
-    const asc = [...appData.xlLogs].sort((a, b) => (a.date || '').localeCompare(b.date || ''));
-    const computed = asc.map((x, idx) => {
-      const m = x.morning ?? x.dayStart ?? x.start ?? null;
-      const ev = x.evening ?? x.dayEnd ?? x.end ?? null;
-      const dayKm = (m !== null && ev !== null) ? round1(Math.max(0, round1(ev) - round1(m))) : round1(x.dayKm ?? x.km ?? 0);
-
-      let nightKm = 0;
-      if (ev !== null && idx + 1 < asc.length) {
-        const nextRow = asc[idx + 1];
-        const nextM = nextRow.morning ?? nextRow.dayStart ?? nextRow.start ?? null;
-        if (nextM !== null) nightKm = round1(Math.max(0, round1(nextM) - round1(ev)));
-      }
-      return { ...x, m, ev, dayKm, nightKm, totalKm: round1(dayKm + nightKm) };
-    });
-    return computed.reverse();
-  }
-
-  function renderXlLogs() {
-    const today = todayStr();
-    const mo = monthPrefixStr();
-    const allRows = getComputedXlRows();
-
-    const calcSum = (fn) => {
-      let d = 0, n = 0;
-      allRows.filter(x => fn(x.date)).forEach(x => { d += x.dayKm; n += x.nightKm; });
-      return { day: round1(d), night: round1(n), total: round1(d + n) };
-    };
-
-    const tS = calcSum(d => d === today);
-    const wS = calcSum(d => isInCurrentWeek(d));
-    const mS = calcSum(d => (d || '').startsWith(mo));
-
-    document.getElementById('xlTodayTotal').textContent = `${fmt1(tS.total)} km`;
-    document.getElementById('xlTodaySplit').textContent = `Day: ${fmt1(tS.day)} • Night: ${fmt1(tS.night)}`;
-    document.getElementById('xlWeekTotal').textContent = `${fmt1(wS.total)} km`;
-    document.getElementById('xlWeekSplit').textContent = `Day: ${fmt1(wS.day)} • Night: ${fmt1(wS.night)}`;
-    document.getElementById('xlMonthTotal').textContent = `${fmt1(mS.total)} km`;
-    document.getElementById('xlMonthSplit').textContent = `Day: ${fmt1(mS.day)} • Night: ${fmt1(mS.night)}`;
-
-    const fFrom = document.getElementById('fltXlFrom')?.value || '';
-    const fTo = document.getElementById('fltXlTo')?.value || '';
-    const clrBtn = document.getElementById('xlClearFltBtn');
-    if (clrBtn) { if (fFrom || fTo) clrBtn.classList.remove('hidden'); else clrBtn.classList.add('hidden'); }
-
-    const filtered = allRows.filter(x => (!fFrom || x.date >= fFrom) && (!fTo || x.date <= fTo));
-    const fD = round1(filtered.reduce((s, x) => s + x.dayKm, 0));
-    const fN = round1(filtered.reduce((s, x) => s + x.nightKm, 0));
-    document.getElementById('xlFilteredSummary').textContent = `Day: ${fmt1(fD)} • Night: ${fmt1(fN)} • Total: ${fmt1(fD + fN)} km`;
-
-    document.getElementById('xlTableBody').innerHTML = filtered.map(x => `
-      <tr>
-        <td class="p-2 font-bold whitespace-nowrap">${x.date}</td>
-        <td class="p-2">${x.m !== null ? fmt1(x.m) : '-'}</td>
-        <td class="p-2">${x.ev !== null ? fmt1(x.ev) : '<span class="text-amber-600">...</span>'}</td>
-        <td class="p-2 font-bold text-[#0066b2]">${fmt1(x.dayKm)}</td>
-        <td class="p-2 font-bold text-indigo-700">${fmt1(x.nightKm)}</td>
-        <td class="p-2 font-extrabold text-emerald-700">${fmt1(x.totalKm)} km</td>
-        <td class="p-2 text-right whitespace-nowrap space-x-1">
-          <button onclick="editXlRow('${x.date}')" class="px-2 py-1 rounded bg-sky-50 text-[#0066b2]"><i class="fas fa-pen"></i></button>
-          <button onclick="deleteWithUndo('xlLogs', '${x.id}', '${x.date} XL KM')" class="px-2 py-1 rounded bg-rose-50 text-rose-600"><i class="fas fa-trash"></i></button>
-        </td>
-      </tr>
-    `).join('');
-  }
-
-  // EB UNIT TRACKER
-  function saveEbEntry(e) {
-    e.preventDefault();
-    const dt = document.getElementById('ebDate').value;
-    const mRaw = document.getElementById('ebMorning').value;
-    const eRaw = document.getElementById('ebEvening').value;
-    if (mRaw === '' && eRaw === '') return;
-
-    const mVal = mRaw !== '' ? round1(mRaw) : null;
-    const eVal = eRaw !== '' ? round1(eRaw) : null;
-
-    const existingIdx = appData.ebLogs.findIndex(x => x.date === dt);
-    if (existingIdx !== -1) {
-      const old = appData.ebLogs[existingIdx];
-      appData.ebLogs[existingIdx] = {
-        ...old,
-        morning: mVal !== null ? mVal : (old.morning ?? old.dayStart ?? old.start ?? null),
-        evening: eVal !== null ? eVal : (old.evening ?? old.dayEnd ?? old.end ?? null),
-        by: currentUser
-      };
-    } else {
-      appData.ebLogs.unshift({ id: Date.now().toString(), date: dt, morning: mVal, evening: eVal, by: currentUser });
-    }
-
-    document.getElementById('ebMorning').value = '';
-    document.getElementById('ebEvening').value = '';
-    saveAllData();
-    showLiveNotification('EB Units Saved', `${dt} reading updated.`);
-  }
-
-  function editEbRow(date) {
-    const row = appData.ebLogs.find(x => x.date === date);
-    if (!row) return;
-    document.getElementById('ebDate').value = row.date;
-    const m = row.morning ?? row.dayStart ?? row.start;
-    const ev = row.evening ?? row.dayEnd ?? row.end;
-    document.getElementById('ebMorning').value = (m !== null && m !== undefined) ? m : '';
-    document.getElementById('ebEvening').value = (ev !== null && ev !== undefined) ? ev : '';
-  }
-
-  function clearEbFilter() {
-    document.getElementById('fltEbFrom').value = '';
-    document.getElementById('fltEbTo').value = '';
-    renderEbLogs();
-  }
-
-  function getComputedEbRows() {
-    const asc = [...appData.ebLogs].sort((a, b) => (a.date || '').localeCompare(b.date || ''));
-    const computed = asc.map((x, idx) => {
-      const m = x.morning ?? x.dayStart ?? x.start ?? null;
-      const ev = x.evening ?? x.dayEnd ?? x.end ?? null;
-      const dayUnits = (m !== null && ev !== null) ? round1(Math.max(0, round1(ev) - round1(m))) : round1(x.dayUnits ?? x.units ?? 0);
-
-      let nightUnits = 0;
-      if (ev !== null && idx + 1 < asc.length) {
-        const nextRow = asc[idx + 1];
-        const nextM = nextRow.morning ?? nextRow.dayStart ?? nextRow.start ?? null;
-        if (nextM !== null) nightUnits = round1(Math.max(0, round1(nextM) - round1(ev)));
-      }
-      return { ...x, m, ev, dayUnits, nightUnits, totalUnits: round1(dayUnits + nightUnits) };
-    });
-    return computed.reverse();
-  }
-
-  function renderEbLogs() {
-    const today = todayStr();
-    const mo = monthPrefixStr();
-    const allRows = getComputedEbRows();
-
-    const calcSum = (fn) => {
-      let d = 0, n = 0;
-      allRows.filter(x => fn(x.date)).forEach(x => { d += x.dayUnits; n += x.nightUnits; });
-      return { day: round1(d), night: round1(n), total: round1(d + n) };
-    };
-
-    const tS = calcSum(d => d === today);
-    const wS = calcSum(d => isInCurrentWeek(d));
-    const mS = calcSum(d => (d || '').startsWith(mo));
-
-    document.getElementById('ebTodayTotal').textContent = `${fmt1(tS.total)} U`;
-    document.getElementById('ebTodaySplit').textContent = `Day: ${fmt1(tS.day)} • Night: ${fmt1(tS.night)}`;
-    document.getElementById('ebWeekTotal').textContent = `${fmt1(wS.total)} U`;
-    document.getElementById('ebWeekSplit').textContent = `Day: ${fmt1(wS.day)} • Night: ${fmt1(wS.night)}`;
-    document.getElementById('ebMonthTotal').textContent = `${fmt1(mS.total)} U`;
-    document.getElementById('ebMonthSplit').textContent = `Day: ${fmt1(mS.day)} • Night: ${fmt1(mS.night)}`;
-
-    const fFrom = document.getElementById('fltEbFrom')?.value || '';
-    const fTo = document.getElementById('fltEbTo')?.value || '';
-    const clrBtn = document.getElementById('ebClearFltBtn');
-    if (clrBtn) { if (fFrom || fTo) clrBtn.classList.remove('hidden'); else clrBtn.classList.add('hidden'); }
-
-    const filtered = allRows.filter(x => (!fFrom || x.date >= fFrom) && (!fTo || x.date <= fTo));
-    const fD = round1(filtered.reduce((s, x) => s + x.dayUnits, 0));
-    const fN = round1(filtered.reduce((s, x) => s + x.nightUnits, 0));
-    document.getElementById('ebFilteredSummary').textContent = `Day: ${fmt1(fD)} • Night: ${fmt1(fN)} • Total: ${fmt1(fD + fN)} U`;
-
-    document.getElementById('ebTableBody').innerHTML = filtered.map(x => `
-      <tr>
-        <td class="p-2 font-bold whitespace-nowrap">${x.date}</td>
-        <td class="p-2">${x.m !== null ? fmt1(x.m) : '-'}</td>
-        <td class="p-2">${x.ev !== null ? fmt1(x.ev) : '<span class="text-amber-600">...</span>'}</td>
-        <td class="p-2 font-bold text-amber-600">${fmt1(x.dayUnits)}</td>
-        <td class="p-2 font-bold text-slate-700">${fmt1(x.nightUnits)}</td>
-        <td class="p-2 font-extrabold text-rose-600">${fmt1(x.totalUnits)} U</td>
-        <td class="p-2 text-right whitespace-nowrap space-x-1">
-          <button onclick="editEbRow('${x.date}')" class="px-2 py-1 rounded bg-sky-50 text-[#0066b2]"><i class="fas fa-pen"></i></button>
-          <button onclick="deleteWithUndo('ebLogs', '${x.id}', '${x.date} EB Unit')" class="px-2 py-1 rounded bg-rose-50 text-rose-600"><i class="fas fa-trash"></i></button>
-        </td>
-      </tr>
-    `).join('');
-  }
-
-  // STAFF ATTENDANCE
-  function calcWorkedMinutes(inTime, outTime) {
-    if (!inTime || !outTime) return 0;
-    const [ih, im] = inTime.split(':').map(Number);
-    const [oh, om] = outTime.split(':').map(Number);
-    const diff = (oh * 60 + om) - (ih * 60 + im);
-    return diff > 0 ? diff : 0;
-  }
-  function formatHours(mins) {
-    const h = Math.floor(mins / 60);
-    const m = mins % 60;
-    return `${h}h ${m}m`;
-  }
-  function saveAttendanceEntry(e) {
-    e.preventDefault();
-    const dt = document.getElementById('attDate').value;
-    const staff = document.getElementById('attStaff').value;
-    const tIn = document.getElementById('attIn').value;
-    const tOut = document.getElementById('attOut').value;
-    const mins = calcWorkedMinutes(tIn, tOut);
-
-    const existingIdx = appData.attendance.findIndex(a => a.date === dt && a.staff === staff);
-    if (existingIdx !== -1) appData.attendance[existingIdx] = { ...appData.attendance[existingIdx], timeIn: tIn, timeOut: tOut, minutes: mins };
-    else appData.attendance.unshift({ id: Date.now().toString(), date: dt, staff, timeIn: tIn, timeOut: tOut, minutes: mins });
-
-    document.getElementById('attOut').value = '';
-    saveAllData();
-    showLiveNotification('Attendance Updated', `${staff} (${dt}) • In: ${tIn}${tOut ? ' Out: ' + tOut : ''}`);
-  }
-  function editAttRow(id) {
-    const a = appData.attendance.find(x => x.id === id);
-    if (!a) return;
-    document.getElementById('attDate').value = a.date;
-    document.getElementById('attStaff').value = a.staff;
-    document.getElementById('attIn').value = a.timeIn;
-    document.getElementById('attOut').value = a.timeOut || '';
-  }
-  function renderAttendance() {
-    const picker = document.getElementById('attMonthPicker');
-    if (picker && !picker.value) picker.value = monthPrefixStr();
-    const selectedMonth = picker?.value || monthPrefixStr();
-    const staffList = ['Sakthi', 'Srini', 'Varshini'];
-
-    document.getElementById('attSummaryGrid').innerHTML = staffList.map(st => {
-      const monthRows = appData.attendance.filter(a => a.staff === st && (a.date || '').startsWith(selectedMonth));
-      const uniqueDays = new Set(monthRows.map(a => a.date)).size;
-      const mMins = monthRows.reduce((s, a) => s + (a.minutes || 0), 0);
-
-      return `
-        <div class="p-3 rounded-2xl border border-slate-200 bg-slate-50/70">
-          <p class="text-xs font-extrabold text-[#0066b2] mb-1.5"><i class="fas fa-user mr-1"></i>${st}</p>
-          <div class="grid grid-cols-2 gap-1.5 text-center text-[10px]">
-            <div class="bg-white p-2 rounded-lg border"><span class="text-slate-400 block">Present Days</span><b class="text-sm text-emerald-700">${uniqueDays} Days</b></div>
-            <div class="bg-white p-2 rounded-lg border"><span class="text-slate-400 block">Total Hours</span><b class="text-sm text-indigo-700">${formatHours(mMins)}</b></div>
-          </div>
-        </div>
-      `;
-    }).join('');
-
-    const sorted = [...appData.attendance].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-    document.getElementById('attTableBody').innerHTML = sorted.map(a => `
-      <tr>
-        <td class="p-2 font-bold">${a.date}</td>
-        <td class="p-2 font-extrabold text-[#0066b2]">${a.staff}</td>
-        <td class="p-2 text-emerald-700 font-bold">${a.timeIn || '-'}</td>
-        <td class="p-2 text-rose-600 font-bold">${a.timeOut || '<span class="text-amber-600">Working</span>'}</td>
-        <td class="p-2 font-extrabold">${a.timeOut ? formatHours(a.minutes || 0) : '-'}</td>
-        <td class="p-2 text-right space-x-1">
-          <button onclick="editAttRow('${a.id}')" class="px-2 py-1 rounded bg-sky-50 text-[#0066b2]"><i class="fas fa-pen"></i></button>
-          <button onclick="deleteWithUndo('attendance', '${a.id}', '${a.staff} Attendance')" class="px-2 py-1 rounded bg-rose-50 text-rose-600"><i class="fas fa-trash"></i></button>
-        </td>
-      </tr>
-    `).join('');
-  }
-
-  function downloadAttendanceExcel() {
-    const selectedMonth = document.getElementById('attMonthPicker')?.value || monthPrefixStr();
-    const staffList = ['Sakthi', 'Srini', 'Varshini'];
-
-    let csv = `Attendance Summary for Month: ${selectedMonth}\n`;
-    csv += 'Staff Name,Total Present Days,Total Worked Hours\n';
-    staffList.forEach(st => {
-      const rows = appData.attendance.filter(a => a.staff === st && (a.date || '').startsWith(selectedMonth));
-      const days = new Set(rows.map(a => a.date)).size;
-      const mins = rows.reduce((s, a) => s + (a.minutes || 0), 0);
-      csv += `"${st}",${days},"${formatHours(mins)}"\n`;
-    });
-
-    csv += '\nDaily Attendance Log\n';
-    csv += 'Date,Staff Name,Day In,Day Out,Worked Hours\n';
-    const logs = [...appData.attendance]
-      .filter(a => (a.date || '').startsWith(selectedMonth))
-      .sort((a, b) => (a.date || '').localeCompare(b.date || ''));
-    logs.forEach(a => {
-      csv += `"${a.date}","${a.staff}","${a.timeIn || '-'}","${a.timeOut || '-'}","${a.timeOut ? formatHours(a.minutes || 0) : '-'}"\n`;
-    });
-
-    const link = document.createElement('a');
-    link.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
-    link.download = `Himalayas_Attendance_${selectedMonth}.csv`;
-    link.click();
-  }
-
-  // LEAVE FORM
-  function saveLeaveEntry(e) {
-    e.preventDefault();
-    const staff = document.getElementById('lvStaff').value;
-    const fromD = document.getElementById('lvFrom').value;
-    const toD = document.getElementById('lvTo').value;
-    const reason = document.getElementById('lvReason').value.trim();
-
-    const d1 = new Date(fromD);
-    const d2 = new Date(toD);
-    const diffDays = Math.max(1, Math.round((d2 - d1) / (1000 * 60 * 60 * 24)) + 1);
-
-    appData.leaves.unshift({ id: Date.now().toString(), staff, fromDate: fromD, toDate: toD, days: diffDays, reason });
-    document.getElementById('lvReason').value = '';
-    saveAllData();
-    showLiveNotification('Leave Submitted', `${staff} (${diffDays} day(s))`);
-  }
-
-  function renderLeaves() {
-    const sorted = [...appData.leaves].sort((a, b) => (b.fromDate || '').localeCompare(a.fromDate || ''));
-    document.getElementById('leaveTableBody').innerHTML = sorted.map(l => `
-      <tr>
-        <td class="p-2 font-extrabold text-purple-800">${l.staff}</td>
-        <td class="p-2 font-bold">${l.fromDate}</td>
-        <td class="p-2 font-bold">${l.toDate}</td>
-        <td class="p-2"><span class="px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 font-bold text-[10px]">${l.days} Day(s)</span></td>
-        <td class="p-2 font-medium">${l.reason}</td>
-        <td class="p-2 text-right">
-          <button onclick="deleteWithUndo('leaves', '${l.id}', '${l.staff} Leave')" class="text-rose-500 p-1"><i class="fas fa-trash"></i></button>
-        </td>
-      </tr>
-    `).join('');
-  }
-
-  // PROFIT & LOSS + PENDING + STOCK BAR CHART
-  function renderPnlChart() {
-    const today = todayStr();
-    const mo = monthPrefixStr();
-
-    const srvPending = appData.services.reduce((s, x) => s + (parseFloat(x.pending) || 0), 0);
-    const salePending = appData.sales.reduce((s, x) => s + (parseFloat(x.balance) || 0), 0);
-    const totalPending = srvPending + salePending;
-    const totalStockQty = appData.stock.reduce((s, x) => s + (parseFloat(x.qty) || 0), 0);
-
-    const maxOverall = Math.max(totalPending, totalStockQty, 1);
-
-    document.getElementById('overallPendingStockChart').innerHTML = `
-      <div class="flex items-center justify-between">
-        <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Pending & Stock Overview</h4>
-        <span class="text-[11px] font-bold text-[#0066b2]">Live Status</span>
-      </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div class="bg-white p-3 rounded-xl border border-amber-200">
-          <div class="flex justify-between text-xs font-extrabold mb-1">
-            <span class="text-amber-800">Total Pending Amount</span>
-            <span class="text-amber-600">₹${totalPending}</span>
-          </div>
-          <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
-            <div class="h-full bg-amber-500 rounded-full" style="width:${Math.round((totalPending/maxOverall)*100)}%"></div>
-          </div>
-          <p class="text-[10px] text-slate-500 mt-1">Service: ₹${srvPending} • Sales: ₹${salePending}</p>
-        </div>
-        <div class="bg-white p-3 rounded-xl border border-sky-200">
-          <div class="flex justify-between text-xs font-extrabold mb-1">
-            <span class="text-[#0066b2]">Total Stock Quantity</span>
-            <span class="text-[#0066b2]">${totalStockQty} Units (${appData.stock.length} Items)</span>
-          </div>
-          <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
-            <div class="h-full bg-[#0066b2] rounded-full" style="width:${Math.round((totalStockQty/maxOverall)*100)}%"></div>
-          </div>
-          <p class="text-[10px] text-slate-500 mt-1">Low Stock Alerts: ${appData.stock.filter(s => s.qty <= s.min).length}</p>
-        </div>
-      </div>
-    `;
-
-    const periods = [
-      { title: 'Daily (Today)', filter: (d) => d === today },
-      { title: 'This Week (Sun–Sat)', filter: (d) => isInCurrentWeek(d) },
-      { title: 'Monthly (1st–End)', filter: (d) => (d || '').startsWith(mo) }
-    ];
-
-    document.getElementById('pnlCardsContainer').innerHTML = periods.map(p => {
-      const cashIn = appData.cash.filter(c => c.type === 'In' && p.filter(c.date)).reduce((s, c) => s + (parseFloat(c.amount) || 0), 0);
-      const cashOut = appData.cash.filter(c => c.type === 'Out' && p.filter(c.date)).reduce((s, c) => s + (parseFloat(c.amount) || 0), 0);
-      const periodPending = appData.services.filter(s => p.filter(s.date)).reduce((s, x) => s + (parseFloat(x.pending) || 0), 0) +
-                            appData.sales.filter(s => p.filter(s.date)).reduce((s, x) => s + (parseFloat(x.balance) || 0), 0);
-      const net = cashIn - cashOut;
-      const isProfit = net >= 0;
-      const maxBar = Math.max(cashIn, cashOut, periodPending, 1);
-
-      return `
-        <div class="p-4 rounded-2xl border-2 ${isProfit ? 'border-emerald-200 bg-emerald-50/30' : 'border-rose-200 bg-rose-50/30'} flex flex-col justify-between space-y-3">
-          <div>
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-extrabold text-slate-700">${p.title}</span>
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${isProfit ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
-                ${isProfit ? 'PROFIT' : 'LOSS'}
-              </span>
-            </div>
-            <p class="text-2xl font-extrabold mt-1 ${isProfit ? 'text-emerald-600' : 'text-rose-600'}">
-              ${isProfit ? '+' : '-'}₹${Math.abs(net)}
-            </p>
-          </div>
-
-          <div class="space-y-2 pt-2 border-t border-slate-200/70">
-            <div>
-              <div class="flex justify-between text-[11px] font-bold mb-0.5"><span class="text-emerald-700">Cash-In</span><span class="text-emerald-700">₹${cashIn}</span></div>
-              <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden"><div class="h-full bg-emerald-500 rounded-full" style="width:${Math.round((cashIn/maxBar)*100)}%"></div></div>
-            </div>
-            <div>
-              <div class="flex justify-between text-[11px] font-bold mb-0.5"><span class="text-rose-700">Cash-Out</span><span class="text-rose-700">₹${cashOut}</span></div>
-              <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden"><div class="h-full bg-rose-500 rounded-full" style="width:${Math.round((cashOut/maxBar)*100)}%"></div></div>
-            </div>
-            <div>
-              <div class="flex justify-between text-[11px] font-bold mb-0.5"><span class="text-amber-700">Pending</span><span class="text-amber-700">₹${periodPending}</span></div>
-              <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden"><div class="h-full bg-amber-500 rounded-full" style="width:${Math.round((periodPending/maxBar)*100)}%"></div></div>
-            </div>
-          </div>
-        </div>
-      `;
-    }).join('');
-  }
-
-  // QUOTES & BILLS
-  function renderQuoteRowsEditor() {
-    document.getElementById('quoteItemsContainer').innerHTML = quoteRows.map((row, idx) => `
-      <div class="grid grid-cols-12 gap-1.5 items-center">
-        <input type="text" value="${row.desc}" placeholder="Machine & Job Work" oninput="updateQuoteRow(${idx}, 'desc', this.value)" class="col-span-6 px-2.5 py-2 rounded-lg border border-slate-300">
-        <input type="text" value="${row.spare}" placeholder="Spare & Spec" oninput="updateQuoteRow(${idx}, 'spare', this.value)" class="col-span-3 px-2.5 py-2 rounded-lg border border-slate-300">
-        <input type="number" value="${row.rate}" placeholder="Amount ₹" min="0" step="any" oninput="updateQuoteRow(${idx}, 'rate', this.value)" class="col-span-2 px-2 py-2 rounded-lg border border-slate-300">
-        <button type="button" onclick="removeQuoteRow(${idx})" class="col-span-1 text-rose-500 text-center"><i class="fas fa-times"></i></button>
-      </div>
-    `).join('');
-  }
-
-  function addQuoteRow() { quoteRows.push({ desc: '', spare: '', rate: '' }); renderQuoteRowsEditor(); renderQuotePreview(); }
-  function removeQuoteRow(idx) { if (quoteRows.length <= 1) return; quoteRows.splice(idx, 1); renderQuoteRowsEditor(); renderQuotePreview(); }
-  function updateQuoteRow(idx, field, val) { quoteRows[idx][field] = val; renderQuotePreview(); }
-
-  function renderQuotePreview() {
-    document.getElementById('prevDocType').textContent = document.getElementById('docType').value;
-    document.getElementById('prevDocTag').textContent = document.getElementById('docNo').value || 'TAG-102';
-    document.getElementById('prevDocDate').textContent = todayStr();
-    document.getElementById('prevCustName').textContent = document.getElementById('docCustName').value || 'Valued Customer';
-    document.getElementById('prevCustPhone').textContent = document.getElementById('docCustPhone').value || '';
-
-    let subTotal = 0;
-    document.getElementById('prevItemsBody').innerHTML = quoteRows.map(r => {
-      const amt = parseFloat(r.rate) || 0;
-      subTotal += amt;
-      return `<tr><td class="p-2 font-medium text-slate-800">${r.desc || '-'}</td><td class="p-2 text-slate-700">${r.spare || '-'}</td><td class="p-2 text-right font-extrabold text-slate-900">₹${amt.toLocaleString('en-IN')}</td></tr>`;
-    }).join('');
-
-    const paidInput = document.getElementById('docPaidAmt').value;
-    const pendInput = document.getElementById('docPendingAmt').value;
-    const paidVal = paidInput !== '' ? (parseFloat(paidInput) || 0) : subTotal;
-    const pendVal = pendInput !== '' ? (parseFloat(pendInput) || 0) : Math.max(0, subTotal - paidVal);
-
-    document.getElementById('prevPaidAmt').textContent = `₹${paidVal.toLocaleString('en-IN')}`;
-    document.getElementById('prevPendingAmt').textContent = `₹${pendVal.toLocaleString('en-IN')}`;
-
-    const qrDiv = document.getElementById('billQrCode');
-    qrDiv.innerHTML = '';
-    const qrAmt = pendVal > 0 ? pendVal : subTotal;
-    new QRCode(qrDiv, { text: `upi://pay?pa=sakthiimech3@okicici&pn=Himalayas%20Cooling%20System&am=${qrAmt > 0 ? qrAmt : ''}&cu=INR`, width: 56, height: 56 });
-  }
-
-  async function downloadBillImage(shareWhatsApp = true) {
-    const el = document.getElementById('printArea');
-    const fileName = `${document.getElementById('docNo').value || 'Himalayas-Bill'}.png`;
-    await shareElementAsImage(el, fileName, 'Himalayas Cooling System Bill');
-  }
-
-  function refreshAllViews() {
-    const today = todayStr();
-    const todayCashIn = appData.cash.filter(c => c.type === 'In' && c.date === today).reduce((s, c) => s + (parseFloat(c.amount) || 0), 0);
-    const todayCashOut = appData.cash.filter(c => c.type === 'Out' && c.date === today).reduce((s, c) => s + (parseFloat(c.amount) || 0), 0);
-    const srvPending = appData.services.reduce((s, x) => s + (parseFloat(x.pending) || 0), 0);
-    const salePending = appData.sales.reduce((s, x) => s + (parseFloat(x.balance) || 0), 0);
-    const youGiveTotal = appData.youGive.filter(y => !y.paid).reduce((s, y) => s + (parseFloat(y.amount) || 0), 0);
-    const lowCount = appData.stock.filter(s => s.qty <= s.min).length;
-
-    document.getElementById('kpiCashIn').textContent = `₹${todayCashIn}`;
-    document.getElementById('kpiCashOut').textContent = `₹${todayCashOut}`;
-    document.getElementById('kpiPending').textContent = `₹${srvPending + salePending}`;
-    document.getElementById('kpiYouGive').textContent = `₹${youGiveTotal}`;
-    document.getElementById('kpiLowStock').textContent = `${lowCount}`;
-
-    updateExcelFilterButtonBadges();
-    renderCash(); renderServices(); renderSales(); renderStock(); renderPurchases();
-    renderXlLogs(); renderEbLogs(); renderAttendance(); renderLeaves(); renderReminders(); renderPnlChart();
-  }
-
-  // UNIFIED DATE-WISE DESCENDING EXCEL GENERATOR
-  function generateUnifiedExcel(filterFn, labelName) {
-    const catFlt = document.getElementById('excelCatFilter')?.value || '';
-    const partyFlt = (document.getElementById('excelPartyFilter')?.value || '').trim().toLowerCase();
-
-    const rows = [];
-    if (!catFlt || catFlt === 'Service') {
-      appData.services.forEach(s => {
-        if (!filterFn(s.date)) return;
-        const searchStr = `${s.ref || ''} ${s.customer || ''} ${s.place || ''}`.toLowerCase();
-        if (partyFlt && !searchStr.includes(partyFlt)) return;
-        rows.push({ date: s.date || '', id: s.id || '0', category: 'Service', ref: s.ref || '', party: `${s.customer || ''} (${s.place || ''})`, machine: `${s.machine || ''} - ${s.brand || ''}`, details: s.work || '', sparesQty: s.spares || '', cashIn: (parseFloat(s.varavu) || 0) + (parseFloat(s.advance) || 0), cashOut: 0, pending: parseFloat(s.pending) || 0, staff: s.by || '' });
-      });
-    }
-    if (!catFlt || catFlt === 'Purchase') {
-      appData.purchases.forEach(p => {
-        if (!filterFn(p.date)) return;
-        const searchStr = `${p.supplier || ''} ${p.items || ''}`.toLowerCase();
-        if (partyFlt && !searchStr.includes(partyFlt)) return;
-        rows.push({ date: p.date || '', id: p.id || '0', category: 'Purchase', ref: '', party: p.supplier || '', machine: '', details: p.items || '', sparesQty: p.qty || '', cashIn: 0, cashOut: parseFloat(p.amount) || 0, pending: 0, staff: p.by || '' });
-      });
-    }
-    if (!catFlt || catFlt === 'Sale') {
-      appData.sales.forEach(sl => {
-        if (!filterFn(sl.date)) return;
-        const searchStr = `${sl.customer || ''} ${sl.item || ''}`.toLowerCase();
-        if (partyFlt && !searchStr.includes(partyFlt)) return;
-        rows.push({ date: sl.date || '', id: sl.id || '0', category: 'Sale', ref: 'SALE', party: sl.customer || '', machine: sl.item || '', details: sl.warranty || 'Sale', sparesQty: '', cashIn: parseFloat(sl.paid) || 0, cashOut: 0, pending: parseFloat(sl.balance) || 0, staff: sl.by || '' });
-      });
-    }
-    if (!catFlt || catFlt === 'Cash') {
-      appData.cash.forEach(c => {
-        if (!filterFn(c.date) || c.linkedId) return;
-        if (c.desc && (c.desc.startsWith('Service: ') || c.desc.startsWith('Purchase: ') || c.desc.startsWith('Sale: '))) return;
-        if (partyFlt && !(c.desc || '').toLowerCase().includes(partyFlt)) return;
-        rows.push({ date: c.date || '', id: c.id || '0', category: c.type === 'In' ? 'Cash-In' : 'Cash-Out', ref: '', party: c.desc || '', machine: '', details: `Manual Cash ${c.type}`, sparesQty: '', cashIn: c.type === 'In' ? (parseFloat(c.amount) || 0) : 0, cashOut: c.type === 'Out' ? (parseFloat(c.amount) || 0) : 0, pending: 0, staff: c.by || '' });
-      });
-    }
-
-    rows.sort((a, b) => b.date !== a.date ? b.date.localeCompare(a.date) : String(b.id).localeCompare(String(a.id)));
-
-    const totIn = rows.reduce((s, r) => s + r.cashIn, 0);
-    const totOut = rows.reduce((s, r) => s + r.cashOut, 0);
-    const totPen = rows.reduce((s, r) => s + r.pending, 0);
-
-    let csv = 'Date,Category,Tag / Reference,Customer / Supplier,Machine / Brand,Work / Item Details,Spares / Qty,Cash In (₹),Cash Out (₹),Pending (₹),Entered By\n';
-    rows.forEach(r => {
-      const esc = (v) => `"${String(v || '').replace(/"/g, '""')}"`;
-      csv += `${esc(r.date)},${esc(r.category)},${esc(r.ref)},${esc(r.party)},${esc(r.machine)},${esc(r.details)},${esc(r.sparesQty)},${r.cashIn},${r.cashOut},${r.pending},${esc(r.staff)}\n`;
-    });
-    csv += `"TOTAL","","","","","","",${totIn},${totOut},${totPen},""\n`;
-
-    const suffix = partyFlt ? `_${partyFlt.replace(/[^a-zA-Z0-9]/g, '_')}` : '';
-    const link = document.createElement('a');
-    link.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
-    link.download = `Himalayas_${labelName}${suffix}_${todayStr()}.csv`;
-    link.click();
-  }
-
-  function downloadExcelReport(period) {
-    const today = todayStr();
-    const mo = monthPrefixStr();
-    if (period === 'daily') generateUnifiedExcel((d) => d === today, 'Today_Report');
-    else if (period === 'weekly') {
-      const { start, end } = currentWeekRange();
-      generateUnifiedExcel((dt) => isInCurrentWeek(dt), `Week_${start}_to_${end}`);
-    } else generateUnifiedExcel((dt) => (dt || '').startsWith(mo), `Month_${mo}`);
-  }
-
-  function downloadExcelSingleDate() {
-    const targetDate = document.getElementById('excelSingleDate').value;
-    if (!targetDate) { showLiveNotification('Select Date', 'Please select a date first.'); return; }
-    generateUnifiedExcel((d) => d === targetDate, `Date_${targetDate}`);
-  }
-
-  function downloadExcelDateRange() {
-    const fromDate = document.getElementById('excelFromDate').value;
-    const toDate = document.getElementById('excelToDate').value;
-    if (!fromDate || !toDate) { showLiveNotification('Select Date Range', 'Please select From Date and To Date.'); return; }
-    const start = fromDate <= toDate ? fromDate : toDate;
-    const end = fromDate <= toDate ? toDate : fromDate;
-    generateUnifiedExcel((d) => d >= start && d <= end, `${start}_to_${end}`);
-  }
-
-  function exportBackup() {
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' }));
-    a.download = `Himalayas_Backup_${todayStr()}.json`;
-    a.click();
-  }
-
-  function importBackup(e) {
-    const file = e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = (ev) => { try { appData = JSON.parse(ev.target.result); saveAllData(); } catch (err) {} };
-    reader.readAsText(file);
-  }
-
-  // PURE ENGLISH IN ENGLISH MODE, TAMIL WHEN SWITCHED TO TAMIL
-  const i18nDict = {
-    en: {
-      bnav_dash: 'Dashboard', bnav_srv: 'Services', bnav_add: 'Add', bnav_stk: 'Stock', bnav_pur: 'Purchases', bnav_more: 'Bills',
-      kpi_cash_in: 'Today Cash-In', kpi_cash_out: 'Today Cash-Out', kpi_pending: 'Pending (You Get)', kpi_low_stock: 'Low Stock',
-      tap_list: 'Tap to view list →', view_stock: 'View stock →',
-      btn_new_service: '+ Add New Service Job Entry', quick_cash_title: 'Daily Cash-In / Cash-Out',
-      add_service_title: 'New Service Job Entry', pur_title: 'Purchases',
-      lbl_spares: 'Spare & Spec', lbl_received: 'Received ₹', lbl_advance: 'Advance ₹', lbl_pending: 'Pending ₹',
-      th_received: 'Received / Adv', lbl_qty: 'Quantity *'
-    },
-    ta: {
-      bnav_dash: 'முகப்பு', bnav_srv: 'சர்வீஸ்', bnav_add: 'புதியது', bnav_stk: 'ஸ்டாக்', bnav_pur: 'பர்ச்சேஸ்', bnav_more: 'பில்',
-      kpi_cash_in: 'இன்றைய வரவு', kpi_cash_out: 'இன்றைய செலவு', kpi_pending: 'மொத்த பாக்கி', kpi_low_stock: 'குறைந்த ஸ்டாக்',
-      tap_list: 'லிஸ்ட் பார்க்க தட்டவும் →', view_stock: 'ஸ்டாக் பார்க்க →',
-      btn_new_service: '+ புதிய சர்வீஸ் வேலை பதிவு செய்', quick_cash_title: 'தினசரி வரவு / செலவு பதிவு',
-      add_service_title: 'புதிய சர்வீஸ் வேலை பதிவு', pur_title: 'பர்ச்சேஸ் பதிவு',
-      lbl_spares: 'மாற்றிய உதிரிபாகங்கள்', lbl_received: 'வரவு ₹', lbl_advance: 'அட்வான்ஸ் ₹', lbl_pending: 'பாக்கி ₹',
-      th_received: 'வரவு / அட்வான்ஸ்', lbl_qty: 'எண்ணிக்கை *'
-    }
-  };
-
-  function toggleLanguage() {
-    currentLang = currentLang === 'en' ? 'ta' : 'en';
-    document.getElementById('langLabel').textContent = currentLang === 'en' ? 'தமிழ்' : 'English';
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-      const k = el.getAttribute('data-i18n');
-      if (i18nDict[currentLang][k]) el.textContent = i18nDict[currentLang][k];
-    });
-  }
-
-  function initAppWorkspace() {
-    const t = todayStr();
-    ['cashDate', 'srvDate', 'saleDate', 'purDate', 'excelSingleDate', 'excelFromDate', 'excelToDate', 'xlDate', 'ebDate', 'attDate', 'lvFrom', 'lvTo', 'ygDate'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el && !el.value) el.value = t;
-    });
-    const attM = document.getElementById('attMonthPicker');
-    if (attM && !attM.value) attM.value = monthPrefixStr();
-
-    loadLocalData();
-    refreshAllViews();
-    renderQuoteRowsEditor();
-    renderQuotePreview();
-    startCloudPolling();
-  }
-
-  window.addEventListener('DOMContentLoaded', () => {
-    const savedUser = localStorage.getItem(SESSION_USER_KEY);
-    if (savedUser) enterLoggedInApp(savedUser);
-  });
-</script>
-</body>
-</html>
+          <button onclick="shareServiceBillImage('${s.id}')" title="Share Service Bill" class="px-
