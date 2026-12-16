@@ -147,13 +147,13 @@
       <button onclick="askAiQuery('Total pending evlo irukku?')" class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 text-[11px] font-bold shrink-0">Total Pending?</button>
       <button onclick="askAiQuery('Indha maasam cash in evlo, cash out evlo?')" class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 text-[11px] font-bold shrink-0">Month Cash-In/Out?</button>
       <button onclick="askAiQuery('Petrol selavu evlo?')" class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-900 text-[11px] font-bold shrink-0">Petrol Expense?</button>
-      <button onclick="askAiQuery('Indha vaaram profit evlo?')" class="px-2.5 py-1 rounded-full bg-sky-100 text-[#0066b2] text-[11px] font-bold shrink-0">This Week Profit?</button>
+      <button onclick="askAiQuery('You will give evlo irukku?')" class="px-2.5 py-1 rounded-full bg-purple-100 text-purple-900 text-[11px] font-bold shrink-0">You Will Give?</button>
     </div>
 
     <div id="aiChatMessages" class="p-4 overflow-y-auto space-y-3 flex-1 bg-slate-50/50">
       <div class="bg-white p-3 rounded-2xl border border-slate-200 text-xs text-slate-700 shadow-sm">
-        <p class="font-extrabold text-[#0066b2] mb-1">வணக்கம் நண்பா! 👋</p>
-        <p>Mic பட்டனைத் தட்டிப் பேசு அல்லது டைப் செய் (எ.கா. <i>"Arun pending evlo?"</i>, <i>"Petrol selavu evlo?"</i>, <i>"Indha vaaram cash in evlo?"</i>) — உடனே கணக்குப் பார்த்துப் பதில் சொல்கிறேன்!</p>
+        <p class="font-extrabold text-[#0066b2] mb-1">வணக்கம் மாப்பிள்ளை! 👋</p>
+        <p>Mic பட்டனைத் தட்டிப் பேசு அல்லது டைப் செய் (எ.கா. <i>"Arun pending evlo?"</i>, <i>"Petrol selavu evlo?"</i>, <i>"You will give evlo?"</i>) — உடனே கணக்குப் பார்த்துப் பதில் சொல்கிறேன்!</p>
       </div>
     </div>
 
@@ -184,7 +184,7 @@
     <div class="p-3 space-y-1.5 flex-1 overflow-y-auto">
       <p class="px-3 pt-1 pb-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Daily Operations</p>
 
-      <button onclick="openDrawerTab('xl-tracker')" class="drawer-item w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-left hover:bg-sky-50 text-slate-800 font-bold text-xs transition">
+      <button onclick="openDrawerTab('xl-tracker')" class="drawer-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-left hover:bg-sky-50 text-slate-800 font-bold text-xs transition">
         <div class="w-8 h-8 rounded-xl bg-sky-100 text-[#0066b2] flex items-center justify-center shrink-0"><i class="fas fa-motorcycle"></i></div>
         <div>
           <div>TVS XL KM Tracker</div>
@@ -192,7 +192,7 @@
         </div>
       </button>
 
-      <button onclick="openDrawerTab('eb-tracker')" class="drawer-item w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-left hover:bg-amber-50 text-slate-800 font-bold text-xs transition">
+      <button onclick="openDrawerTab('eb-tracker')" class="drawer-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-left hover:bg-amber-50 text-slate-800 font-bold text-xs transition">
         <div class="w-8 h-8 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0"><i class="fas fa-bolt"></i></div>
         <div>
           <div>EB Unit Tracker</div>
@@ -200,18 +200,37 @@
         </div>
       </button>
 
-      <button onclick="openDrawerTab('attendance')" class="drawer-item w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-left hover:bg-emerald-50 text-slate-800 font-bold text-xs transition">
+      <button onclick="openDrawerTab('attendance')" class="drawer-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-left hover:bg-emerald-50 text-slate-800 font-bold text-xs transition">
         <div class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0"><i class="fas fa-user-clock"></i></div>
         <div>
           <div>Staff Attendance</div>
-          <div class="text-[10px] font-medium text-slate-500">Sakthi • Srini • Varshini</div>
+          <div class="text-[10px] font-medium text-slate-500">Days Count & Excel Export</div>
+        </div>
+      </button>
+
+      <button onclick="openDrawerTab('leave-form')" class="drawer-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-left hover:bg-purple-50 text-slate-800 font-bold text-xs transition">
+        <div class="w-8 h-8 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center shrink-0"><i class="fas fa-calendar-minus"></i></div>
+        <div>
+          <div>Leave Form</div>
+          <div class="text-[10px] font-medium text-slate-500">From Date – To Date & Reason</div>
+        </div>
+      </button>
+
+      <button onclick="openDrawerTab('reminders')" class="drawer-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-left hover:bg-teal-50 text-slate-800 font-bold text-xs transition">
+        <div class="w-8 h-8 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center shrink-0"><i class="fas fa-bell"></i></div>
+        <div class="flex-1 flex items-center justify-between">
+          <div>
+            <div>3-Month AC Reminders</div>
+            <div class="text-[10px] font-medium text-slate-500">Follow-up Service Alerts</div>
+          </div>
+          <span id="drawerRemBadge" class="px-2 py-0.5 rounded-full bg-teal-600 text-white text-[10px] font-extrabold">0</span>
         </div>
       </button>
 
       <div class="border-t border-slate-100 my-2"></div>
       <p class="px-3 pb-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Settings & Analytics</p>
 
-      <button onclick="openDrawerTab('change-pin')" class="drawer-item w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-left hover:bg-indigo-50 text-slate-800 font-bold text-xs transition">
+      <button onclick="openDrawerTab('change-pin')" class="drawer-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-left hover:bg-indigo-50 text-slate-800 font-bold text-xs transition">
         <div class="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0"><i class="fas fa-key"></i></div>
         <div>
           <div>Change Staff PIN</div>
@@ -219,7 +238,7 @@
         </div>
       </button>
 
-      <button onclick="openDrawerTab('pnl-chart')" class="drawer-item w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-left hover:bg-rose-50 text-slate-800 font-bold text-xs transition">
+      <button onclick="openDrawerTab('pnl-chart')" class="drawer-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-left hover:bg-rose-50 text-slate-800 font-bold text-xs transition">
         <div class="w-8 h-8 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0"><i class="fas fa-chart-column"></i></div>
         <div>
           <div>Profit & Loss Chart</div>
@@ -325,41 +344,63 @@
   <!-- MAIN CONTENT AREA -->
   <main class="flex-1 p-3 sm:p-5 max-w-5xl w-full mx-auto pb-28 space-y-5">
 
-    <!-- 1. DASHBOARD (WITH CASH-IN / CASH-OUT FULL FILTER & SUMMARY) -->
+    <!-- 1. DASHBOARD -->
     <section id="tab-dashboard" class="tab-section space-y-5">
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div onclick="openTodayCashModal('In')" role="button" tabindex="0" class="bg-emerald-50/60 hover:bg-emerald-100/70 active:scale-[0.98] transition cursor-pointer p-3.5 rounded-2xl border-2 border-emerald-200 shadow-sm relative">
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+        <div onclick="openTodayCashModal('In')" role="button" tabindex="0" class="bg-emerald-50/60 hover:bg-emerald-100/70 active:scale-[0.98] transition cursor-pointer p-3 rounded-2xl border-2 border-emerald-200 shadow-sm">
           <div class="flex items-center justify-between">
             <p class="text-[11px] font-bold text-emerald-800" data-i18n="kpi_cash_in">Today Cash-In</p>
             <i class="fas fa-chevron-right text-[10px] text-emerald-700"></i>
           </div>
-          <p id="kpiCashIn" class="text-lg sm:text-2xl font-extrabold text-emerald-600 mt-0.5">₹0</p>
+          <p id="kpiCashIn" class="text-base sm:text-xl font-extrabold text-emerald-600 mt-0.5">₹0</p>
           <p class="text-[9px] font-bold text-emerald-700 mt-0.5" data-i18n="tap_list">Tap to view list →</p>
         </div>
 
-        <div onclick="openTodayCashModal('Out')" role="button" tabindex="0" class="bg-rose-50/60 hover:bg-rose-100/70 active:scale-[0.98] transition cursor-pointer p-3.5 rounded-2xl border-2 border-rose-200 shadow-sm relative">
+        <div onclick="openTodayCashModal('Out')" role="button" tabindex="0" class="bg-rose-50/60 hover:bg-rose-100/70 active:scale-[0.98] transition cursor-pointer p-3 rounded-2xl border-2 border-rose-200 shadow-sm">
           <div class="flex items-center justify-between">
             <p class="text-[11px] font-bold text-rose-800" data-i18n="kpi_cash_out">Today Cash-Out</p>
             <i class="fas fa-chevron-right text-[10px] text-rose-700"></i>
           </div>
-          <p id="kpiCashOut" class="text-lg sm:text-2xl font-extrabold text-rose-600 mt-0.5">₹0</p>
+          <p id="kpiCashOut" class="text-base sm:text-xl font-extrabold text-rose-600 mt-0.5">₹0</p>
           <p class="text-[9px] font-bold text-rose-700 mt-0.5" data-i18n="tap_list">Tap to view list →</p>
         </div>
 
-        <div onclick="openPendingModal()" role="button" tabindex="0" class="bg-amber-50/70 hover:bg-amber-100/70 active:scale-[0.98] transition cursor-pointer p-3.5 rounded-2xl border-2 border-amber-300 shadow-sm relative">
+        <div onclick="openPendingModal()" role="button" tabindex="0" class="bg-amber-50/70 hover:bg-amber-100/70 active:scale-[0.98] transition cursor-pointer p-3 rounded-2xl border-2 border-amber-300 shadow-sm">
           <div class="flex items-center justify-between">
-            <p class="text-[11px] font-bold text-amber-800" data-i18n="kpi_pending">Pending</p>
+            <p class="text-[11px] font-bold text-amber-800" data-i18n="kpi_pending">Pending (You Get)</p>
             <i class="fas fa-chevron-right text-[10px] text-amber-700"></i>
           </div>
-          <p id="kpiPending" class="text-lg sm:text-2xl font-extrabold text-amber-600 mt-0.5">₹0</p>
-          <p class="text-[9px] font-bold text-amber-700 mt-0.5" data-i18n="tap_pending">Tap to view & send →</p>
+          <p id="kpiPending" class="text-base sm:text-xl font-extrabold text-amber-600 mt-0.5">₹0</p>
+          <p class="text-[9px] font-bold text-amber-700 mt-0.5">Bulk settle & list →</p>
         </div>
 
-        <div onclick="switchTab('stock')" role="button" class="bg-white hover:bg-sky-50/40 cursor-pointer p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+        <!-- YOU WILL GIVE CARD -->
+        <div onclick="openYouGiveModal()" role="button" tabindex="0" class="bg-purple-50/70 hover:bg-purple-100/70 active:scale-[0.98] transition cursor-pointer p-3 rounded-2xl border-2 border-purple-300 shadow-sm">
+          <div class="flex items-center justify-between">
+            <p class="text-[11px] font-bold text-purple-900">You Will Give</p>
+            <i class="fas fa-chevron-right text-[10px] text-purple-700"></i>
+          </div>
+          <p id="kpiYouGive" class="text-base sm:text-xl font-extrabold text-purple-700 mt-0.5">₹0</p>
+          <p class="text-[9px] font-bold text-purple-700 mt-0.5">Tap to add / pay →</p>
+        </div>
+
+        <div onclick="switchTab('stock')" role="button" class="col-span-2 sm:col-span-1 bg-white hover:bg-sky-50/40 cursor-pointer p-3 rounded-2xl border border-slate-200 shadow-sm">
           <p class="text-[11px] font-semibold text-slate-500" data-i18n="kpi_low_stock">Low Stock</p>
-          <p id="kpiLowStock" class="text-lg sm:text-2xl font-extrabold text-[#0066b2] mt-0.5">0</p>
+          <p id="kpiLowStock" class="text-base sm:text-xl font-extrabold text-[#0066b2] mt-0.5">0</p>
           <p class="text-[9px] font-bold text-[#0066b2] mt-0.5" data-i18n="view_stock">View stock →</p>
         </div>
+      </div>
+
+      <!-- 3-MONTH AC SERVICE REMINDER BANNER ON DASHBOARD -->
+      <div id="dashReminderAlert" onclick="switchTab('reminders')" class="hidden cursor-pointer bg-teal-50 border-2 border-teal-300 p-3 rounded-2xl flex items-center justify-between shadow-sm">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-full bg-teal-600 text-white flex items-center justify-center shrink-0"><i class="fas fa-bell text-xs"></i></div>
+          <div>
+            <p class="text-xs font-extrabold text-teal-900">3-Month AC Service Follow-Up Due!</p>
+            <p id="dashReminderText" class="text-[11px] text-teal-700">0 customers due for 3-month service check.</p>
+          </div>
+        </div>
+        <span class="text-xs font-extrabold text-teal-800">View →</span>
       </div>
 
       <button onclick="openNewServiceForm()" class="w-full py-3.5 px-4 rounded-2xl bg-[#0066b2] hover:bg-[#004f8a] text-white font-bold text-sm shadow-md flex items-center justify-center gap-2 active:scale-[0.99]">
@@ -385,7 +426,6 @@
           </form>
         </div>
 
-        <!-- CASH FILTER BAR & FILTERED TOTALS SUMMARY -->
         <div class="pt-3 border-t border-slate-100 space-y-2.5">
           <div class="flex items-center justify-between">
             <span class="text-xs font-extrabold text-slate-700">Cash-In / Cash-Out Filter & Totals</span>
@@ -423,7 +463,6 @@
             </div>
           </div>
 
-          <!-- FILTERED CASH TOTALS -->
           <div class="grid grid-cols-3 gap-2">
             <div class="px-3 py-2 rounded-xl bg-slate-100 border border-slate-200">
               <span class="text-[10px] font-bold text-slate-500 block">Filtered Entries</span>
@@ -458,7 +497,7 @@
       </div>
     </section>
 
-    <!-- 2. + ADD / EDIT SERVICE JOB -->
+    <!-- 2. + ADD / EDIT SERVICE JOB (AUTO-DEDUCT PENDING WHEN RECEIVED/ADVANCE IS TYPED) -->
     <section id="tab-add-service" class="tab-section hidden space-y-4">
       <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm">
         <div class="flex items-center justify-between mb-4 border-b border-slate-100 pb-2.5">
@@ -469,6 +508,7 @@
 
         <form onsubmit="saveServiceJob(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <input type="hidden" id="srvEditId" value="">
+          <input type="hidden" id="srvBaseBillTotal" value="0">
           <div>
             <label class="text-[11px] font-bold text-slate-500">Date *</label>
             <input type="date" id="srvDate" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
@@ -588,20 +628,27 @@
             </select>
           </div>
 
+          <!-- AMOUNTS WITH AUTO-DEDUCT PENDING WHEN RECEIVED/ADVANCE IS TYPED -->
           <div class="grid grid-cols-3 gap-2 sm:col-span-2">
             <div>
               <label class="text-[11px] font-bold text-emerald-700" data-i18n="lbl_received">Received ₹</label>
-              <input type="number" id="srvVaravu" placeholder="₹" min="0" step="any" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
+              <input type="number" id="srvVaravu" oninput="autoAdjustServicePending()" placeholder="₹" min="0" step="any" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
             </div>
             <div>
               <label class="text-[11px] font-bold text-sky-700" data-i18n="lbl_advance">Advance ₹</label>
-              <input type="number" id="srvAdvance" placeholder="₹" min="0" step="any" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
+              <input type="number" id="srvAdvance" oninput="autoAdjustServicePending()" placeholder="₹" min="0" step="any" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
             </div>
             <div>
               <label class="text-[11px] font-bold text-amber-700" data-i18n="lbl_pending">Pending ₹</label>
-              <input type="number" id="srvPending" placeholder="₹" min="0" step="any" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
+              <input type="number" id="srvPending" oninput="syncServiceBaseTotal()" placeholder="₹" min="0" step="any" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
             </div>
           </div>
+
+          <!-- 3-MONTH AC REMINDER CHECKBOX -->
+          <label class="sm:col-span-2 flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-teal-50 border border-teal-200 cursor-pointer">
+            <input type="checkbox" id="srvReminderCheck" class="w-4 h-4 accent-teal-600 rounded">
+            <span class="text-xs font-bold text-teal-900"><i class="fas fa-bell mr-1 text-teal-600"></i>Set 3-Month AC Service Reminder (Auto-enabled for AC General/Pump Service)</span>
+          </label>
 
           <button type="submit" id="srvSubmitBtn" class="sm:col-span-2 py-3.5 px-4 rounded-xl bg-[#0066b2] hover:bg-[#004f8a] text-white font-bold text-sm shadow-md mt-1">
             <i class="fas fa-check-circle mr-1.5"></i>Save Service Job
@@ -610,7 +657,7 @@
       </div>
     </section>
 
-    <!-- 3. SERVICES HISTORY LIST (WITH FILTERED CASH-IN & PENDING SUMMARY + DIRECT SHARE) -->
+    <!-- 3. SERVICES HISTORY LIST -->
     <section id="tab-services" class="tab-section hidden space-y-4">
       <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-3">
         <div class="flex items-center justify-between">
@@ -623,7 +670,6 @@
           </button>
         </div>
 
-        <!-- DATE-TO-DATE + EXCEL MULTI-SELECT CHECKBOX FILTER BUTTONS -->
         <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 bg-slate-50 p-2.5 rounded-2xl border border-slate-200">
           <div>
             <label class="text-[10px] font-bold text-slate-500">From Date</label>
@@ -665,7 +711,6 @@
           </div>
         </div>
 
-        <!-- FILTERED SERVICE TOTALS SUMMARY (CASH-IN & PENDING) -->
         <div class="grid grid-cols-3 gap-2">
           <div class="px-3 py-2 rounded-xl bg-sky-50 border border-sky-200">
             <span class="text-[10px] font-bold text-[#0066b2] block">Filtered Jobs</span>
@@ -702,7 +747,7 @@
       </div>
     </section>
 
-    <!-- 4. STOCK (WITH ADD & EDIT OPTION) -->
+    <!-- 4. STOCK (WITH ADD, EDIT & FILTER OPTION) -->
     <section id="tab-stock" class="tab-section hidden space-y-4">
       <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
         <div class="flex items-center justify-between mb-3">
@@ -726,7 +771,24 @@
         </form>
       </div>
 
-      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm overflow-x-auto space-y-3">
+        <!-- STOCK FILTER BAR -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 bg-slate-50 p-2.5 rounded-2xl border border-slate-200">
+          <input type="text" id="fltStkSearch" oninput="renderStock()" placeholder="Search Item Name..." class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs">
+          <select id="fltStkCat" onchange="renderStock()" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold">
+            <option value="">All Categories</option>
+            <option value="Workshop Stock">Workshop Main Stock</option>
+            <option value="Daily Van Stock">Daily Field / Van Stock</option>
+            <option value="Compressors">Compressors</option>
+            <option value="Refrigerant Gas">Refrigerant Gas</option>
+          </select>
+          <select id="fltStkStatus" onchange="renderStock()" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold">
+            <option value="">All Status (Low & OK)</option>
+            <option value="LOW">Low Stock Only</option>
+            <option value="OK">OK Stock Only</option>
+          </select>
+        </div>
+
         <table class="w-full text-left border-collapse text-xs">
           <thead>
             <tr class="border-b border-slate-200 bg-slate-50 text-slate-600">
@@ -742,7 +804,7 @@
       </div>
     </section>
 
-    <!-- 5. PURCHASES (WITH FILTERED PAID AMOUNT SUMMARY CARD) -->
+    <!-- 5. PURCHASES (WITH SMART TYPE-TO-SEARCH SPARE -> DEPENDENT MODEL / SIZE) -->
     <section id="tab-purchases" class="tab-section hidden space-y-4">
       <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
         <div class="flex items-center justify-between mb-3">
@@ -750,7 +812,7 @@
           <button type="button" onclick="cancelEditPurchase()" id="cancelPurEditBtn" class="hidden px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">Cancel Edit</button>
         </div>
 
-        <form onsubmit="savePurchaseEntry(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+        <form onsubmit="savePurchaseEntry(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
           <input type="hidden" id="purEditId" value="">
           <div>
             <label class="text-[11px] font-bold text-slate-500">Purchase Date</label>
@@ -760,10 +822,23 @@
             <label class="text-[11px] font-bold text-slate-500">Supplier / Shop Name *</label>
             <input type="text" id="purSupplier" placeholder="e.g. KCS *" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
           </div>
-          <div>
-            <label class="text-[11px] font-bold text-slate-500">Purchased Materials *</label>
-            <input type="text" id="purItems" placeholder="Items (e.g. R32 Gas, Motor) *" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
+
+          <!-- SPARE (SHOW SUGGESTIONS ONLY WHEN TYPING + WRITE YOUR OWN) -->
+          <div class="relative">
+            <label class="text-[11px] font-bold text-slate-500">Spare Name (Type e.g. R...) *</label>
+            <input type="text" id="purSpareInput" autocomplete="off" oninput="onPurSpareType()" placeholder="Type R, OLP, Fan, Gas..." required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
+            <div id="purSpareSuggestBox" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border border-slate-300 rounded-xl shadow-xl z-30 max-h-48 overflow-y-auto divide-y divide-slate-100"></div>
           </div>
+
+          <!-- MODEL OR SIZE (DEPENDENT ON SELECTED SPARE + WRITE YOUR OWN) -->
+          <div>
+            <label class="text-[11px] font-bold text-slate-500">Model or Size</label>
+            <select id="purModelSelect" onchange="onPurModelSelectChange()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5 font-medium">
+              <option value="__CUSTOM__">Write your own...</option>
+            </select>
+            <input type="text" id="purModelCustom" placeholder="Type model / size..." class="w-full px-3 py-2 rounded-xl border-2 border-[#0066b2] bg-sky-50/40 mt-1.5">
+          </div>
+
           <div>
             <label class="text-[11px] font-bold text-slate-500" data-i18n="lbl_qty">Quantity *</label>
             <input type="text" id="purQty" placeholder="e.g. 2 Nos / 10 Kg *" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
@@ -772,7 +847,8 @@
             <label class="text-[11px] font-bold text-slate-500">Bill Amount ₹ *</label>
             <input type="number" id="purAmount" placeholder="Amount ₹ *" min="1" step="any" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
           </div>
-          <button type="submit" id="purSubmitBtn" class="sm:col-span-2 lg:col-span-5 py-3 rounded-xl bg-[#0066b2] hover:bg-[#004f8a] text-white font-bold text-sm shadow-sm mt-1">
+
+          <button type="submit" id="purSubmitBtn" class="sm:col-span-2 lg:col-span-6 py-3 rounded-xl bg-[#0066b2] hover:bg-[#004f8a] text-white font-bold text-sm shadow-sm mt-1">
             <i class="fas fa-check-circle mr-1.5"></i>Save Purchase Entry
           </button>
         </form>
@@ -805,14 +881,13 @@
             </button>
           </div>
           <div>
-            <label class="text-[10px] font-bold text-slate-500">Items (Tick/Untick)</label>
-            <button type="button" id="btnExPurItems" onclick="openExcelCheckboxModal('purchases', 'items', 'Purchased Items Filter')" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold text-left flex items-center justify-between">
+            <label class="text-[10px] font-bold text-slate-500">Spare / Items (Tick/Untick)</label>
+            <button type="button" id="btnExPurItems" onclick="openExcelCheckboxModal('purchases', 'items', 'Purchased Spare Filter')" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold text-left flex items-center justify-between">
               <span class="truncate">All Selected</span><i class="fas fa-filter text-[10px] text-[#0066b2]"></i>
             </button>
           </div>
         </div>
 
-        <!-- FILTERED PURCHASE TOTAL CARD -->
         <div class="grid grid-cols-2 gap-2">
           <div class="px-3 py-2 rounded-xl bg-sky-50 border border-sky-200">
             <span class="text-[10px] font-bold text-[#0066b2] block">Filtered Bills</span>
@@ -829,7 +904,7 @@
             <tr class="bg-slate-50 border-b border-slate-200 text-slate-600">
               <th class="p-2.5">Date</th>
               <th class="p-2.5">Supplier</th>
-              <th class="p-2.5">Items</th>
+              <th class="p-2.5">Spare & Model/Size</th>
               <th class="p-2.5">Qty</th>
               <th class="p-2.5">Amount</th>
               <th class="p-2.5">Staff</th>
@@ -841,7 +916,7 @@
       </div>
     </section>
 
-    <!-- 6. BILLS, QUOTATIONS, SALES & EXCEL REPORTS -->
+    <!-- 6. BILLS, QUOTATIONS, SALES & EXCEL REPORTS (WITH FILTERED EXCEL EXPORT) -->
     <section id="tab-more" class="tab-section hidden space-y-5">
       <div class="flex gap-2 overflow-x-auto pb-1">
         <button onclick="switchSubMore('quotes')" id="subBtn-quotes" class="sub-more-btn px-3.5 py-2 rounded-xl bg-[#0066b2] text-white text-xs font-bold shrink-0">Quotations & Bills</button>
@@ -885,7 +960,6 @@
           </div>
         </div>
 
-        <!-- EXACT OLD BILL FORMAT PREVIEW -->
         <div class="bg-slate-200 p-2.5 rounded-2xl overflow-x-auto">
           <div id="printArea" class="bg-white p-5 rounded-xl shadow min-w-[330px] max-w-[480px] mx-auto border border-slate-200 text-slate-900">
             <div class="flex items-start justify-between gap-3 mb-2">
@@ -955,7 +1029,7 @@
         </div>
       </div>
 
-      <!-- SUB B: SALES (WITH FILTERED TOTALS + DIRECT SHARE) -->
+      <!-- SUB B: SALES -->
       <div id="subMore-sales" class="sub-more-section hidden space-y-4">
         <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
           <div class="flex items-center justify-between mb-3">
@@ -1008,7 +1082,6 @@
             </div>
           </div>
 
-          <!-- FILTERED SALES TOTALS -->
           <div class="grid grid-cols-3 gap-2">
             <div class="px-3 py-2 rounded-xl bg-slate-100 border border-slate-200">
               <span class="text-[10px] font-bold text-slate-600 block">Filtered Sales</span>
@@ -1042,12 +1115,30 @@
         </div>
       </div>
 
-      <!-- SUB C: EXCEL REPORTS & BACKUP (WEEKLY = SUNDAY TO SATURDAY) -->
+      <!-- SUB C: EXCEL REPORTS & BACKUP (WITH REFERENCE / CUSTOMER / CATEGORY FILTER) -->
       <div id="subMore-reports" class="sub-more-section hidden space-y-4">
         <div class="bg-white p-4 rounded-2xl border border-slate-200 space-y-4">
           <div>
-            <h3 class="text-sm font-extrabold text-slate-900"><i class="fas fa-file-excel text-emerald-600 mr-1.5"></i>Download Excel (.CSV) Reports</h3>
-            <p class="text-[11px] text-slate-500 mt-0.5">Weekly = This Week (Sunday to Saturday) • Monthly = 1st to End</p>
+            <h3 class="text-sm font-extrabold text-slate-900"><i class="fas fa-file-excel text-emerald-600 mr-1.5"></i>Download Filtered Excel (.CSV) Reports</h3>
+            <p class="text-[11px] text-slate-500 mt-0.5">Filter by Category or Reference/Customer (e.g. Arun) before downloading Excel</p>
+          </div>
+
+          <!-- EXCEL EXPORT FILTER BAR -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 bg-sky-50/60 p-3 rounded-2xl border border-sky-200">
+            <div>
+              <label class="text-[10px] font-bold text-slate-600">Category Filter</label>
+              <select id="excelCatFilter" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold mt-0.5">
+                <option value="">All Categories (Service, Purchase, Sale, Cash)</option>
+                <option value="Service">Services Only</option>
+                <option value="Purchase">Purchases Only</option>
+                <option value="Sale">Sales Only</option>
+                <option value="Cash">Manual Cash Only</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-[10px] font-bold text-slate-600">Reference / Customer / Supplier Filter</label>
+              <input type="text" id="excelPartyFilter" placeholder="e.g. Arun, KCS (Leave blank for All)" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs mt-0.5">
+            </div>
           </div>
 
           <div class="grid grid-cols-3 gap-2">
@@ -1095,7 +1186,7 @@
       </div>
     </section>
 
-    <!-- 7. HAMBURGER SECTION A: TVS XL KM TRACKER (SINGLE MORNING 9AM & EVENING 6PM + AUTO NIGHT + DATE FILTER) -->
+    <!-- 7. HAMBURGER SECTION A: TVS XL KM TRACKER -->
     <section id="tab-xl-tracker" class="tab-section hidden space-y-4">
       <div class="grid grid-cols-3 gap-2.5">
         <div class="bg-sky-50 border border-sky-200 p-3 rounded-2xl">
@@ -1139,7 +1230,6 @@
         </form>
       </div>
 
-      <!-- DATE-TO-DATE FILTER FOR TVS XL KM -->
       <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm overflow-x-auto space-y-3">
         <div class="flex flex-wrap items-end justify-between gap-2 bg-slate-50 p-2.5 rounded-2xl border border-slate-200">
           <div class="flex items-center gap-2">
@@ -1176,7 +1266,7 @@
       </div>
     </section>
 
-    <!-- 8. HAMBURGER SECTION B: EB UNIT TRACKER (SINGLE MORNING 9AM & EVENING 6PM + AUTO NIGHT + DATE FILTER) -->
+    <!-- 8. HAMBURGER SECTION B: EB UNIT TRACKER -->
     <section id="tab-eb-tracker" class="tab-section hidden space-y-4">
       <div class="grid grid-cols-3 gap-2.5">
         <div class="bg-amber-50 border border-amber-200 p-3 rounded-2xl">
@@ -1220,7 +1310,6 @@
         </form>
       </div>
 
-      <!-- DATE-TO-DATE FILTER FOR EB UNITS -->
       <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm overflow-x-auto space-y-3">
         <div class="flex flex-wrap items-end justify-between gap-2 bg-slate-50 p-2.5 rounded-2xl border border-slate-200">
           <div class="flex items-center gap-2">
@@ -1257,7 +1346,7 @@
       </div>
     </section>
 
-    <!-- 9. HAMBURGER SECTION C: STAFF ATTENDANCE -->
+    <!-- 9. HAMBURGER SECTION C: STAFF ATTENDANCE (DAYS COUNT + EXCEL SHEET DOWNLOAD) -->
     <section id="tab-attendance" class="tab-section hidden space-y-4">
       <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
         <h3 class="text-sm font-extrabold text-slate-900 mb-3"><i class="fas fa-user-clock text-emerald-600 mr-2"></i>Staff Attendance (Day In / Day Out)</h3>
@@ -1288,8 +1377,20 @@
         </form>
       </div>
 
-      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-        <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2.5">Working Hours Summary (Daily • Sun–Sat Week • Monthly)</h4>
+      <!-- MONTHLY DAYS COUNT & EXCEL DOWNLOAD -->
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Monthly Present Days & Working Hours</h4>
+            <p class="text-[10px] text-slate-500">Select Month & Download Staff Days Report in Excel</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <input type="month" id="attMonthPicker" onchange="renderAttendance()" class="px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs font-bold">
+            <button type="button" onclick="downloadAttendanceExcel()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1">
+              <i class="fas fa-file-excel"></i>Excel Sheet
+            </button>
+          </div>
+        </div>
         <div id="attSummaryGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
       </div>
 
@@ -1310,7 +1411,69 @@
       </div>
     </section>
 
-    <!-- 10. HAMBURGER SECTION D: CHANGE STAFF PIN -->
+    <!-- 10. HAMBURGER SECTION D: LEAVE FORM (FROM DATE, TO DATE & REASON) -->
+    <section id="tab-leave-form" class="tab-section hidden space-y-4">
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+        <h3 class="text-sm font-extrabold text-slate-900 mb-3"><i class="fas fa-calendar-minus text-purple-600 mr-2"></i>Staff Leave Form</h3>
+        <form onsubmit="saveLeaveEntry(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+          <div>
+            <label class="text-[11px] font-bold text-slate-500">Staff Name</label>
+            <select id="lvStaff" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5 font-bold">
+              <option value="Sakthi">1. Sakthi</option>
+              <option value="Srini">2. Srini</option>
+              <option value="Varshini">3. Varshini</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-slate-500">From Date *</label>
+            <input type="date" id="lvFrom" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-slate-500">To Date *</label>
+            <input type="date" id="lvTo" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-slate-500">Reason *</label>
+            <input type="text" id="lvReason" placeholder="Enter leave reason..." required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
+          </div>
+          <button type="submit" class="sm:col-span-4 py-2.5 px-4 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-sm mt-1">
+            <i class="fas fa-check mr-1"></i>Submit Leave Entry
+          </button>
+        </form>
+      </div>
+
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+        <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2.5">Leave History</h4>
+        <table class="w-full text-left text-xs">
+          <thead>
+            <tr class="bg-slate-50 border-b text-slate-600">
+              <th class="p-2">Staff</th>
+              <th class="p-2">From Date</th>
+              <th class="p-2">To Date</th>
+              <th class="p-2">Days</th>
+              <th class="p-2">Reason</th>
+              <th class="p-2 text-right">Del</th>
+            </tr>
+          </thead>
+          <tbody id="leaveTableBody" class="divide-y"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 11. HAMBURGER SECTION E: 3-MONTH AC SERVICE REMINDERS -->
+    <section id="tab-reminders" class="tab-section hidden space-y-4">
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900"><i class="fas fa-bell text-teal-600 mr-2"></i>3-Month AC Service Reminders</h3>
+            <p class="text-[11px] text-slate-500">Customers who completed AC service 3 months ago — call for next service</p>
+          </div>
+        </div>
+        <div id="remindersListContainer" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- 12. HAMBURGER SECTION F: CHANGE STAFF PIN -->
     <section id="tab-change-pin" class="tab-section hidden space-y-4">
       <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm max-w-md mx-auto space-y-4">
         <h3 class="text-base font-extrabold text-slate-900"><i class="fas fa-key text-indigo-600 mr-2"></i>Change Login PIN</h3>
@@ -1338,7 +1501,7 @@
       </div>
     </section>
 
-    <!-- 11. HAMBURGER SECTION E: PROFIT & LOSS + PENDING + STOCK BAR CHART -->
+    <!-- 13. HAMBURGER SECTION G: PROFIT & LOSS + PENDING + STOCK BAR CHART -->
     <section id="tab-pnl-chart" class="tab-section hidden space-y-4">
       <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
         <div>
@@ -1406,10 +1569,45 @@
   </div>
 </div>
 
-<!-- ALL PENDING DETAILS MODAL (WITH EXCEL MULTI-SELECT CHECKBOX FOR CUSTOMER & REFERENCE) -->
-<div id="pendingModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-3 sm:p-4">
-  <div class="bg-white w-full max-w-xl rounded-3xl shadow-2xl border border-slate-200 flex flex-col max-h-[88dvh]">
+<!-- YOU WILL GIVE (COMPANY PAYABLES) MODAL -->
+<div id="youGiveModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-3 sm:p-4">
+  <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl border border-slate-200 flex flex-col max-h-[88dvh]">
     <div class="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between">
+      <div>
+        <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+          <i class="fas fa-hand-holding-dollar text-purple-600"></i>
+          <span>You Will Give (Payables)</span>
+        </h3>
+        <p id="youGiveModalTotalText" class="text-xs font-extrabold text-purple-700 mt-0.5">Total To Give: ₹0</p>
+      </div>
+      <button onclick="closeYouGiveModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center hover:bg-slate-200">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <div class="p-3.5 bg-purple-50/50 border-b border-purple-100">
+      <form onsubmit="addYouGiveEntry(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+        <input type="date" id="ygDate" required class="px-2.5 py-2 rounded-xl border border-slate-300 bg-white text-xs">
+        <input type="text" id="ygPerson" placeholder="Person / Shop Name *" required class="px-2.5 py-2 rounded-xl border border-slate-300 bg-white text-xs">
+        <input type="text" id="ygReason" placeholder="Reason / Item" class="px-2.5 py-2 rounded-xl border border-slate-300 bg-white text-xs">
+        <div class="flex gap-1.5">
+          <input type="number" id="ygAmount" placeholder="₹ *" min="1" step="any" required class="w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-white text-xs">
+          <button type="submit" class="px-3 py-2 rounded-xl bg-purple-600 text-white text-xs font-bold shrink-0">Add</button>
+        </div>
+      </form>
+    </div>
+
+    <div id="youGiveListContainer" class="p-4 overflow-y-auto space-y-2.5 flex-1"></div>
+    <div class="p-3 border-t border-slate-100 bg-slate-50 rounded-b-3xl text-right">
+      <button onclick="closeYouGiveModal()" class="px-5 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ALL PENDING DETAILS MODAL (WITH BULK SETTLE + EXCEL MULTI-SELECT CHECKBOX) -->
+<div id="pendingModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-3 sm:p-4">
+  <div class="bg-white w-full max-w-xl rounded-3xl shadow-2xl border border-slate-200 flex flex-col max-h-[90dvh]">
+    <div class="p-4 border-b border-slate-100 flex items-center justify-between">
       <div>
         <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
           <i class="fas fa-clock text-amber-500"></i>
@@ -1417,9 +1615,38 @@
         </h3>
         <p id="pendingModalTotalText" class="text-xs sm:text-sm font-extrabold text-amber-700 mt-0.5">Total Pending: ₹0</p>
       </div>
-      <button onclick="closePendingModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center hover:bg-slate-200">
-        <i class="fas fa-times"></i>
-      </button>
+      <div class="flex items-center gap-1.5">
+        <button onclick="toggleBulkSettlePanel()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm">
+          <i class="fas fa-check-double mr-1"></i>Bulk Settle
+        </button>
+        <button onclick="closePendingModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center hover:bg-slate-200">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- BULK SETTLE PANEL (E.G. ARUN MONTHLY LUMP-SUM PAYMENT ON 1ST OF NEXT MONTH) -->
+    <div id="bulkSettlePanel" class="hidden p-3.5 bg-emerald-50 border-b border-emerald-200 space-y-2.5">
+      <div class="flex items-center justify-between">
+        <p class="text-xs font-extrabold text-emerald-900"><i class="fas fa-hand-holding-medical mr-1"></i>Bulk Settle Filtered Pending Bills</p>
+        <button type="button" onclick="toggleBulkSettlePanel()" class="text-xs text-slate-500 font-bold">Hide</button>
+      </div>
+      <p class="text-[11px] text-emerald-800">Clears filtered pending bills (e.g. Arun's bills) and records Cash-In on the exact received date below:</p>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+        <div>
+          <label class="text-[10px] font-bold text-emerald-900">Received Date</label>
+          <input type="date" id="bulkSettleDate" class="w-full px-2.5 py-1.5 rounded-xl border border-emerald-300 bg-white text-xs mt-0.5">
+        </div>
+        <div>
+          <label class="text-[10px] font-bold text-emerald-900">Received Amount ₹</label>
+          <input type="number" id="bulkSettleAmt" placeholder="₹" min="1" step="any" class="w-full px-2.5 py-1.5 rounded-xl border border-emerald-300 bg-white text-xs mt-0.5 font-bold">
+        </div>
+        <div class="flex items-end">
+          <button type="button" onclick="executeBulkPendingSettle()" class="w-full py-2 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold">
+            Confirm & Clear Pending
+          </button>
+        </div>
+      </div>
     </div>
 
     <div class="p-3 bg-slate-50 border-b border-slate-200 grid grid-cols-2 sm:grid-cols-5 gap-2">
@@ -1461,7 +1688,7 @@
   </div>
 </div>
 
-<!-- HIDDEN OFFSCREEN SERVICE BILL IMAGE GENERATOR (MATCHING EXACT OLD FORMAT) -->
+<!-- HIDDEN OFFSCREEN SERVICE BILL IMAGE GENERATOR -->
 <div style="position:fixed; left:-9999px; top:0; pointer-events:none;">
   <div id="pendingBillRenderBox" class="bg-white p-5 w-[450px] border border-slate-200 text-slate-900 font-sans">
     <div class="flex items-start justify-between gap-3 mb-2">
@@ -1586,7 +1813,6 @@
   document.getElementById('billLogoSlot').innerHTML = HIMALAYAS_LOGO_SVG;
   document.getElementById('pendingBillLogoSlot').innerHTML = HIMALAYAS_LOGO_SVG;
 
-  // 0.1 DECIMAL ROUNDING HELPER
   function round1(val) {
     const n = parseFloat(val);
     if (isNaN(n)) return 0;
@@ -1594,18 +1820,14 @@
   }
   function fmt1(val) { return round1(val).toFixed(1); }
 
-  // CALENDAR WEEK (THIS WEEK'S SUNDAY TO SATURDAY) & MONTH HELPERS
   function todayStr() {
     const d = new Date();
-    const y = d.getFullYear();
-    const m = String(d.getMonth() + 1).padStart(2, '0');
-    const day = String(d.getDate()).padStart(2, '0');
-    return `${y}-${m}-${day}`;
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   }
 
   function currentWeekRange() {
     const now = new Date();
-    const dayOfWeek = now.getDay(); // 0 = Sunday, 6 = Saturday
+    const dayOfWeek = now.getDay();
     const sun = new Date(now);
     sun.setDate(now.getDate() - dayOfWeek);
     const sat = new Date(sun);
@@ -1705,7 +1927,110 @@
   }
   function hideLiveNotif() { document.getElementById('liveNotifBanner').classList.add('hidden'); }
 
-  // EXCEL-STYLE MULTI-SELECT CHECKBOX FILTER ENGINE (CASH, SERVICES, PURCHASES, SALES, PENDING)
+  // PURCHASE SMART SPARE -> DEPENDENT MODEL / SIZE CATALOG
+  const PURCHASE_SPARE_MODELS = {
+    'Relay PTC': ['2 Pin', '4 Pin'],
+    'Relay Coil': ['1 Capacitor', '2 Capacitor'],
+    'Relay Box Type': [],
+    'OLP': ['Flat', 'Round'],
+    'Fan Motor': ['4 inch fan', '5 watts', '10 watts'],
+    'Thermostat': ['DF (Deep Freezer)', 'Bottle Cooler', 'Fridge'],
+    'Sub Zero': ['7569', '7510', '75697510'],
+    'Capillary Tube': [],
+    'Copper Pipe': [],
+    'Refrigerant': ['Hydrocarbon', 'R22', 'R32', 'R134a', 'R290', 'R404', 'R410', 'R600'],
+    'Gas': ['Nitrogen Gas', 'Butane Gas'],
+    'Welding Rod': [],
+    'Filter': ['One way small filter', 'Two way big filter', '032s', '053s'],
+    'Flux Powder': [],
+    'Foam': [],
+    'White Tape': []
+  };
+
+  function onPurSpareType() {
+    const inp = document.getElementById('purSpareInput');
+    const box = document.getElementById('purSpareSuggestBox');
+    const val = (inp.value || '').trim().toLowerCase();
+
+    // Update model dropdown if exact match exists
+    const exactKey = Object.keys(PURCHASE_SPARE_MODELS).find(k => k.toLowerCase() === val);
+    populatePurModelOptions(exactKey || '');
+
+    if (!val) {
+      box.classList.add('hidden');
+      return;
+    }
+
+    const allKeys = Object.keys(PURCHASE_SPARE_MODELS);
+    const matches = allKeys.filter(k => k.toLowerCase().startsWith(val) || k.toLowerCase().includes(val));
+
+    let html = matches.map(m => `
+      <button type="button" onmousedown="selectPurSpare('${m}')" class="w-full text-left px-3.5 py-2.5 text-xs font-bold text-slate-800 hover:bg-sky-50 flex items-center justify-between">
+        <span>${m}</span>
+        <span class="text-[10px] text-[#0066b2]">${PURCHASE_SPARE_MODELS[m].length ? PURCHASE_SPARE_MODELS[m].join(', ') : 'Custom'}</span>
+      </button>
+    `).join('');
+
+    html += `
+      <button type="button" onmousedown="selectPurSpareCustom()" class="w-full text-left px-3.5 py-2.5 text-xs font-extrabold text-indigo-700 bg-indigo-50/50 hover:bg-indigo-100">
+        <i class="fas fa-pen mr-1"></i>Write your own (${inp.value.trim()})
+      </button>
+    `;
+
+    box.innerHTML = html;
+    box.classList.remove('hidden');
+  }
+
+  function selectPurSpare(spareName) {
+    document.getElementById('purSpareInput').value = spareName;
+    document.getElementById('purSpareSuggestBox').classList.add('hidden');
+    populatePurModelOptions(spareName);
+  }
+
+  function selectPurSpareCustom() {
+    document.getElementById('purSpareSuggestBox').classList.add('hidden');
+    populatePurModelOptions('');
+  }
+
+  function populatePurModelOptions(spareName) {
+    const sel = document.getElementById('purModelSelect');
+    const customInp = document.getElementById('purModelCustom');
+    const models = PURCHASE_SPARE_MODELS[spareName] || [];
+
+    if (models.length === 0) {
+      sel.innerHTML = `<option value="__CUSTOM__">Write your own...</option>`;
+      sel.value = '__CUSTOM__';
+      customInp.classList.remove('hidden');
+    } else {
+      sel.innerHTML = models.map(m => `<option value="${m}">${m}</option>`).join('') + `<option value="__CUSTOM__">Write your own...</option>`;
+      sel.selectedIndex = 0;
+      customInp.classList.add('hidden');
+      customInp.value = '';
+    }
+  }
+
+  function onPurModelSelectChange() {
+    const sel = document.getElementById('purModelSelect');
+    const customInp = document.getElementById('purModelCustom');
+    if (sel.value === '__CUSTOM__') {
+      customInp.classList.remove('hidden');
+      customInp.focus();
+    } else {
+      customInp.classList.add('hidden');
+      customInp.value = '';
+    }
+  }
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('#purSpareInput') && !e.target.closest('#purSpareSuggestBox')) {
+      const b = document.getElementById('purSpareSuggestBox');
+      if (b) b.classList.add('hidden');
+    }
+    if (!e.target.closest('#srvRef') && !e.target.closest('#refSuggestBox')) { const b = document.getElementById('refSuggestBox'); if (b) b.classList.add('hidden'); }
+    if (!e.target.closest('#srvCustomer') && !e.target.closest('#custSuggestBox')) { const b = document.getElementById('custSuggestBox'); if (b) b.classList.add('hidden'); }
+  });
+
+  // EXCEL-STYLE MULTI-SELECT CHECKBOX FILTER ENGINE
   const excelExclusions = {
     cash: { desc: new Set() },
     services: { ref: new Set(), customer: new Set(), work: new Set(), machine: new Set(), place: new Set() },
@@ -1831,7 +2156,7 @@
     });
   }
 
-  // UPGRADED VOICE + TEXT AI BUSINESS ASSISTANT
+  // VOICE + TEXT AI BUSINESS ASSISTANT
   let aiVoiceEnabled = true;
   let recognitionObj = null;
 
@@ -1876,7 +2201,7 @@
   }
   function startVoiceRecognition() {
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SpeechRec) { appendAiMessage('ai', 'Voice mic is not supported in this browser. Type your question below!'); return; }
+    if (!SpeechRec) { appendAiMessage('ai', 'Voice mic is not supported in this browser. Type below!'); return; }
     const micBtn = document.getElementById('aiMicBtn');
     recognitionObj = new SpeechRec();
     recognitionObj.lang = 'en-IN';
@@ -1885,10 +2210,7 @@
       micBtn.classList.remove('mic-pulse');
       askAiQuery(event.results[0][0].transcript);
     };
-    recognitionObj.onerror = () => {
-      micBtn.classList.remove('mic-pulse');
-      appendAiMessage('ai', 'Voice clear-aa kekkala nanba, thirumba mic thatti pesu alladhu type pannu.');
-    };
+    recognitionObj.onerror = () => { micBtn.classList.remove('mic-pulse'); };
     recognitionObj.onend = () => { micBtn.classList.remove('mic-pulse'); };
     recognitionObj.start();
   }
@@ -1910,72 +2232,55 @@
     const allRefs = Array.from(new Set(appData.services.map(s => (s.ref || '').trim()).filter(Boolean)));
     const matchedRef = allRefs.find(r => r.length >= 2 && q.includes(r.toLowerCase()));
 
-    // 1. Petrol / specific expense keyword in Cash-Out
-    if (q.includes('petrol') || q.includes('diesel') || q.includes('பெட்ரோல்')) {
+    if (q.includes('give') || q.includes('payable') || q.includes('kudukkanum')) {
+      const unpaid = appData.youGive.filter(y => !y.paid);
+      const tot = unpaid.reduce((s, y) => s + (parseFloat(y.amount) || 0), 0);
+      reply = `You Will Give:\n• Unpaid Entries: ${unpaid.length}\n• Total Amount To Give: Rs ${tot}`;
+    } else if (q.includes('petrol') || q.includes('diesel') || q.includes('பெட்ரோல்')) {
       const pList = appData.cash.filter(c => c.type === 'Out' && dateFilter(c.date) && (c.desc || '').toLowerCase().includes('petrol'));
       const pTot = pList.reduce((s, c) => s + (parseFloat(c.amount) || 0), 0);
-      reply = `${periodLabel} Petrol Expense:\n• Total Entries: ${pList.length}\n• Total Petrol Amount: Rs ${pTot}`;
-    }
-    // 2. Specific Reference / Tag query
-    else if (matchedRef) {
+      reply = `${periodLabel} Petrol Expense:\n• Entries: ${pList.length}\n• Total Petrol Amount: Rs ${pTot}`;
+    } else if (matchedRef) {
       const refSrvs = appData.services.filter(s => (s.ref || '').toLowerCase() === matchedRef.toLowerCase() && dateFilter(s.date));
       const refPending = refSrvs.reduce((s, x) => s + (parseFloat(x.pending) || 0), 0);
       const refRec = refSrvs.reduce((s, x) => s + (parseFloat(x.varavu) || 0) + (parseFloat(x.advance) || 0), 0);
-      reply = `${matchedRef} (${periodLabel}):\n• Total Services: ${refSrvs.length}\n• Cash-In Received: Rs ${refRec}\n• Pending Balance: Rs ${refPending}`;
-    }
-    // 3. Pending Query
-    else if (q.includes('pending') || q.includes('baakki') || q.includes('பாக்கி')) {
+      reply = `${matchedRef} (${periodLabel}):\n• Total Services: ${refSrvs.length}\n• Received: Rs ${refRec}\n• Pending Balance: Rs ${refPending}`;
+    } else if (q.includes('pending') || q.includes('baakki') || q.includes('பாக்கி')) {
       const srvPen = appData.services.filter(s => dateFilter(s.date)).reduce((s, x) => s + (parseFloat(x.pending) || 0), 0);
       const salePen = appData.sales.filter(s => dateFilter(s.date)).reduce((s, x) => s + (parseFloat(x.balance) || 0), 0);
       reply = `${periodLabel} Pending:\n• Service Pending: Rs ${srvPen}\n• Sales Pending: Rs ${salePen}\n• Total Pending: Rs ${srvPen + salePen}`;
-    }
-    // 4. Purchase Query (with optional supplier name like KCS)
-    else if (q.includes('purchase') || q.includes('பர்சேஸ்') || q.includes('பர்ச்சேஸ்') || q.includes('vaang')) {
+    } else if (q.includes('purchase') || q.includes('பர்சேஸ்') || q.includes('பர்ச்சேஸ்')) {
       const allSups = Array.from(new Set(appData.purchases.map(p => (p.supplier || '').trim()).filter(Boolean)));
       const matchedSup = allSups.find(sup => sup.length >= 2 && q.includes(sup.toLowerCase()));
       const list = appData.purchases.filter(p => dateFilter(p.date) && (!matchedSup || (p.supplier || '').toLowerCase().includes(matchedSup.toLowerCase())));
       const tot = list.reduce((s, p) => s + (parseFloat(p.amount) || 0), 0);
-      reply = `${matchedSup ? matchedSup + ' ' : ''}${periodLabel} Purchase:\n• Total Bills: ${list.length}\n• Total Paid Amount: Rs ${tot}`;
-    }
-    // 5. Cash-In / Cash-Out / Profit / Loss Query
-    else if (q.includes('cash') || q.includes('profit') || q.includes('loss') || q.includes('வரவு') || q.includes('செலவு') || q.includes('லாபம்')) {
+      reply = `${matchedSup ? matchedSup + ' ' : ''}${periodLabel} Purchase:\n• Bills: ${list.length}\n• Total Paid: Rs ${tot}`;
+    } else if (q.includes('cash') || q.includes('profit') || q.includes('loss') || q.includes('வரவு') || q.includes('செலவு')) {
       const pFilter = (isToday || isWeek || isMonth) ? dateFilter : (d) => (d || '').startsWith(mo);
       const pName = (isToday || isWeek || isMonth) ? periodLabel : 'This Month';
       const cIn = appData.cash.filter(c => c.type === 'In' && pFilter(c.date)).reduce((s, c) => s + (parseFloat(c.amount) || 0), 0);
       const cOut = appData.cash.filter(c => c.type === 'Out' && pFilter(c.date)).reduce((s, c) => s + (parseFloat(c.amount) || 0), 0);
       const net = cIn - cOut;
       reply = `${pName} Summary:\n• Cash-In: Rs ${cIn}\n• Cash-Out: Rs ${cOut}\n• Net ${net >= 0 ? 'Profit' : 'Loss'}: Rs ${Math.abs(net)}`;
-    }
-    // 6. TVS XL KM Query
-    else if (q.includes('xl') || q.includes('km') || q.includes('kilometer') || q.includes('கிலோமீட்டர்')) {
+    } else if (q.includes('xl') || q.includes('km')) {
       const pFilter = (isToday || isWeek || isMonth) ? dateFilter : (d) => (d || '').startsWith(mo);
       const pName = (isToday || isWeek || isMonth) ? periodLabel : 'This Month';
       const rows = getComputedXlRows().filter(x => pFilter(x.date));
       const dSum = rows.reduce((s, x) => s + x.dayKm, 0);
       const nSum = rows.reduce((s, x) => s + x.nightKm, 0);
       reply = `${pName} TVS XL KM:\n• Day KM: ${fmt1(dSum)} km\n• Night KM: ${fmt1(nSum)} km\n• Total: ${fmt1(dSum + nSum)} km`;
-    }
-    // 7. EB Unit Query
-    else if (q.includes('eb') || q.includes('unit') || q.includes('current') || q.includes('யூனிட்')) {
+    } else if (q.includes('eb') || q.includes('unit')) {
       const pFilter = (isToday || isWeek || isMonth) ? dateFilter : (d) => (d || '').startsWith(mo);
       const pName = (isToday || isWeek || isMonth) ? periodLabel : 'This Month';
       const rows = getComputedEbRows().filter(x => pFilter(x.date));
       const dSum = rows.reduce((s, x) => s + x.dayUnits, 0);
       const nSum = rows.reduce((s, x) => s + x.nightUnits, 0);
       reply = `${pName} EB Units:\n• Day Units: ${fmt1(dSum)} U\n• Night Units: ${fmt1(nSum)} U\n• Total: ${fmt1(dSum + nSum)} U`;
-    }
-    // 8. Stock Query
-    else if (q.includes('stock') || q.includes('ஸ்டாக்')) {
-      const lowItems = appData.stock.filter(s => s.qty <= s.min);
-      reply = lowItems.length === 0 ? `All ${appData.stock.length} stock items are in good quantity!` : `Low Stock (${lowItems.length}):\n` + lowItems.map(i => `• ${i.name}: ${i.qty} left`).join('\n');
-    }
-    // 9. Default Overview
-    else {
+    } else {
       const srvPen = appData.services.reduce((s, x) => s + (parseFloat(x.pending) || 0), 0);
       const salePen = appData.sales.reduce((s, x) => s + (parseFloat(x.balance) || 0), 0);
-      const cIn = appData.cash.filter(c => c.type === 'In' && c.date === today).reduce((s, c) => s + (parseFloat(c.amount) || 0), 0);
-      const cOut = appData.cash.filter(c => c.type === 'Out' && c.date === today).reduce((s, c) => s + (parseFloat(c.amount) || 0), 0);
-      reply = `Quick Status:\n• Today Cash-In: Rs ${cIn}\n• Today Cash-Out: Rs ${cOut}\n• Total Pending: Rs ${srvPen + salePen}`;
+      const ygTot = appData.youGive.filter(y => !y.paid).reduce((s, y) => s + (parseFloat(y.amount) || 0), 0);
+      reply = `Quick Status:\n• Total Pending (You Get): Rs ${srvPen + salePen}\n• You Will Give: Rs ${ygTot}\n• Total Services: ${appData.services.length}`;
     }
     appendAiMessage('ai', reply);
     speakAiReply(reply);
@@ -2019,10 +2324,6 @@
     document.getElementById(inputId).value = chosenValue;
     document.getElementById(boxId).classList.add('hidden');
   }
-  document.addEventListener('click', (e) => {
-    if (!e.target.closest('#srvRef') && !e.target.closest('#refSuggestBox')) { const b = document.getElementById('refSuggestBox'); if (b) b.classList.add('hidden'); }
-    if (!e.target.closest('#srvCustomer') && !e.target.closest('#custSuggestBox')) { const b = document.getElementById('custSuggestBox'); if (b) b.classList.add('hidden'); }
-  });
 
   // STATE & PERSISTENT SESSION STORAGE
   const STORAGE_KEY = 'hcs_app_data_v4';
@@ -2045,6 +2346,8 @@
     xlLogs: [],
     ebLogs: [],
     attendance: [],
+    leaves: [],
+    youGive: [],
     pins: { Staff1: '1111', Staff2: '2222', Staff3: '3333' },
     updatedAt: 0
   };
@@ -2062,6 +2365,8 @@
           xlLogs: parsed.xlLogs || [],
           ebLogs: parsed.ebLogs || [],
           attendance: parsed.attendance || [],
+          leaves: parsed.leaves || [],
+          youGive: parsed.youGive || [],
           pins: { Staff1: '1111', Staff2: '2222', Staff3: '3333', ...(parsed.pins || {}) }
         };
       }
@@ -2108,6 +2413,8 @@
           xlLogs: cloudData.xlLogs || [],
           ebLogs: cloudData.ebLogs || [],
           attendance: cloudData.attendance || [],
+          leaves: cloudData.leaves || [],
+          youGive: cloudData.youGive || [],
           pins: { Staff1: '1111', Staff2: '2222', Staff3: '3333', ...(cloudData.pins || {}) },
           updatedAt: cloudData.updatedAt
         };
@@ -2185,6 +2492,79 @@
     }
   }
 
+  // YOU WILL GIVE (COMPANY PAYABLES) MODAL
+  function openYouGiveModal() {
+    document.getElementById('ygDate').value = todayStr();
+    renderYouGiveList();
+    document.getElementById('youGiveModal').classList.remove('hidden');
+  }
+  function closeYouGiveModal() { document.getElementById('youGiveModal').classList.add('hidden'); }
+
+  function addYouGiveEntry(e) {
+    e.preventDefault();
+    const amt = parseFloat(document.getElementById('ygAmount').value) || 0;
+    if (!amt) return;
+    const person = document.getElementById('ygPerson').value.trim();
+    const reason = document.getElementById('ygReason').value.trim();
+    const dt = document.getElementById('ygDate').value;
+
+    appData.youGive.unshift({ id: Date.now().toString(), date: dt, person, reason, amount: amt, paid: false, by: currentUser });
+    document.getElementById('ygPerson').value = '';
+    document.getElementById('ygReason').value = '';
+    document.getElementById('ygAmount').value = '';
+    saveAllData();
+    renderYouGiveList();
+    showLiveNotification('Added To You Will Give', `${person} • ₹${amt}`);
+  }
+
+  function settleYouGiveItem(id) {
+    const item = appData.youGive.find(y => y.id === id);
+    if (!item || item.paid) return;
+    item.paid = true;
+    item.paidDate = todayStr();
+    // Record Cash-Out on today's date
+    appData.cash.unshift({
+      id: (Date.now() + 1).toString(),
+      linkedId: id,
+      date: todayStr(),
+      type: 'Out',
+      desc: `Paid Payable: ${item.person}${item.reason ? ' (' + item.reason + ')' : ''}`,
+      amount: item.amount,
+      by: currentUser
+    });
+    saveAllData();
+    renderYouGiveList();
+    showLiveNotification('Payable Settled', `Paid ₹${item.amount} to ${item.person}`);
+  }
+
+  function renderYouGiveList() {
+    const unpaidTotal = appData.youGive.filter(y => !y.paid).reduce((s, y) => s + (parseFloat(y.amount) || 0), 0);
+    document.getElementById('youGiveModalTotalText').textContent = `Total Unpaid To Give: ₹${unpaidTotal}`;
+    const container = document.getElementById('youGiveListContainer');
+
+    if (appData.youGive.length === 0) {
+      container.innerHTML = `<div class="py-10 text-center text-slate-400"><p class="text-sm font-bold text-slate-700">No Payables Recorded</p></div>`;
+      return;
+    }
+
+    container.innerHTML = appData.youGive.map(y => `
+      <div class="p-3 rounded-2xl border ${y.paid ? 'border-slate-200 bg-slate-50 opacity-75' : 'border-purple-200 bg-purple-50/40'} flex items-center justify-between gap-2">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-sm font-extrabold text-slate-900">${y.person}</span>
+            <span class="px-1.5 py-0.5 rounded text-[9px] font-bold ${y.paid ? 'bg-emerald-100 text-emerald-700' : 'bg-purple-100 text-purple-800'}">${y.paid ? 'PAID' : 'TO GIVE'}</span>
+          </div>
+          <p class="text-[11px] text-slate-600 mt-0.5">${y.date}${y.reason ? ' • ' + y.reason : ''}</p>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <span class="text-base font-extrabold ${y.paid ? 'text-slate-500 line-through' : 'text-purple-700'} mr-1">₹${y.amount}</span>
+          ${!y.paid ? `<button onclick="settleYouGiveItem('${y.id}')" class="px-2.5 py-1.5 rounded-xl bg-emerald-600 text-white text-[10px] font-bold">Mark Paid</button>` : ''}
+          <button onclick="deleteWithUndo('youGive', '${y.id}', '${y.person.replace(/'/g, '')}'); renderYouGiveList();" class="p-1.5 text-rose-500"><i class="fas fa-trash"></i></button>
+        </div>
+      </div>
+    `).join('');
+  }
+
   // TODAY CASH-IN & CASH-OUT MODAL
   function openTodayCashModal(type) {
     const today = todayStr();
@@ -2226,31 +2606,19 @@
   }
   function closeTodayCashModal() { document.getElementById('todayCashModal').classList.add('hidden'); }
 
-  // DIRECT SHARE BILL IMAGE HELPER (NO DOWNLOAD FOLDER SAVING)
+  // DIRECT SHARE BILL IMAGE HELPER
   async function shareElementAsImage(element, fileName, titleText) {
     const canvas = await html2canvas(element, { scale: 2.5, backgroundColor: '#ffffff', useCORS: true });
     return new Promise((resolve) => {
       canvas.toBlob(async (blob) => {
         const file = new File([blob], fileName, { type: 'image/png' });
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          try {
-            await navigator.share({ files: [file], title: titleText });
-            resolve(true);
-            return;
-          } catch (err) {
-            resolve(false);
-            return;
-          }
+          try { await navigator.share({ files: [file], title: titleText }); resolve(true); return; } catch (err) { resolve(false); return; }
         }
-        // Fallback only if browser does not support file sharing API
         if (navigator.share) {
-          try {
-            await navigator.share({ title: titleText, text: titleText });
-            resolve(true);
-            return;
-          } catch (e) {}
+          try { await navigator.share({ title: titleText, text: titleText }); resolve(true); return; } catch (e) {}
         }
-        showLiveNotification('Share Ready', 'Please open in Chrome mobile to share image directly.');
+        showLiveNotification('Share Ready', 'Open in Chrome mobile to share bill image directly.');
         resolve(false);
       }, 'image/png');
     });
@@ -2320,11 +2688,87 @@
     });
   }
 
-  // PENDING DETAILS MODAL (WITH EXCEL MULTI-SELECT CHECKBOX FOR CUSTOMER & REFERENCE)
+  // PENDING DETAILS MODAL + BULK PENDING SETTLE (E.G. ARUN MONTHLY LUMP-SUM)
+  let currentFilteredPendingServices = [];
+  let currentFilteredPendingSales = [];
+
   function openPendingModal() {
+    document.getElementById('bulkSettleDate').value = todayStr();
     updateExcelFilterButtonBadges();
     renderPendingModalList();
     document.getElementById('pendingModal').classList.remove('hidden');
+  }
+
+  function toggleBulkSettlePanel() {
+    const panel = document.getElementById('bulkSettlePanel');
+    panel.classList.toggle('hidden');
+    if (!panel.classList.contains('hidden')) {
+      const total =
+        currentFilteredPendingServices.reduce((s, x) => s + (parseFloat(x.pending) || 0), 0) +
+        currentFilteredPendingSales.reduce((s, x) => s + (parseFloat(x.balance) || 0), 0);
+      document.getElementById('bulkSettleAmt').value = total > 0 ? total : '';
+      document.getElementById('bulkSettleDate').value = todayStr();
+    }
+  }
+
+  function executeBulkPendingSettle() {
+    const settleDate = document.getElementById('bulkSettleDate').value || todayStr();
+    let remainingPay = parseFloat(document.getElementById('bulkSettleAmt').value) || 0;
+    if (remainingPay <= 0) {
+      showLiveNotification('Enter Amount', 'Please enter received amount.');
+      return;
+    }
+
+    const totalFilteredDue =
+      currentFilteredPendingServices.reduce((s, x) => s + (parseFloat(x.pending) || 0), 0) +
+      currentFilteredPendingSales.reduce((s, x) => s + (parseFloat(x.balance) || 0), 0);
+
+    if (totalFilteredDue <= 0) return;
+
+    const actualSettled = Math.min(remainingPay, totalFilteredDue);
+    let leftToApply = actualSettled;
+
+    // Sort oldest first so oldest bills get cleared first
+    const oldFirstSrv = [...currentFilteredPendingServices].sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+    const clearedLabels = new Set();
+
+    oldFirstSrv.forEach(srv => {
+      if (leftToApply <= 0) return;
+      const due = parseFloat(srv.pending) || 0;
+      const payNow = Math.min(due, leftToApply);
+      srv.pending = Math.max(0, due - payNow);
+      srv.varavu = (parseFloat(srv.varavu) || 0) + payNow;
+      if (srv.pending === 0) srv.status = 'Completed';
+      leftToApply -= payNow;
+      clearedLabels.add(srv.ref || srv.customer);
+    });
+
+    const oldFirstSale = [...currentFilteredPendingSales].sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+    oldFirstSale.forEach(sl => {
+      if (leftToApply <= 0) return;
+      const due = parseFloat(sl.balance) || 0;
+      const payNow = Math.min(due, leftToApply);
+      sl.balance = Math.max(0, due - payNow);
+      sl.paid = (parseFloat(sl.paid) || 0) + payNow;
+      leftToApply -= payNow;
+      clearedLabels.add(sl.customer);
+    });
+
+    const labelStr = Array.from(clearedLabels).slice(0, 3).join(', ') || 'Bulk Pending';
+    // Record single lump-sum Cash-In on the exact received date (e.g. Jan 1st)
+    appData.cash.unshift({
+      id: Date.now().toString(),
+      date: settleDate,
+      type: 'In',
+      desc: `Bulk Pending Settled: ${labelStr}`,
+      amount: actualSettled,
+      by: currentUser
+    });
+
+    document.getElementById('bulkSettlePanel').classList.add('hidden');
+    saveAllData();
+    renderPendingModalList();
+    showLiveNotification('Bulk Pending Settled', `₹${actualSettled} recorded on ${settleDate} & pending cleared!`);
   }
 
   function clearPendingFilters() {
@@ -2365,6 +2809,9 @@
       .filter(s => !exCust.has(normVal(s.customer)))
       .filter(s => !exRef.has('SALE'))
       .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+    currentFilteredPendingServices = pendingServices;
+    currentFilteredPendingSales = pendingSales;
 
     const totalPending =
       pendingServices.reduce((sum, s) => sum + (parseFloat(s.pending) || 0), 0) +
@@ -2524,6 +2971,8 @@
     if (tabName === 'services') renderServices();
     if (tabName === 'purchases') renderPurchases();
     if (tabName === 'pnl-chart') renderPnlChart();
+    if (tabName === 'reminders') renderReminders();
+    if (tabName === 'leave-form') renderLeaves();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -2548,7 +2997,7 @@
     appData[collection].splice(idx, 1);
 
     let removedLinkedCash = [];
-    if (collection === 'purchases' || collection === 'services' || collection === 'sales') {
+    if (collection === 'purchases' || collection === 'services' || collection === 'sales' || collection === 'youGive') {
       appData.cash = appData.cash.filter(c => {
         const isLinked = c.linkedId === id ||
           (collection === 'purchases' && c.type === 'Out' && c.date === removedItem.date && c.desc && c.desc.startsWith(`Purchase: ${removedItem.supplier}`));
@@ -2653,9 +3102,29 @@
     `).join('');
   }
 
-  // SERVICE JOB ADD & EDIT SYSTEM
+  // SERVICE JOB ADD & EDIT SYSTEM (WITH AUTO-DEDUCT PENDING WHEN RECEIVED/ADVANCE IS TYPED)
+  function syncServiceBaseTotal() {
+    const v = parseFloat(document.getElementById('srvVaravu').value) || 0;
+    const a = parseFloat(document.getElementById('srvAdvance').value) || 0;
+    const p = parseFloat(document.getElementById('srvPending').value) || 0;
+    document.getElementById('srvBaseBillTotal').value = v + a + p;
+  }
+
+  function autoAdjustServicePending() {
+    const baseTotal = parseFloat(document.getElementById('srvBaseBillTotal').value) || 0;
+    if (baseTotal <= 0) return;
+    const v = parseFloat(document.getElementById('srvVaravu').value) || 0;
+    const a = parseFloat(document.getElementById('srvAdvance').value) || 0;
+    const newPending = Math.max(0, baseTotal - (v + a));
+    document.getElementById('srvPending').value = newPending;
+    if (newPending === 0 && (v + a) > 0) {
+      document.getElementById('srvStatus').value = 'Completed';
+    }
+  }
+
   function resetServiceForm() {
     document.getElementById('srvEditId').value = '';
+    document.getElementById('srvBaseBillTotal').value = '0';
     document.getElementById('srvDate').value = todayStr();
     ['srvRef', 'srvCustomer', 'srvPlace', 'srvCapacity', 'srvSpares', 'srvVaravu', 'srvAdvance', 'srvPending', 'srvMachineCustom', 'srvBrandCustom', 'srvWorkCustom'].forEach(id => {
       document.getElementById(id).value = '';
@@ -2665,6 +3134,7 @@
     document.getElementById('srvWorkSelect').selectedIndex = 0;
     document.getElementById('srvPayMode').selectedIndex = 0;
     document.getElementById('srvStatus').selectedIndex = 0;
+    document.getElementById('srvReminderCheck').checked = false;
     document.getElementById('srvMachineCustom').classList.add('hidden');
     document.getElementById('srvBrandCustom').classList.add('hidden');
     document.getElementById('srvWorkCustom').classList.add('hidden');
@@ -2693,6 +3163,11 @@
     document.getElementById('srvVaravu').value = s.varavu ? s.varavu : '';
     document.getElementById('srvAdvance').value = s.advance ? s.advance : '';
     document.getElementById('srvPending').value = s.pending ? s.pending : '';
+    document.getElementById('srvReminderCheck').checked = !!s.reminderActive;
+
+    // Store total bill amount so typing Received automatically reduces Pending
+    const totalBill = (parseFloat(s.varavu) || 0) + (parseFloat(s.advance) || 0) + (parseFloat(s.pending) || 0);
+    document.getElementById('srvBaseBillTotal').value = totalBill;
 
     const mSel = document.getElementById('srvMachine');
     const mOpt = Array.from(mSel.options).find(o => o.value === s.machine);
@@ -2718,6 +3193,12 @@
 
   function cancelEditService() { resetServiceForm(); switchTab('services'); }
 
+  function addMonthsToDateStr(dateStr, months) {
+    const [y, m, d] = dateStr.split('-').map(Number);
+    const dt = new Date(y, (m - 1) + months, d);
+    return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+  }
+
   function saveServiceJob(e) {
     e.preventDefault();
     const editId = document.getElementById('srvEditId').value;
@@ -2735,6 +3216,10 @@
     const pending = parseFloat(document.getElementById('srvPending').value) || 0;
     const cust = document.getElementById('srvCustomer').value.trim();
     const totalCollected = varavu + advance;
+
+    const isAcService = machineFinal.toLowerCase().includes('air conditioner') || workFinal.toLowerCase().includes('ac');
+    const reminderChecked = document.getElementById('srvReminderCheck').checked || isAcService;
+    const reminderDue = reminderChecked ? addMonthsToDateStr(sDate, 3) : '';
 
     if (editId) {
       const idx = appData.services.findIndex(item => item.id === editId);
@@ -2754,6 +3239,8 @@
           payMode: document.getElementById('srvPayMode').value,
           varavu, advance, pending,
           status: document.getElementById('srvStatus').value,
+          reminderActive: reminderChecked,
+          reminderDate: reminderDue,
           editedBy: currentUser
         };
 
@@ -2788,6 +3275,8 @@
         payMode: document.getElementById('srvPayMode').value,
         varavu, advance, pending,
         status: document.getElementById('srvStatus').value,
+        reminderActive: reminderChecked,
+        reminderDate: reminderDue,
         by: currentUser
       });
       if (totalCollected > 0) {
@@ -2875,7 +3364,80 @@
     `).join('');
   }
 
-  // STOCK (WITH ADD & EDIT OPTION)
+  // 3-MONTH AC SERVICE REMINDERS
+  function markReminderDone(id) {
+    const s = appData.services.find(x => x.id === id);
+    if (!s) return;
+    s.reminderActive = false;
+    saveAllData();
+    renderReminders();
+    showLiveNotification('Reminder Cleared', `${s.customer} marked as followed up.`);
+  }
+
+  function renderReminders() {
+    const today = todayStr();
+    const dueList = appData.services.filter(s => s.reminderActive && s.reminderDate && s.reminderDate <= today);
+    const upcomingList = appData.services.filter(s => s.reminderActive && s.reminderDate && s.reminderDate > today);
+
+    const badge = document.getElementById('drawerRemBadge');
+    if (badge) badge.textContent = `${dueList.length}`;
+
+    const dashAlert = document.getElementById('dashReminderAlert');
+    if (dashAlert) {
+      if (dueList.length > 0) {
+        dashAlert.classList.remove('hidden');
+        document.getElementById('dashReminderText').textContent = `${dueList.length} customer(s) due for 3-month AC service check.`;
+      } else dashAlert.classList.add('hidden');
+    }
+
+    const container = document.getElementById('remindersListContainer');
+    if (!container) return;
+
+    if (dueList.length === 0 && upcomingList.length === 0) {
+      container.innerHTML = `<div class="py-10 text-center text-slate-400"><p class="text-sm font-bold text-slate-700">No 3-Month Reminders Scheduled</p></div>`;
+      return;
+    }
+
+    let html = '';
+    dueList.forEach(s => {
+      const phoneMatch = (s.customer || '').match(/\d{10}/);
+      const phoneNum = phoneMatch ? phoneMatch[0] : '';
+      html += `
+        <div class="p-3 rounded-2xl border-2 border-teal-300 bg-teal-50/50 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-teal-600 text-white text-[9px] font-extrabold">DUE NOW</span>
+              <span class="text-xs font-extrabold text-slate-900">${s.customer}</span>
+            </div>
+            <p class="text-[11px] text-slate-600 mt-1">${s.place} • ${s.machine} (${s.work}) • Last Service: <b>${s.date}</b></p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            ${phoneNum ? `<a href="tel:${phoneNum}" class="px-3 py-1.5 rounded-xl bg-[#0066b2] text-white text-xs font-bold"><i class="fas fa-phone mr-1"></i>Call</a>` : ''}
+            <button onclick="markReminderDone('${s.id}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">Done</button>
+          </div>
+        </div>
+      `;
+    });
+
+    upcomingList.forEach(s => {
+      html += `
+        <div class="p-3 rounded-2xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 text-[9px] font-bold">Due: ${s.reminderDate}</span>
+              <span class="text-xs font-bold text-slate-800">${s.customer}</span>
+            </div>
+            <p class="text-[11px] text-slate-500 mt-0.5">${s.place} • ${s.machine} (Serviced: ${s.date})</p>
+          </div>
+          <button onclick="markReminderDone('${s.id}')" class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-700 text-[10px] font-bold">Dismiss</button>
+        </div>
+      `;
+    });
+
+    container.innerHTML = html;
+  }
+
+  // STOCK (WITH ADD, EDIT & FILTER)
   function resetStockForm() {
     document.getElementById('stkEditId').value = '';
     ['stkName', 'stkQty', 'stkMin'].forEach(id => document.getElementById(id).value = '');
@@ -2932,7 +3494,20 @@
   }
 
   function renderStock() {
-    document.getElementById('stkTableBody').innerHTML = appData.stock.map(s => {
+    const qName = (document.getElementById('fltStkSearch')?.value || '').trim().toLowerCase();
+    const qCat = document.getElementById('fltStkCat')?.value || '';
+    const qStat = document.getElementById('fltStkStatus')?.value || '';
+
+    const filtered = appData.stock.filter(s => {
+      const low = s.qty <= s.min;
+      if (qName && !(s.name || '').toLowerCase().includes(qName)) return false;
+      if (qCat && s.category !== qCat) return false;
+      if (qStat === 'LOW' && !low) return false;
+      if (qStat === 'OK' && low) return false;
+      return true;
+    });
+
+    document.getElementById('stkTableBody').innerHTML = filtered.map(s => {
       const low = s.qty <= s.min;
       return `
         <tr>
@@ -3078,11 +3653,12 @@
     `).join('');
   }
 
-  // PURCHASES ADD & EDIT
+  // PURCHASES ADD & EDIT (WITH SPARE + MODEL/SIZE)
   function resetPurchaseForm() {
     document.getElementById('purEditId').value = '';
     document.getElementById('purDate').value = todayStr();
-    ['purSupplier', 'purItems', 'purQty', 'purAmount'].forEach(id => document.getElementById(id).value = '');
+    ['purSupplier', 'purSpareInput', 'purModelCustom', 'purQty', 'purAmount'].forEach(id => document.getElementById(id).value = '');
+    populatePurModelOptions('');
     document.getElementById('purFormTitle').innerHTML = `<i class="fas fa-cart-shopping text-[#0066b2] mr-2"></i><span>Purchases</span>`;
     document.getElementById('purSubmitBtn').innerHTML = `<i class="fas fa-check-circle mr-1.5"></i>Save Purchase Entry`;
     document.getElementById('cancelPurEditBtn').classList.add('hidden');
@@ -3094,7 +3670,14 @@
     document.getElementById('purEditId').value = p.id;
     document.getElementById('purDate').value = p.date || todayStr();
     document.getElementById('purSupplier').value = p.supplier || '';
-    document.getElementById('purItems').value = p.items || '';
+    document.getElementById('purSpareInput').value = p.spareName || p.items || '';
+    populatePurModelOptions(p.spareName || '');
+    if (p.modelSize) {
+      const sel = document.getElementById('purModelSelect');
+      const opt = Array.from(sel.options).find(o => o.value === p.modelSize);
+      if (opt) { sel.value = p.modelSize; onPurModelSelectChange(); }
+      else { sel.value = '__CUSTOM__'; onPurModelSelectChange(); document.getElementById('purModelCustom').value = p.modelSize; }
+    }
     document.getElementById('purQty').value = p.qty || '';
     document.getElementById('purAmount').value = p.amount || '';
 
@@ -3112,14 +3695,17 @@
     const pDate = document.getElementById('purDate').value;
     const amt = parseFloat(document.getElementById('purAmount').value) || 0;
     const sup = document.getElementById('purSupplier').value.trim();
-    const itemsVal = document.getElementById('purItems').value.trim();
+    const spareVal = document.getElementById('purSpareInput').value.trim();
+    const mSel = document.getElementById('purModelSelect').value;
+    const modelVal = mSel === '__CUSTOM__' ? document.getElementById('purModelCustom').value.trim() : mSel;
+    const itemsCombined = modelVal ? `${spareVal} (${modelVal})` : spareVal;
     const qtyVal = document.getElementById('purQty').value.trim();
 
     if (editId) {
       const idx = appData.purchases.findIndex(item => item.id === editId);
       if (idx !== -1) {
         const oldPur = appData.purchases[idx];
-        appData.purchases[idx] = { ...oldPur, date: pDate, supplier: sup, items: itemsVal, qty: qtyVal, amount: amt };
+        appData.purchases[idx] = { ...oldPur, date: pDate, supplier: sup, spareName: spareVal, modelSize: modelVal, items: itemsCombined, qty: qtyVal, amount: amt };
 
         const linkedIdx = appData.cash.findIndex(c =>
           c.linkedId === editId || (c.type === 'Out' && c.date === oldPur.date && c.desc && c.desc.startsWith(`Purchase: ${oldPur.supplier}`) && (parseFloat(c.amount) === parseFloat(oldPur.amount)))
@@ -3129,19 +3715,19 @@
             appData.cash[linkedIdx].linkedId = editId;
             appData.cash[linkedIdx].date = pDate;
             appData.cash[linkedIdx].type = 'Out';
-            appData.cash[linkedIdx].desc = `Purchase: ${sup} (${qtyVal})`;
+            appData.cash[linkedIdx].desc = `Purchase: ${sup} - ${itemsCombined} (${qtyVal})`;
             appData.cash[linkedIdx].amount = amt;
           } else { appData.cash.splice(linkedIdx, 1); }
         } else if (amt > 0) {
-          appData.cash.unshift({ id: (Date.now() + 1).toString(), linkedId: editId, date: pDate, type: 'Out', desc: `Purchase: ${sup} (${qtyVal})`, amount: amt, by: currentUser });
+          appData.cash.unshift({ id: (Date.now() + 1).toString(), linkedId: editId, date: pDate, type: 'Out', desc: `Purchase: ${sup} - ${itemsCombined} (${qtyVal})`, amount: amt, by: currentUser });
         }
       }
       showLiveNotification('Purchase Updated', `${sup} • ₹${amt}`);
     } else {
       const newPurId = Date.now().toString();
-      appData.purchases.unshift({ id: newPurId, date: pDate, supplier: sup, items: itemsVal, qty: qtyVal, amount: amt, by: currentUser });
+      appData.purchases.unshift({ id: newPurId, date: pDate, supplier: sup, spareName: spareVal, modelSize: modelVal, items: itemsCombined, qty: qtyVal, amount: amt, by: currentUser });
       if (amt > 0) {
-        appData.cash.unshift({ id: (Date.now() + 1).toString(), linkedId: newPurId, date: pDate, type: 'Out', desc: `Purchase: ${sup} (${qtyVal})`, amount: amt, by: currentUser });
+        appData.cash.unshift({ id: (Date.now() + 1).toString(), linkedId: newPurId, date: pDate, type: 'Out', desc: `Purchase: ${sup} - ${itemsCombined} (${qtyVal})`, amount: amt, by: currentUser });
       }
       showLiveNotification('Purchase Saved', `${sup} • ₹${amt} (${currentUser})`);
     }
@@ -3195,7 +3781,7 @@
       <tr>
         <td class="p-2 whitespace-nowrap">${p.date}</td>
         <td class="p-2 font-bold">${p.supplier}</td>
-        <td class="p-2">${p.items}</td>
+        <td class="p-2 font-medium">${p.items}</td>
         <td class="p-2 font-semibold text-[#0066b2]">${p.qty || '-'}</td>
         <td class="p-2 font-bold text-rose-600">₹${p.amount}</td>
         <td class="p-2"><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-bold">${p.by || '-'}</span></td>
@@ -3207,7 +3793,7 @@
     `).join('');
   }
 
-  // TVS XL KM TRACKER (SINGLE MORNING 9AM & EVENING 6PM + AUTO NEXT-MORNING NIGHT CALCULATION)
+  // TVS XL KM TRACKER
   function saveXlEntry(e) {
     e.preventDefault();
     const dt = document.getElementById('xlDate').value;
@@ -3254,7 +3840,6 @@
   }
 
   function getComputedXlRows() {
-    // Sort ascending by date so we can compute Night = Next Day Morning 9AM - Previous Day Evening 6PM
     const asc = [...appData.xlLogs].sort((a, b) => (a.date || '').localeCompare(b.date || ''));
     const computed = asc.map((x, idx) => {
       const m = x.morning ?? x.dayStart ?? x.start ?? null;
@@ -3265,13 +3850,11 @@
       if (ev !== null && idx + 1 < asc.length) {
         const nextRow = asc[idx + 1];
         const nextM = nextRow.morning ?? nextRow.dayStart ?? nextRow.start ?? null;
-        if (nextM !== null) {
-          nightKm = round1(Math.max(0, round1(nextM) - round1(ev)));
-        }
+        if (nextM !== null) nightKm = round1(Math.max(0, round1(nextM) - round1(ev)));
       }
       return { ...x, m, ev, dayKm, nightKm, totalKm: round1(dayKm + nightKm) };
     });
-    return computed.reverse(); // Descending for display
+    return computed.reverse();
   }
 
   function renderXlLogs() {
@@ -3322,7 +3905,7 @@
     `).join('');
   }
 
-  // EB UNIT TRACKER (SINGLE MORNING 9AM & EVENING 6PM + AUTO NEXT-MORNING NIGHT CALCULATION)
+  // EB UNIT TRACKER
   function saveEbEntry(e) {
     e.preventDefault();
     const dt = document.getElementById('ebDate').value;
@@ -3379,9 +3962,7 @@
       if (ev !== null && idx + 1 < asc.length) {
         const nextRow = asc[idx + 1];
         const nextM = nextRow.morning ?? nextRow.dayStart ?? nextRow.start ?? null;
-        if (nextM !== null) {
-          nightUnits = round1(Math.max(0, round1(nextM) - round1(ev)));
-        }
+        if (nextM !== null) nightUnits = round1(Math.max(0, round1(nextM) - round1(ev)));
       }
       return { ...x, m, ev, dayUnits, nightUnits, totalUnits: round1(dayUnits + nightUnits) };
     });
@@ -3436,7 +4017,7 @@
     `).join('');
   }
 
-  // STAFF ATTENDANCE (WEEKLY = SUNDAY TO SATURDAY)
+  // STAFF ATTENDANCE (WITH MONTHLY PRESENT DAYS COUNT & EXCEL SHEET DOWNLOAD)
   function calcWorkedMinutes(inTime, outTime) {
     if (!inTime || !outTime) return 0;
     const [ih, im] = inTime.split(':').map(Number);
@@ -3474,22 +4055,22 @@
     document.getElementById('attOut').value = a.timeOut || '';
   }
   function renderAttendance() {
-    const today = todayStr();
-    const mo = monthPrefixStr();
+    const picker = document.getElementById('attMonthPicker');
+    if (picker && !picker.value) picker.value = monthPrefixStr();
+    const selectedMonth = picker?.value || monthPrefixStr();
     const staffList = ['Sakthi', 'Srini', 'Varshini'];
 
     document.getElementById('attSummaryGrid').innerHTML = staffList.map(st => {
-      const dMins = appData.attendance.filter(a => a.staff === st && a.date === today).reduce((s, a) => s + (a.minutes || 0), 0);
-      const wMins = appData.attendance.filter(a => a.staff === st && isInCurrentWeek(a.date)).reduce((s, a) => s + (a.minutes || 0), 0);
-      const mMins = appData.attendance.filter(a => a.staff === st && (a.date || '').startsWith(mo)).reduce((s, a) => s + (a.minutes || 0), 0);
+      const monthRows = appData.attendance.filter(a => a.staff === st && (a.date || '').startsWith(selectedMonth));
+      const uniqueDays = new Set(monthRows.map(a => a.date)).size;
+      const mMins = monthRows.reduce((s, a) => s + (a.minutes || 0), 0);
 
       return `
         <div class="p-3 rounded-2xl border border-slate-200 bg-slate-50/70">
           <p class="text-xs font-extrabold text-[#0066b2] mb-1.5"><i class="fas fa-user mr-1"></i>${st}</p>
-          <div class="grid grid-cols-3 gap-1 text-center text-[10px]">
-            <div class="bg-white p-1.5 rounded-lg border"><span class="text-slate-400 block">Daily</span><b class="text-slate-900">${formatHours(dMins)}</b></div>
-            <div class="bg-white p-1.5 rounded-lg border"><span class="text-slate-400 block">Sun–Sat</span><b class="text-indigo-700">${formatHours(wMins)}</b></div>
-            <div class="bg-white p-1.5 rounded-lg border"><span class="text-slate-400 block">Monthly</span><b class="text-emerald-700">${formatHours(mMins)}</b></div>
+          <div class="grid grid-cols-2 gap-1.5 text-center text-[10px]">
+            <div class="bg-white p-2 rounded-lg border"><span class="text-slate-400 block">Present Days</span><b class="text-sm text-emerald-700">${uniqueDays} Days</b></div>
+            <div class="bg-white p-2 rounded-lg border"><span class="text-slate-400 block">Total Hours</span><b class="text-sm text-indigo-700">${formatHours(mMins)}</b></div>
           </div>
         </div>
       `;
@@ -3511,7 +4092,69 @@
     `).join('');
   }
 
-  // PROFIT & LOSS + PENDING + STOCK BAR CHART (WEEKLY = SUNDAY TO SATURDAY)
+  function downloadAttendanceExcel() {
+    const selectedMonth = document.getElementById('attMonthPicker')?.value || monthPrefixStr();
+    const staffList = ['Sakthi', 'Srini', 'Varshini'];
+
+    let csv = `Attendance Summary for Month: ${selectedMonth}\n`;
+    csv += 'Staff Name,Total Present Days,Total Worked Hours\n';
+    staffList.forEach(st => {
+      const rows = appData.attendance.filter(a => a.staff === st && (a.date || '').startsWith(selectedMonth));
+      const days = new Set(rows.map(a => a.date)).size;
+      const mins = rows.reduce((s, a) => s + (a.minutes || 0), 0);
+      csv += `"${st}",${days},"${formatHours(mins)}"\n`;
+    });
+
+    csv += '\nDaily Attendance Log\n';
+    csv += 'Date,Staff Name,Day In,Day Out,Worked Hours\n';
+    const logs = [...appData.attendance]
+      .filter(a => (a.date || '').startsWith(selectedMonth))
+      .sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+    logs.forEach(a => {
+      csv += `"${a.date}","${a.staff}","${a.timeIn || '-'}","${a.timeOut || '-'}","${a.timeOut ? formatHours(a.minutes || 0) : '-'}"\n`;
+    });
+
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+    link.download = `Himalayas_Attendance_${selectedMonth}.csv`;
+    link.click();
+  }
+
+  // LEAVE FORM (FROM DATE, TO DATE & REASON)
+  function saveLeaveEntry(e) {
+    e.preventDefault();
+    const staff = document.getElementById('lvStaff').value;
+    const fromD = document.getElementById('lvFrom').value;
+    const toD = document.getElementById('lvTo').value;
+    const reason = document.getElementById('lvReason').value.trim();
+
+    const d1 = new Date(fromD);
+    const d2 = new Date(toD);
+    const diffDays = Math.max(1, Math.round((d2 - d1) / (1000 * 60 * 60 * 24)) + 1);
+
+    appData.leaves.unshift({ id: Date.now().toString(), staff, fromDate: fromD, toDate: toD, days: diffDays, reason });
+    document.getElementById('lvReason').value = '';
+    saveAllData();
+    showLiveNotification('Leave Submitted', `${staff} (${diffDays} day(s))`);
+  }
+
+  function renderLeaves() {
+    const sorted = [...appData.leaves].sort((a, b) => (b.fromDate || '').localeCompare(a.fromDate || ''));
+    document.getElementById('leaveTableBody').innerHTML = sorted.map(l => `
+      <tr>
+        <td class="p-2 font-extrabold text-purple-800">${l.staff}</td>
+        <td class="p-2 font-bold">${l.fromDate}</td>
+        <td class="p-2 font-bold">${l.toDate}</td>
+        <td class="p-2"><span class="px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 font-bold text-[10px]">${l.days} Day(s)</span></td>
+        <td class="p-2 font-medium">${l.reason}</td>
+        <td class="p-2 text-right">
+          <button onclick="deleteWithUndo('leaves', '${l.id}', '${l.staff} Leave')" class="text-rose-500 p-1"><i class="fas fa-trash"></i></button>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  // PROFIT & LOSS + PENDING + STOCK BAR CHART
   function renderPnlChart() {
     const today = todayStr();
     const mo = monthPrefixStr();
@@ -3656,50 +4299,76 @@
     const todayCashOut = appData.cash.filter(c => c.type === 'Out' && c.date === today).reduce((s, c) => s + (parseFloat(c.amount) || 0), 0);
     const srvPending = appData.services.reduce((s, x) => s + (parseFloat(x.pending) || 0), 0);
     const salePending = appData.sales.reduce((s, x) => s + (parseFloat(x.balance) || 0), 0);
+    const youGiveTotal = appData.youGive.filter(y => !y.paid).reduce((s, y) => s + (parseFloat(y.amount) || 0), 0);
     const lowCount = appData.stock.filter(s => s.qty <= s.min).length;
 
     document.getElementById('kpiCashIn').textContent = `₹${todayCashIn}`;
     document.getElementById('kpiCashOut').textContent = `₹${todayCashOut}`;
     document.getElementById('kpiPending').textContent = `₹${srvPending + salePending}`;
+    document.getElementById('kpiYouGive').textContent = `₹${youGiveTotal}`;
     document.getElementById('kpiLowStock').textContent = `${lowCount}`;
 
     updateExcelFilterButtonBadges();
     renderCash(); renderServices(); renderSales(); renderStock(); renderPurchases();
-    renderXlLogs(); renderEbLogs(); renderAttendance(); renderPnlChart();
+    renderXlLogs(); renderEbLogs(); renderAttendance(); renderLeaves(); renderReminders(); renderPnlChart();
   }
 
-  // UNIFIED DATE-WISE DESCENDING EXCEL GENERATOR (WEEKLY = THIS WEEK SUNDAY TO SATURDAY)
+  // UNIFIED DATE-WISE DESCENDING EXCEL GENERATOR (WITH CATEGORY & REFERENCE/PARTY FILTER)
   function generateUnifiedExcel(filterFn, labelName) {
+    const catFlt = document.getElementById('excelCatFilter')?.value || '';
+    const partyFlt = (document.getElementById('excelPartyFilter')?.value || '').trim().toLowerCase();
+
     const rows = [];
-    appData.services.forEach(s => {
-      if (!filterFn(s.date)) return;
-      rows.push({ date: s.date || '', id: s.id || '0', category: 'Service', party: `${s.customer || ''} (${s.place || ''})`, machine: `${s.machine || ''} - ${s.brand || ''}`, details: s.work || '', sparesQty: s.spares || '', cashIn: (parseFloat(s.varavu) || 0) + (parseFloat(s.advance) || 0), cashOut: 0, pending: parseFloat(s.pending) || 0, staff: s.by || '' });
-    });
-    appData.purchases.forEach(p => {
-      if (!filterFn(p.date)) return;
-      rows.push({ date: p.date || '', id: p.id || '0', category: 'Purchase', party: p.supplier || '', machine: '', details: p.items || '', sparesQty: p.qty || '', cashIn: 0, cashOut: parseFloat(p.amount) || 0, pending: 0, staff: p.by || '' });
-    });
-    appData.sales.forEach(sl => {
-      if (!filterFn(sl.date)) return;
-      rows.push({ date: sl.date || '', id: sl.id || '0', category: 'Sale', party: sl.customer || '', machine: sl.item || '', details: sl.warranty || 'Sale', sparesQty: '', cashIn: parseFloat(sl.paid) || 0, cashOut: 0, pending: parseFloat(sl.balance) || 0, staff: sl.by || '' });
-    });
-    appData.cash.forEach(c => {
-      if (!filterFn(c.date) || c.linkedId) return;
-      if (c.desc && (c.desc.startsWith('Service: ') || c.desc.startsWith('Purchase: ') || c.desc.startsWith('Sale: '))) return;
-      rows.push({ date: c.date || '', id: c.id || '0', category: c.type === 'In' ? 'Cash-In' : 'Cash-Out', party: c.desc || '', machine: '', details: `Manual Cash ${c.type}`, sparesQty: '', cashIn: c.type === 'In' ? (parseFloat(c.amount) || 0) : 0, cashOut: c.type === 'Out' ? (parseFloat(c.amount) || 0) : 0, pending: 0, staff: c.by || '' });
-    });
+    if (!catFlt || catFlt === 'Service') {
+      appData.services.forEach(s => {
+        if (!filterFn(s.date)) return;
+        const searchStr = `${s.ref || ''} ${s.customer || ''} ${s.place || ''}`.toLowerCase();
+        if (partyFlt && !searchStr.includes(partyFlt)) return;
+        rows.push({ date: s.date || '', id: s.id || '0', category: 'Service', ref: s.ref || '', party: `${s.customer || ''} (${s.place || ''})`, machine: `${s.machine || ''} - ${s.brand || ''}`, details: s.work || '', sparesQty: s.spares || '', cashIn: (parseFloat(s.varavu) || 0) + (parseFloat(s.advance) || 0), cashOut: 0, pending: parseFloat(s.pending) || 0, staff: s.by || '' });
+      });
+    }
+    if (!catFlt || catFlt === 'Purchase') {
+      appData.purchases.forEach(p => {
+        if (!filterFn(p.date)) return;
+        const searchStr = `${p.supplier || ''} ${p.items || ''}`.toLowerCase();
+        if (partyFlt && !searchStr.includes(partyFlt)) return;
+        rows.push({ date: p.date || '', id: p.id || '0', category: 'Purchase', ref: '', party: p.supplier || '', machine: '', details: p.items || '', sparesQty: p.qty || '', cashIn: 0, cashOut: parseFloat(p.amount) || 0, pending: 0, staff: p.by || '' });
+      });
+    }
+    if (!catFlt || catFlt === 'Sale') {
+      appData.sales.forEach(sl => {
+        if (!filterFn(sl.date)) return;
+        const searchStr = `${sl.customer || ''} ${sl.item || ''}`.toLowerCase();
+        if (partyFlt && !searchStr.includes(partyFlt)) return;
+        rows.push({ date: sl.date || '', id: sl.id || '0', category: 'Sale', ref: 'SALE', party: sl.customer || '', machine: sl.item || '', details: sl.warranty || 'Sale', sparesQty: '', cashIn: parseFloat(sl.paid) || 0, cashOut: 0, pending: parseFloat(sl.balance) || 0, staff: sl.by || '' });
+      });
+    }
+    if (!catFlt || catFlt === 'Cash') {
+      appData.cash.forEach(c => {
+        if (!filterFn(c.date) || c.linkedId) return;
+        if (c.desc && (c.desc.startsWith('Service: ') || c.desc.startsWith('Purchase: ') || c.desc.startsWith('Sale: '))) return;
+        if (partyFlt && !(c.desc || '').toLowerCase().includes(partyFlt)) return;
+        rows.push({ date: c.date || '', id: c.id || '0', category: c.type === 'In' ? 'Cash-In' : 'Cash-Out', ref: '', party: c.desc || '', machine: '', details: `Manual Cash ${c.type}`, sparesQty: '', cashIn: c.type === 'In' ? (parseFloat(c.amount) || 0) : 0, cashOut: c.type === 'Out' ? (parseFloat(c.amount) || 0) : 0, pending: 0, staff: c.by || '' });
+      });
+    }
 
     rows.sort((a, b) => b.date !== a.date ? b.date.localeCompare(a.date) : String(b.id).localeCompare(String(a.id)));
 
-    let csv = 'Date,Category,Customer / Supplier,Machine / Brand,Work / Item Details,Spares / Qty,Cash In (₹),Cash Out (₹),Pending (₹),Entered By\n';
+    const totIn = rows.reduce((s, r) => s + r.cashIn, 0);
+    const totOut = rows.reduce((s, r) => s + r.cashOut, 0);
+    const totPen = rows.reduce((s, r) => s + r.pending, 0);
+
+    let csv = 'Date,Category,Tag / Reference,Customer / Supplier,Machine / Brand,Work / Item Details,Spares / Qty,Cash In (₹),Cash Out (₹),Pending (₹),Entered By\n';
     rows.forEach(r => {
       const esc = (v) => `"${String(v || '').replace(/"/g, '""')}"`;
-      csv += `${esc(r.date)},${esc(r.category)},${esc(r.party)},${esc(r.machine)},${esc(r.details)},${esc(r.sparesQty)},${r.cashIn},${r.cashOut},${r.pending},${esc(r.staff)}\n`;
+      csv += `${esc(r.date)},${esc(r.category)},${esc(r.ref)},${esc(r.party)},${esc(r.machine)},${esc(r.details)},${esc(r.sparesQty)},${r.cashIn},${r.cashOut},${r.pending},${esc(r.staff)}\n`;
     });
+    csv += `"TOTAL","","","","","","",${totIn},${totOut},${totPen},""\n`;
 
+    const suffix = partyFlt ? `_${partyFlt.replace(/[^a-zA-Z0-9]/g, '_')}` : '';
     const link = document.createElement('a');
     link.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
-    link.download = `Himalayas_${labelName}_${todayStr()}.csv`;
+    link.download = `Himalayas_${labelName}${suffix}_${todayStr()}.csv`;
     link.click();
   }
 
@@ -3747,8 +4416,8 @@
   const i18nDict = {
     en: {
       bnav_dash: 'Dashboard', bnav_srv: 'Services', bnav_add: 'Add', bnav_stk: 'Stock', bnav_pur: 'Purchases', bnav_more: 'Bills',
-      kpi_cash_in: 'Today Cash-In', kpi_cash_out: 'Today Cash-Out', kpi_pending: 'Pending', kpi_low_stock: 'Low Stock',
-      tap_list: 'Tap to view list →', tap_pending: 'Tap to view & send →', view_stock: 'View stock →',
+      kpi_cash_in: 'Today Cash-In', kpi_cash_out: 'Today Cash-Out', kpi_pending: 'Pending (You Get)', kpi_low_stock: 'Low Stock',
+      tap_list: 'Tap to view list →', view_stock: 'View stock →',
       btn_new_service: '+ Add New Service Job Entry', quick_cash_title: 'Daily Cash-In / Cash-Out',
       add_service_title: 'New Service Job Entry', pur_title: 'Purchases',
       lbl_spares: 'Spare & Spec', lbl_received: 'Received ₹', lbl_advance: 'Advance ₹', lbl_pending: 'Pending ₹',
@@ -3757,7 +4426,7 @@
     ta: {
       bnav_dash: 'முகப்பு', bnav_srv: 'சர்வீஸ்', bnav_add: 'புதியது', bnav_stk: 'ஸ்டாக்', bnav_pur: 'பர்ச்சேஸ்', bnav_more: 'பில்',
       kpi_cash_in: 'இன்றைய வரவு', kpi_cash_out: 'இன்றைய செலவு', kpi_pending: 'மொத்த பாக்கி', kpi_low_stock: 'குறைந்த ஸ்டாக்',
-      tap_list: 'லிஸ்ட் பார்க்க தட்டவும் →', tap_pending: 'விவரம் & அனுப்ப →', view_stock: 'ஸ்டாக் பார்க்க →',
+      tap_list: 'லிஸ்ட் பார்க்க தட்டவும் →', view_stock: 'ஸ்டாக் பார்க்க →',
       btn_new_service: '+ புதிய சர்வீஸ் வேலை பதிவு செய்', quick_cash_title: 'தினசரி வரவு / செலவு பதிவு',
       add_service_title: 'புதிய சர்வீஸ் வேலை பதிவு', pur_title: 'பர்ச்சேஸ் பதிவு',
       lbl_spares: 'மாற்றிய உதிரிபாகங்கள்', lbl_received: 'வரவு ₹', lbl_advance: 'அட்வான்ஸ் ₹', lbl_pending: 'பாக்கி ₹',
@@ -3776,10 +4445,13 @@
 
   function initAppWorkspace() {
     const t = todayStr();
-    ['cashDate', 'srvDate', 'saleDate', 'purDate', 'excelSingleDate', 'excelFromDate', 'excelToDate', 'xlDate', 'ebDate', 'attDate'].forEach(id => {
+    ['cashDate', 'srvDate', 'saleDate', 'purDate', 'excelSingleDate', 'excelFromDate', 'excelToDate', 'xlDate', 'ebDate', 'attDate', 'lvFrom', 'lvTo', 'ygDate'].forEach(id => {
       const el = document.getElementById(id);
       if (el && !el.value) el.value = t;
     });
+    const attM = document.getElementById('attMonthPicker');
+    if (attM && !attM.value) attM.value = monthPrefixStr();
+
     loadLocalData();
     refreshAllViews();
     renderQuoteRowsEditor();
