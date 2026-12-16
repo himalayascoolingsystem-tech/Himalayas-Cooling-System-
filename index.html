@@ -220,8 +220,8 @@
         <div class="w-8 h-8 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center shrink-0"><i class="fas fa-bell"></i></div>
         <div class="flex-1 flex items-center justify-between">
           <div>
-            <div>3-Month AC Reminders</div>
-            <div class="text-[10px] font-medium text-slate-500">Follow-up Service Alerts</div>
+            <div>AC Service Reminders</div>
+            <div class="text-[10px] font-medium text-slate-500">3 & 6 Month Follow-up Alerts</div>
           </div>
           <span id="drawerRemBadge" class="px-2 py-0.5 rounded-full bg-teal-600 text-white text-[10px] font-extrabold">0</span>
         </div>
@@ -374,7 +374,6 @@
           <p class="text-[9px] font-bold text-amber-700 mt-0.5">Bulk settle & list →</p>
         </div>
 
-        <!-- YOU WILL GIVE CARD -->
         <div onclick="openYouGiveModal()" role="button" tabindex="0" class="bg-purple-50/70 hover:bg-purple-100/70 active:scale-[0.98] transition cursor-pointer p-3 rounded-2xl border-2 border-purple-300 shadow-sm">
           <div class="flex items-center justify-between">
             <p class="text-[11px] font-bold text-purple-900">You Will Give</p>
@@ -391,13 +390,13 @@
         </div>
       </div>
 
-      <!-- 3-MONTH AC SERVICE REMINDER BANNER ON DASHBOARD -->
+      <!-- AC SERVICE REMINDER BANNER ON DASHBOARD -->
       <div id="dashReminderAlert" onclick="switchTab('reminders')" class="hidden cursor-pointer bg-teal-50 border-2 border-teal-300 p-3 rounded-2xl flex items-center justify-between shadow-sm">
         <div class="flex items-center gap-2.5">
           <div class="w-8 h-8 rounded-full bg-teal-600 text-white flex items-center justify-center shrink-0"><i class="fas fa-bell text-xs"></i></div>
           <div>
-            <p class="text-xs font-extrabold text-teal-900">3-Month AC Service Follow-Up Due!</p>
-            <p id="dashReminderText" class="text-[11px] text-teal-700">0 customers due for 3-month service check.</p>
+            <p class="text-xs font-extrabold text-teal-900">AC Service Follow-Up Due!</p>
+            <p id="dashReminderText" class="text-[11px] text-teal-700">0 customers due for AC service check.</p>
           </div>
         </div>
         <span class="text-xs font-extrabold text-teal-800">View →</span>
@@ -408,17 +407,31 @@
         <span data-i18n="btn_new_service">+ Add New Service Job Entry</span>
       </button>
 
-      <!-- Quick Daily Cash Entry & Full Filter -->
+      <!-- Quick Daily Cash Entry WITH SMART PENDING AUTO-LINK -->
       <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-4">
         <div>
-          <h3 class="text-sm font-extrabold text-slate-800 mb-3"><i class="fas fa-wallet text-[#0066b2] mr-2"></i><span data-i18n="quick_cash_title">Daily Cash-In / Cash-Out</span></h3>
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-sm font-extrabold text-slate-800"><i class="fas fa-wallet text-[#0066b2] mr-2"></i><span data-i18n="quick_cash_title">Daily Cash-In / Cash-Out</span></h3>
+            <span id="cashLinkedBadge" class="hidden px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold">
+              <i class="fas fa-link mr-1"></i>Linked to Pending Bill
+            </span>
+          </div>
+
           <form onsubmit="addCashEntry(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+            <input type="hidden" id="cashLinkedSrvId" value="">
+            <input type="hidden" id="cashLinkedSaleId" value="">
             <input type="date" id="cashDate" required class="px-3 py-2.5 rounded-xl border border-slate-300">
-            <select id="cashType" class="px-3 py-2.5 rounded-xl border border-slate-300 font-semibold">
+            <select id="cashType" onchange="onCashTypeChange()" class="px-3 py-2.5 rounded-xl border border-slate-300 font-semibold">
               <option value="In">Cash-In (+)</option>
               <option value="Out">Cash-Out (-)</option>
             </select>
-            <input type="text" id="cashDesc" placeholder="Details / Party Name (e.g. Petrol)" required class="px-3 py-2.5 rounded-xl border border-slate-300">
+
+            <!-- DETAILS / PARTY NAME WITH PENDING CUSTOMER AUTO-SUGGESTION -->
+            <div class="relative">
+              <input type="text" id="cashDesc" autocomplete="off" oninput="onCashDescType()" onfocus="onCashDescType()" placeholder="Details / Type Pending Name (e.g. Ice)..." required class="w-full px-3 py-2.5 rounded-xl border border-slate-300">
+              <div id="cashPendingSuggestBox" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border border-amber-300 rounded-xl shadow-2xl z-30 max-h-48 overflow-y-auto divide-y divide-slate-100"></div>
+            </div>
+
             <input type="number" id="cashAmount" placeholder="Amount ₹" min="1" step="any" required class="px-3 py-2.5 rounded-xl border border-slate-300">
             <button type="submit" class="py-2.5 px-4 rounded-xl bg-slate-900 text-white font-bold text-sm">
               <i class="fas fa-check mr-1"></i>Save
@@ -497,7 +510,7 @@
       </div>
     </section>
 
-    <!-- 2. + ADD / EDIT SERVICE JOB (AUTO-DEDUCT PENDING WHEN RECEIVED/ADVANCE IS TYPED) -->
+    <!-- 2. + ADD / EDIT SERVICE JOB (WITH SEAPLAST, INDICOOL & 3 OR 6 MONTHS REMINDER CHOICE) -->
     <section id="tab-add-service" class="tab-section hidden space-y-4">
       <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm">
         <div class="flex items-center justify-between mb-4 border-b border-slate-100 pb-2.5">
@@ -522,7 +535,7 @@
 
           <div class="relative">
             <label class="text-[11px] font-bold text-slate-500">Customer Name & Phone *</label>
-            <input type="text" id="srvCustomer" autocomplete="off" oninput="showSuggestions('srvCustomer', 'custSuggestBox', 'customer')" onfocus="showSuggestions('srvCustomer', 'custSuggestBox', 'customer')" placeholder="Type e.g. Subbu Restaurant..." required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
+            <input type="text" id="srvCustomer" autocomplete="off" oninput="showSuggestions('srvCustomer', 'custSuggestBox', 'customer')" onfocus="showSuggestions('srvCustomer', 'custSuggestBox', 'customer')" placeholder="Type e.g. Ice Murugesh..." required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
             <div id="custSuggestBox" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border border-slate-300 rounded-xl shadow-xl z-30 max-h-40 overflow-y-auto divide-y divide-slate-100"></div>
           </div>
 
@@ -533,7 +546,7 @@
 
           <div>
             <label class="text-[11px] font-bold text-slate-500">Type of Machine *</label>
-            <select id="srvMachine" onchange="toggleCustomInput('srvMachine', 'srvMachineCustom')" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5 font-medium">
+            <select id="srvMachine" onchange="toggleCustomInput('srvMachine', 'srvMachineCustom'); autoCheckAcReminder();" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5 font-medium">
               <option value="Air Conditioner (AC)">Air Conditioner (AC)</option>
               <option value="Domestic Refrigerator">Domestic Refrigerator</option>
               <option value="Deep Freezer">Deep Freezer</option>
@@ -560,7 +573,7 @@
               <option value="Western">Western</option>
               <option value="Elanpro">Elanpro</option>
               <option value="Haier">Haier</option>
-              <option value="Sea Plast">Sea Plast</option>
+              <option value="Seaplast">Seaplast</option>
               <option value="Samsung">Samsung</option>
               <option value="LG">LG</option>
               <option value="Whirlpool">Whirlpool</option>
@@ -572,7 +585,7 @@
               <option value="TCL">TCL</option>
               <option value="Marq">Marq</option>
               <option value="Onida">Onida</option>
-              <option value="Indikool">Indikool</option>
+              <option value="Indicool">Indicool</option>
               <option value="Synergy">Synergy</option>
               <option value="__CUSTOM__">Write your own...</option>
             </select>
@@ -586,7 +599,7 @@
 
           <div>
             <label class="text-[11px] font-bold text-slate-500">Job Work / Complaint *</label>
-            <select id="srvWorkSelect" onchange="toggleCustomInput('srvWorkSelect', 'srvWorkCustom')" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5 font-medium">
+            <select id="srvWorkSelect" onchange="toggleCustomInput('srvWorkSelect', 'srvWorkCustom'); autoCheckAcReminder();" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5 font-medium">
               <option value="Relay OLP changed">1. Relay OLP changed</option>
               <option value="Fan motor changed">2. Fan motor changed</option>
               <option value="Gas charged">3. Gas charged</option>
@@ -628,7 +641,6 @@
             </select>
           </div>
 
-          <!-- AMOUNTS WITH AUTO-DEDUCT PENDING WHEN RECEIVED/ADVANCE IS TYPED -->
           <div class="grid grid-cols-3 gap-2 sm:col-span-2">
             <div>
               <label class="text-[11px] font-bold text-emerald-700" data-i18n="lbl_received">Received ₹</label>
@@ -644,11 +656,17 @@
             </div>
           </div>
 
-          <!-- 3-MONTH AC REMINDER CHECKBOX -->
-          <label class="sm:col-span-2 flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-teal-50 border border-teal-200 cursor-pointer">
-            <input type="checkbox" id="srvReminderCheck" class="w-4 h-4 accent-teal-600 rounded">
-            <span class="text-xs font-bold text-teal-900"><i class="fas fa-bell mr-1 text-teal-600"></i>Set 3-Month AC Service Reminder (Auto-enabled for AC General/Pump Service)</span>
-          </label>
+          <!-- AC SERVICE REMINDER WITH 3 MONTHS OR 6 MONTHS CHOICE -->
+          <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-teal-50 border border-teal-200">
+            <label class="flex items-center gap-2.5 cursor-pointer">
+              <input type="checkbox" id="srvReminderCheck" class="w-4 h-4 accent-teal-600 rounded">
+              <span class="text-xs font-bold text-teal-900"><i class="fas fa-bell mr-1 text-teal-600"></i>Set Service Follow-Up Reminder</span>
+            </label>
+            <select id="srvReminderMonths" class="px-3 py-1.5 rounded-xl border border-teal-300 bg-white text-xs font-extrabold text-teal-900">
+              <option value="3">3 Months (3 மாதம்)</option>
+              <option value="6">6 Months (6 மாதம்)</option>
+            </select>
+          </div>
 
           <button type="submit" id="srvSubmitBtn" class="sm:col-span-2 py-3.5 px-4 rounded-xl bg-[#0066b2] hover:bg-[#004f8a] text-white font-bold text-sm shadow-md mt-1">
             <i class="fas fa-check-circle mr-1.5"></i>Save Service Job
@@ -747,7 +765,7 @@
       </div>
     </section>
 
-    <!-- 4. STOCK (WITH ADD, EDIT & FILTER OPTION) -->
+    <!-- 4. STOCK -->
     <section id="tab-stock" class="tab-section hidden space-y-4">
       <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
         <div class="flex items-center justify-between mb-3">
@@ -772,7 +790,6 @@
       </div>
 
       <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm overflow-x-auto space-y-3">
-        <!-- STOCK FILTER BAR -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 bg-slate-50 p-2.5 rounded-2xl border border-slate-200">
           <input type="text" id="fltStkSearch" oninput="renderStock()" placeholder="Search Item Name..." class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs">
           <select id="fltStkCat" onchange="renderStock()" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold">
@@ -804,7 +821,7 @@
       </div>
     </section>
 
-    <!-- 5. PURCHASES (WITH SMART TYPE-TO-SEARCH SPARE -> DEPENDENT MODEL / SIZE) -->
+    <!-- 5. PURCHASES -->
     <section id="tab-purchases" class="tab-section hidden space-y-4">
       <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
         <div class="flex items-center justify-between mb-3">
@@ -823,14 +840,12 @@
             <input type="text" id="purSupplier" placeholder="e.g. KCS *" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
           </div>
 
-          <!-- SPARE (SHOW SUGGESTIONS ONLY WHEN TYPING + WRITE YOUR OWN) -->
           <div class="relative">
             <label class="text-[11px] font-bold text-slate-500">Spare Name (Type e.g. R...) *</label>
             <input type="text" id="purSpareInput" autocomplete="off" oninput="onPurSpareType()" placeholder="Type R, OLP, Fan, Gas..." required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5">
             <div id="purSpareSuggestBox" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border border-slate-300 rounded-xl shadow-xl z-30 max-h-48 overflow-y-auto divide-y divide-slate-100"></div>
           </div>
 
-          <!-- MODEL OR SIZE (DEPENDENT ON SELECTED SPARE + WRITE YOUR OWN) -->
           <div>
             <label class="text-[11px] font-bold text-slate-500">Model or Size</label>
             <select id="purModelSelect" onchange="onPurModelSelectChange()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mt-0.5 font-medium">
@@ -916,7 +931,7 @@
       </div>
     </section>
 
-    <!-- 6. BILLS, QUOTATIONS, SALES & EXCEL REPORTS (WITH FILTERED EXCEL EXPORT) -->
+    <!-- 6. BILLS, QUOTATIONS, SALES & EXCEL REPORTS -->
     <section id="tab-more" class="tab-section hidden space-y-5">
       <div class="flex gap-2 overflow-x-auto pb-1">
         <button onclick="switchSubMore('quotes')" id="subBtn-quotes" class="sub-more-btn px-3.5 py-2 rounded-xl bg-[#0066b2] text-white text-xs font-bold shrink-0">Quotations & Bills</button>
@@ -1115,7 +1130,7 @@
         </div>
       </div>
 
-      <!-- SUB C: EXCEL REPORTS & BACKUP (WITH REFERENCE / CUSTOMER / CATEGORY FILTER) -->
+      <!-- SUB C: EXCEL REPORTS & BACKUP -->
       <div id="subMore-reports" class="sub-more-section hidden space-y-4">
         <div class="bg-white p-4 rounded-2xl border border-slate-200 space-y-4">
           <div>
@@ -1123,7 +1138,6 @@
             <p class="text-[11px] text-slate-500 mt-0.5">Filter by Category or Reference/Customer (e.g. Arun) before downloading Excel</p>
           </div>
 
-          <!-- EXCEL EXPORT FILTER BAR -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 bg-sky-50/60 p-3 rounded-2xl border border-sky-200">
             <div>
               <label class="text-[10px] font-bold text-slate-600">Category Filter</label>
@@ -1346,7 +1360,7 @@
       </div>
     </section>
 
-    <!-- 9. HAMBURGER SECTION C: STAFF ATTENDANCE (DAYS COUNT + EXCEL SHEET DOWNLOAD) -->
+    <!-- 9. HAMBURGER SECTION C: STAFF ATTENDANCE -->
     <section id="tab-attendance" class="tab-section hidden space-y-4">
       <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
         <h3 class="text-sm font-extrabold text-slate-900 mb-3"><i class="fas fa-user-clock text-emerald-600 mr-2"></i>Staff Attendance (Day In / Day Out)</h3>
@@ -1377,7 +1391,6 @@
         </form>
       </div>
 
-      <!-- MONTHLY DAYS COUNT & EXCEL DOWNLOAD -->
       <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -1411,7 +1424,7 @@
       </div>
     </section>
 
-    <!-- 10. HAMBURGER SECTION D: LEAVE FORM (FROM DATE, TO DATE & REASON) -->
+    <!-- 10. HAMBURGER SECTION D: LEAVE FORM -->
     <section id="tab-leave-form" class="tab-section hidden space-y-4">
       <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
         <h3 class="text-sm font-extrabold text-slate-900 mb-3"><i class="fas fa-calendar-minus text-purple-600 mr-2"></i>Staff Leave Form</h3>
@@ -1460,14 +1473,12 @@
       </div>
     </section>
 
-    <!-- 11. HAMBURGER SECTION E: 3-MONTH AC SERVICE REMINDERS -->
+    <!-- 11. HAMBURGER SECTION E: AC SERVICE REMINDERS (3 OR 6 MONTHS) -->
     <section id="tab-reminders" class="tab-section hidden space-y-4">
       <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-        <div class="flex items-center justify-between">
-          <div>
-            <h3 class="text-base font-extrabold text-slate-900"><i class="fas fa-bell text-teal-600 mr-2"></i>3-Month AC Service Reminders</h3>
-            <p class="text-[11px] text-slate-500">Customers who completed AC service 3 months ago — call for next service</p>
-          </div>
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900"><i class="fas fa-bell text-teal-600 mr-2"></i>AC Service Follow-Up Reminders (3 / 6 Months)</h3>
+          <p class="text-[11px] text-slate-500">Customers scheduled for 3-month or 6-month service follow-up</p>
         </div>
         <div id="remindersListContainer" class="space-y-2.5"></div>
       </div>
@@ -1625,7 +1636,6 @@
       </div>
     </div>
 
-    <!-- BULK SETTLE PANEL (E.G. ARUN MONTHLY LUMP-SUM PAYMENT ON 1ST OF NEXT MONTH) -->
     <div id="bulkSettlePanel" class="hidden p-3.5 bg-emerald-50 border-b border-emerald-200 space-y-2.5">
       <div class="flex items-center justify-between">
         <p class="text-xs font-extrabold text-emerald-900"><i class="fas fa-hand-holding-medical mr-1"></i>Bulk Settle Filtered Pending Bills</p>
@@ -1927,6 +1937,98 @@
   }
   function hideLiveNotif() { document.getElementById('liveNotifBanner').classList.add('hidden'); }
 
+  // DASHBOARD CASH-IN SMART PENDING AUTO-SUGGESTION & AUTO-CANCEL
+  function clearCashPendingLink() {
+    document.getElementById('cashLinkedSrvId').value = '';
+    document.getElementById('cashLinkedSaleId').value = '';
+    document.getElementById('cashLinkedBadge').classList.add('hidden');
+  }
+
+  function onCashTypeChange() {
+    const t = document.getElementById('cashType').value;
+    if (t !== 'In') {
+      clearCashPendingLink();
+      document.getElementById('cashPendingSuggestBox').classList.add('hidden');
+    } else {
+      onCashDescType();
+    }
+  }
+
+  function onCashDescType() {
+    const cType = document.getElementById('cashType').value;
+    const inp = document.getElementById('cashDesc');
+    const box = document.getElementById('cashPendingSuggestBox');
+    clearCashPendingLink();
+
+    if (cType !== 'In') {
+      box.classList.add('hidden');
+      return;
+    }
+
+    const q = (inp.value || '').trim().toLowerCase();
+    if (!q) {
+      box.classList.add('hidden');
+      return;
+    }
+
+    const srvMatches = appData.services
+      .filter(s => (parseFloat(s.pending) || 0) > 0)
+      .filter(s => `${s.customer || ''} ${s.ref || ''} ${s.place || ''}`.toLowerCase().includes(q));
+
+    const saleMatches = appData.sales
+      .filter(s => (parseFloat(s.balance) || 0) > 0)
+      .filter(s => `${s.customer || ''} ${s.item || ''}`.toLowerCase().includes(q));
+
+    if (srvMatches.length === 0 && saleMatches.length === 0) {
+      box.classList.add('hidden');
+      return;
+    }
+
+    let html = `<div class="px-3 py-1 bg-amber-50 text-[10px] font-extrabold text-amber-800">Select Pending Customer to Auto-Clear Balance:</div>`;
+    srvMatches.forEach(s => {
+      const safeCust = (s.customer || '').replace(/'/g, "\\'");
+      html += `
+        <button type="button" onmousedown="pickPendingForCashIn('SRV', '${s.id}', '${safeCust}', ${s.pending})" class="w-full text-left px-3 py-2.5 hover:bg-amber-50/70 flex items-center justify-between gap-2">
+          <div>
+            <p class="text-xs font-extrabold text-slate-900">${s.customer}</p>
+            <p class="text-[10px] text-slate-500">${s.date} • ${s.machine} ${s.ref ? '(' + s.ref + ')' : ''}</p>
+          </div>
+          <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-extrabold shrink-0">Pending: ₹${s.pending}</span>
+        </button>
+      `;
+    });
+
+    saleMatches.forEach(sl => {
+      const safeCust = (sl.customer || '').replace(/'/g, "\\'");
+      html += `
+        <button type="button" onmousedown="pickPendingForCashIn('SALE', '${sl.id}', '${safeCust}', ${sl.balance})" class="w-full text-left px-3 py-2.5 hover:bg-amber-50/70 flex items-center justify-between gap-2">
+          <div>
+            <p class="text-xs font-extrabold text-slate-900">${sl.customer}</p>
+            <p class="text-[10px] text-slate-500">${sl.date} • Sale: ${sl.item}</p>
+          </div>
+          <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-extrabold shrink-0">Bal: ₹${sl.balance}</span>
+        </button>
+      `;
+    });
+
+    box.innerHTML = html;
+    box.classList.remove('hidden');
+  }
+
+  function pickPendingForCashIn(kind, id, customerName, dueAmt) {
+    document.getElementById('cashPendingSuggestBox').classList.add('hidden');
+    document.getElementById('cashDesc').value = `Pending Received: ${customerName}`;
+    document.getElementById('cashAmount').value = dueAmt;
+    if (kind === 'SRV') {
+      document.getElementById('cashLinkedSrvId').value = id;
+      document.getElementById('cashLinkedSaleId').value = '';
+    } else {
+      document.getElementById('cashLinkedSaleId').value = id;
+      document.getElementById('cashLinkedSrvId').value = '';
+    }
+    document.getElementById('cashLinkedBadge').classList.remove('hidden');
+  }
+
   // PURCHASE SMART SPARE -> DEPENDENT MODEL / SIZE CATALOG
   const PURCHASE_SPARE_MODELS = {
     'Relay PTC': ['2 Pin', '4 Pin'],
@@ -1952,7 +2054,6 @@
     const box = document.getElementById('purSpareSuggestBox');
     const val = (inp.value || '').trim().toLowerCase();
 
-    // Update model dropdown if exact match exists
     const exactKey = Object.keys(PURCHASE_SPARE_MODELS).find(k => k.toLowerCase() === val);
     populatePurModelOptions(exactKey || '');
 
@@ -2012,19 +2113,16 @@
   function onPurModelSelectChange() {
     const sel = document.getElementById('purModelSelect');
     const customInp = document.getElementById('purModelCustom');
-    if (sel.value === '__CUSTOM__') {
-      customInp.classList.remove('hidden');
-      customInp.focus();
-    } else {
-      customInp.classList.add('hidden');
-      customInp.value = '';
-    }
+    if (sel.value === '__CUSTOM__') { customInp.classList.remove('hidden'); customInp.focus(); }
+    else { customInp.classList.add('hidden'); customInp.value = ''; }
   }
 
   document.addEventListener('click', (e) => {
+    if (!e.target.closest('#cashDesc') && !e.target.closest('#cashPendingSuggestBox')) {
+      const b = document.getElementById('cashPendingSuggestBox'); if (b) b.classList.add('hidden');
+    }
     if (!e.target.closest('#purSpareInput') && !e.target.closest('#purSpareSuggestBox')) {
-      const b = document.getElementById('purSpareSuggestBox');
-      if (b) b.classList.add('hidden');
+      const b = document.getElementById('purSpareSuggestBox'); if (b) b.classList.add('hidden');
     }
     if (!e.target.closest('#srvRef') && !e.target.closest('#refSuggestBox')) { const b = document.getElementById('refSuggestBox'); if (b) b.classList.add('hidden'); }
     if (!e.target.closest('#srvCustomer') && !e.target.closest('#custSuggestBox')) { const b = document.getElementById('custSuggestBox'); if (b) b.classList.add('hidden'); }
@@ -2294,6 +2392,14 @@
     else { inp.classList.add('hidden'); inp.required = false; inp.value = ''; }
   }
 
+  function autoCheckAcReminder() {
+    const m = (document.getElementById('srvMachine')?.value || '').toLowerCase();
+    const w = (document.getElementById('srvWorkSelect')?.value || '').toLowerCase();
+    if (m.includes('air conditioner') || w.includes('ac')) {
+      document.getElementById('srvReminderCheck').checked = true;
+    }
+  }
+
   // REFERENCE & CUSTOMER AUTO-SUGGESTION
   function showSuggestions(inputId, boxId, fieldKey) {
     const inp = document.getElementById(inputId);
@@ -2522,7 +2628,6 @@
     if (!item || item.paid) return;
     item.paid = true;
     item.paidDate = todayStr();
-    // Record Cash-Out on today's date
     appData.cash.unshift({
       id: (Date.now() + 1).toString(),
       linkedId: id,
@@ -2688,7 +2793,7 @@
     });
   }
 
-  // PENDING DETAILS MODAL + BULK PENDING SETTLE (E.G. ARUN MONTHLY LUMP-SUM)
+  // PENDING DETAILS MODAL + BULK PENDING SETTLE
   let currentFilteredPendingServices = [];
   let currentFilteredPendingSales = [];
 
@@ -2714,10 +2819,7 @@
   function executeBulkPendingSettle() {
     const settleDate = document.getElementById('bulkSettleDate').value || todayStr();
     let remainingPay = parseFloat(document.getElementById('bulkSettleAmt').value) || 0;
-    if (remainingPay <= 0) {
-      showLiveNotification('Enter Amount', 'Please enter received amount.');
-      return;
-    }
+    if (remainingPay <= 0) { showLiveNotification('Enter Amount', 'Please enter received amount.'); return; }
 
     const totalFilteredDue =
       currentFilteredPendingServices.reduce((s, x) => s + (parseFloat(x.pending) || 0), 0) +
@@ -2728,7 +2830,6 @@
     const actualSettled = Math.min(remainingPay, totalFilteredDue);
     let leftToApply = actualSettled;
 
-    // Sort oldest first so oldest bills get cleared first
     const oldFirstSrv = [...currentFilteredPendingServices].sort((a, b) => (a.date || '').localeCompare(b.date || ''));
     const clearedLabels = new Set();
 
@@ -2755,7 +2856,6 @@
     });
 
     const labelStr = Array.from(clearedLabels).slice(0, 3).join(', ') || 'Bulk Pending';
-    // Record single lump-sum Cash-In on the exact received date (e.g. Jan 1st)
     appData.cash.unshift({
       id: Date.now().toString(),
       date: settleDate,
@@ -3026,7 +3126,7 @@
   }
   function hideUndo() { document.getElementById('undoToast').classList.add('hidden'); }
 
-  // CASH ENTRY & FULL FILTER + FILTERED TOTALS
+  // CASH ENTRY & SMART PENDING AUTO-CANCEL
   function addCashEntry(e) {
     e.preventDefault();
     const amt = parseFloat(document.getElementById('cashAmount').value);
@@ -3034,12 +3134,47 @@
     const cType = document.getElementById('cashType').value;
     const cDesc = document.getElementById('cashDesc').value.trim();
     const cDate = document.getElementById('cashDate').value;
+    const linkedSrvId = document.getElementById('cashLinkedSrvId').value;
+    const linkedSaleId = document.getElementById('cashLinkedSaleId').value;
 
-    appData.cash.unshift({ id: Date.now().toString(), date: cDate, type: cType, desc: cDesc, amount: amt, by: currentUser });
+    let extraNotif = '';
+
+    // Auto-reduce / cancel pending on linked service or sale
+    if (cType === 'In' && linkedSrvId) {
+      const srv = appData.services.find(s => s.id === linkedSrvId);
+      if (srv) {
+        const curPen = parseFloat(srv.pending) || 0;
+        const cleared = Math.min(curPen, amt);
+        srv.pending = Math.max(0, curPen - cleared);
+        srv.varavu = (parseFloat(srv.varavu) || 0) + cleared;
+        if (srv.pending === 0) srv.status = 'Completed';
+        extraNotif = ` • ${srv.customer} Pending Cleared (Bal: ₹${srv.pending})`;
+      }
+    } else if (cType === 'In' && linkedSaleId) {
+      const sl = appData.sales.find(s => s.id === linkedSaleId);
+      if (sl) {
+        const curBal = parseFloat(sl.balance) || 0;
+        const cleared = Math.min(curBal, amt);
+        sl.balance = Math.max(0, curBal - cleared);
+        sl.paid = (parseFloat(sl.paid) || 0) + cleared;
+        extraNotif = ` • ${sl.customer} Sale Bal Cleared (Bal: ₹${sl.balance})`;
+      }
+    }
+
+    appData.cash.unshift({
+      id: Date.now().toString(),
+      date: cDate,
+      type: cType,
+      desc: cDesc,
+      amount: amt,
+      by: currentUser
+    });
+
     document.getElementById('cashDesc').value = '';
     document.getElementById('cashAmount').value = '';
+    clearCashPendingLink();
     saveAllData();
-    showLiveNotification(`Cash-${cType} Saved (₹${amt})`, `${cDesc} • ${currentUser}`);
+    showLiveNotification(`Cash-${cType} Saved (₹${amt})`, `${cDesc}${extraNotif}`);
   }
 
   function clearCashFilters() {
@@ -3102,7 +3237,7 @@
     `).join('');
   }
 
-  // SERVICE JOB ADD & EDIT SYSTEM (WITH AUTO-DEDUCT PENDING WHEN RECEIVED/ADVANCE IS TYPED)
+  // SERVICE JOB ADD & EDIT SYSTEM (WITH 3 OR 6 MONTH REMINDER CHOICE)
   function syncServiceBaseTotal() {
     const v = parseFloat(document.getElementById('srvVaravu').value) || 0;
     const a = parseFloat(document.getElementById('srvAdvance').value) || 0;
@@ -3134,7 +3269,8 @@
     document.getElementById('srvWorkSelect').selectedIndex = 0;
     document.getElementById('srvPayMode').selectedIndex = 0;
     document.getElementById('srvStatus').selectedIndex = 0;
-    document.getElementById('srvReminderCheck').checked = false;
+    document.getElementById('srvReminderCheck').checked = true;
+    document.getElementById('srvReminderMonths').value = '3';
     document.getElementById('srvMachineCustom').classList.add('hidden');
     document.getElementById('srvBrandCustom').classList.add('hidden');
     document.getElementById('srvWorkCustom').classList.add('hidden');
@@ -3164,8 +3300,8 @@
     document.getElementById('srvAdvance').value = s.advance ? s.advance : '';
     document.getElementById('srvPending').value = s.pending ? s.pending : '';
     document.getElementById('srvReminderCheck').checked = !!s.reminderActive;
+    document.getElementById('srvReminderMonths').value = String(s.reminderMonths || 3);
 
-    // Store total bill amount so typing Received automatically reduces Pending
     const totalBill = (parseFloat(s.varavu) || 0) + (parseFloat(s.advance) || 0) + (parseFloat(s.pending) || 0);
     document.getElementById('srvBaseBillTotal').value = totalBill;
 
@@ -3175,8 +3311,8 @@
     else { mSel.value = '__CUSTOM__'; toggleCustomInput('srvMachine', 'srvMachineCustom'); document.getElementById('srvMachineCustom').value = s.machine || ''; }
 
     const bSel = document.getElementById('srvBrand');
-    const bOpt = Array.from(bSel.options).find(o => o.value === s.brand);
-    if (bOpt) { bSel.value = s.brand; toggleCustomInput('srvBrand', 'srvBrandCustom'); }
+    const bOpt = Array.from(bSel.options).find(o => o.value.toLowerCase() === (s.brand || '').toLowerCase());
+    if (bOpt) { bSel.value = bOpt.value; toggleCustomInput('srvBrand', 'srvBrandCustom'); }
     else { bSel.value = '__CUSTOM__'; toggleCustomInput('srvBrand', 'srvBrandCustom'); document.getElementById('srvBrandCustom').value = s.brand || ''; }
 
     const wSel = document.getElementById('srvWorkSelect');
@@ -3217,9 +3353,9 @@
     const cust = document.getElementById('srvCustomer').value.trim();
     const totalCollected = varavu + advance;
 
-    const isAcService = machineFinal.toLowerCase().includes('air conditioner') || workFinal.toLowerCase().includes('ac');
-    const reminderChecked = document.getElementById('srvReminderCheck').checked || isAcService;
-    const reminderDue = reminderChecked ? addMonthsToDateStr(sDate, 3) : '';
+    const reminderChecked = document.getElementById('srvReminderCheck').checked;
+    const remMonths = parseInt(document.getElementById('srvReminderMonths').value, 10) || 3;
+    const reminderDue = reminderChecked ? addMonthsToDateStr(sDate, remMonths) : '';
 
     if (editId) {
       const idx = appData.services.findIndex(item => item.id === editId);
@@ -3240,6 +3376,7 @@
           varavu, advance, pending,
           status: document.getElementById('srvStatus').value,
           reminderActive: reminderChecked,
+          reminderMonths: remMonths,
           reminderDate: reminderDue,
           editedBy: currentUser
         };
@@ -3276,6 +3413,7 @@
         varavu, advance, pending,
         status: document.getElementById('srvStatus').value,
         reminderActive: reminderChecked,
+        reminderMonths: remMonths,
         reminderDate: reminderDue,
         by: currentUser
       });
@@ -3364,7 +3502,7 @@
     `).join('');
   }
 
-  // 3-MONTH AC SERVICE REMINDERS
+  // AC SERVICE REMINDERS (3 OR 6 MONTHS)
   function markReminderDone(id) {
     const s = appData.services.find(x => x.id === id);
     if (!s) return;
@@ -3386,7 +3524,7 @@
     if (dashAlert) {
       if (dueList.length > 0) {
         dashAlert.classList.remove('hidden');
-        document.getElementById('dashReminderText').textContent = `${dueList.length} customer(s) due for 3-month AC service check.`;
+        document.getElementById('dashReminderText').textContent = `${dueList.length} customer(s) due for AC service check.`;
       } else dashAlert.classList.add('hidden');
     }
 
@@ -3394,7 +3532,7 @@
     if (!container) return;
 
     if (dueList.length === 0 && upcomingList.length === 0) {
-      container.innerHTML = `<div class="py-10 text-center text-slate-400"><p class="text-sm font-bold text-slate-700">No 3-Month Reminders Scheduled</p></div>`;
+      container.innerHTML = `<div class="py-10 text-center text-slate-400"><p class="text-sm font-bold text-slate-700">No Reminders Scheduled</p></div>`;
       return;
     }
 
@@ -3402,11 +3540,12 @@
     dueList.forEach(s => {
       const phoneMatch = (s.customer || '').match(/\d{10}/);
       const phoneNum = phoneMatch ? phoneMatch[0] : '';
+      const mLabel = s.reminderMonths ? `${s.reminderMonths}-Month` : '3-Month';
       html += `
         <div class="p-3 rounded-2xl border-2 border-teal-300 bg-teal-50/50 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded bg-teal-600 text-white text-[9px] font-extrabold">DUE NOW</span>
+              <span class="px-2 py-0.5 rounded bg-teal-600 text-white text-[9px] font-extrabold">DUE NOW (${mLabel})</span>
               <span class="text-xs font-extrabold text-slate-900">${s.customer}</span>
             </div>
             <p class="text-[11px] text-slate-600 mt-1">${s.place} • ${s.machine} (${s.work}) • Last Service: <b>${s.date}</b></p>
@@ -3420,11 +3559,12 @@
     });
 
     upcomingList.forEach(s => {
+      const mLabel = s.reminderMonths ? `${s.reminderMonths}M` : '3M';
       html += `
         <div class="p-3 rounded-2xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-2">
           <div>
             <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 text-[9px] font-bold">Due: ${s.reminderDate}</span>
+              <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 text-[9px] font-bold">Due: ${s.reminderDate} (${mLabel})</span>
               <span class="text-xs font-bold text-slate-800">${s.customer}</span>
             </div>
             <p class="text-[11px] text-slate-500 mt-0.5">${s.place} • ${s.machine} (Serviced: ${s.date})</p>
@@ -3437,7 +3577,7 @@
     container.innerHTML = html;
   }
 
-  // STOCK (WITH ADD, EDIT & FILTER)
+  // STOCK
   function resetStockForm() {
     document.getElementById('stkEditId').value = '';
     ['stkName', 'stkQty', 'stkMin'].forEach(id => document.getElementById(id).value = '');
@@ -3653,7 +3793,7 @@
     `).join('');
   }
 
-  // PURCHASES ADD & EDIT (WITH SPARE + MODEL/SIZE)
+  // PURCHASES ADD & EDIT
   function resetPurchaseForm() {
     document.getElementById('purEditId').value = '';
     document.getElementById('purDate').value = todayStr();
@@ -4017,7 +4157,7 @@
     `).join('');
   }
 
-  // STAFF ATTENDANCE (WITH MONTHLY PRESENT DAYS COUNT & EXCEL SHEET DOWNLOAD)
+  // STAFF ATTENDANCE
   function calcWorkedMinutes(inTime, outTime) {
     if (!inTime || !outTime) return 0;
     const [ih, im] = inTime.split(':').map(Number);
@@ -4120,7 +4260,7 @@
     link.click();
   }
 
-  // LEAVE FORM (FROM DATE, TO DATE & REASON)
+  // LEAVE FORM
   function saveLeaveEntry(e) {
     e.preventDefault();
     const staff = document.getElementById('lvStaff').value;
@@ -4313,7 +4453,7 @@
     renderXlLogs(); renderEbLogs(); renderAttendance(); renderLeaves(); renderReminders(); renderPnlChart();
   }
 
-  // UNIFIED DATE-WISE DESCENDING EXCEL GENERATOR (WITH CATEGORY & REFERENCE/PARTY FILTER)
+  // UNIFIED DATE-WISE DESCENDING EXCEL GENERATOR
   function generateUnifiedExcel(filterFn, labelName) {
     const catFlt = document.getElementById('excelCatFilter')?.value || '';
     const partyFlt = (document.getElementById('excelPartyFilter')?.value || '').trim().toLowerCase();
