@@ -176,7 +176,7 @@
           <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 bg-slate-50 p-2 rounded-xl border">
             <input type="date" id="fltCashFrom" onchange="renderCash()" class="px-2 py-1 rounded border bg-white text-xs">
             <input type="date" id="fltCashTo" onchange="renderCash()" class="px-2 py-1 rounded border bg-white text-xs">
-            <select id="fltCashType" onchange="renderCash()" class="px-2 py-1 rounded border bg-white text-xs font-bold"><option value="">All</option><option value="In">In</option><option value="Out">Out</option></select>
+            <select id="fltCashType" onchange="excelExclusions.cash.desc.clear();updateExcelFilterButtonBadges();renderCash();" class="px-2 py-1 rounded border bg-white text-xs font-bold"><option value="">All</option><option value="In">Cash-In</option><option value="Out">Cash-Out</option></select>
             <button id="btnExCashDesc" onclick="openExcelCheckboxModal('cash','desc','Details Filter')" class="px-2 py-1 rounded border bg-white text-xs font-bold flex justify-between"><span class="truncate">All Selected</span><i class="fas fa-filter text-[10px]"></i></button>
             <input type="text" id="fltCashKeyword" oninput="renderCash()" placeholder="Search..." class="px-2 py-1 rounded border bg-white text-xs">
           </div>
@@ -240,7 +240,7 @@
             <input type="text" id="srvWorkCustom" placeholder="Type job work..." class="hidden w-full px-3 py-2 rounded-xl border-2 border-[#0066b2] bg-sky-50/40 mt-1.5">
           </div>
 
-          <!-- SPARES SECTION (TITLE CLEANED, PURCHASE-STYLE SUGGESTION + MODEL/SIZE) -->
+          <!-- SPARES SECTION -->
           <div class="sm:col-span-2 p-3 rounded-2xl bg-indigo-50/50 border border-indigo-200 space-y-2">
             <div class="flex items-center justify-between">
               <label class="text-xs font-extrabold text-indigo-800"><i class="fas fa-cogs mr-1"></i>Spares</label>
@@ -304,7 +304,7 @@
       </div>
     </section>
 
-    <!-- 4. STOCKS (PURCHASE-STYLE SPARE NAME + MODEL/SIZE + TOTAL VALUE) -->
+    <!-- 4. STOCKS -->
     <section id="tab-stock" class="tab-section hidden space-y-4">
       <div class="bg-white p-4 rounded-2xl border shadow-sm space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -379,7 +379,7 @@
       </div>
     </section>
 
-    <!-- 6. BILLS & REPORTS (AMOUNT -> DISCOUNT -> ADVANCE -> PAID, PENDING REMOVED) -->
+    <!-- 6. BILLS & REPORTS -->
     <section id="tab-more" class="tab-section hidden space-y-5">
       <div class="flex gap-2 overflow-x-auto pb-1">
         <button onclick="switchSubMore('quotes')" id="subBtn-quotes" class="sub-more-btn px-3.5 py-2 rounded-xl bg-[#0066b2] text-white text-xs font-bold shrink-0">Quotations & Bills</button>
@@ -498,13 +498,13 @@
       </div>
     </section>
 
-    <!-- 10. STAFF ATTENDANCE -->
+    <!-- 10. STAFF ATTENDANCE (SAKTHI & SRINI ONLY — FULL 2-COLUMN WIDTH) -->
     <section id="tab-attendance" class="tab-section hidden space-y-4">
       <div class="bg-white p-4 rounded-2xl border shadow-sm">
         <h3 class="text-sm font-extrabold mb-3"><i class="fas fa-user-clock text-emerald-600 mr-2"></i>Staff Attendance</h3>
         <form onsubmit="saveAttendanceEntry(event)" class="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
           <input type="date" id="attDate" required class="px-3 py-2.5 rounded-xl border">
-          <select id="attStaff" class="px-3 py-2.5 rounded-xl border font-bold"><option value="Sakthi">Sakthi</option><option value="Srini">Srini</option><option value="Varshini">Varshini</option></select>
+          <select id="attStaff" class="px-3 py-2.5 rounded-xl border font-bold"><option value="Sakthi">Sakthi</option><option value="Srini">Srini</option></select>
           <input type="time" id="attIn" required class="px-3 py-2.5 rounded-xl border">
           <input type="time" id="attOut" class="px-3 py-2.5 rounded-xl border">
           <button type="submit" class="py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm">Save Time</button>
@@ -514,13 +514,13 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h4 class="text-xs font-extrabold uppercase text-slate-700">Week • Month • Days</h4>
           <div class="flex flex-wrap items-center gap-1.5">
-            <select id="attExportStaff" class="px-2 py-1.5 rounded-xl border text-xs font-bold"><option value="ALL">All Staff</option><option value="Sakthi">Sakthi</option><option value="Srini">Srini</option><option value="Varshini">Varshini</option></select>
+            <select id="attExportStaff" class="px-2 py-1.5 rounded-xl border text-xs font-bold"><option value="ALL">All Staff</option><option value="Sakthi">Sakthi</option><option value="Srini">Srini</option></select>
             <input type="month" id="attMonthPicker" onchange="renderAttendance()" class="px-2 py-1.5 rounded-xl border text-xs font-bold">
             <button onclick="downloadAttendanceExcel('week')" class="px-2.5 py-1.5 rounded-xl bg-sky-600 text-white text-xs font-bold"><i class="fas fa-file-excel mr-1"></i>Week</button>
             <button onclick="downloadAttendanceExcel('month')" class="px-2.5 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold"><i class="fas fa-file-excel mr-1"></i>Month</button>
           </div>
         </div>
-        <div id="attSummaryGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+        <div id="attSummaryGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
       </div>
       <div class="bg-white p-4 rounded-2xl border overflow-x-auto"><table class="w-full text-left text-xs"><thead><tr class="bg-slate-50 border-b"><th class="p-2">Date</th><th class="p-2">Staff</th><th class="p-2">In</th><th class="p-2">Out</th><th class="p-2">Hours</th><th class="p-2 text-right">Edit/Del</th></tr></thead><tbody id="attTableBody" class="divide-y"></tbody></table></div>
     </section>
@@ -531,7 +531,7 @@
       <div class="bg-white p-4 rounded-2xl border overflow-x-auto"><table class="w-full text-left text-xs"><thead><tr class="bg-slate-50 border-b"><th class="p-2">Staff</th><th class="p-2">From</th><th class="p-2">To</th><th class="p-2">Days</th><th class="p-2">Reason</th><th class="p-2 text-right">Del</th></tr></thead><tbody id="leaveTableBody" class="divide-y"></tbody></table></div>
     </section>
 
-    <!-- 12. REMINDERS (WRITE YOUR OWN + EDIT + REFERENCE & PLACE IN HISTORY) -->
+    <!-- 12. REMINDERS -->
     <section id="tab-reminders" class="tab-section hidden space-y-4">
       <div class="bg-white p-4 rounded-2xl border-2 border-teal-200 shadow-sm space-y-3">
         <div class="flex items-center justify-between">
@@ -562,9 +562,25 @@
       <div class="bg-white p-5 rounded-2xl border shadow-sm max-w-md mx-auto space-y-4"><h3 class="text-base font-extrabold"><i class="fas fa-key text-indigo-600 mr-2"></i>Change Login PIN</h3><form onsubmit="updateStaffPin(event)" class="space-y-3"><select id="pinChangeRole" class="w-full px-3.5 py-2.5 rounded-xl border font-bold"><option value="Staff1">Staff 1 (Sakthi)</option><option value="Staff2">Staff 2 (Srini)</option><option value="Staff3">Staff 3 (Varshini)</option></select><input type="password" id="pinOldVal" maxlength="4" placeholder="Current PIN" required class="w-full px-3.5 py-2.5 rounded-xl border text-center tracking-[0.4em] font-bold"><input type="password" id="pinNewVal" maxlength="4" placeholder="New 4-Digit PIN" required class="w-full px-3.5 py-2.5 rounded-xl border text-center tracking-[0.4em] font-bold"><p id="pinChangeMsg" class="text-xs font-bold text-center hidden"></p><button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 text-white font-bold text-sm">Update PIN</button></form></div>
     </section>
 
-    <!-- 14. P&L CHART -->
+    <!-- 14. P&L CHART (WITH CUSTOM DATE-TO-DATE FILTER AT BOTTOM) -->
     <section id="tab-pnl-chart" class="tab-section hidden space-y-4">
-      <div class="bg-white p-4 rounded-2xl border shadow-sm space-y-4"><h3 class="text-base font-extrabold"><i class="fas fa-chart-column text-[#0066b2] mr-2"></i>Business Analytics Chart</h3><div id="overallPendingStockChart" class="p-4 rounded-2xl border-2 border-sky-200 bg-sky-50/40 space-y-3"></div><div id="pnlCardsContainer" class="grid grid-cols-1 md:grid-cols-3 gap-3.5"></div></div>
+      <div class="bg-white p-4 rounded-2xl border shadow-sm space-y-4">
+        <h3 class="text-base font-extrabold"><i class="fas fa-chart-column text-[#0066b2] mr-2"></i>Business Analytics Chart</h3>
+        <div id="overallPendingStockChart" class="p-4 rounded-2xl border-2 border-sky-200 bg-sky-50/40 space-y-3"></div>
+        <div id="pnlCardsContainer" class="grid grid-cols-1 md:grid-cols-3 gap-3.5"></div>
+        <!-- CUSTOM DATE-TO-DATE P&L FILTER -->
+        <div class="pt-4 border-t space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-xs font-extrabold uppercase text-slate-700"><i class="fas fa-calendar-days text-[#0066b2] mr-1"></i>Custom Date-to-Date Profit & Loss</h4>
+            <div class="flex flex-wrap items-center gap-2">
+              <input type="date" id="pnlFromDate" onchange="renderPnlChart()" class="px-2.5 py-1.5 rounded-xl border text-xs font-bold">
+              <span class="text-xs font-bold text-slate-400">to</span>
+              <input type="date" id="pnlToDate" onchange="renderPnlChart()" class="px-2.5 py-1.5 rounded-xl border text-xs font-bold">
+            </div>
+          </div>
+          <div id="pnlCustomRangeCard"></div>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -589,7 +605,6 @@
 <div id="cloudModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 flex items-center justify-center p-4"><div class="bg-white w-full max-w-md rounded-3xl p-6 space-y-4 shadow-2xl"><div class="flex items-center justify-between"><h3 class="text-base font-extrabold"><i class="fas fa-cloud text-[#0066b2] mr-2"></i>Protected Cloud Sync</h3><button onclick="closeCloudModal()"><i class="fas fa-times text-lg text-slate-400"></i></button></div><div class="p-3 rounded-2xl bg-emerald-50 border text-[11px] text-emerald-900">Anti-Overwrite Lock Active — Empty devices never overwrite Cloud data.</div><input type="url" id="firebaseUrlInput" placeholder="https://your-project-default-rtdb.firebaseio.com" class="w-full px-3.5 py-2.5 rounded-xl border"><div class="flex gap-2"><button onclick="saveFirebaseUrl()" class="flex-1 py-2.5 rounded-xl bg-[#0066b2] text-white font-bold text-xs">Safe Connect & Pull</button><button onclick="disconnectFirebase()" class="py-2.5 px-3 rounded-xl bg-slate-100 font-bold text-xs">Local Only</button></div></div></div>
 
 <script>
-  // ALPHABETICAL (A-Z) MACHINE, BRAND & SPARES LISTS
   const MACHINE_LIST = ['Aging Tank','Air Conditioner (AC)','Air Cooler','Candy Machine','Cold Room','Continuous Freezer','Cooling Tower','Deep Freezer','Domestic Refrigerator','Heater','Homogeniser','Pasteuriser Tank','Plate Heat Exchanger (PHE)','Visicooler'].sort();
   const BRAND_LIST = ['Bluestar','Elanpro','Haier','IFB','Indicool','LG','Liebherr','Marq','Mitsubishi','O General','Onida','Panasonic','Rockwell','Samsung','Seaplast','Synergy','TCL','Western','Whirlpool'].sort();
   const PURCHASE_SPARE_MODELS = { 'Capillary Tube':[], 'Copper Pipe':[], 'Fan Motor':['4 inch fan','5 watts','10 watts'], 'Filter':['032s','053s','One way small filter','Two way big filter'], 'Flux Powder':[], 'Foam':[], 'Gas':['Butane Gas','Nitrogen Gas'], 'OLP':['Flat','Round'], 'Refrigerant':['Hydrocarbon','R22','R32','R134a','R290','R404','R410','R600'], 'Relay Box Type':[], 'Relay Coil':['1 Capacitor','2 Capacitor'], 'Relay PTC':['2 Pin','4 Pin'], 'Sub Zero':['7510','7569','75697510'], 'Thermostat':['Bottle Cooler','DF (Deep Freezer)','Fridge'], 'Welding Rod':[], 'White Tape':[] };
@@ -610,13 +625,29 @@
   function isInCurrentWeek(d){ if(!d)return false; const r=currentWeekRange(); return d>=r.start && d<=r.end; }
   function monthPrefixStr(){ return todayStr().slice(0,7); }
 
+  // AUTO-CLEAN DUPLICATE PARENTHESIZED SPARE MODELS (e.g. "(R134a) (R134a)" -> "(R134a)")
+  function dedupeSpareText(str){
+    if(!str)return'';
+    return String(str).replace(/(\([^)]+\))(\s*\1)+/gi,'$1').trim();
+  }
+
   const STORAGE_KEY='hcs_app_data_v4', VAULT_KEYS=['hcs_vault_1','hcs_vault_2','hcs_vault_3'], LAST_JSON_DL_KEY='hcs_last_json_backup_date', FB_URL_KEY='hcs_firebase_url', SESSION_USER_KEY='hcs_logged_in_user_v1';
   let currentUser='Staff 1 (Sakthi)', selectedLoginRole='Staff1', currentLang='en', activeStockBucket='Himalayas', lastDeletedAction=null, undoTimer=null, syncInterval=null;
   let appData={ cash:[], services:[], stock:[], purchases:[], xlLogs:[], ebLogs:[], attendance:[], leaves:[], youGive:[], billReminders:[], buyerSeller:[], pins:{Staff1:'1111',Staff2:'2222',Staff3:'3333'}, updatedAt:0 };
   let srvSpareRows=[{name:'',model:'__CUSTOM__',customModel:'',qty:1}], quoteRows=[{desc:'Service Charge',spare:'',rate:'0'}];
 
   function countDataRecords(o){ if(!o)return 0; return (o.services?.length||0)+(o.purchases?.length||0)+(o.cash?.length||0)+(o.stock?.length||0)+(o.xlLogs?.length||0)+(o.ebLogs?.length||0)+(o.attendance?.length||0)+(o.leaves?.length||0)+(o.youGive?.length||0)+(o.billReminders?.length||0)+(o.buyerSeller?.length||0); }
-  function normalizeDataShape(p){ return { cash:p.cash||[], services:p.services||[], stock:(p.stock||[]).map(s=>({...s,bucket:s.bucket||'Himalayas',price:parseFloat(s.price)||0})), purchases:p.purchases||[], xlLogs:p.xlLogs||[], ebLogs:p.ebLogs||[], attendance:p.attendance||[], leaves:p.leaves||[], youGive:p.youGive||[], billReminders:p.billReminders||[], buyerSeller:p.buyerSeller||[], pins:{Staff1:'1111',Staff2:'2222',Staff3:'3333',...(p.pins||{})}, updatedAt:p.updatedAt||0 }; }
+  function normalizeDataShape(p){
+    const srvs=(p.services||[]).map(s=>{
+      const items=(s.spareItems||[]).map(it=>{
+        const cleanName=dedupeSpareText(it.name||'');
+        const cleanRaw=it.rawName?dedupeSpareText(it.rawName):cleanName.replace(/\s*\([^)]+\)\s*$/,'').trim();
+        return {...it, name:cleanName, rawName:cleanRaw};
+      });
+      return {...s, spares:dedupeSpareText(s.spares||''), spareItems:items};
+    });
+    return { cash:p.cash||[], services:srvs, stock:(p.stock||[]).map(s=>({...s,bucket:s.bucket||'Himalayas',price:parseFloat(s.price)||0})), purchases:p.purchases||[], xlLogs:p.xlLogs||[], ebLogs:p.ebLogs||[], attendance:p.attendance||[], leaves:p.leaves||[], youGive:p.youGive||[], billReminders:p.billReminders||[], buyerSeller:p.buyerSeller||[], pins:{Staff1:'1111',Staff2:'2222',Staff3:'3333',...(p.pins||{})}, updatedAt:p.updatedAt||0 };
+  }
   function rotateLocalVault(s){ try{ if(countDataRecords(s)===0)return; const v1=localStorage.getItem(VAULT_KEYS[0]), v2=localStorage.getItem(VAULT_KEYS[1]); if(v2)localStorage.setItem(VAULT_KEYS[2],v2); if(v1)localStorage.setItem(VAULT_KEYS[1],v1); localStorage.setItem(VAULT_KEYS[0],JSON.stringify({savedAt:new Date().toLocaleString(),records:countDataRecords(s),data:s})); }catch(e){} }
   function loadLocalData(){ try{ const s=localStorage.getItem(STORAGE_KEY)||localStorage.getItem('hcs_app_data_v3'); if(s)appData=normalizeDataShape(JSON.parse(s)); else { const v1=localStorage.getItem(VAULT_KEYS[0]); if(v1)appData=normalizeDataShape(JSON.parse(v1).data); } }catch(e){} }
   async function saveAllData(skipCloud=false){ try{ const pr=localStorage.getItem(STORAGE_KEY); if(pr)rotateLocalVault(JSON.parse(pr)); }catch(e){} appData.updatedAt=Date.now(); localStorage.setItem(STORAGE_KEY,JSON.stringify(appData)); refreshAllViews(); const fb=localStorage.getItem(FB_URL_KEY); if(fb&&!skipCloud&&countDataRecords(appData)>0){ updateSyncBadge('syncing'); try{ const b=fb.replace(/\/$/,''); await fetch(`${b}/himalayas_data.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(appData)}); await fetch(`${b}/himalayas_data_backup.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(appData)}); updateSyncBadge('connected'); }catch(e){ updateSyncBadge('error'); } } }
@@ -657,7 +688,7 @@
   function switchTab(tab,fromPop=false){ currentActiveTab=tab; if(!fromPop&&tab!=='dashboard')history.pushState({tab},'',`#${tab}`); document.querySelectorAll('.tab-section').forEach(s=>s.classList.add('hidden')); document.getElementById('tab-'+tab)?.classList.remove('hidden'); document.querySelectorAll('.bnav-btn').forEach(b=>{b.classList.remove('text-[#0066b2]','font-bold');b.classList.add('text-slate-500','font-semibold');}); const ab=document.querySelector(`.bnav-btn[data-tab="${tab}"]`); if(ab){ab.classList.remove('text-slate-500','font-semibold');ab.classList.add('text-[#0066b2]','font-bold');} if(tab==='services')renderServices(); if(tab==='purchases')renderPurchases(); if(tab==='reminders')renderReminders(); if(tab==='buyer-seller')renderBuyerSeller(); if(tab==='more')renderVaultSlots(); if(tab==='pnl-chart')renderPnlChart(); if(tab==='stock')renderStock(); window.scrollTo({top:0,behavior:'smooth'}); }
   function switchSubMore(sub){ document.querySelectorAll('.sub-more-section').forEach(s=>s.classList.add('hidden')); document.getElementById('subMore-'+sub).classList.remove('hidden'); document.querySelectorAll('.sub-more-btn').forEach(b=>{b.classList.remove('bg-[#0066b2]','text-white');b.classList.add('bg-white','border','text-slate-700');}); const ab=document.getElementById('subBtn-'+sub); ab.classList.remove('bg-white','border','text-slate-700'); ab.classList.add('bg-[#0066b2]','text-white'); if(sub==='reports')renderVaultSlots(); }
 
-  // INTERCONNECTED DELETE (CASH-OUT <-> PURCHASE <-> STOCK, AND CASH-IN <-> SERVICE <-> STOCK)
+  // INTERCONNECTED DELETE
   function deleteWithUndo(col,id,label){
     const idx=appData[col].findIndex(x=>x.id===id); if(idx===-1)return;
     const item=appData[col].splice(idx,1)[0];
@@ -706,11 +737,15 @@
   }
   function hideUndo(){ document.getElementById('undoToast').classList.add('hidden'); }
 
-  // SMART DEPENDENT EXCEL CHECKBOX FILTER
+  // SMART DEPENDENT EXCEL CHECKBOX FILTER (INCLUDES CASH-IN / CASH-OUT DEPENDENCY)
   const excelExclusions={ cash:{desc:new Set()}, services:{ref:new Set(),customer:new Set(),work:new Set(),machine:new Set(),place:new Set()}, purchases:{supplier:new Set(),items:new Set()}, pending:{customer:new Set(),ref:new Set()} };
   let activeExModal={col:'',fld:'',all:[],temp:new Set()};
   function normVal(v){ const t=(v||'').toString().trim(); return t===''?'(Blank)':t; }
   function getDependentSourceList(col,fld){
+    if(col==='cash'){
+      const fF=document.getElementById('fltCashFrom')?.value||'', fT=document.getElementById('fltCashTo')?.value||'', fTp=document.getElementById('fltCashType')?.value||'';
+      return appData.cash.filter(c=>(!fF||c.date>=fF)&&(!fT||c.date<=fT)&&(!fTp||c.type===fTp));
+    }
     if(col==='services'){ const fF=document.getElementById('fltSrvFrom')?.value||'', fT=document.getElementById('fltSrvTo')?.value||'', ex=excelExclusions.services; return appData.services.filter(s=>(!fF||s.date>=fF)&&(!fT||s.date<=fT)&&(fld==='ref'||!ex.ref.has(normVal(s.ref)))&&(fld==='customer'||!ex.customer.has(normVal(s.customer)))&&(fld==='work'||!ex.work.has(normVal(s.work)))&&(fld==='machine'||!ex.machine.has(normVal(s.machine)))&&(fld==='place'||!ex.place.has(normVal(s.place)))); }
     if(col==='pending'){ const fF=document.getElementById('fltPenFrom')?.value||'', fT=document.getElementById('fltPenTo')?.value||'', ex=excelExclusions.pending; return appData.services.filter(s=>(parseFloat(s.pending)||0)>0&&(!fF||s.date>=fF)&&(!fT||s.date<=fT)&&(fld==='ref'||!ex.ref.has(normVal(s.ref)))&&(fld==='customer'||!ex.customer.has(normVal(s.customer)))); }
     return appData[col]||[];
@@ -736,7 +771,7 @@
     });
   }
 
-  // STOCKS (PURCHASE-STYLE SPARE NAME + MODEL/SIZE + TOTAL VALUE)
+  // STOCKS
   function onStkSpareType(){ const v=(document.getElementById('stkSpareInput').value||'').trim().toLowerCase(), b=document.getElementById('stkSpareSuggestBox'); populateStkModelOptions(Object.keys(PURCHASE_SPARE_MODELS).find(k=>k.toLowerCase()===v)||''); if(!v){b.classList.add('hidden');return;} const m=Object.keys(PURCHASE_SPARE_MODELS).filter(k=>k.toLowerCase().includes(v)); b.innerHTML=m.map(x=>`<button type="button" onmousedown="document.getElementById('stkSpareInput').value='${x}';document.getElementById('stkSpareSuggestBox').classList.add('hidden');populateStkModelOptions('${x}')" class="w-full text-left px-3 py-2 text-xs font-bold hover:bg-sky-50">${x}</button>`).join(''); b.classList.toggle('hidden',!m.length); }
   function populateStkModelOptions(name){ const s=document.getElementById('stkModelSelect'), c=document.getElementById('stkModelCustom'), list=PURCHASE_SPARE_MODELS[name]||[]; if(!list.length){ s.innerHTML='<option value="__CUSTOM__">Write your own...</option>'; c.classList.remove('hidden'); } else { s.innerHTML=list.map(x=>`<option value="${x}">${x}</option>`).join('')+'<option value="__CUSTOM__">Write your own...</option>'; c.classList.add('hidden'); c.value=''; } }
   function onStkModelSelectChange(){ document.getElementById('stkModelCustom').classList.toggle('hidden', document.getElementById('stkModelSelect').value!=='__CUSTOM__'); }
@@ -759,7 +794,7 @@
     document.getElementById('stkTableBody').innerHTML=list.map(s=>{ const val=(parseFloat(s.qty)||0)*(parseFloat(s.price)||0); return`<tr><td class="p-2 font-bold">${s.name}</td><td class="p-2">${s.category}</td><td class="p-2 font-extrabold">${s.qty}</td><td class="p-2">₹${s.price||0}</td><td class="p-2 font-bold text-emerald-700">₹${val.toLocaleString('en-IN')}</td><td class="p-2"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${s.qty<=(s.min||2)?'bg-rose-100 text-rose-700':'bg-emerald-100 text-emerald-700'}">${s.qty<=(s.min||2)?'Low':'OK'}</span></td><td class="p-2 text-right space-x-1 whitespace-nowrap"><button onclick="adjustStock('${s.id}',-1)" class="px-2 py-1 bg-slate-200 rounded font-bold">-1</button><button onclick="adjustStock('${s.id}',1)" class="px-2 py-1 bg-sky-100 text-[#0066b2] rounded font-bold">+1</button><button onclick="editStockItem('${s.id}')" class="px-2 py-1 bg-amber-50 text-amber-700 rounded"><i class="fas fa-pen"></i></button><button onclick="deleteWithUndo('stock','${s.id}','${s.name.replace(/'/g,'')}')" class="px-2 py-1 bg-rose-50 text-rose-600 rounded"><i class="fas fa-trash"></i></button></td></tr>`; }).join('')||'<tr><td colspan="7" class="p-6 text-center text-slate-400">No items in '+activeStockBucket+' Stocks</td></tr>';
   }
 
-  // SERVICE MULTIPLE SPARES (PURCHASE-STYLE AUTO-SUGGEST + MODEL/SIZE)
+  // SERVICE MULTIPLE SPARES (FIXED: USES rawName TO PREVENT DUPLICATE MODEL TEXT)
   function onSrvSpareType(idx, val){
     srvSpareRows[idx].name=val;
     const box=document.getElementById(`srvSpareSug_${idx}`);
@@ -809,7 +844,13 @@
     const s=appData.services.find(x=>x.id===id); if(!s)return;
     document.getElementById('srvEditId').value=s.id; document.getElementById('srvDate').value=s.date||todayStr(); document.getElementById('srvTime').value=s.time||nowTimeStr();
     document.getElementById('srvRef').value=s.ref||''; autoSelectStockBucketByRef(); document.getElementById('srvCustomer').value=s.customer||''; document.getElementById('srvPlace').value=s.place||''; document.getElementById('srvCapacity').value=s.capacity||'';
-    srvSpareRows=s.spareItems&&s.spareItems.length?JSON.parse(JSON.stringify(s.spareItems)):(s.spares?[{name:s.spares,model:'__CUSTOM__',customModel:'',qty:1}]:[{name:'',model:'__CUSTOM__',customModel:'',qty:1}]); renderSrvSpareRows();
+    srvSpareRows = (s.spareItems && s.spareItems.length)
+      ? s.spareItems.map(it => {
+          const cleanRaw = dedupeSpareText(it.rawName || String(it.name||'').replace(/\s*\([^)]+\)\s*$/,'').trim());
+          return { name: cleanRaw, model: it.model || '__CUSTOM__', customModel: it.customModel || '', qty: parseFloat(it.qty)||1 };
+        })
+      : (s.spares ? [{ name: dedupeSpareText(s.spares), model: '__CUSTOM__', customModel: '', qty: 1 }] : [{ name: '', model: '__CUSTOM__', customModel: '', qty: 1 }]);
+    renderSrvSpareRows();
     document.getElementById('srvVaravu').value=s.varavu||''; document.getElementById('srvAdvance').value=s.advance||''; document.getElementById('srvPending').value=s.pending||'';
     document.getElementById('srvPayMode').value=s.payMode||'Cash'; document.getElementById('srvStatus').value=s.status||'Completed';
     document.getElementById('srvBaseBillTotal').value=(parseFloat(s.varavu)||0)+(parseFloat(s.advance)||0)+(parseFloat(s.pending)||0);
@@ -823,7 +864,12 @@
     const m=document.getElementById('srvMachine').value==='__CUSTOM__'?document.getElementById('srvMachineCustom').value.trim():document.getElementById('srvMachine').value;
     const b=document.getElementById('srvBrand').value==='__CUSTOM__'?document.getElementById('srvBrandCustom').value.trim():document.getElementById('srvBrand').value;
     const w=document.getElementById('srvWorkSelect').value==='__CUSTOM__'?document.getElementById('srvWorkCustom').value.trim():document.getElementById('srvWorkSelect').value;
-    const validSpares=srvSpareRows.filter(x=>x.name.trim()).map(x=>{ const mv=x.model==='__CUSTOM__'?(x.customModel||'').trim():x.model; return { name:mv?`${x.name.trim()} (${mv})`:x.name.trim(), rawName:x.name.trim(), model:x.model, customModel:x.customModel||'', qty:parseFloat(x.qty)||1 }; });
+    const validSpares=srvSpareRows.filter(x=>x.name.trim()).map(x=>{
+      const base=dedupeSpareText(x.name.trim()).replace(/\s*\([^)]+\)\s*$/,'').trim();
+      const mv=(x.model==='__CUSTOM__'?(x.customModel||'').trim():x.model).replace(/^[(\s]+|[)\s]+$/g,'');
+      const full=mv?`${base} (${mv})`:base;
+      return { name:dedupeSpareText(full), rawName:base, model:x.model, customModel:x.customModel||'', qty:parseFloat(x.qty)||1 };
+    });
     const spareText=validSpares.map(x=>`${x.name}${x.qty>1?' x'+x.qty:''}`).join(', ');
     const v=parseFloat(document.getElementById('srvVaravu').value)||0, a=parseFloat(document.getElementById('srvAdvance').value)||0, p=parseFloat(document.getElementById('srvPending').value)||0;
     const rem=document.getElementById('srvReminderCheck').checked, remM=parseInt(document.getElementById('srvReminderMonths').value,10)||3, bkt=document.getElementById('srvStockBucket').value;
@@ -839,14 +885,14 @@
     document.getElementById('srvCountBadge').textContent=currentFilteredServices.length; document.getElementById('srvFilteredJobsCount').textContent=currentFilteredServices.length;
     document.getElementById('srvFilteredCashIn').textContent=`₹${currentFilteredServices.reduce((s,x)=>s+(parseFloat(x.varavu)||0)+(parseFloat(x.advance)||0),0)}`;
     document.getElementById('srvFilteredPending').textContent=`₹${currentFilteredServices.reduce((s,x)=>s+(parseFloat(x.pending)||0),0)}`;
-    document.getElementById('srvTableBody').innerHTML=currentFilteredServices.map(s=>`<tr><td class="p-2 whitespace-nowrap"><button type="button" onclick="showEntryTimePopup('Service Entry','${s.date}','${s.time||'-'}','${s.by||'-'}')" class="text-left"><b>${fmtDate(s.date)}</b><br><span class="text-[#0066b2] font-semibold">${s.ref||'-'}</span></button></td><td class="p-2"><b>${s.customer}</b><br><span class="text-slate-500">${s.place}</span></td><td class="p-2">${s.machine}<br><span class="text-[#0066b2] font-semibold">${s.brand}</span></td><td class="p-2">${s.work}</td><td class="p-2 text-indigo-700">${s.spares||'-'}</td><td class="p-2 font-bold text-emerald-600">₹${(parseFloat(s.varavu)||0)+(parseFloat(s.advance)||0)}</td><td class="p-2 font-bold ${s.pending>0?'text-amber-600':'text-slate-400'}">₹${s.pending||0}</td><td class="p-2"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100">${s.status}</span></td><td class="p-2 text-right whitespace-nowrap space-x-1"><button onclick="shareServiceBillImage('${s.id}')" class="px-2 py-1 rounded bg-emerald-50 text-emerald-700"><i class="fas fa-share-nodes"></i></button><button onclick="editServiceJob('${s.id}')" class="px-2 py-1 rounded bg-sky-50 text-[#0066b2]"><i class="fas fa-pen"></i></button><button onclick="deleteWithUndo('services','${s.id}','${(s.customer||'').replace(/'/g,'')}')" class="px-2 py-1 rounded bg-rose-50 text-rose-600"><i class="fas fa-trash"></i></button></td></tr>`).join('');
+    document.getElementById('srvTableBody').innerHTML=currentFilteredServices.map(s=>`<tr><td class="p-2 whitespace-nowrap"><button type="button" onclick="showEntryTimePopup('Service Entry','${s.date}','${s.time||'-'}','${s.by||'-'}')" class="text-left"><b>${fmtDate(s.date)}</b><br><span class="text-[#0066b2] font-semibold">${s.ref||'-'}</span></button></td><td class="p-2"><b>${s.customer}</b><br><span class="text-slate-500">${s.place}</span></td><td class="p-2">${s.machine}<br><span class="text-[#0066b2] font-semibold">${s.brand}</span></td><td class="p-2">${s.work}</td><td class="p-2 text-indigo-700">${dedupeSpareText(s.spares||'-')}</td><td class="p-2 font-bold text-emerald-600">₹${(parseFloat(s.varavu)||0)+(parseFloat(s.advance)||0)}</td><td class="p-2 font-bold ${s.pending>0?'text-amber-600':'text-slate-400'}">₹${s.pending||0}</td><td class="p-2"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100">${s.status}</span></td><td class="p-2 text-right whitespace-nowrap space-x-1"><button onclick="shareServiceBillImage('${s.id}')" class="px-2 py-1 rounded bg-emerald-50 text-emerald-700"><i class="fas fa-share-nodes"></i></button><button onclick="editServiceJob('${s.id}')" class="px-2 py-1 rounded bg-sky-50 text-[#0066b2]"><i class="fas fa-pen"></i></button><button onclick="deleteWithUndo('services','${s.id}','${(s.customer||'').replace(/'/g,'')}')" class="px-2 py-1 rounded bg-rose-50 text-rose-600"><i class="fas fa-trash"></i></button></td></tr>`).join('');
   }
 
-  // REMINDERS (REFERENCE & PLACE IN HISTORY + WRITE YOUR OWN + EDIT)
+  // REMINDERS
   function openCustomerHistory(customerName){
     const hist=appData.services.filter(s=>(s.customer||'').toLowerCase()===(customerName||'').toLowerCase()).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
     document.getElementById('chModalTitle').textContent=customerName; document.getElementById('chModalSub').textContent=`${hist.length} Service Record(s)`;
-    document.getElementById('chModalBody').innerHTML=hist.map(s=>`<div class="p-3 rounded-2xl border bg-slate-50 text-xs space-y-1"><div class="flex justify-between"><b class="text-[#0066b2]">${fmtDate(s.date)}</b><span class="font-bold text-emerald-700">Paid: ₹${(parseFloat(s.varavu)||0)+(parseFloat(s.advance)||0)}</span></div><p class="text-[11px] text-slate-600"><b>Ref:</b> ${s.ref||'-'} • <b>Place:</b> ${s.place||'-'}</p><p class="font-bold">${s.brand} ${s.machine} ${s.capacity?'('+s.capacity+')':''}</p><p><b>Work:</b> ${s.work}</p>${s.spares?`<p class="text-indigo-700"><b>Spares:</b> ${s.spares}</p>`:''}${s.pending>0?`<p class="text-amber-700 font-bold">Pending: ₹${s.pending}</p>`:''}</div>`).join('')||'<p class="text-xs text-slate-400">No history.</p>';
+    document.getElementById('chModalBody').innerHTML=hist.map(s=>`<div class="p-3 rounded-2xl border bg-slate-50 text-xs space-y-1"><div class="flex justify-between"><b class="text-[#0066b2]">${fmtDate(s.date)}</b><span class="font-bold text-emerald-700">Paid: ₹${(parseFloat(s.varavu)||0)+(parseFloat(s.advance)||0)}</span></div><p class="text-[11px] text-slate-600"><b>Ref:</b> ${s.ref||'-'} • <b>Place:</b> ${s.place||'-'}</p><p class="font-bold">${s.brand} ${s.machine} ${s.capacity?'('+s.capacity+')':''}</p><p><b>Work:</b> ${s.work}</p>${s.spares?`<p class="text-indigo-700"><b>Spares:</b> ${dedupeSpareText(s.spares)}</p>`:''}${s.pending>0?`<p class="text-amber-700 font-bold">Pending: ₹${s.pending}</p>`:''}</div>`).join('')||'<p class="text-xs text-slate-400">No history.</p>';
     document.getElementById('custHistoryModal').classList.remove('hidden');
   }
   function saveBillReminder(e){ e.preventDefault(); const eid=document.getElementById('brEditId').value, tp=document.getElementById('brType').value==='__CUSTOM__'?document.getElementById('brTypeCustom').value.trim():document.getElementById('brType').value; const rec={id:eid||Date.now().toString(),type:tp,dueDate:document.getElementById('brDueDate').value,amount:parseFloat(document.getElementById('brAmount').value)||0,done:false}; if(eid){ const i=appData.billReminders.findIndex(x=>x.id===eid); if(i!==-1)appData.billReminders[i]=rec; } else appData.billReminders.unshift(rec); cancelEditBillReminder(); saveAllData(); }
@@ -867,7 +913,7 @@
   function clearPurchaseFilters(){ document.getElementById('fltPurFrom').value=''; document.getElementById('fltPurTo').value=''; excelExclusions.purchases.supplier.clear(); excelExclusions.purchases.items.clear(); updateExcelFilterButtonBadges(); renderPurchases(); }
   function renderPurchases(){ const fF=document.getElementById('fltPurFrom')?.value||'', fT=document.getElementById('fltPurTo')?.value||'', ex=excelExclusions.purchases; const list=[...appData.purchases].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).filter(p=>(!fF||p.date>=fF)&&(!fT||p.date<=fT)&&!ex.supplier.has(normVal(p.supplier))&&!ex.items.has(normVal(p.items))); document.getElementById('purCountBadge').textContent=list.length; document.getElementById('purFilteredBillsCount').textContent=list.length; document.getElementById('purFilteredTotalBadge').textContent=`₹${list.reduce((s,p)=>s+(parseFloat(p.amount)||0),0)}`; document.getElementById('purTableBody').innerHTML=list.map(p=>`<tr><td class="p-2">${fmtDate(p.date)}</td><td class="p-2"><span class="px-1.5 py-0.5 rounded bg-slate-100 text-[10px] font-bold">${p.bucket||'Himalayas'}</span></td><td class="p-2 font-bold">${p.supplier}</td><td class="p-2">${p.items}</td><td class="p-2 font-bold text-[#0066b2]">${p.qty}</td><td class="p-2 font-bold text-rose-600">₹${p.amount}</td><td class="p-2 text-right space-x-1"><button onclick="editPurchaseEntry('${p.id}')" class="px-2 py-1 bg-sky-50 text-[#0066b2] rounded"><i class="fas fa-pen"></i></button><button onclick="deleteWithUndo('purchases','${p.id}','${(p.supplier||'').replace(/'/g,'')}')" class="px-2 py-1 bg-rose-50 text-rose-600 rounded"><i class="fas fa-trash"></i></button></td></tr>`).join(''); }
 
-  // BILLS (AMOUNT -> DISCOUNT -> ADVANCE -> PAID, PENDING REMOVED)
+  // BILLS
   function renderQuoteRowsEditor(){ document.getElementById('quoteItemsContainer').innerHTML=quoteRows.map((r,i)=>`<div class="grid grid-cols-12 gap-1.5 items-center"><input value="${r.desc}" placeholder="Job Work" oninput="quoteRows[${i}].desc=this.value;renderQuotePreview()" class="col-span-5 px-2 py-1.5 rounded border text-xs"><input value="${r.spare}" placeholder="Spare" oninput="quoteRows[${i}].spare=this.value;renderQuotePreview()" class="col-span-4 px-2 py-1.5 rounded border text-xs"><input type="number" value="${r.rate}" placeholder="₹" oninput="quoteRows[${i}].rate=this.value;renderQuotePreview()" class="col-span-2 px-2 py-1.5 rounded border text-xs"><button type="button" onclick="if(quoteRows.length>1){quoteRows.splice(${i},1);renderQuoteRowsEditor();renderQuotePreview()}" class="col-span-1 text-rose-500"><i class="fas fa-times"></i></button></div>`).join(''); }
   function addQuoteRow(){ quoteRows.push({desc:'',spare:'',rate:''}); renderQuoteRowsEditor(); renderQuotePreview(); }
   function renderQuotePreview(){
@@ -889,22 +935,23 @@
   }
   async function downloadBillImage(){ await shareElementAsImage(document.getElementById('printArea'),`${document.getElementById('docNo').value||'Himalayas_Bill'}.png`,'Himalayas Cooling System Bill'); }
 
-  // ATTENDANCE
+  // ATTENDANCE (SAKTHI & SRINI ONLY)
   function calcMin(a,b){ if(!a||!b)return 0; const [h1,m1]=a.split(':').map(Number),[h2,m2]=b.split(':').map(Number); return Math.max(0,(h2*60+m2)-(h1*60+m1)); }
   function fmtH(m){ return `${Math.floor(m/60)}h ${m%60}m`; }
   function saveAttendanceEntry(e){ e.preventDefault(); const dt=document.getElementById('attDate').value, st=document.getElementById('attStaff').value, tI=document.getElementById('attIn').value, tO=document.getElementById('attOut').value, i=appData.attendance.findIndex(a=>a.date===dt&&a.staff===st); const rec={id:i!==-1?appData.attendance[i].id:Date.now().toString(),date:dt,staff:st,timeIn:tI,timeOut:tO,minutes:calcMin(tI,tO)}; if(i!==-1)appData.attendance[i]=rec; else appData.attendance.unshift(rec); document.getElementById('attOut').value=''; saveAllData(); }
   function editAttRow(id){ const a=appData.attendance.find(x=>x.id===id); if(!a)return; document.getElementById('attDate').value=a.date; document.getElementById('attStaff').value=a.staff; document.getElementById('attIn').value=a.timeIn; document.getElementById('attOut').value=a.timeOut||''; }
   function renderAttendance(){
     const p=document.getElementById('attMonthPicker'); if(p&&!p.value)p.value=monthPrefixStr(); const sm=p?.value||monthPrefixStr();
-    document.getElementById('attSummaryGrid').innerHTML=['Sakthi','Srini','Varshini'].map(st=>{
+    const activeStaff=['Sakthi','Srini'];
+    document.getElementById('attSummaryGrid').innerHTML=activeStaff.map(st=>{
       const all=appData.attendance.filter(a=>a.staff===st), wM=all.filter(a=>isInCurrentWeek(a.date)).reduce((s,x)=>s+(x.minutes||0),0), mR=all.filter(a=>(a.date||'').startsWith(sm)), mM=mR.reduce((s,x)=>s+(x.minutes||0),0), mD=new Set(mR.map(x=>x.date)).size;
-      return`<div class="p-3 rounded-2xl border bg-slate-50 space-y-1.5"><p class="text-xs font-extrabold text-[#0066b2]">${st}</p><div class="grid grid-cols-3 gap-1 text-center text-[10px]"><div class="bg-white p-1.5 rounded-lg border"><span class="text-slate-400 block">Week</span><b>${fmtH(wM)}</b></div><div class="bg-white p-1.5 rounded-lg border"><span class="text-slate-400 block">Month</span><b>${fmtH(mM)}</b></div><div class="bg-white p-1.5 rounded-lg border"><span class="text-slate-400 block">Days</span><b class="text-emerald-700">${mD}d</b></div></div></div>`;
+      return`<div class="p-4 rounded-2xl border bg-slate-50 space-y-2"><p class="text-sm font-extrabold text-[#0066b2]">${st}</p><div class="grid grid-cols-3 gap-2 text-center text-xs"><div class="bg-white p-2 rounded-xl border"><span class="text-[10px] text-slate-400 block">Week</span><b>${fmtH(wM)}</b></div><div class="bg-white p-2 rounded-xl border"><span class="text-[10px] text-slate-400 block">Month</span><b>${fmtH(mM)}</b></div><div class="bg-white p-2 rounded-xl border"><span class="text-[10px] text-slate-400 block">Days</span><b class="text-emerald-700">${mD}d</b></div></div></div>`;
     }).join('');
-    document.getElementById('attTableBody').innerHTML=[...appData.attendance].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(a=>`<tr><td class="p-2 font-bold">${fmtDate(a.date)}</td><td class="p-2 font-extrabold text-[#0066b2]">${a.staff}</td><td class="p-2">${a.timeIn}</td><td class="p-2">${a.timeOut||'-'}</td><td class="p-2 font-bold">${a.timeOut?fmtH(a.minutes||0):'-'}</td><td class="p-2 text-right space-x-1"><button onclick="editAttRow('${a.id}')" class="text-[#0066b2]"><i class="fas fa-pen"></i></button><button onclick="deleteWithUndo('attendance','${a.id}','${a.staff}')" class="text-rose-500"><i class="fas fa-trash"></i></button></td></tr>`).join('');
+    document.getElementById('attTableBody').innerHTML=[...appData.attendance].filter(a=>activeStaff.includes(a.staff)).sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(a=>`<tr><td class="p-2 font-bold">${fmtDate(a.date)}</td><td class="p-2 font-extrabold text-[#0066b2]">${a.staff}</td><td class="p-2">${a.timeIn}</td><td class="p-2">${a.timeOut||'-'}</td><td class="p-2 font-bold">${a.timeOut?fmtH(a.minutes||0):'-'}</td><td class="p-2 text-right space-x-1"><button onclick="editAttRow('${a.id}')" class="text-[#0066b2]"><i class="fas fa-pen"></i></button><button onclick="deleteWithUndo('attendance','${a.id}','${a.staff}')" class="text-rose-500"><i class="fas fa-trash"></i></button></td></tr>`).join('');
   }
   function downloadAttendanceExcel(period){
     const sm=document.getElementById('attMonthPicker')?.value||monthPrefixStr(), staffFlt=document.getElementById('attExportStaff').value;
-    const targets=staffFlt==='ALL'?['Sakthi','Srini','Varshini']:[staffFlt];
+    const targets=staffFlt==='ALL'?['Sakthi','Srini']:[staffFlt];
     const fn=period==='week'?d=>isInCurrentWeek(d):d=>(d||'').startsWith(sm);
     let csv=`Attendance (${period.toUpperCase()}) - ${staffFlt}\nStaff,Date,Day In,Day Out,Hours\n`;
     targets.forEach(st=>{ appData.attendance.filter(a=>a.staff===st&&fn(a.date)).forEach(a=>{ csv+=`"${st}","${fmtDate(a.date)}","${a.timeIn}","${a.timeOut||'-'}","${fmtH(a.minutes||0)}"\n`; }); });
@@ -917,14 +964,14 @@
   function onCashDescType(){ clearCashPendingLink(); if(document.getElementById('cashType').value!=='In')return; const q=(document.getElementById('cashDesc').value||'').trim().toLowerCase(), b=document.getElementById('cashPendingSuggestBox'); if(!q){b.classList.add('hidden');return;} const m=appData.services.filter(s=>(parseFloat(s.pending)||0)>0&&`${s.customer} ${s.ref}`.toLowerCase().includes(q)); b.innerHTML=m.map(s=>`<button type="button" onmousedown="document.getElementById('cashPendingSuggestBox').classList.add('hidden');document.getElementById('cashDesc').value='Pending Received: ${s.customer.replace(/'/g,"\\'")}';document.getElementById('cashAmount').value=${s.pending};document.getElementById('cashLinkedSrvId').value='${s.id}';document.getElementById('cashLinkedBadge').classList.remove('hidden')" class="w-full text-left px-3 py-2 text-xs hover:bg-amber-50 flex justify-between"><b>${s.customer} (${fmtDate(s.date)})</b><span class="text-amber-700 font-bold">₹${s.pending}</span></button>`).join(''); b.classList.toggle('hidden',!m.length); }
   function addCashEntry(e){ e.preventDefault(); const amt=parseFloat(document.getElementById('cashAmount').value); if(!amt)return; const t=document.getElementById('cashType').value, d=document.getElementById('cashDesc').value.trim(), dt=document.getElementById('cashDate').value, l=document.getElementById('cashLinkedSrvId').value; if(t==='In'&&l){ const s=appData.services.find(x=>x.id===l); if(s){ const cl=Math.min(parseFloat(s.pending)||0,amt); s.pending=Math.max(0,(parseFloat(s.pending)||0)-cl); s.varavu=(parseFloat(s.varavu)||0)+cl; if(s.pending===0)s.status='Completed'; } } appData.cash.unshift({id:Date.now().toString(),linkedId:l||'',date:dt,type:t,desc:d,amount:amt,by:currentUser}); document.getElementById('cashDesc').value=''; document.getElementById('cashAmount').value=''; clearCashPendingLink(); saveAllData(); }
   function clearCashFilters(){ ['fltCashFrom','fltCashTo','fltCashKeyword'].forEach(i=>document.getElementById(i).value=''); document.getElementById('fltCashType').value=''; excelExclusions.cash.desc.clear(); updateExcelFilterButtonBadges(); renderCash(); }
-  function renderCash(){ const fF=document.getElementById('fltCashFrom')?.value||'', fT=document.getElementById('fltCashTo')?.value||'', fTp=document.getElementById('fltCashType')?.value||'', fK=(document.getElementById('fltCashKeyword')?.value||'').toLowerCase(), ex=excelExclusions.cash.desc; const list=[...appData.cash].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).filter(c=>(!fF||c.date>=fF)&&(!fT||c.date<=fT)&&(!fTp||c.type===fTp)&&!ex.has(normVal(c.desc))&&(!fK||`${c.desc}`.toLowerCase().includes(fK))); document.getElementById('cashFilteredCount').textContent=list.length; document.getElementById('cashFilteredInTotal').textContent=`₹${list.filter(c=>c.type==='In').reduce((s,c)=>s+(parseFloat(c.amount)||0),0)}`; document.getElementById('cashFilteredOutTotal').textContent=`₹${list.filter(c=>c.type==='Out').reduce((s,c)=>s+(parseFloat(c.amount)||0),0)}`; document.getElementById('cashTableBody').innerHTML=list.map(c=>`<tr><td class="p-2 whitespace-nowrap">${fmtDate(c.date)}</td><td class="p-2"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${c.type==='In'?'bg-emerald-100 text-emerald-700':'bg-rose-100 text-rose-700'}">${c.type}</span></td><td class="p-2 font-medium">${c.desc}</td><td class="p-2 font-bold">₹${c.amount}</td><td class="p-2 text-[10px]">${c.by||'-'}</td><td class="p-2 text-right"><button onclick="deleteWithUndo('cash','${c.id}','${(c.desc||'').replace(/'/g,'')}')" class="text-rose-500"><i class="fas fa-trash"></i></button></td></tr>`).join(''); }
+  function renderCash(){ const fF=document.getElementById('fltCashFrom')?.value||'', fT=document.getElementById('fltCashTo')?.value||'', fTp=document.getElementById('fltCashType')?.value||'', fK=(document.getElementById('fltCashKeyword')?.value||'').toLowerCase(), ex=excelExclusions.cash.desc; document.getElementById('cashClearFilterBtn')?.classList.toggle('hidden',!(fF||fT||fTp||fK||ex.size>0)); const list=[...appData.cash].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).filter(c=>(!fF||c.date>=fF)&&(!fT||c.date<=fT)&&(!fTp||c.type===fTp)&&!ex.has(normVal(c.desc))&&(!fK||`${c.desc}`.toLowerCase().includes(fK))); document.getElementById('cashFilteredCount').textContent=list.length; document.getElementById('cashFilteredInTotal').textContent=`₹${list.filter(c=>c.type==='In').reduce((s,c)=>s+(parseFloat(c.amount)||0),0)}`; document.getElementById('cashFilteredOutTotal').textContent=`₹${list.filter(c=>c.type==='Out').reduce((s,c)=>s+(parseFloat(c.amount)||0),0)}`; document.getElementById('cashTableBody').innerHTML=list.map(c=>`<tr><td class="p-2 whitespace-nowrap">${fmtDate(c.date)}</td><td class="p-2"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${c.type==='In'?'bg-emerald-100 text-emerald-700':'bg-rose-100 text-rose-700'}">${c.type}</span></td><td class="p-2 font-medium">${c.desc}</td><td class="p-2 font-bold">₹${c.amount}</td><td class="p-2 text-[10px]">${c.by||'-'}</td><td class="p-2 text-right"><button onclick="deleteWithUndo('cash','${c.id}','${(c.desc||'').replace(/'/g,'')}')" class="text-rose-500"><i class="fas fa-trash"></i></button></td></tr>`).join(''); }
 
   let combinedBillCandidates=[], combinedBillSelectedIds=new Set();
-  function openCombinedBillModal(src){ const l=src==='pending'?currentFilteredPendingServices:currentFilteredServices; combinedBillCandidates=l.map(s=>({id:s.id,date:s.date,customer:s.customer,place:s.place,ref:s.ref||'-',desc:`${fmtDate(s.date)}: ${s.brand} ${s.machine} - ${s.work}`,spare:s.spares||'-',total:(parseFloat(s.varavu)||0)+(parseFloat(s.advance)||0)+(parseFloat(s.pending)||0),paid:(parseFloat(s.varavu)||0)+(parseFloat(s.advance)||0),pending:parseFloat(s.pending)||0})); if(!combinedBillCandidates.length){showLiveNotification('No Bills','Filter customer bills first.');return;} combinedBillSelectedIds=new Set(combinedBillCandidates.map(x=>x.id)); renderCombinedBillChecklist(); document.getElementById('combinedBillModal').classList.remove('hidden'); }
+  function openCombinedBillModal(src){ const l=src==='pending'?currentFilteredPendingServices:currentFilteredServices; combinedBillCandidates=l.map(s=>({id:s.id,date:s.date,customer:s.customer,place:s.place,ref:s.ref||'-',desc:`${fmtDate(s.date)}: ${s.brand} ${s.machine} - ${s.work}`,spare:dedupeSpareText(s.spares||'-'),total:(parseFloat(s.varavu)||0)+(parseFloat(s.advance)||0)+(parseFloat(s.pending)||0),paid:(parseFloat(s.varavu)||0)+(parseFloat(s.advance)||0),pending:parseFloat(s.pending)||0})); if(!combinedBillCandidates.length){showLiveNotification('No Bills','Filter customer bills first.');return;} combinedBillSelectedIds=new Set(combinedBillCandidates.map(x=>x.id)); renderCombinedBillChecklist(); document.getElementById('combinedBillModal').classList.remove('hidden'); }
   function closeCombinedBillModal(){ document.getElementById('combinedBillModal').classList.add('hidden'); }
   function renderCombinedBillChecklist(){ let t=0; document.getElementById('combinedBillRowsList').innerHTML=combinedBillCandidates.map(b=>{const c=combinedBillSelectedIds.has(b.id); if(c)t+=b.total; return`<label class="flex items-start gap-2.5 p-2.5 rounded-xl border ${c?'border-emerald-300 bg-emerald-50/40':'bg-slate-50 opacity-60'} cursor-pointer"><input type="checkbox" ${c?'checked':''} onchange="if(this.checked)combinedBillSelectedIds.add('${b.id}');else combinedBillSelectedIds.delete('${b.id}');renderCombinedBillChecklist()" class="w-4 h-4 mt-1 accent-emerald-600 rounded"><div class="flex-1 text-xs"><b>${b.customer}</b> (${b.ref})<br>${b.desc}</div><b>₹${b.total}</b></label>`;}).join(''); document.getElementById('combinedBillTotalText').textContent=`Selected Total: ₹${t} (${combinedBillSelectedIds.size} bills)`; }
   async function shareCombinedSingleBillImage(){ const sel=combinedBillCandidates.filter(b=>combinedBillSelectedIds.has(b.id)); if(!sel.length)return; const f=sel[0], sp=sel.reduce((s,b)=>s+b.paid,0), spe=sel.reduce((s,b)=>s+b.pending,0); document.getElementById('pbHeaderTag').textContent=sel.length>1?`COMBINED BILL (${sel.length})`:(f.headerTag||'SERVICE BILL'); document.getElementById('pbCustName').textContent=f.customer; document.getElementById('pbPlace').textContent=f.place||''; document.getElementById('pbTagNo').textContent=f.ref; document.getElementById('pbDate').textContent=fmtDate(f.date||todayStr()); document.getElementById('pbItemsBody').innerHTML=sel.map(b=>`<tr><td class="p-2 border border-slate-400">${b.desc}</td><td class="p-2 border border-slate-400">${b.spare}</td><td class="p-2 border border-slate-400 text-right font-bold">₹${b.total.toLocaleString('en-IN')}</td></tr>`).join(''); document.getElementById('pbPaidAmt').textContent=`₹${sp.toLocaleString('en-IN')}`; document.getElementById('pbGrandTotal').textContent=`₹${spe.toLocaleString('en-IN')}`; const q=document.getElementById('pbQrCode'); q.innerHTML=''; new QRCode(q,{text:`upi://pay?pa=sakthiimech3@okicici&pn=Himalayas&am=${spe>0?spe:''}&cu=INR`,width:56,height:56}); await new Promise(r=>setTimeout(r,150)); await shareElementAsImage(document.getElementById('pendingBillRenderBox'),`Himalayas_${(f.customer||'Bill').replace(/\W+/g,'_')}.png`,`Bill - ${f.customer}`); }
-  async function shareServiceBillImage(id){ const s=appData.services.find(x=>x.id===id); if(!s)return; combinedBillCandidates=[{id:s.id,headerTag:'SERVICE BILL',date:s.date,customer:s.customer,place:s.place,ref:s.ref||'-',desc:`${s.brand} ${s.machine} - ${s.work}`,spare:s.spares||'-',total:(parseFloat(s.varavu)||0)+(parseFloat(s.advance)||0)+(parseFloat(s.pending)||0),paid:(parseFloat(s.varavu)||0)+(parseFloat(s.advance)||0),pending:parseFloat(s.pending)||0}]; combinedBillSelectedIds=new Set([s.id]); await shareCombinedSingleBillImage(); }
+  async function shareServiceBillImage(id){ const s=appData.services.find(x=>x.id===id); if(!s)return; combinedBillCandidates=[{id:s.id,headerTag:'SERVICE BILL',date:s.date,customer:s.customer,place:s.place,ref:s.ref||'-',desc:`${s.brand} ${s.machine} - ${s.work}`,spare:dedupeSpareText(s.spares||'-'),total:(parseFloat(s.varavu)||0)+(parseFloat(s.advance)||0)+(parseFloat(s.pending)||0),paid:(parseFloat(s.varavu)||0)+(parseFloat(s.advance)||0),pending:parseFloat(s.pending)||0}]; combinedBillSelectedIds=new Set([s.id]); await shareCombinedSingleBillImage(); }
   async function shareBuyerSellerImage(id){ const x=appData.buyerSeller.find(b=>b.id===id); if(!x)return; combinedBillCandidates=[{id:x.id,headerTag:`${x.type.toUpperCase()} RECEIPT`,date:x.date,customer:x.party,place:'',ref:x.type.toUpperCase(),desc:`${x.brand||''} ${x.machine||x.item||''} ${x.capacity?'('+x.capacity+')':''}`,spare:x.notes||'-',total:parseFloat(x.amount)||0,paid:parseFloat(x.amount)||0,pending:0}]; combinedBillSelectedIds=new Set([x.id]); await shareCombinedSingleBillImage(); }
 
   function cancelEditBuyerSeller(){ document.getElementById('bsEditId').value=''; ['bsParty','bsCapacity','bsAmount','bsNotes','bsMachineCustom','bsBrandCustom'].forEach(i=>document.getElementById(i).value=''); document.getElementById('bsMachineCustom').classList.add('hidden'); document.getElementById('bsBrandCustom').classList.add('hidden'); document.getElementById('cancelBsEditBtn').classList.add('hidden'); }
@@ -932,7 +979,20 @@
   function saveBuyerSellerEntry(e){ e.preventDefault(); const eid=document.getElementById('bsEditId').value, m=document.getElementById('bsMachine').value==='__CUSTOM__'?document.getElementById('bsMachineCustom').value.trim():document.getElementById('bsMachine').value, b=document.getElementById('bsBrand').value==='__CUSTOM__'?document.getElementById('bsBrandCustom').value.trim():document.getElementById('bsBrand').value, rec={id:eid||Date.now().toString(),date:document.getElementById('bsDate').value,type:document.getElementById('bsType').value,party:document.getElementById('bsParty').value.trim(),machine:m,brand:b,capacity:document.getElementById('bsCapacity').value.trim(),amount:parseFloat(document.getElementById('bsAmount').value)||0,notes:document.getElementById('bsNotes').value.trim()}; if(eid){const i=appData.buyerSeller.findIndex(x=>x.id===eid);if(i!==-1)appData.buyerSeller[i]=rec;}else appData.buyerSeller.unshift(rec); cancelEditBuyerSeller(); saveAllData(); }
   function renderBuyerSeller(){ const t=document.getElementById('fltBsType')?.value||'', list=[...appData.buyerSeller].filter(x=>!t||x.type===t); document.getElementById('bsCountBadge').textContent=list.length; document.getElementById('bsTableBody').innerHTML=list.map(x=>`<tr><td class="p-2">${fmtDate(x.date)}</td><td class="p-2"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${x.type==='Seller'?'bg-orange-100 text-orange-800':'bg-emerald-100 text-emerald-800'}">${x.type}</span></td><td class="p-2 font-bold">${x.party}</td><td class="p-2"><b>${x.brand||''} ${x.machine||''}</b> ${x.capacity?'('+x.capacity+')':''}</td><td class="p-2 font-extrabold">₹${x.amount}</td><td class="p-2 text-right space-x-1"><button onclick="shareBuyerSellerImage('${x.id}')" class="px-2 py-1 bg-emerald-50 text-emerald-700 rounded"><i class="fas fa-share-nodes"></i></button><button onclick="editBuyerSellerEntry('${x.id}')" class="px-2 py-1 bg-sky-50 text-[#0066b2] rounded"><i class="fas fa-pen"></i></button><button onclick="deleteWithUndo('buyerSeller','${x.id}','${x.party}')" class="px-2 py-1 bg-rose-50 text-rose-600 rounded"><i class="fas fa-trash"></i></button></td></tr>`).join(''); }
 
-  function renderPnlChart(){ const t=todayStr(), mo=monthPrefixStr(), tp=appData.services.reduce((s,x)=>s+(parseFloat(x.pending)||0),0), ts=appData.stock.reduce((s,x)=>s+(parseFloat(x.qty)||0),0), mxO=Math.max(tp,ts,1); document.getElementById('overallPendingStockChart').innerHTML=`<div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><div class="bg-white p-3 rounded-xl border border-amber-200"><div class="flex justify-between text-xs font-extrabold mb-1"><span class="text-amber-800">Total Pending</span><span>₹${tp}</span></div><div class="w-full h-3 bg-slate-100 rounded-full"><div class="h-full bg-amber-500 rounded-full" style="width:${Math.round((tp/mxO)*100)}%"></div></div></div><div class="bg-white p-3 rounded-xl border border-sky-200"><div class="flex justify-between text-xs font-extrabold mb-1"><span class="text-[#0066b2]">Total Stock</span><span>${ts} Units</span></div><div class="w-full h-3 bg-slate-100 rounded-full"><div class="h-full bg-[#0066b2] rounded-full" style="width:${Math.round((ts/mxO)*100)}%"></div></div></div></div>`; document.getElementById('pnlCardsContainer').innerHTML=[{l:'Daily',f:d=>d===t},{l:'Week (Sun–Sat)',f:d=>isInCurrentWeek(d)},{l:'Month',f:d=>(d||'').startsWith(mo)}].map(p=>{ const ci=appData.cash.filter(c=>c.type==='In'&&p.f(c.date)).reduce((s,c)=>s+(parseFloat(c.amount)||0),0), co=appData.cash.filter(c=>c.type==='Out'&&p.f(c.date)).reduce((s,c)=>s+(parseFloat(c.amount)||0),0), pp=appData.services.filter(s=>p.f(s.date)).reduce((s,x)=>s+(parseFloat(x.pending)||0),0), n=ci-co, ok=n>=0, mx=Math.max(ci,co,pp,1); return`<div class="p-4 rounded-2xl border-2 ${ok?'border-emerald-200 bg-emerald-50/30':'border-rose-200 bg-rose-50/30'} space-y-2"><div class="flex justify-between"><span class="text-xs font-extrabold">${p.l}</span><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${ok?'bg-emerald-100 text-emerald-800':'bg-rose-100 text-rose-800'}">${ok?'PROFIT':'LOSS'}</span></div><p class="text-2xl font-extrabold">${ok?'+':'-'}₹${Math.abs(n)}</p><div class="space-y-1.5 text-[11px] font-bold"><div>In: ₹${ci}<div class="w-full h-2 bg-slate-200 rounded-full"><div class="h-full bg-emerald-500 rounded-full" style="width:${Math.round((ci/mx)*100)}%"></div></div></div><div>Out: ₹${co}<div class="w-full h-2 bg-slate-200 rounded-full"><div class="h-full bg-rose-500 rounded-full" style="width:${Math.round((co/mx)*100)}%"></div></div></div><div>Pending: ₹${pp}<div class="w-full h-2 bg-slate-200 rounded-full"><div class="h-full bg-amber-500 rounded-full" style="width:${Math.round((pp/mx)*100)}%"></div></div></div></div></div>`; }).join(''); }
+  function renderPnlChart(){
+    const t=todayStr(), mo=monthPrefixStr(), tp=appData.services.reduce((s,x)=>s+(parseFloat(x.pending)||0),0), ts=appData.stock.reduce((s,x)=>s+(parseFloat(x.qty)||0),0), mxO=Math.max(tp,ts,1);
+    document.getElementById('overallPendingStockChart').innerHTML=`<div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><div class="bg-white p-3 rounded-xl border border-amber-200"><div class="flex justify-between text-xs font-extrabold mb-1"><span class="text-amber-800">Total Pending</span><span>₹${tp}</span></div><div class="w-full h-3 bg-slate-100 rounded-full"><div class="h-full bg-amber-500 rounded-full" style="width:${Math.round((tp/mxO)*100)}%"></div></div></div><div class="bg-white p-3 rounded-xl border border-sky-200"><div class="flex justify-between text-xs font-extrabold mb-1"><span class="text-[#0066b2]">Total Stock</span><span>${ts} Units</span></div><div class="w-full h-3 bg-slate-100 rounded-full"><div class="h-full bg-[#0066b2] rounded-full" style="width:${Math.round((ts/mxO)*100)}%"></div></div></div></div>`;
+    const buildCard=(label,fn)=>{
+      const ci=appData.cash.filter(c=>c.type==='In'&&fn(c.date)).reduce((s,c)=>s+(parseFloat(c.amount)||0),0), co=appData.cash.filter(c=>c.type==='Out'&&fn(c.date)).reduce((s,c)=>s+(parseFloat(c.amount)||0),0), pp=appData.services.filter(s=>fn(s.date)).reduce((s,x)=>s+(parseFloat(x.pending)||0),0), n=ci-co, ok=n>=0, mx=Math.max(ci,co,pp,1);
+      return`<div class="p-4 rounded-2xl border-2 ${ok?'border-emerald-200 bg-emerald-50/30':'border-rose-200 bg-rose-50/30'} space-y-2"><div class="flex justify-between"><span class="text-xs font-extrabold">${label}</span><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${ok?'bg-emerald-100 text-emerald-800':'bg-rose-100 text-rose-800'}">${ok?'PROFIT':'LOSS'}</span></div><p class="text-2xl font-extrabold">${ok?'+':'-'}₹${Math.abs(n)}</p><div class="space-y-1.5 text-[11px] font-bold"><div>In: ₹${ci}<div class="w-full h-2 bg-slate-200 rounded-full"><div class="h-full bg-emerald-500 rounded-full" style="width:${Math.round((ci/mx)*100)}%"></div></div></div><div>Out: ₹${co}<div class="w-full h-2 bg-slate-200 rounded-full"><div class="h-full bg-rose-500 rounded-full" style="width:${Math.round((co/mx)*100)}%"></div></div></div><div>Pending: ₹${pp}<div class="w-full h-2 bg-slate-200 rounded-full"><div class="h-full bg-amber-500 rounded-full" style="width:${Math.round((pp/mx)*100)}%"></div></div></div></div></div>`;
+    };
+    document.getElementById('pnlCardsContainer').innerHTML=[{l:'Daily',f:d=>d===t},{l:'Week (Sun–Sat)',f:d=>isInCurrentWeek(d)},{l:'Month',f:d=>(d||'').startsWith(mo)}].map(p=>buildCard(p.l,p.f)).join('');
+    const pF=document.getElementById('pnlFromDate')?.value||'', pT=document.getElementById('pnlToDate')?.value||'';
+    const customEl=document.getElementById('pnlCustomRangeCard');
+    if(customEl){
+      customEl.innerHTML=(pF||pT)?buildCard(`Custom: ${fmtDate(pF||'Start')} → ${fmtDate(pT||'End')}`, d=>(!pF||d>=pF)&&(!pT||d<=pT)):'<p class="text-xs text-slate-400">Select From Date and To Date above to view custom Profit & Loss.</p>';
+    }
+  }
 
   function saveXlEntry(e){ e.preventDefault(); const dt=document.getElementById('xlDate').value, m=document.getElementById('xlMorning').value, ev=document.getElementById('xlEvening').value; const i=appData.xlLogs.findIndex(x=>x.date===dt); if(i!==-1){if(m!=='')appData.xlLogs[i].morning=round1(m);if(ev!=='')appData.xlLogs[i].evening=round1(ev);}else appData.xlLogs.unshift({id:Date.now().toString(),date:dt,morning:m!==''?round1(m):null,evening:ev!==''?round1(ev):null}); e.target.reset(); document.getElementById('xlDate').value=todayStr(); saveAllData(); }
   function getComputedXlRows(){ const a=[...appData.xlLogs].sort((x,y)=>(x.date||'').localeCompare(y.date||'')); return a.map((x,i)=>{ const m=x.morning??null, ev=x.evening??null, d=m!==null&&ev!==null?round1(Math.max(0,ev-m)):0, n=ev!==null&&i+1<a.length&&a[i+1].morning!==null?round1(Math.max(0,a[i+1].morning-ev)):0; return{...x,m,ev,dayKm:d,nightKm:n,totalKm:round1(d+n)}; }).reverse(); }
