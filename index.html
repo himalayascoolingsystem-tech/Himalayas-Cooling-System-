@@ -47,7 +47,7 @@
 <!-- UNDO TOAST -->
 <div id="undoToast" class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 z-[110] bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-3 min-w-[290px] max-w-[92vw] undo-toast">
   <div class="flex items-center gap-2 flex-1"><i class="fas fa-trash-restore text-amber-400"></i><span id="undoMessage" class="text-xs sm:text-sm font-medium">Deleted</span></div>
-  <button onclick="triggerUndo()" class="bg-amber-500 text-slate-950 font-bold text-xs px-3 py-1.5 rounded-xl uppercase shrink-0"><i class="fas fa-undo mr-1"></i>Undo</button>
+  <button onclick="globalUndo()" class="bg-amber-500 text-slate-950 font-bold text-xs px-3 py-1.5 rounded-xl uppercase shrink-0"><i class="fas fa-undo mr-1"></i>Undo</button>
   <button onclick="hideUndo()" class="text-slate-400 hover:text-white text-sm px-1"><i class="fas fa-times"></i></button>
 </div>
 
@@ -131,9 +131,18 @@
 
 <!-- MAIN APP SHELL -->
 <div id="appShell" class="hidden min-h-[100dvh] flex flex-col">
-  <header class="bg-white border-b px-3 sm:px-5 py-2.5 flex items-center justify-between sticky top-0 z-30 shadow-sm">
-    <div class="flex items-center gap-2.5"><button onclick="openSideDrawer()" class="w-9 h-9 rounded-xl bg-slate-100 text-slate-800 border flex items-center justify-center shrink-0"><i class="fas fa-bars text-base"></i></button><div onclick="switchTab('dashboard')" class="w-28 sm:w-32 cursor-pointer" id="headerLogoSlot"></div></div>
-    <div class="flex items-center gap-1.5"><button onclick="manualRefreshData()" class="px-2.5 py-1.5 rounded-xl bg-sky-50 text-[#0066b2] border border-sky-200 text-[11px] font-bold flex items-center gap-1"><i id="refreshIcon" class="fas fa-arrows-rotate"></i><span class="hidden sm:inline">Refresh</span></button><button onclick="openCloudModal()" id="syncStatusPill" class="px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-[11px] font-bold flex items-center gap-1"><i class="fas fa-shield-check text-emerald-600"></i><span id="headerSyncText">Protected</span></button></div>
+  <header class="bg-white border-b px-2.5 sm:px-5 py-2.5 flex items-center justify-between sticky top-0 z-30 shadow-sm gap-1">
+    <div class="flex items-center gap-2 min-w-0">
+      <button onclick="openSideDrawer()" class="w-9 h-9 rounded-xl bg-slate-100 text-slate-800 border flex items-center justify-center shrink-0"><i class="fas fa-bars text-base"></i></button>
+      <div onclick="switchTab('dashboard')" class="w-24 sm:w-32 cursor-pointer shrink-0" id="headerLogoSlot"></div>
+    </div>
+    <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+      <!-- UNDO / REDO BUTTONS (LAST 10 CHANGES) -->
+      <button onclick="globalUndo()" id="btnGlobalUndo" disabled title="Undo" class="w-8 h-8 rounded-xl bg-slate-100 text-slate-700 border border-slate-200 flex items-center justify-center disabled:opacity-35"><i class="fas fa-rotate-left text-xs"></i></button>
+      <button onclick="globalRedo()" id="btnGlobalRedo" disabled title="Redo" class="w-8 h-8 rounded-xl bg-slate-100 text-slate-700 border border-slate-200 flex items-center justify-center disabled:opacity-35"><i class="fas fa-rotate-right text-xs"></i></button>
+      <button onclick="manualRefreshData()" class="px-2 py-1.5 rounded-xl bg-sky-50 text-[#0066b2] border border-sky-200 text-[11px] font-bold flex items-center gap-1"><i id="refreshIcon" class="fas fa-arrows-rotate"></i><span class="hidden sm:inline">Refresh</span></button>
+      <button onclick="openCloudModal()" id="syncStatusPill" class="px-2 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-[11px] font-bold flex items-center gap-1"><i class="fas fa-shield-check text-emerald-600"></i><span id="headerSyncText" class="hidden sm:inline">Protected</span></button>
+    </div>
   </header>
 
   <main class="flex-1 p-3 sm:p-5 max-w-5xl w-full mx-auto pb-28 space-y-4">
@@ -289,7 +298,7 @@
             <div><label class="text-[10px] font-bold text-slate-500">Job Work</label><button type="button" id="btnExSrvWork" onclick="openExcelCheckboxModal('services','work','Job Work Filter')" class="w-full px-2 py-1.5 rounded-xl border bg-white text-xs font-bold flex justify-between"><span class="truncate">All Selected</span><i class="fas fa-filter text-[10px]"></i></button></div>
             <div><label class="text-[10px] font-bold text-slate-500">Machine</label><button type="button" id="btnExSrvMachine" onclick="openExcelCheckboxModal('services','machine','Machine Filter')" class="w-full px-2 py-1.5 rounded-xl border bg-white text-xs font-bold flex justify-between"><span class="truncate">All Selected</span><i class="fas fa-filter text-[10px]"></i></button></div>
             <div><label class="text-[10px] font-bold text-slate-500">Place</label><button type="button" id="btnExSrvPlace" onclick="openExcelCheckboxModal('services','place','Place Filter')" class="w-full px-2 py-1.5 rounded-xl border bg-white text-xs font-bold flex justify-between"><span class="truncate">All Selected</span><i class="fas fa-filter text-[10px]"></i></button></div>
-            <div><label class="text-[10px] font-bold text-amber-700">Pending Status</label><select id="fltSrvPending" onchange="renderServices()" class="w-full px-2 py-1.5 rounded-xl border border-amber-300 bg-white text-xs font-bold"><option value="">All</option><option value="PENDING">Pending > ₹0</option><option value="CLEARED">Cleared (₹0)</option></select></div>
+            <div><label class="text-[10px] font-bold text-amber-700">Pending Status</label><select id="fltSrvPending" onchange="Object.keys(excelExclusions.services).forEach(k=>excelExclusions.services[k].clear());updateExcelFilterButtonBadges();renderServices();" class="w-full px-2 py-1.5 rounded-xl border border-amber-300 bg-white text-xs font-bold"><option value="">All</option><option value="PENDING">Pending > ₹0</option><option value="CLEARED">Cleared (₹0)</option></select></div>
           </div>
           <div class="text-right"><button type="button" onclick="clearServiceFilters()" class="px-3 py-1 rounded-lg bg-rose-50 text-rose-600 text-xs font-bold">Reset All Filters</button></div>
         </div>
@@ -300,7 +309,7 @@
           <div class="px-3 py-2 rounded-xl bg-amber-50 border"><span class="text-[10px] font-bold text-amber-800 block">Filtered Pending</span><b id="srvFilteredPending" class="text-sm text-amber-700">₹0</b></div>
         </div>
 
-        <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-xs"><thead><tr class="border-b bg-slate-50 text-slate-600"><th class="p-2.5">Date / Tag</th><th class="p-2.5">Customer & Place</th><th class="p-2.5">Machine & Brand</th><th class="p-2.5">Job Work</th><th class="p-2.5">Spares</th><th class="p-2.5">Received / Adv</th><th class="p-2.5">Pending</th><th class="p-2.5">Status</th><th class="p-2.5 text-right">Actions</th></tr></thead><tbody id="srvTableBody" class="divide-y"></tbody></table></div>
+        <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-xs"><thead><tr class="border-b bg-slate-50 text-slate-600"><th class="p-2.5">Date / Tag</th><th class="p-2.5">Customer & Place</th><th class="p-2.5">Machine, Brand & Capacity</th><th class="p-2.5">Job Work</th><th class="p-2.5">Spares</th><th class="p-2.5">Received / Adv</th><th class="p-2.5">Pending</th><th class="p-2.5">Status</th><th class="p-2.5 text-right">Actions</th></tr></thead><tbody id="srvTableBody" class="divide-y"></tbody></table></div>
       </div>
     </section>
 
@@ -461,18 +470,44 @@
       </div>
     </section>
 
-    <!-- 7. TVS XL KM TRACKER -->
+    <!-- 7. TVS XL KM TRACKER (SORT BY + EDIT + REMARKS) -->
     <section id="tab-xl-tracker" class="tab-section hidden space-y-4">
       <div class="grid grid-cols-3 gap-2.5"><div class="bg-sky-50 border p-3 rounded-2xl"><p class="text-[10px] font-bold">Today</p><p id="xlTodayTotal" class="text-lg font-extrabold text-[#0066b2]">0.0 km</p><p id="xlTodaySplit" class="text-[9px]">Day: 0.0 • Night: 0.0</p></div><div class="bg-indigo-50 border p-3 rounded-2xl"><p class="text-[10px] font-bold">Sun–Sat</p><p id="xlWeekTotal" class="text-lg font-extrabold text-indigo-700">0.0 km</p><p id="xlWeekSplit" class="text-[9px]">Day: 0.0 • Night: 0.0</p></div><div class="bg-emerald-50 border p-3 rounded-2xl"><p class="text-[10px] font-bold">Month</p><p id="xlMonthTotal" class="text-lg font-extrabold text-emerald-700">0.0 km</p><p id="xlMonthSplit" class="text-[9px]">Day: 0.0 • Night: 0.0</p></div></div>
-      <div class="bg-white p-4 rounded-2xl border shadow-sm"><h3 class="text-sm font-extrabold mb-3"><i class="fas fa-motorcycle text-[#0066b2] mr-2"></i>TVS XL Kilometer Entry</h3><form onsubmit="saveXlEntry(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5"><input type="date" id="xlDate" required class="px-3 py-2.5 rounded-xl border"><input type="number" id="xlMorning" placeholder="9 AM KM" min="0" step="0.1" class="px-3 py-2.5 rounded-xl border"><input type="number" id="xlEvening" placeholder="6 PM KM" min="0" step="0.1" class="px-3 py-2.5 rounded-xl border"><button type="submit" class="py-2.5 rounded-xl bg-[#0066b2] text-white font-bold text-sm">Save KM</button></form></div>
-      <div class="bg-white p-4 rounded-2xl border overflow-x-auto"><table class="w-full text-left text-xs"><thead><tr class="bg-slate-50 border-b"><th class="p-2">Date</th><th class="p-2">9 AM</th><th class="p-2">6 PM</th><th class="p-2">Day</th><th class="p-2">Night</th><th class="p-2">Total</th><th class="p-2 text-right">Edit/Del</th></tr></thead><tbody id="xlTableBody" class="divide-y"></tbody></table></div>
+      <div class="bg-white p-4 rounded-2xl border shadow-sm">
+        <div class="flex justify-between items-center mb-3"><h3 id="xlFormTitle" class="text-sm font-extrabold"><i class="fas fa-motorcycle text-[#0066b2] mr-2"></i>TVS XL Kilometer Entry</h3><button type="button" onclick="cancelEditXl()" id="cancelXlEditBtn" class="hidden px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-bold">Cancel</button></div>
+        <form onsubmit="saveXlEntry(event)" class="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
+          <input type="hidden" id="xlEditId" value="">
+          <input type="date" id="xlDate" required class="px-3 py-2.5 rounded-xl border">
+          <input type="number" id="xlMorning" placeholder="9 AM KM" min="0" step="0.1" class="px-3 py-2.5 rounded-xl border">
+          <input type="number" id="xlEvening" placeholder="6 PM KM" min="0" step="0.1" class="px-3 py-2.5 rounded-xl border">
+          <input type="text" id="xlRemarks" placeholder="Remarks..." class="px-3 py-2.5 rounded-xl border">
+          <button type="submit" id="xlSubmitBtn" class="py-2.5 rounded-xl bg-[#0066b2] text-white font-bold text-sm">Save KM</button>
+        </form>
+      </div>
+      <div class="bg-white p-4 rounded-2xl border space-y-2 overflow-x-auto">
+        <div class="flex justify-end"><select id="xlSortBy" onchange="renderXlLogs()" class="px-3 py-1.5 rounded-xl border bg-slate-50 text-xs font-bold"><option value="date_desc">Sort: Date (Newest)</option><option value="date_asc">Sort: Date (Oldest)</option><option value="tot_desc">Sort: Total KM (High → Low)</option><option value="tot_asc">Sort: Total KM (Low → High)</option></select></div>
+        <table class="w-full min-w-[600px] text-left text-xs"><thead><tr class="bg-slate-50 border-b"><th class="p-2">Date</th><th class="p-2">9 AM</th><th class="p-2">6 PM</th><th class="p-2">Day</th><th class="p-2">Night</th><th class="p-2">Total</th><th class="p-2">Remarks</th><th class="p-2 text-right">Edit/Del</th></tr></thead><tbody id="xlTableBody" class="divide-y"></tbody></table>
+      </div>
     </section>
 
-    <!-- 8. EB UNIT TRACKER -->
+    <!-- 8. EB UNIT TRACKER (SORT BY + EDIT + REMARKS) -->
     <section id="tab-eb-tracker" class="tab-section hidden space-y-4">
       <div class="grid grid-cols-3 gap-2.5"><div class="bg-amber-50 border p-3 rounded-2xl"><p class="text-[10px] font-bold">Today</p><p id="ebTodayTotal" class="text-lg font-extrabold text-amber-600">0.0 U</p><p id="ebTodaySplit" class="text-[9px]">Day: 0.0 • Night: 0.0</p></div><div class="bg-sky-50 border p-3 rounded-2xl"><p class="text-[10px] font-bold">Sun–Sat</p><p id="ebWeekTotal" class="text-lg font-extrabold text-[#0066b2]">0.0 U</p><p id="ebWeekSplit" class="text-[9px]">Day: 0.0 • Night: 0.0</p></div><div class="bg-rose-50 border p-3 rounded-2xl"><p class="text-[10px] font-bold">Month</p><p id="ebMonthTotal" class="text-lg font-extrabold text-rose-600">0.0 U</p><p id="ebMonthSplit" class="text-[9px]">Day: 0.0 • Night: 0.0</p></div></div>
-      <div class="bg-white p-4 rounded-2xl border shadow-sm"><h3 class="text-sm font-extrabold mb-3"><i class="fas fa-bolt text-amber-500 mr-2"></i>EB Meter Unit Entry</h3><form onsubmit="saveEbEntry(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5"><input type="date" id="ebDate" required class="px-3 py-2.5 rounded-xl border"><input type="number" id="ebMorning" placeholder="9 AM Unit" min="0" step="0.1" class="px-3 py-2.5 rounded-xl border"><input type="number" id="ebEvening" placeholder="6 PM Unit" min="0" step="0.1" class="px-3 py-2.5 rounded-xl border"><button type="submit" class="py-2.5 rounded-xl bg-amber-600 text-white font-bold text-sm">Save Units</button></form></div>
-      <div class="bg-white p-4 rounded-2xl border overflow-x-auto"><table class="w-full text-left text-xs"><thead><tr class="bg-slate-50 border-b"><th class="p-2">Date</th><th class="p-2">9 AM</th><th class="p-2">6 PM</th><th class="p-2">Day</th><th class="p-2">Night</th><th class="p-2">Total</th><th class="p-2 text-right">Edit/Del</th></tr></thead><tbody id="ebTableBody" class="divide-y"></tbody></table></div>
+      <div class="bg-white p-4 rounded-2xl border shadow-sm">
+        <div class="flex justify-between items-center mb-3"><h3 id="ebFormTitle" class="text-sm font-extrabold"><i class="fas fa-bolt text-amber-500 mr-2"></i>EB Meter Unit Entry</h3><button type="button" onclick="cancelEditEb()" id="cancelEbEditBtn" class="hidden px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-bold">Cancel</button></div>
+        <form onsubmit="saveEbEntry(event)" class="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
+          <input type="hidden" id="ebEditId" value="">
+          <input type="date" id="ebDate" required class="px-3 py-2.5 rounded-xl border">
+          <input type="number" id="ebMorning" placeholder="9 AM Unit" min="0" step="0.1" class="px-3 py-2.5 rounded-xl border">
+          <input type="number" id="ebEvening" placeholder="6 PM Unit" min="0" step="0.1" class="px-3 py-2.5 rounded-xl border">
+          <input type="text" id="ebRemarks" placeholder="Remarks..." class="px-3 py-2.5 rounded-xl border">
+          <button type="submit" id="ebSubmitBtn" class="py-2.5 rounded-xl bg-amber-600 text-white font-bold text-sm">Save Units</button>
+        </form>
+      </div>
+      <div class="bg-white p-4 rounded-2xl border space-y-2 overflow-x-auto">
+        <div class="flex justify-end"><select id="ebSortBy" onchange="renderEbLogs()" class="px-3 py-1.5 rounded-xl border bg-slate-50 text-xs font-bold"><option value="date_desc">Sort: Date (Newest)</option><option value="date_asc">Sort: Date (Oldest)</option><option value="tot_desc">Sort: Total Units (High → Low)</option><option value="tot_asc">Sort: Total Units (Low → High)</option></select></div>
+        <table class="w-full min-w-[600px] text-left text-xs"><thead><tr class="bg-slate-50 border-b"><th class="p-2">Date</th><th class="p-2">9 AM</th><th class="p-2">6 PM</th><th class="p-2">Day</th><th class="p-2">Night</th><th class="p-2">Total</th><th class="p-2">Remarks</th><th class="p-2 text-right">Edit/Del</th></tr></thead><tbody id="ebTableBody" class="divide-y"></tbody></table>
+      </div>
     </section>
 
     <!-- 9. BUYER / SELLER LIST -->
@@ -498,7 +533,7 @@
       </div>
     </section>
 
-    <!-- 10. STAFF ATTENDANCE (SAKTHI & SRINI ONLY — FULL 2-COLUMN WIDTH) -->
+    <!-- 10. STAFF ATTENDANCE (MONTH PICKER WIDE ENOUGH FOR FULL "December 2026") -->
     <section id="tab-attendance" class="tab-section hidden space-y-4">
       <div class="bg-white p-4 rounded-2xl border shadow-sm">
         <h3 class="text-sm font-extrabold mb-3"><i class="fas fa-user-clock text-emerald-600 mr-2"></i>Staff Attendance</h3>
@@ -513,9 +548,9 @@
       <div class="bg-white p-4 rounded-2xl border space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h4 class="text-xs font-extrabold uppercase text-slate-700">Week • Month • Days</h4>
-          <div class="flex flex-wrap items-center gap-1.5">
+          <div class="flex flex-wrap items-center gap-1.5 w-full sm:w-auto">
             <select id="attExportStaff" class="px-2 py-1.5 rounded-xl border text-xs font-bold"><option value="ALL">All Staff</option><option value="Sakthi">Sakthi</option><option value="Srini">Srini</option></select>
-            <input type="month" id="attMonthPicker" onchange="renderAttendance()" class="px-2 py-1.5 rounded-xl border text-xs font-bold">
+            <input type="month" id="attMonthPicker" onchange="renderAttendance()" class="min-w-[195px] flex-1 sm:flex-none px-3 py-1.5 rounded-xl border text-xs font-bold bg-white">
             <button onclick="downloadAttendanceExcel('week')" class="px-2.5 py-1.5 rounded-xl bg-sky-600 text-white text-xs font-bold"><i class="fas fa-file-excel mr-1"></i>Week</button>
             <button onclick="downloadAttendanceExcel('month')" class="px-2.5 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold"><i class="fas fa-file-excel mr-1"></i>Month</button>
           </div>
@@ -562,13 +597,12 @@
       <div class="bg-white p-5 rounded-2xl border shadow-sm max-w-md mx-auto space-y-4"><h3 class="text-base font-extrabold"><i class="fas fa-key text-indigo-600 mr-2"></i>Change Login PIN</h3><form onsubmit="updateStaffPin(event)" class="space-y-3"><select id="pinChangeRole" class="w-full px-3.5 py-2.5 rounded-xl border font-bold"><option value="Staff1">Staff 1 (Sakthi)</option><option value="Staff2">Staff 2 (Srini)</option><option value="Staff3">Staff 3 (Varshini)</option></select><input type="password" id="pinOldVal" maxlength="4" placeholder="Current PIN" required class="w-full px-3.5 py-2.5 rounded-xl border text-center tracking-[0.4em] font-bold"><input type="password" id="pinNewVal" maxlength="4" placeholder="New 4-Digit PIN" required class="w-full px-3.5 py-2.5 rounded-xl border text-center tracking-[0.4em] font-bold"><p id="pinChangeMsg" class="text-xs font-bold text-center hidden"></p><button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 text-white font-bold text-sm">Update PIN</button></form></div>
     </section>
 
-    <!-- 14. P&L CHART (WITH CUSTOM DATE-TO-DATE FILTER AT BOTTOM) -->
+    <!-- 14. P&L CHART -->
     <section id="tab-pnl-chart" class="tab-section hidden space-y-4">
       <div class="bg-white p-4 rounded-2xl border shadow-sm space-y-4">
         <h3 class="text-base font-extrabold"><i class="fas fa-chart-column text-[#0066b2] mr-2"></i>Business Analytics Chart</h3>
         <div id="overallPendingStockChart" class="p-4 rounded-2xl border-2 border-sky-200 bg-sky-50/40 space-y-3"></div>
         <div id="pnlCardsContainer" class="grid grid-cols-1 md:grid-cols-3 gap-3.5"></div>
-        <!-- CUSTOM DATE-TO-DATE P&L FILTER -->
         <div class="pt-4 border-t space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h4 class="text-xs font-extrabold uppercase text-slate-700"><i class="fas fa-calendar-days text-[#0066b2] mr-1"></i>Custom Date-to-Date Profit & Loss</h4>
@@ -600,7 +634,7 @@
 <div id="infoPopupModal" onclick="this.classList.add('hidden')" class="hidden fixed inset-0 z-[120] bg-slate-950/50 flex items-center justify-center p-4"><div onclick="event.stopPropagation()" class="bg-white rounded-2xl p-5 shadow-2xl max-w-xs w-full text-center space-y-2 border"><p id="infoPopupTitle" class="text-xs font-extrabold text-[#0066b2] uppercase">Entry Details</p><p id="infoPopupBody" class="text-sm font-bold text-slate-800 whitespace-pre-line"></p><button onclick="document.getElementById('infoPopupModal').classList.add('hidden')" class="px-5 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold">OK</button></div></div>
 <div id="todayCashModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-3"><div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl border flex flex-col max-h-[85dvh]"><div class="p-4 border-b flex justify-between items-center"><div><h3 id="todayCashModalTitle" class="text-base font-extrabold"></h3><p id="todayCashModalSubtitle" class="text-xs font-bold"></p></div><button onclick="closeTodayCashModal()" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center"><i class="fas fa-times"></i></button></div><div id="todayCashModalList" class="p-4 overflow-y-auto space-y-2 flex-1"></div><div class="p-3 border-t text-right"><button onclick="closeTodayCashModal()" class="px-5 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">Close</button></div></div></div>
 <div id="youGiveModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-3"><div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl border flex flex-col max-h-[88dvh]"><div class="p-4 border-b flex justify-between items-center"><div><h3 class="text-base font-extrabold"><i class="fas fa-hand-holding-dollar text-purple-600 mr-1.5"></i>You Will Give</h3><p id="youGiveModalTotalText" class="text-xs font-extrabold text-purple-700"></p></div><button onclick="closeYouGiveModal()" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center"><i class="fas fa-times"></i></button></div><div class="p-3 bg-purple-50/50 border-b"><form onsubmit="addYouGiveEntry(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-2"><input type="date" id="ygDate" required class="px-2 py-2 rounded-xl border bg-white text-xs"><input type="text" id="ygPerson" placeholder="Person *" required class="px-2 py-2 rounded-xl border bg-white text-xs"><input type="text" id="ygReason" placeholder="Reason" class="px-2 py-2 rounded-xl border bg-white text-xs"><div class="flex gap-1"><input type="number" id="ygAmount" placeholder="₹ *" min="1" step="any" required class="w-full px-2 py-2 rounded-xl border bg-white text-xs"><button type="submit" class="px-3 py-2 rounded-xl bg-purple-600 text-white text-xs font-bold">Add</button></div></form></div><div id="youGiveListContainer" class="p-4 overflow-y-auto space-y-2 flex-1"></div><div class="p-3 border-t text-right"><button onclick="closeYouGiveModal()" class="px-5 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">Close</button></div></div></div>
-<div id="pendingModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-3"><div class="bg-white w-full max-w-xl rounded-3xl shadow-2xl border flex flex-col max-h-[90dvh]"><div class="p-4 border-b flex justify-between items-center gap-2"><div><h3 class="text-base font-extrabold"><i class="fas fa-clock text-amber-500 mr-1.5"></i>All Pending</h3><p id="pendingModalTotalText" class="text-xs font-extrabold text-amber-700"></p></div><div class="flex gap-1.5"><button onclick="openCombinedBillModal('pending')" class="px-2.5 py-1.5 rounded-xl bg-[#0066b2] text-white text-[11px] font-bold">1 Bill</button><button onclick="toggleBulkSettlePanel()" class="px-2.5 py-1.5 rounded-xl bg-emerald-600 text-white text-[11px] font-bold">Bulk Settle</button><button onclick="closePendingModal()" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center"><i class="fas fa-times"></i></button></div></div><div id="bulkSettlePanel" class="hidden p-3 bg-emerald-50 border-b"><div class="grid grid-cols-1 sm:grid-cols-3 gap-2"><input type="date" id="bulkSettleDate" class="px-2 py-1.5 rounded-xl border bg-white text-xs"><input type="number" id="bulkSettleAmt" placeholder="Received ₹" class="px-2 py-1.5 rounded-xl border bg-white text-xs font-bold"><button onclick="executeBulkPendingSettle()" class="py-2 rounded-xl bg-emerald-700 text-white text-xs font-extrabold">Confirm & Clear</button></div></div><div class="p-3 bg-slate-50 border-b grid grid-cols-2 sm:grid-cols-4 gap-2"><input type="date" id="fltPenFrom" onchange="renderPendingModalList()" class="px-2 py-1.5 rounded-xl border bg-white text-xs"><input type="date" id="fltPenTo" onchange="renderPendingModalList()" class="px-2 py-1.5 rounded-xl border bg-white text-xs"><button id="btnExPenRef" onclick="openExcelCheckboxModal('pending','ref','Reference Filter')" class="px-2 py-1.5 rounded-xl border bg-white text-xs font-bold flex justify-between"><span class="truncate">All Selected</span><i class="fas fa-filter text-[10px]"></i></button><button id="btnExPenCust" onclick="openExcelCheckboxModal('pending','customer','Customer Filter')" class="px-2 py-1.5 rounded-xl border bg-white text-xs font-bold flex justify-between"><span class="truncate">All Selected</span><i class="fas fa-filter text-[10px]"></i></button></div><div id="pendingModalList" class="p-4 overflow-y-auto space-y-2 flex-1"></div><div class="p-3 border-t flex justify-between"><button onclick="clearPendingFilters()" class="px-3 py-1.5 rounded-xl bg-slate-200 text-xs font-bold">Reset</button><button onclick="closePendingModal()" class="px-5 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">Close</button></div></div></div>
+<div id="pendingModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-3"><div class="bg-white w-full max-w-xl rounded-3xl shadow-2xl border flex flex-col max-h-[90dvh]"><div class="p-4 border-b flex justify-between items-center gap-2"><div><h3 class="text-base font-extrabold"><i class="fas fa-clock text-amber-500 mr-1.5"></i>All Pending</h3><p id="pendingModalTotalText" class="text-xs font-extrabold text-amber-700"></p></div><div class="flex gap-1.5"><button onclick="openCombinedBillModal('pending')" class="px-2.5 py-1.5 rounded-xl bg-[#0066b2] text-white text-[11px] font-bold">1 Bill</button><button onclick="toggleBulkSettlePanel()" class="px-2.5 py-1.5 rounded-xl bg-emerald-600 text-white text-[11px] font-bold">Bulk Settle</button><button onclick="closePendingModal()" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center"><i class="fas fa-times"></i></button></div></div><div id="bulkSettlePanel" class="hidden p-3 bg-emerald-50 border-b"><div class="grid grid-cols-1 sm:grid-cols-3 gap-2"><input type="date" id="bulkSettleDate" class="px-2 py-1.5 rounded-xl border bg-white text-xs"><input type="number" id="bulkSettleAmt" placeholder="Received ₹" class="px-2 py-1.5 rounded-xl border bg-white text-xs font-bold"><button onclick="executeBulkPendingSettle()" class="py-2 rounded-xl bg-emerald-700 text-white text-xs font-extrabold">Confirm & Clear</button></div></div><div class="p-3 bg-slate-50 border-b grid grid-cols-2 sm:grid-cols-4 gap-2"><input type="date" id="fltPenFrom" onchange="excelExclusions.pending.customer.clear();excelExclusions.pending.ref.clear();updateExcelFilterButtonBadges();renderPendingModalList()" class="px-2 py-1.5 rounded-xl border bg-white text-xs"><input type="date" id="fltPenTo" onchange="excelExclusions.pending.customer.clear();excelExclusions.pending.ref.clear();updateExcelFilterButtonBadges();renderPendingModalList()" class="px-2 py-1.5 rounded-xl border bg-white text-xs"><button id="btnExPenRef" onclick="openExcelCheckboxModal('pending','ref','Reference Filter')" class="px-2 py-1.5 rounded-xl border bg-white text-xs font-bold flex justify-between"><span class="truncate">All Selected</span><i class="fas fa-filter text-[10px]"></i></button><button id="btnExPenCust" onclick="openExcelCheckboxModal('pending','customer','Customer Filter')" class="px-2 py-1.5 rounded-xl border bg-white text-xs font-bold flex justify-between"><span class="truncate">All Selected</span><i class="fas fa-filter text-[10px]"></i></button></div><div id="pendingModalList" class="p-4 overflow-y-auto space-y-2 flex-1"></div><div class="p-3 border-t flex justify-between"><button onclick="clearPendingFilters()" class="px-3 py-1.5 rounded-xl bg-slate-200 text-xs font-bold">Reset</button><button onclick="closePendingModal()" class="px-5 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">Close</button></div></div></div>
 <div style="position:fixed; left:-9999px; top:0; pointer-events:none;"><div id="pendingBillRenderBox" class="bg-white p-5 w-[470px] border border-slate-300 text-slate-900 font-sans"><div class="flex items-start justify-between gap-3 mb-2"><div class="w-28 shrink-0 pt-1" id="pendingBillLogoSlot"></div><div class="text-left text-[10px] leading-relaxed text-slate-600 flex-1"><p class="font-extrabold text-[#005a9e] text-xs">HIMALAYAS COOLING SYSTEM</p><p>D.no 6/96/1A Ottar Karattupalayam,</p><p>Karattupalayam post,</p><p>Nambiyur taluka, Tamilnadu - 638457</p><p class="font-bold text-slate-800">Ph: 6382280003 | Email:</p><p>himalayascoolingsystem@gmail.com</p></div></div><div class="mb-3"><span id="pbHeaderTag" class="inline-block bg-[#004f8a] text-white text-[10px] font-extrabold px-3 py-1 rounded-sm uppercase">SERVICE BILL</span></div><div class="bg-slate-50 border border-slate-300 rounded-xl p-3 mb-3 flex justify-between text-xs"><div><p class="font-bold">Bill To: <span id="pbCustName" class="font-extrabold"></span></p><p id="pbPlace" class="text-slate-600 text-[11px]"></p></div><div class="text-right text-[11px]"><p class="font-bold">Tag No: <span id="pbTagNo"></span></p><p>Date: <span id="pbDate"></span></p></div></div><table class="w-full text-left border-collapse border border-slate-400 text-xs mb-3"><thead><tr class="bg-slate-100 text-[11px]"><th class="p-2 border border-slate-400 font-extrabold">Machine & Details</th><th class="p-2 border border-slate-400 font-extrabold">Spare / Spec</th><th class="p-2 border border-slate-400 text-right font-extrabold">Amount</th></tr></thead><tbody id="pbItemsBody"></tbody></table><div class="flex flex-col items-end text-xs space-y-1 mb-4"><div class="w-48 flex justify-between"><span>Paid (Adv+Varavu):</span><b id="pbPaidAmt">₹0</b></div><div class="w-48 flex justify-between text-rose-600 font-bold"><span>Pending Balance:</span><b id="pbGrandTotal">₹0</b></div></div><div class="border border-slate-300 rounded-xl p-2.5 flex items-center gap-3 mb-3 bg-slate-50/50"><div id="pbQrCode" class="w-16 h-16 bg-white p-1 border rounded-lg shrink-0"></div><div class="text-[10px]"><p class="font-extrabold text-xs">Payment QR Code (GPay / UPI)</p><p class="font-bold text-[#0066b2]">UPI ID: sakthiimech3@okicici</p><p class="text-slate-500">Himalayas Cooling System</p></div></div><div class="border border-slate-300 rounded-xl p-3 text-center"><div class="h-6"></div><p class="text-[10px] text-slate-400">Authorized Signatory</p><p class="text-[11px] font-extrabold mt-0.5">For HIMALAYAS COOLING SYSTEM</p></div></div></div>
 <div id="cloudModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 flex items-center justify-center p-4"><div class="bg-white w-full max-w-md rounded-3xl p-6 space-y-4 shadow-2xl"><div class="flex items-center justify-between"><h3 class="text-base font-extrabold"><i class="fas fa-cloud text-[#0066b2] mr-2"></i>Protected Cloud Sync</h3><button onclick="closeCloudModal()"><i class="fas fa-times text-lg text-slate-400"></i></button></div><div class="p-3 rounded-2xl bg-emerald-50 border text-[11px] text-emerald-900">Anti-Overwrite Lock Active — Empty devices never overwrite Cloud data.</div><input type="url" id="firebaseUrlInput" placeholder="https://your-project-default-rtdb.firebaseio.com" class="w-full px-3.5 py-2.5 rounded-xl border"><div class="flex gap-2"><button onclick="saveFirebaseUrl()" class="flex-1 py-2.5 rounded-xl bg-[#0066b2] text-white font-bold text-xs">Safe Connect & Pull</button><button onclick="disconnectFirebase()" class="py-2.5 px-3 rounded-xl bg-slate-100 font-bold text-xs">Local Only</button></div></div></div>
 
@@ -612,6 +646,16 @@
   function fillDropdown(id, list, addCustom=true){ const el=document.getElementById(id); if(!el)return; el.innerHTML=list.map(x=>`<option value="${x}">${x}</option>`).join('')+(addCustom?'<option value="__CUSTOM__">Write your own...</option>':''); }
   fillDropdown('srvMachine', MACHINE_LIST); fillDropdown('bsMachine', MACHINE_LIST); fillDropdown('docMachine', MACHINE_LIST, false);
   fillDropdown('srvBrand', BRAND_LIST); fillDropdown('bsBrand', BRAND_LIST); fillDropdown('docBrand', BRAND_LIST, false);
+
+  function setSelectValueWithCustom(selId, custId, val){
+    const s=document.getElementById(selId), c=document.getElementById(custId);
+    if(!s)return;
+    const v=(val||'').trim();
+    const match=Array.from(s.options).find(o=>o.value.toLowerCase()===v.toLowerCase() && o.value!=='__CUSTOM__');
+    if(match){ s.value=match.value; if(c){ c.classList.add('hidden'); c.required=false; c.value=''; } }
+    else if(v){ s.value='__CUSTOM__'; if(c){ c.classList.remove('hidden'); c.required=true; c.value=v; } }
+    else { s.selectedIndex=0; if(c){ c.classList.add('hidden'); c.required=false; c.value=''; } }
+  }
 
   const HIMALAYAS_LOGO_SVG = `<svg viewBox="0 0 520 265" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto"><g stroke="#e31e24" stroke-width="2.6" stroke-linecap="round"><line x1="322" y1="48" x2="322" y2="22"/><line x1="312" y1="50" x2="306" y2="25"/><line x1="303" y1="54" x2="291" y2="32"/><line x1="295" y1="60" x2="278" y2="43"/><line x1="332" y1="50" x2="338" y2="25"/><line x1="341" y1="54" x2="353" y2="32"/><line x1="349" y1="60" x2="366" y2="43"/><line x1="354" y1="68" x2="375" y2="57"/><line x1="357" y1="77" x2="380" y2="72"/></g><circle cx="322" cy="70" r="19" fill="#e31e24"/><path d="M18 148 L112 96 L142 84 L162 88 L252 38 C264 32 272 34 282 44 L348 106 L312 82 L274 60 L248 76 L262 104 L298 128 L236 106 L224 88 L194 102 L212 132 L166 112 L134 104 L18 148 Z" fill="#0066b2"/><path d="M320 82 L364 62 C372 59 380 61 388 67 L502 148 L412 102 L374 78 L344 92 Z" fill="#0066b2"/><path d="M28 156 C115 144 215 156 292 178 C355 196 408 190 434 176 C398 204 335 208 265 186 C192 162 110 154 28 156 Z" fill="#e31e24"/><path d="M104 144 C178 138 258 148 332 166 C392 180 452 176 492 158 C448 186 382 190 312 172 C242 154 170 146 104 144 Z" fill="#e31e24"/><path d="M294 148 C356 150 428 156 498 152 C432 164 358 160 294 148 Z" fill="#e31e24"/><text x="260" y="230" text-anchor="middle" fill="#0066b2" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="48" letter-spacing="5">HIMALAYAS</text><text x="260" y="256" text-anchor="middle" fill="#e31e24" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="18.5" letter-spacing="7.5">COOLING SYSTEM</text></svg>`;
   ['loginLogoSlot','headerLogoSlot','drawerLogoSlot','billLogoSlot','pendingBillLogoSlot'].forEach(id=>{ const el=document.getElementById(id); if(el)el.innerHTML=HIMALAYAS_LOGO_SVG; });
@@ -625,16 +669,44 @@
   function isInCurrentWeek(d){ if(!d)return false; const r=currentWeekRange(); return d>=r.start && d<=r.end; }
   function monthPrefixStr(){ return todayStr().slice(0,7); }
 
-  // AUTO-CLEAN DUPLICATE PARENTHESIZED SPARE MODELS (e.g. "(R134a) (R134a)" -> "(R134a)")
-  function dedupeSpareText(str){
-    if(!str)return'';
-    return String(str).replace(/(\([^)]+\))(\s*\1)+/gi,'$1').trim();
-  }
+  function dedupeSpareText(str){ if(!str)return''; return String(str).replace(/(\([^)]+\))(\s*\1)+/gi,'$1').trim(); }
 
   const STORAGE_KEY='hcs_app_data_v4', VAULT_KEYS=['hcs_vault_1','hcs_vault_2','hcs_vault_3'], LAST_JSON_DL_KEY='hcs_last_json_backup_date', FB_URL_KEY='hcs_firebase_url', SESSION_USER_KEY='hcs_logged_in_user_v1';
-  let currentUser='Staff 1 (Sakthi)', selectedLoginRole='Staff1', currentLang='en', activeStockBucket='Himalayas', lastDeletedAction=null, undoTimer=null, syncInterval=null;
+  let currentUser='Staff 1 (Sakthi)', selectedLoginRole='Staff1', currentLang='en', activeStockBucket='Himalayas', undoTimer=null, syncInterval=null;
   let appData={ cash:[], services:[], stock:[], purchases:[], xlLogs:[], ebLogs:[], attendance:[], leaves:[], youGive:[], billReminders:[], buyerSeller:[], pins:{Staff1:'1111',Staff2:'2222',Staff3:'3333'}, updatedAt:0 };
   let srvSpareRows=[{name:'',model:'__CUSTOM__',customModel:'',qty:1}], quoteRows=[{desc:'Service Charge',spare:'',rate:'0'}];
+
+  // GLOBAL UNDO / REDO STACK (LAST 10 CHANGES)
+  let undoStack=[], redoStack=[];
+  function updateUndoRedoButtons(){
+    const u=document.getElementById('btnGlobalUndo'), r=document.getElementById('btnGlobalRedo');
+    if(u) u.disabled = undoStack.length===0;
+    if(r) r.disabled = redoStack.length===0;
+  }
+  function pushUndoSnapshot(){
+    try {
+      undoStack.push(JSON.stringify(appData));
+      if(undoStack.length>10) undoStack.shift();
+      redoStack=[];
+      updateUndoRedoButtons();
+    } catch(e){}
+  }
+  function globalUndo(){
+    if(!undoStack.length)return;
+    redoStack.push(JSON.stringify(appData));
+    if(redoStack.length>10) redoStack.shift();
+    appData=normalizeDataShape(JSON.parse(undoStack.pop()));
+    hideUndo(); updateUndoRedoButtons(); saveAllData(false, true);
+    showLiveNotification('Undo Done','Previous state restored.');
+  }
+  function globalRedo(){
+    if(!redoStack.length)return;
+    undoStack.push(JSON.stringify(appData));
+    if(undoStack.length>10) undoStack.shift();
+    appData=normalizeDataShape(JSON.parse(redoStack.pop()));
+    updateUndoRedoButtons(); saveAllData(false, true);
+    showLiveNotification('Redo Done','Change re-applied.');
+  }
 
   function countDataRecords(o){ if(!o)return 0; return (o.services?.length||0)+(o.purchases?.length||0)+(o.cash?.length||0)+(o.stock?.length||0)+(o.xlLogs?.length||0)+(o.ebLogs?.length||0)+(o.attendance?.length||0)+(o.leaves?.length||0)+(o.youGive?.length||0)+(o.billReminders?.length||0)+(o.buyerSeller?.length||0); }
   function normalizeDataShape(p){
@@ -650,12 +722,17 @@
   }
   function rotateLocalVault(s){ try{ if(countDataRecords(s)===0)return; const v1=localStorage.getItem(VAULT_KEYS[0]), v2=localStorage.getItem(VAULT_KEYS[1]); if(v2)localStorage.setItem(VAULT_KEYS[2],v2); if(v1)localStorage.setItem(VAULT_KEYS[1],v1); localStorage.setItem(VAULT_KEYS[0],JSON.stringify({savedAt:new Date().toLocaleString(),records:countDataRecords(s),data:s})); }catch(e){} }
   function loadLocalData(){ try{ const s=localStorage.getItem(STORAGE_KEY)||localStorage.getItem('hcs_app_data_v3'); if(s)appData=normalizeDataShape(JSON.parse(s)); else { const v1=localStorage.getItem(VAULT_KEYS[0]); if(v1)appData=normalizeDataShape(JSON.parse(v1).data); } }catch(e){} }
-  async function saveAllData(skipCloud=false){ try{ const pr=localStorage.getItem(STORAGE_KEY); if(pr)rotateLocalVault(JSON.parse(pr)); }catch(e){} appData.updatedAt=Date.now(); localStorage.setItem(STORAGE_KEY,JSON.stringify(appData)); refreshAllViews(); const fb=localStorage.getItem(FB_URL_KEY); if(fb&&!skipCloud&&countDataRecords(appData)>0){ updateSyncBadge('syncing'); try{ const b=fb.replace(/\/$/,''); await fetch(`${b}/himalayas_data.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(appData)}); await fetch(`${b}/himalayas_data_backup.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(appData)}); updateSyncBadge('connected'); }catch(e){ updateSyncBadge('error'); } } }
+  async function saveAllData(skipCloud=false, skipSnapshot=false){
+    try{ const pr=localStorage.getItem(STORAGE_KEY); if(pr){ if(!skipSnapshot){ undoStack.push(pr); if(undoStack.length>10)undoStack.shift(); redoStack=[]; updateUndoRedoButtons(); } rotateLocalVault(JSON.parse(pr)); } }catch(e){}
+    appData.updatedAt=Date.now(); localStorage.setItem(STORAGE_KEY,JSON.stringify(appData)); refreshAllViews();
+    const fb=localStorage.getItem(FB_URL_KEY);
+    if(fb&&!skipCloud&&countDataRecords(appData)>0){ updateSyncBadge('syncing'); try{ const b=fb.replace(/\/$/,''); await fetch(`${b}/himalayas_data.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(appData)}); await fetch(`${b}/himalayas_data_backup.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(appData)}); updateSyncBadge('connected'); }catch(e){ updateSyncBadge('error'); } }
+  }
   async function pullFromCloud(isM=false,force=false){ const fb=localStorage.getItem(FB_URL_KEY); if(!fb)return; try{ const res=await fetch(`${fb.replace(/\/$/,'')}/himalayas_data.json`); if(!res.ok)return; const cd=await res.json(); if(!cd)return; const lc=countDataRecords(appData), cc=countDataRecords(cd); if(cc===0&&lc>0){updateSyncBadge('protected');return;} if(force||(lc===0&&cc>0)||((cd.updatedAt||0)>(appData.updatedAt||0))){ if(lc>0)rotateLocalVault(appData); appData=normalizeDataShape(cd); localStorage.setItem(STORAGE_KEY,JSON.stringify(appData)); refreshAllViews(); } updateSyncBadge('connected'); if(isM)showLiveNotification('Refreshed','Data synced safely.'); }catch(e){ updateSyncBadge('error'); } }
   async function restoreFromCloudSnapshot(){ const fb=localStorage.getItem(FB_URL_KEY); if(!fb)return; try{ const snap=await (await fetch(`${fb.replace(/\/$/,'')}/himalayas_data_backup.json`)).json(); if(snap&&countDataRecords(snap)>0){ rotateLocalVault(appData); appData=normalizeDataShape(snap); await saveAllData(); showLiveNotification('Cloud Restored',`Recovered ${countDataRecords(appData)} records!`); } }catch(e){} }
   function renderVaultSlots(){ const b=document.getElementById('vaultSlotsContainer'); if(!b)return; b.innerHTML=VAULT_KEYS.map((k,i)=>{ const raw=localStorage.getItem(k); if(!raw)return`<div class="p-2.5 rounded-xl border bg-slate-50 text-[11px] text-slate-400">Slot ${i+1}: Empty</div>`; const p=JSON.parse(raw); return`<div class="p-2.5 rounded-xl border border-emerald-200 bg-emerald-50/40"><p class="text-[11px] font-extrabold">Slot ${i+1} (${p.records} items)</p><p class="text-[10px] text-slate-500 mb-1.5">${p.savedAt}</p><button onclick="restoreFromVaultSlot(${i})" class="w-full py-1 rounded-lg bg-emerald-600 text-white text-[10px] font-bold">Restore</button></div>`; }).join(''); }
   function restoreFromVaultSlot(i){ const raw=localStorage.getItem(VAULT_KEYS[i]); if(!raw)return; appData=normalizeDataShape(JSON.parse(raw).data); saveAllData(); showLiveNotification('Vault Restored',`Slot ${i+1} recovered!`); }
-  function updateSyncBadge(st){ const t=document.getElementById('headerSyncText'), p=document.getElementById('syncStatusPill'); if(st==='connected'){ p.className='px-2.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold flex items-center gap-1'; t.textContent='Live Safe'; } else if(st==='syncing')t.textContent='...'; else { p.className='px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-[11px] font-bold flex items-center gap-1'; t.textContent='Protected'; } }
+  function updateSyncBadge(st){ const t=document.getElementById('headerSyncText'), p=document.getElementById('syncStatusPill'); if(st==='connected'){ p.className='px-2 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold flex items-center gap-1'; if(t)t.textContent='Live Safe'; } else if(st==='syncing'){ if(t)t.textContent='...'; } else { p.className='px-2 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-[11px] font-bold flex items-center gap-1'; if(t)t.textContent='Protected'; } }
   function openCloudModal(){ document.getElementById('firebaseUrlInput').value=localStorage.getItem(FB_URL_KEY)||''; document.getElementById('cloudModal').classList.remove('hidden'); }
   function closeCloudModal(){ document.getElementById('cloudModal').classList.add('hidden'); }
   async function saveFirebaseUrl(){ const u=document.getElementById('firebaseUrlInput').value.trim(); if(!u)return; localStorage.setItem(FB_URL_KEY,u); closeCloudModal(); await pullFromCloud(true,true); if(countDataRecords(appData)>0)await saveAllData(); startCloudPolling(); }
@@ -664,7 +741,7 @@
   async function manualRefreshData(){ const ic=document.getElementById('refreshIcon'); ic?.classList.add('fa-spin'); loadLocalData(); refreshAllViews(); await pullFromCloud(true); setTimeout(()=>ic?.classList.remove('fa-spin'),500); }
 
   let notifTimer=null;
-  function showLiveNotification(t,b){ document.getElementById('liveNotifTitle').textContent=t; document.getElementById('liveNotifBody').textContent=b; document.getElementById('liveNotifBanner').classList.remove('hidden'); if(notifTimer)clearTimeout(notifTimer); notifTimer=setTimeout(hideLiveNotif,4500); }
+  function showLiveNotification(t,b){ document.getElementById('liveNotifTitle').textContent=t; document.getElementById('liveNotifBody').textContent=b; document.getElementById('liveNotifBanner').classList.remove('hidden'); if(notifTimer)clearTimeout(notifTimer); notifTimer=setTimeout(hideLiveNotif,4000); }
   function hideLiveNotif(){ document.getElementById('liveNotifBanner').classList.add('hidden'); }
   function showEntryTimePopup(t,d,tm,st){ document.getElementById('infoPopupTitle').textContent=t; document.getElementById('infoPopupBody').textContent=`Date: ${fmtDate(d)}\nTime: ${tm||'Not recorded'}\nStaff: ${st||'-'}`; document.getElementById('infoPopupModal').classList.remove('hidden'); }
   function openSideDrawer(){ document.getElementById('drawerUserLabel').textContent=currentUser; document.getElementById('sideDrawerOverlay').classList.remove('hidden'); }
@@ -688,56 +765,44 @@
   function switchTab(tab,fromPop=false){ currentActiveTab=tab; if(!fromPop&&tab!=='dashboard')history.pushState({tab},'',`#${tab}`); document.querySelectorAll('.tab-section').forEach(s=>s.classList.add('hidden')); document.getElementById('tab-'+tab)?.classList.remove('hidden'); document.querySelectorAll('.bnav-btn').forEach(b=>{b.classList.remove('text-[#0066b2]','font-bold');b.classList.add('text-slate-500','font-semibold');}); const ab=document.querySelector(`.bnav-btn[data-tab="${tab}"]`); if(ab){ab.classList.remove('text-slate-500','font-semibold');ab.classList.add('text-[#0066b2]','font-bold');} if(tab==='services')renderServices(); if(tab==='purchases')renderPurchases(); if(tab==='reminders')renderReminders(); if(tab==='buyer-seller')renderBuyerSeller(); if(tab==='more')renderVaultSlots(); if(tab==='pnl-chart')renderPnlChart(); if(tab==='stock')renderStock(); window.scrollTo({top:0,behavior:'smooth'}); }
   function switchSubMore(sub){ document.querySelectorAll('.sub-more-section').forEach(s=>s.classList.add('hidden')); document.getElementById('subMore-'+sub).classList.remove('hidden'); document.querySelectorAll('.sub-more-btn').forEach(b=>{b.classList.remove('bg-[#0066b2]','text-white');b.classList.add('bg-white','border','text-slate-700');}); const ab=document.getElementById('subBtn-'+sub); ab.classList.remove('bg-white','border','text-slate-700'); ab.classList.add('bg-[#0066b2]','text-white'); if(sub==='reports')renderVaultSlots(); }
 
-  // INTERCONNECTED DELETE
+  // INTERCONNECTED DELETE (WITH GLOBAL UNDO SNAPSHOT)
   function deleteWithUndo(col,id,label){
     const idx=appData[col].findIndex(x=>x.id===id); if(idx===-1)return;
+    pushUndoSnapshot();
     const item=appData[col].splice(idx,1)[0];
-    let lc=[], linkedPur=null, linkedSrv=null;
     if(col==='purchases'){
-      appData.cash=appData.cash.filter(c=>{ if(c.linkedId===id){lc.push(c);return false;} return true; });
+      appData.cash=appData.cash.filter(c=>c.linkedId!==id);
       adjustStockByName(item.bucket||'Himalayas', item.items, -(parseFloat(item.qty)||1));
     }
     if(col==='services'){
-      appData.cash=appData.cash.filter(c=>{ if(c.linkedId===id){lc.push(c);return false;} return true; });
+      appData.cash=appData.cash.filter(c=>c.linkedId!==id);
       const bkt=item.stockBucket||(String(item.ref||'').toLowerCase().includes('arun')?'Arun':'Himalayas');
       (item.spareItems||[]).forEach(sp=>adjustStockByName(bkt, sp.name, +(parseFloat(sp.qty)||1)));
     }
     if(col==='youGive'){
-      appData.cash=appData.cash.filter(c=>{ if(c.linkedId===id){lc.push(c);return false;} return true; });
+      appData.cash=appData.cash.filter(c=>c.linkedId!==id);
     }
     if(col==='cash' && item.linkedId){
       const pIdx=appData.purchases.findIndex(p=>p.id===item.linkedId);
       if(pIdx!==-1){
-        linkedPur=appData.purchases.splice(pIdx,1)[0];
+        const linkedPur=appData.purchases.splice(pIdx,1)[0];
         adjustStockByName(linkedPur.bucket||'Himalayas', linkedPur.items, -(parseFloat(linkedPur.qty)||1));
       }
       const sIdx=appData.services.findIndex(s=>s.id===item.linkedId);
       if(sIdx!==-1){
-        linkedSrv=appData.services.splice(sIdx,1)[0];
+        const linkedSrv=appData.services.splice(sIdx,1)[0];
         const bkt=linkedSrv.stockBucket||(String(linkedSrv.ref||'').toLowerCase().includes('arun')?'Arun':'Himalayas');
         (linkedSrv.spareItems||[]).forEach(sp=>adjustStockByName(bkt, sp.name, +(parseFloat(sp.qty)||1)));
       }
     }
-    lastDeletedAction={col,item,idx,lc,linkedPur,linkedSrv};
-    saveAllData();
+    saveAllData(false, true);
     document.getElementById('undoMessage').textContent=`Deleted: ${label}`;
     document.getElementById('undoToast').classList.remove('hidden');
     if(undoTimer)clearTimeout(undoTimer); undoTimer=setTimeout(hideUndo,8000);
   }
-  function triggerUndo(){
-    if(!lastDeletedAction)return;
-    const {col,item,idx,lc,linkedPur,linkedSrv}=lastDeletedAction;
-    appData[col].splice(idx,0,item);
-    if(lc.length)appData.cash.unshift(...lc);
-    if(col==='purchases') adjustStockByName(item.bucket||'Himalayas', item.items, +(parseFloat(item.qty)||1));
-    if(col==='services'){ const bkt=item.stockBucket||(String(item.ref||'').toLowerCase().includes('arun')?'Arun':'Himalayas'); (item.spareItems||[]).forEach(sp=>adjustStockByName(bkt, sp.name, -(parseFloat(sp.qty)||1))); }
-    if(linkedPur){ appData.purchases.unshift(linkedPur); adjustStockByName(linkedPur.bucket||'Himalayas', linkedPur.items, +(parseFloat(linkedPur.qty)||1)); }
-    if(linkedSrv){ appData.services.unshift(linkedSrv); const bkt=linkedSrv.stockBucket||(String(linkedSrv.ref||'').toLowerCase().includes('arun')?'Arun':'Himalayas'); (linkedSrv.spareItems||[]).forEach(sp=>adjustStockByName(bkt, sp.name, -(parseFloat(sp.qty)||1))); }
-    lastDeletedAction=null; hideUndo(); saveAllData();
-  }
   function hideUndo(){ document.getElementById('undoToast').classList.add('hidden'); }
 
-  // SMART DEPENDENT EXCEL CHECKBOX FILTER (INCLUDES CASH-IN / CASH-OUT DEPENDENCY)
+  // SMART DEPENDENT EXCEL CHECKBOX FILTER (SERVICES PENDING + DASHBOARD PENDING FIXED)
   const excelExclusions={ cash:{desc:new Set()}, services:{ref:new Set(),customer:new Set(),work:new Set(),machine:new Set(),place:new Set()}, purchases:{supplier:new Set(),items:new Set()}, pending:{customer:new Set(),ref:new Set()} };
   let activeExModal={col:'',fld:'',all:[],temp:new Set()};
   function normVal(v){ const t=(v||'').toString().trim(); return t===''?'(Blank)':t; }
@@ -746,16 +811,54 @@
       const fF=document.getElementById('fltCashFrom')?.value||'', fT=document.getElementById('fltCashTo')?.value||'', fTp=document.getElementById('fltCashType')?.value||'';
       return appData.cash.filter(c=>(!fF||c.date>=fF)&&(!fT||c.date<=fT)&&(!fTp||c.type===fTp));
     }
-    if(col==='services'){ const fF=document.getElementById('fltSrvFrom')?.value||'', fT=document.getElementById('fltSrvTo')?.value||'', ex=excelExclusions.services; return appData.services.filter(s=>(!fF||s.date>=fF)&&(!fT||s.date<=fT)&&(fld==='ref'||!ex.ref.has(normVal(s.ref)))&&(fld==='customer'||!ex.customer.has(normVal(s.customer)))&&(fld==='work'||!ex.work.has(normVal(s.work)))&&(fld==='machine'||!ex.machine.has(normVal(s.machine)))&&(fld==='place'||!ex.place.has(normVal(s.place)))); }
-    if(col==='pending'){ const fF=document.getElementById('fltPenFrom')?.value||'', fT=document.getElementById('fltPenTo')?.value||'', ex=excelExclusions.pending; return appData.services.filter(s=>(parseFloat(s.pending)||0)>0&&(!fF||s.date>=fF)&&(!fT||s.date<=fT)&&(fld==='ref'||!ex.ref.has(normVal(s.ref)))&&(fld==='customer'||!ex.customer.has(normVal(s.customer)))); }
+    if(col==='services'){
+      const fF=document.getElementById('fltSrvFrom')?.value||'', fT=document.getElementById('fltSrvTo')?.value||'', fP=document.getElementById('fltSrvPending')?.value||'', ex=excelExclusions.services;
+      return appData.services.filter(s=>
+        (!fF||s.date>=fF)&&(!fT||s.date<=fT)&&
+        (!fP||(fP==='PENDING'?(parseFloat(s.pending)||0)>0:(parseFloat(s.pending)||0)===0))&&
+        (fld==='ref'||!ex.ref.has(normVal(s.ref)))&&
+        (fld==='customer'||!ex.customer.has(normVal(s.customer)))&&
+        (fld==='work'||!ex.work.has(normVal(s.work)))&&
+        (fld==='machine'||!ex.machine.has(normVal(s.machine)))&&
+        (fld==='place'||!ex.place.has(normVal(s.place)))
+      );
+    }
+    if(col==='pending'){
+      const fF=document.getElementById('fltPenFrom')?.value||'', fT=document.getElementById('fltPenTo')?.value||'', ex=excelExclusions.pending;
+      return appData.services.filter(s=>
+        (parseFloat(s.pending)||0)>0&&
+        (!fF||s.date>=fF)&&(!fT||s.date<=fT)&&
+        (fld==='ref'||!ex.ref.has(normVal(s.ref)))&&
+        (fld==='customer'||!ex.customer.has(normVal(s.customer)))
+      );
+    }
     return appData[col]||[];
   }
-  function openExcelCheckboxModal(col,fld,title){ const list=getDependentSourceList(col,fld); activeExModal={col,fld,all:Array.from(new Set(list.map(r=>normVal(r[fld])))).sort(),temp:new Set(excelExclusions[col][fld])}; document.getElementById('exChkTitle').textContent=title; document.getElementById('exChkSearch').value=''; renderExcelCheckboxOptions(); document.getElementById('excelCheckboxModal').classList.remove('hidden'); }
+  function openExcelCheckboxModal(col,fld,title){
+    const list=getDependentSourceList(col,fld);
+    const allVals=Array.from(new Set(list.map(r=>normVal(r[fld])))).sort();
+    const currentEx=new Set();
+    excelExclusions[col][fld].forEach(v=>{ if(allVals.includes(v)) currentEx.add(v); });
+    activeExModal={col,fld,all:allVals,temp:currentEx};
+    document.getElementById('exChkTitle').textContent=title;
+    document.getElementById('exChkSearch').value='';
+    renderExcelCheckboxOptions();
+    document.getElementById('excelCheckboxModal').classList.remove('hidden');
+  }
   function closeExcelCheckboxModal(){ document.getElementById('excelCheckboxModal').classList.add('hidden'); }
-  function renderExcelCheckboxOptions(){ const q=(document.getElementById('exChkSearch').value||'').trim().toLowerCase(), vis=activeExModal.all.filter(v=>v.toLowerCase().includes(q)); document.getElementById('exChkSelectAll').checked=vis.length>0&&vis.every(v=>!activeExModal.temp.has(v)); document.getElementById('exChkListContainer').innerHTML=vis.map(v=>`<label class="flex items-center gap-2.5 px-2.5 py-2 rounded-xl hover:bg-slate-50 cursor-pointer"><input type="checkbox" ${!activeExModal.temp.has(v)?'checked':''} onchange="if(this.checked)activeExModal.temp.delete('${v.replace(/'/g,"\\'")}');else activeExModal.temp.add('${v.replace(/'/g,"\\'")}');renderExcelCheckboxOptions()" class="w-4 h-4 accent-[#0066b2] rounded"><span class="text-xs font-semibold truncate">${v}</span></label>`).join(''); }
+  function renderExcelCheckboxOptions(){
+    const q=(document.getElementById('exChkSearch').value||'').trim().toLowerCase(), vis=activeExModal.all.filter(v=>v.toLowerCase().includes(q));
+    document.getElementById('exChkSelectAll').checked=vis.length>0&&vis.every(v=>!activeExModal.temp.has(v));
+    document.getElementById('exChkListContainer').innerHTML=vis.map(v=>`<label class="flex items-center gap-2.5 px-2.5 py-2 rounded-xl hover:bg-slate-50 cursor-pointer"><input type="checkbox" ${!activeExModal.temp.has(v)?'checked':''} onchange="if(this.checked)activeExModal.temp.delete('${v.replace(/'/g,"\\'")}');else activeExModal.temp.add('${v.replace(/'/g,"\\'")}');renderExcelCheckboxOptions()" class="w-4 h-4 accent-[#0066b2] rounded"><span class="text-xs font-semibold truncate">${v}</span></label>`).join('')||'<p class="text-xs text-slate-400 text-center py-4">No items</p>';
+  }
   function toggleExcelSelectAll(chk){ const q=(document.getElementById('exChkSearch').value||'').trim().toLowerCase(); activeExModal.all.filter(v=>v.toLowerCase().includes(q)).forEach(v=>chk?activeExModal.temp.delete(v):activeExModal.temp.add(v)); renderExcelCheckboxOptions(); }
   function resetCurrentExcelCheckbox(){ activeExModal.temp.clear(); renderExcelCheckboxOptions(); }
-  function applyExcelCheckboxFilter(){ excelExclusions[activeExModal.col][activeExModal.fld]=new Set(activeExModal.temp); closeExcelCheckboxModal(); updateExcelFilterButtonBadges(); refreshAllViews(); }
+  function applyExcelCheckboxFilter(){
+    excelExclusions[activeExModal.col][activeExModal.fld]=new Set(activeExModal.temp);
+    closeExcelCheckboxModal(); updateExcelFilterButtonBadges();
+    if(activeExModal.col==='pending') renderPendingModalList();
+    else refreshAllViews();
+  }
   function updateExcelFilterButtonBadges(){ [['btnExCashDesc','cash','desc'],['btnExSrvRef','services','ref'],['btnExSrvCust','services','customer'],['btnExSrvWork','services','work'],['btnExSrvMachine','services','machine'],['btnExSrvPlace','services','place'],['btnExPurSup','purchases','supplier'],['btnExPurItems','purchases','items'],['btnExPenCust','pending','customer'],['btnExPenRef','pending','ref']].forEach(([id,c,f])=>{ const b=document.getElementById(id); if(!b)return; const n=excelExclusions[c][f].size; b.querySelector('span').textContent=n===0?'All Selected':`Filtered (-${n})`; }); }
 
   async function shareElementAsImage(el, fileName, titleText){
@@ -794,7 +897,7 @@
     document.getElementById('stkTableBody').innerHTML=list.map(s=>{ const val=(parseFloat(s.qty)||0)*(parseFloat(s.price)||0); return`<tr><td class="p-2 font-bold">${s.name}</td><td class="p-2">${s.category}</td><td class="p-2 font-extrabold">${s.qty}</td><td class="p-2">₹${s.price||0}</td><td class="p-2 font-bold text-emerald-700">₹${val.toLocaleString('en-IN')}</td><td class="p-2"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${s.qty<=(s.min||2)?'bg-rose-100 text-rose-700':'bg-emerald-100 text-emerald-700'}">${s.qty<=(s.min||2)?'Low':'OK'}</span></td><td class="p-2 text-right space-x-1 whitespace-nowrap"><button onclick="adjustStock('${s.id}',-1)" class="px-2 py-1 bg-slate-200 rounded font-bold">-1</button><button onclick="adjustStock('${s.id}',1)" class="px-2 py-1 bg-sky-100 text-[#0066b2] rounded font-bold">+1</button><button onclick="editStockItem('${s.id}')" class="px-2 py-1 bg-amber-50 text-amber-700 rounded"><i class="fas fa-pen"></i></button><button onclick="deleteWithUndo('stock','${s.id}','${s.name.replace(/'/g,'')}')" class="px-2 py-1 bg-rose-50 text-rose-600 rounded"><i class="fas fa-trash"></i></button></td></tr>`; }).join('')||'<tr><td colspan="7" class="p-6 text-center text-slate-400">No items in '+activeStockBucket+' Stocks</td></tr>';
   }
 
-  // SERVICE MULTIPLE SPARES (FIXED: USES rawName TO PREVENT DUPLICATE MODEL TEXT)
+  // SERVICE MULTIPLE SPARES
   function onSrvSpareType(idx, val){
     srvSpareRows[idx].name=val;
     const box=document.getElementById(`srvSpareSug_${idx}`);
@@ -835,15 +938,18 @@
   }
   function addSrvSpareRow(){ srvSpareRows.push({name:'',model:'__CUSTOM__',customModel:'',qty:1}); renderSrvSpareRows(); }
 
-  // SERVICE CRUD
+  // SERVICE CRUD (EDIT BUG FIX FOR MACHINE & BRAND + CAPACITY DISPLAY)
   let currentFilteredServices=[];
   function syncServiceBaseTotal(){ document.getElementById('srvBaseBillTotal').value=(parseFloat(document.getElementById('srvVaravu').value)||0)+(parseFloat(document.getElementById('srvAdvance').value)||0)+(parseFloat(document.getElementById('srvPending').value)||0); }
   function autoAdjustServicePending(){ const bt=parseFloat(document.getElementById('srvBaseBillTotal').value)||0; if(bt<=0)return; const np=Math.max(0,bt-((parseFloat(document.getElementById('srvVaravu').value)||0)+(parseFloat(document.getElementById('srvAdvance').value)||0))); document.getElementById('srvPending').value=np; if(np===0)document.getElementById('srvStatus').value='Completed'; }
-  function openNewServiceForm(){ document.getElementById('srvEditId').value=''; document.getElementById('srvBaseBillTotal').value='0'; document.getElementById('srvDate').value=todayStr(); document.getElementById('srvTime').value=nowTimeStr(); ['srvRef','srvCustomer','srvPlace','srvCapacity','srvVaravu','srvAdvance','srvPending','srvMachineCustom','srvBrandCustom','srvWorkCustom'].forEach(i=>document.getElementById(i).value=''); document.getElementById('srvStockBucket').value='Himalayas'; srvSpareRows=[{name:'',model:'__CUSTOM__',customModel:'',qty:1}]; renderSrvSpareRows(); document.getElementById('serviceFormTitle').textContent='New Service Job Entry'; document.getElementById('srvSubmitBtn').textContent='Save Service Job'; document.getElementById('cancelEditBtn').classList.add('hidden'); switchTab('add-service'); }
+  function openNewServiceForm(){ document.getElementById('srvEditId').value=''; document.getElementById('srvBaseBillTotal').value='0'; document.getElementById('srvDate').value=todayStr(); document.getElementById('srvTime').value=nowTimeStr(); ['srvRef','srvCustomer','srvPlace','srvCapacity','srvVaravu','srvAdvance','srvPending','srvMachineCustom','srvBrandCustom','srvWorkCustom'].forEach(i=>document.getElementById(i).value=''); document.getElementById('srvMachine').selectedIndex=0; document.getElementById('srvBrand').selectedIndex=0; document.getElementById('srvWorkSelect').selectedIndex=0; document.getElementById('srvStockBucket').value='Himalayas'; srvSpareRows=[{name:'',model:'__CUSTOM__',customModel:'',qty:1}]; renderSrvSpareRows(); document.getElementById('serviceFormTitle').textContent='New Service Job Entry'; document.getElementById('srvSubmitBtn').textContent='Save Service Job'; document.getElementById('cancelEditBtn').classList.add('hidden'); switchTab('add-service'); }
   function editServiceJob(id){
     const s=appData.services.find(x=>x.id===id); if(!s)return;
     document.getElementById('srvEditId').value=s.id; document.getElementById('srvDate').value=s.date||todayStr(); document.getElementById('srvTime').value=s.time||nowTimeStr();
     document.getElementById('srvRef').value=s.ref||''; autoSelectStockBucketByRef(); document.getElementById('srvCustomer').value=s.customer||''; document.getElementById('srvPlace').value=s.place||''; document.getElementById('srvCapacity').value=s.capacity||'';
+    setSelectValueWithCustom('srvMachine','srvMachineCustom',s.machine);
+    setSelectValueWithCustom('srvBrand','srvBrandCustom',s.brand);
+    setSelectValueWithCustom('srvWorkSelect','srvWorkCustom',s.work);
     srvSpareRows = (s.spareItems && s.spareItems.length)
       ? s.spareItems.map(it => {
           const cleanRaw = dedupeSpareText(it.rawName || String(it.name||'').replace(/\s*\([^)]+\)\s*$/,'').trim());
@@ -885,7 +991,7 @@
     document.getElementById('srvCountBadge').textContent=currentFilteredServices.length; document.getElementById('srvFilteredJobsCount').textContent=currentFilteredServices.length;
     document.getElementById('srvFilteredCashIn').textContent=`₹${currentFilteredServices.reduce((s,x)=>s+(parseFloat(x.varavu)||0)+(parseFloat(x.advance)||0),0)}`;
     document.getElementById('srvFilteredPending').textContent=`₹${currentFilteredServices.reduce((s,x)=>s+(parseFloat(x.pending)||0),0)}`;
-    document.getElementById('srvTableBody').innerHTML=currentFilteredServices.map(s=>`<tr><td class="p-2 whitespace-nowrap"><button type="button" onclick="showEntryTimePopup('Service Entry','${s.date}','${s.time||'-'}','${s.by||'-'}')" class="text-left"><b>${fmtDate(s.date)}</b><br><span class="text-[#0066b2] font-semibold">${s.ref||'-'}</span></button></td><td class="p-2"><b>${s.customer}</b><br><span class="text-slate-500">${s.place}</span></td><td class="p-2">${s.machine}<br><span class="text-[#0066b2] font-semibold">${s.brand}</span></td><td class="p-2">${s.work}</td><td class="p-2 text-indigo-700">${dedupeSpareText(s.spares||'-')}</td><td class="p-2 font-bold text-emerald-600">₹${(parseFloat(s.varavu)||0)+(parseFloat(s.advance)||0)}</td><td class="p-2 font-bold ${s.pending>0?'text-amber-600':'text-slate-400'}">₹${s.pending||0}</td><td class="p-2"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100">${s.status}</span></td><td class="p-2 text-right whitespace-nowrap space-x-1"><button onclick="shareServiceBillImage('${s.id}')" class="px-2 py-1 rounded bg-emerald-50 text-emerald-700"><i class="fas fa-share-nodes"></i></button><button onclick="editServiceJob('${s.id}')" class="px-2 py-1 rounded bg-sky-50 text-[#0066b2]"><i class="fas fa-pen"></i></button><button onclick="deleteWithUndo('services','${s.id}','${(s.customer||'').replace(/'/g,'')}')" class="px-2 py-1 rounded bg-rose-50 text-rose-600"><i class="fas fa-trash"></i></button></td></tr>`).join('');
+    document.getElementById('srvTableBody').innerHTML=currentFilteredServices.map(s=>`<tr><td class="p-2 whitespace-nowrap"><button type="button" onclick="showEntryTimePopup('Service Entry','${s.date}','${s.time||'-'}','${s.by||'-'}')" class="text-left"><b>${fmtDate(s.date)}</b><br><span class="text-[#0066b2] font-semibold">${s.ref||'-'}</span></button></td><td class="p-2"><b>${s.customer}</b><br><span class="text-slate-500">${s.place}</span></td><td class="p-2">${s.machine}<br><span class="text-[#0066b2] font-semibold">${s.brand}</span>${s.capacity?`<br><span class="text-[10px] font-bold text-slate-600">${s.capacity}</span>`:''}</td><td class="p-2">${s.work}</td><td class="p-2 text-indigo-700">${dedupeSpareText(s.spares||'-')}</td><td class="p-2 font-bold text-emerald-600">₹${(parseFloat(s.varavu)||0)+(parseFloat(s.advance)||0)}</td><td class="p-2 font-bold ${s.pending>0?'text-amber-600':'text-slate-400'}">₹${s.pending||0}</td><td class="p-2"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100">${s.status}</span></td><td class="p-2 text-right whitespace-nowrap space-x-1"><button onclick="shareServiceBillImage('${s.id}')" class="px-2 py-1 rounded bg-emerald-50 text-emerald-700"><i class="fas fa-share-nodes"></i></button><button onclick="editServiceJob('${s.id}')" class="px-2 py-1 rounded bg-sky-50 text-[#0066b2]"><i class="fas fa-pen"></i></button><button onclick="deleteWithUndo('services','${s.id}','${(s.customer||'').replace(/'/g,'')}')" class="px-2 py-1 rounded bg-rose-50 text-rose-600"><i class="fas fa-trash"></i></button></td></tr>`).join('');
   }
 
   // REMINDERS
@@ -975,7 +1081,7 @@
   async function shareBuyerSellerImage(id){ const x=appData.buyerSeller.find(b=>b.id===id); if(!x)return; combinedBillCandidates=[{id:x.id,headerTag:`${x.type.toUpperCase()} RECEIPT`,date:x.date,customer:x.party,place:'',ref:x.type.toUpperCase(),desc:`${x.brand||''} ${x.machine||x.item||''} ${x.capacity?'('+x.capacity+')':''}`,spare:x.notes||'-',total:parseFloat(x.amount)||0,paid:parseFloat(x.amount)||0,pending:0}]; combinedBillSelectedIds=new Set([x.id]); await shareCombinedSingleBillImage(); }
 
   function cancelEditBuyerSeller(){ document.getElementById('bsEditId').value=''; ['bsParty','bsCapacity','bsAmount','bsNotes','bsMachineCustom','bsBrandCustom'].forEach(i=>document.getElementById(i).value=''); document.getElementById('bsMachineCustom').classList.add('hidden'); document.getElementById('bsBrandCustom').classList.add('hidden'); document.getElementById('cancelBsEditBtn').classList.add('hidden'); }
-  function editBuyerSellerEntry(id){ const x=appData.buyerSeller.find(b=>b.id===id); if(!x)return; document.getElementById('bsEditId').value=x.id; document.getElementById('bsDate').value=x.date; document.getElementById('bsType').value=x.type; document.getElementById('bsParty').value=x.party; document.getElementById('bsCapacity').value=x.capacity||''; document.getElementById('bsAmount').value=x.amount; document.getElementById('bsNotes').value=x.notes||''; document.getElementById('cancelBsEditBtn').classList.remove('hidden'); }
+  function editBuyerSellerEntry(id){ const x=appData.buyerSeller.find(b=>b.id===id); if(!x)return; document.getElementById('bsEditId').value=x.id; document.getElementById('bsDate').value=x.date; document.getElementById('bsType').value=x.type; document.getElementById('bsParty').value=x.party; document.getElementById('bsCapacity').value=x.capacity||''; document.getElementById('bsAmount').value=x.amount; document.getElementById('bsNotes').value=x.notes||''; setSelectValueWithCustom('bsMachine','bsMachineCustom',x.machine); setSelectValueWithCustom('bsBrand','bsBrandCustom',x.brand); document.getElementById('cancelBsEditBtn').classList.remove('hidden'); }
   function saveBuyerSellerEntry(e){ e.preventDefault(); const eid=document.getElementById('bsEditId').value, m=document.getElementById('bsMachine').value==='__CUSTOM__'?document.getElementById('bsMachineCustom').value.trim():document.getElementById('bsMachine').value, b=document.getElementById('bsBrand').value==='__CUSTOM__'?document.getElementById('bsBrandCustom').value.trim():document.getElementById('bsBrand').value, rec={id:eid||Date.now().toString(),date:document.getElementById('bsDate').value,type:document.getElementById('bsType').value,party:document.getElementById('bsParty').value.trim(),machine:m,brand:b,capacity:document.getElementById('bsCapacity').value.trim(),amount:parseFloat(document.getElementById('bsAmount').value)||0,notes:document.getElementById('bsNotes').value.trim()}; if(eid){const i=appData.buyerSeller.findIndex(x=>x.id===eid);if(i!==-1)appData.buyerSeller[i]=rec;}else appData.buyerSeller.unshift(rec); cancelEditBuyerSeller(); saveAllData(); }
   function renderBuyerSeller(){ const t=document.getElementById('fltBsType')?.value||'', list=[...appData.buyerSeller].filter(x=>!t||x.type===t); document.getElementById('bsCountBadge').textContent=list.length; document.getElementById('bsTableBody').innerHTML=list.map(x=>`<tr><td class="p-2">${fmtDate(x.date)}</td><td class="p-2"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${x.type==='Seller'?'bg-orange-100 text-orange-800':'bg-emerald-100 text-emerald-800'}">${x.type}</span></td><td class="p-2 font-bold">${x.party}</td><td class="p-2"><b>${x.brand||''} ${x.machine||''}</b> ${x.capacity?'('+x.capacity+')':''}</td><td class="p-2 font-extrabold">₹${x.amount}</td><td class="p-2 text-right space-x-1"><button onclick="shareBuyerSellerImage('${x.id}')" class="px-2 py-1 bg-emerald-50 text-emerald-700 rounded"><i class="fas fa-share-nodes"></i></button><button onclick="editBuyerSellerEntry('${x.id}')" class="px-2 py-1 bg-sky-50 text-[#0066b2] rounded"><i class="fas fa-pen"></i></button><button onclick="deleteWithUndo('buyerSeller','${x.id}','${x.party}')" class="px-2 py-1 bg-rose-50 text-rose-600 rounded"><i class="fas fa-trash"></i></button></td></tr>`).join(''); }
 
@@ -994,13 +1100,103 @@
     }
   }
 
-  function saveXlEntry(e){ e.preventDefault(); const dt=document.getElementById('xlDate').value, m=document.getElementById('xlMorning').value, ev=document.getElementById('xlEvening').value; const i=appData.xlLogs.findIndex(x=>x.date===dt); if(i!==-1){if(m!=='')appData.xlLogs[i].morning=round1(m);if(ev!=='')appData.xlLogs[i].evening=round1(ev);}else appData.xlLogs.unshift({id:Date.now().toString(),date:dt,morning:m!==''?round1(m):null,evening:ev!==''?round1(ev):null}); e.target.reset(); document.getElementById('xlDate').value=todayStr(); saveAllData(); }
-  function getComputedXlRows(){ const a=[...appData.xlLogs].sort((x,y)=>(x.date||'').localeCompare(y.date||'')); return a.map((x,i)=>{ const m=x.morning??null, ev=x.evening??null, d=m!==null&&ev!==null?round1(Math.max(0,ev-m)):0, n=ev!==null&&i+1<a.length&&a[i+1].morning!==null?round1(Math.max(0,a[i+1].morning-ev)):0; return{...x,m,ev,dayKm:d,nightKm:n,totalKm:round1(d+n)}; }).reverse(); }
-  function renderXlLogs(){ const t=todayStr(), mo=monthPrefixStr(), r=getComputedXlRows(), sm=fn=>{let d=0,n=0;r.filter(x=>fn(x.date)).forEach(x=>{d+=x.dayKm;n+=x.nightKm});return{d:round1(d),n:round1(n),tot:round1(d+n)};}, ts=sm(d=>d===t), ws=sm(d=>isInCurrentWeek(d)), ms=sm(d=>(d||'').startsWith(mo)); document.getElementById('kpiXlQuick').textContent=`${fmt1(ts.tot)} km`; document.getElementById('xlTodayTotal').textContent=`${fmt1(ts.tot)} km`; document.getElementById('xlTodaySplit').textContent=`Day: ${fmt1(ts.d)} • Night: ${fmt1(ts.n)}`; document.getElementById('xlWeekTotal').textContent=`${fmt1(ws.tot)} km`; document.getElementById('xlWeekSplit').textContent=`Day: ${fmt1(ws.d)} • Night: ${fmt1(ws.n)}`; document.getElementById('xlMonthTotal').textContent=`${fmt1(ms.tot)} km`; document.getElementById('xlMonthSplit').textContent=`Day: ${fmt1(ms.d)} • Night: ${fmt1(ms.n)}`; document.getElementById('xlTableBody').innerHTML=r.map(x=>`<tr><td class="p-2 font-bold">${fmtDate(x.date)}</td><td class="p-2">${x.m!==null?fmt1(x.m):'-'}</td><td class="p-2">${x.ev!==null?fmt1(x.ev):'-'}</td><td class="p-2">${fmt1(x.dayKm)}</td><td class="p-2">${fmt1(x.nightKm)}</td><td class="p-2 font-bold">${fmt1(x.totalKm)}</td><td class="p-2 text-right"><button onclick="deleteWithUndo('xlLogs','${x.id}','${x.date}')" class="text-rose-500"><i class="fas fa-trash"></i></button></td></tr>`).join(''); }
+  // XL TRACKER (SORT + EDIT + REMARKS)
+  function saveXlEntry(e){
+    e.preventDefault();
+    const eid=document.getElementById('xlEditId').value, dt=document.getElementById('xlDate').value, m=document.getElementById('xlMorning').value, ev=document.getElementById('xlEvening').value, rm=document.getElementById('xlRemarks').value.trim();
+    if(eid){
+      const i=appData.xlLogs.findIndex(x=>x.id===eid);
+      if(i!==-1){ appData.xlLogs[i]={...appData.xlLogs[i], date:dt, morning:m!==''?round1(m):null, evening:ev!==''?round1(ev):null, remarks:rm}; }
+    } else {
+      const i=appData.xlLogs.findIndex(x=>x.date===dt);
+      if(i!==-1){ if(m!=='')appData.xlLogs[i].morning=round1(m); if(ev!=='')appData.xlLogs[i].evening=round1(ev); if(rm!=='')appData.xlLogs[i].remarks=rm; }
+      else appData.xlLogs.unshift({id:Date.now().toString(),date:dt,morning:m!==''?round1(m):null,evening:ev!==''?round1(ev):null,remarks:rm});
+    }
+    cancelEditXl(); saveAllData();
+  }
+  function editXlRow(id){
+    const r=appData.xlLogs.find(x=>x.id===id); if(!r)return;
+    document.getElementById('xlEditId').value=r.id;
+    document.getElementById('xlDate').value=r.date;
+    document.getElementById('xlMorning').value=r.morning!==null&&r.morning!==undefined?r.morning:'';
+    document.getElementById('xlEvening').value=r.evening!==null&&r.evening!==undefined?r.evening:'';
+    document.getElementById('xlRemarks').value=r.remarks||'';
+    document.getElementById('xlFormTitle').textContent='Edit XL Kilometer Entry';
+    document.getElementById('xlSubmitBtn').textContent='Update KM';
+    document.getElementById('cancelXlEditBtn').classList.remove('hidden');
+  }
+  function cancelEditXl(){
+    document.getElementById('xlEditId').value='';
+    document.getElementById('xlDate').value=todayStr();
+    document.getElementById('xlMorning').value='';
+    document.getElementById('xlEvening').value='';
+    document.getElementById('xlRemarks').value='';
+    document.getElementById('xlFormTitle').innerHTML='<i class="fas fa-motorcycle text-[#0066b2] mr-2"></i>TVS XL Kilometer Entry';
+    document.getElementById('xlSubmitBtn').textContent='Save KM';
+    document.getElementById('cancelXlEditBtn').classList.add('hidden');
+  }
+  function getComputedXlRows(){ const a=[...appData.xlLogs].sort((x,y)=>(x.date||'').localeCompare(y.date||'')); return a.map((x,i)=>{ const m=x.morning??null, ev=x.evening??null, d=m!==null&&ev!==null?round1(Math.max(0,ev-m)):0, n=ev!==null&&i+1<a.length&&a[i+1].morning!==null?round1(Math.max(0,a[i+1].morning-ev)):0; return{...x,m,ev,dayKm:d,nightKm:n,totalKm:round1(d+n)}; }); }
+  function renderXlLogs(){
+    const t=todayStr(), mo=monthPrefixStr(), r=getComputedXlRows(), sm=fn=>{let d=0,n=0;r.filter(x=>fn(x.date)).forEach(x=>{d+=x.dayKm;n+=x.nightKm});return{d:round1(d),n:round1(n),tot:round1(d+n)};}, ts=sm(d=>d===t), ws=sm(d=>isInCurrentWeek(d)), ms=sm(d=>(d||'').startsWith(mo));
+    document.getElementById('kpiXlQuick').textContent=`${fmt1(ts.tot)} km`; document.getElementById('xlTodayTotal').textContent=`${fmt1(ts.tot)} km`; document.getElementById('xlTodaySplit').textContent=`Day: ${fmt1(ts.d)} • Night: ${fmt1(ts.n)}`; document.getElementById('xlWeekTotal').textContent=`${fmt1(ws.tot)} km`; document.getElementById('xlWeekSplit').textContent=`Day: ${fmt1(ws.d)} • Night: ${fmt1(ws.n)}`; document.getElementById('xlMonthTotal').textContent=`${fmt1(ms.tot)} km`; document.getElementById('xlMonthSplit').textContent=`Day: ${fmt1(ms.d)} • Night: ${fmt1(ms.n)}`;
+    const sb=document.getElementById('xlSortBy')?.value||'date_desc';
+    const sorted=[...r].sort((a,b)=>{
+      if(sb==='date_asc') return (a.date||'').localeCompare(b.date||'');
+      if(sb==='tot_desc') return b.totalKm-a.totalKm;
+      if(sb==='tot_asc') return a.totalKm-b.totalKm;
+      return (b.date||'').localeCompare(a.date||'');
+    });
+    document.getElementById('xlTableBody').innerHTML=sorted.map(x=>`<tr><td class="p-2 font-bold whitespace-nowrap">${fmtDate(x.date)}</td><td class="p-2">${x.m!==null?fmt1(x.m):'-'}</td><td class="p-2">${x.ev!==null?fmt1(x.ev):'-'}</td><td class="p-2">${fmt1(x.dayKm)}</td><td class="p-2">${fmt1(x.nightKm)}</td><td class="p-2 font-bold">${fmt1(x.totalKm)}</td><td class="p-2 text-slate-600">${x.remarks||'-'}</td><td class="p-2 text-right whitespace-nowrap space-x-1"><button onclick="editXlRow('${x.id}')" class="px-2 py-1 rounded bg-sky-50 text-[#0066b2]"><i class="fas fa-pen"></i></button><button onclick="deleteWithUndo('xlLogs','${x.id}','${x.date}')" class="px-2 py-1 rounded bg-rose-50 text-rose-500"><i class="fas fa-trash"></i></button></td></tr>`).join('');
+  }
 
-  function saveEbEntry(e){ e.preventDefault(); const dt=document.getElementById('ebDate').value, m=document.getElementById('ebMorning').value, ev=document.getElementById('ebEvening').value; const i=appData.ebLogs.findIndex(x=>x.date===dt); if(i!==-1){if(m!=='')appData.ebLogs[i].morning=round1(m);if(ev!=='')appData.ebLogs[i].evening=round1(ev);}else appData.ebLogs.unshift({id:Date.now().toString(),date:dt,morning:m!==''?round1(m):null,evening:ev!==''?round1(ev):null}); e.target.reset(); document.getElementById('ebDate').value=todayStr(); saveAllData(); }
-  function getComputedEbRows(){ const a=[...appData.ebLogs].sort((x,y)=>(x.date||'').localeCompare(y.date||'')); return a.map((x,i)=>{ const m=x.morning??null, ev=x.evening??null, d=m!==null&&ev!==null?round1(Math.max(0,ev-m)):0, n=ev!==null&&i+1<a.length&&a[i+1].morning!==null?round1(Math.max(0,a[i+1].morning-ev)):0; return{...x,m,ev,dayUnits:d,nightUnits:n,totalUnits:round1(d+n)}; }).reverse(); }
-  function renderEbLogs(){ const t=todayStr(), mo=monthPrefixStr(), r=getComputedEbRows(), sm=fn=>{let d=0,n=0;r.filter(x=>fn(x.date)).forEach(x=>{d+=x.dayUnits;n+=x.nightUnits});return{d:round1(d),n:round1(n),tot:round1(d+n)};}, ts=sm(d=>d===t), ws=sm(d=>isInCurrentWeek(d)), ms=sm(d=>(d||'').startsWith(mo)); document.getElementById('kpiEbQuick').textContent=`${fmt1(ts.tot)} U`; document.getElementById('ebTodayTotal').textContent=`${fmt1(ts.tot)} U`; document.getElementById('ebTodaySplit').textContent=`Day: ${fmt1(ts.d)} • Night: ${fmt1(ts.n)}`; document.getElementById('ebWeekTotal').textContent=`${fmt1(ws.tot)} U`; document.getElementById('ebWeekSplit').textContent=`Day: ${fmt1(ws.d)} • Night: ${fmt1(ws.n)}`; document.getElementById('ebMonthTotal').textContent=`${fmt1(ms.tot)} U`; document.getElementById('ebMonthSplit').textContent=`Day: ${fmt1(ms.d)} • Night: ${fmt1(ms.n)}`; document.getElementById('ebTableBody').innerHTML=r.map(x=>`<tr><td class="p-2 font-bold">${fmtDate(x.date)}</td><td class="p-2">${x.m!==null?fmt1(x.m):'-'}</td><td class="p-2">${x.ev!==null?fmt1(x.ev):'-'}</td><td class="p-2">${fmt1(x.dayUnits)}</td><td class="p-2">${fmt1(x.nightUnits)}</td><td class="p-2 font-bold">${fmt1(x.totalUnits)}</td><td class="p-2 text-right"><button onclick="deleteWithUndo('ebLogs','${x.id}','${x.date}')" class="text-rose-500"><i class="fas fa-trash"></i></button></td></tr>`).join(''); }
+  // EB TRACKER (SORT + EDIT + REMARKS)
+  function saveEbEntry(e){
+    e.preventDefault();
+    const eid=document.getElementById('ebEditId').value, dt=document.getElementById('ebDate').value, m=document.getElementById('ebMorning').value, ev=document.getElementById('ebEvening').value, rm=document.getElementById('ebRemarks').value.trim();
+    if(eid){
+      const i=appData.ebLogs.findIndex(x=>x.id===eid);
+      if(i!==-1){ appData.ebLogs[i]={...appData.ebLogs[i], date:dt, morning:m!==''?round1(m):null, evening:ev!==''?round1(ev):null, remarks:rm}; }
+    } else {
+      const i=appData.ebLogs.findIndex(x=>x.date===dt);
+      if(i!==-1){ if(m!=='')appData.ebLogs[i].morning=round1(m); if(ev!=='')appData.ebLogs[i].evening=round1(ev); if(rm!=='')appData.ebLogs[i].remarks=rm; }
+      else appData.ebLogs.unshift({id:Date.now().toString(),date:dt,morning:m!==''?round1(m):null,evening:ev!==''?round1(ev):null,remarks:rm});
+    }
+    cancelEditEb(); saveAllData();
+  }
+  function editEbRow(id){
+    const r=appData.ebLogs.find(x=>x.id===id); if(!r)return;
+    document.getElementById('ebEditId').value=r.id;
+    document.getElementById('ebDate').value=r.date;
+    document.getElementById('ebMorning').value=r.morning!==null&&r.morning!==undefined?r.morning:'';
+    document.getElementById('ebEvening').value=r.evening!==null&&r.evening!==undefined?r.evening:'';
+    document.getElementById('ebRemarks').value=r.remarks||'';
+    document.getElementById('ebFormTitle').textContent='Edit EB Meter Unit Entry';
+    document.getElementById('ebSubmitBtn').textContent='Update Units';
+    document.getElementById('cancelEbEditBtn').classList.remove('hidden');
+  }
+  function cancelEditEb(){
+    document.getElementById('ebEditId').value='';
+    document.getElementById('ebDate').value=todayStr();
+    document.getElementById('ebMorning').value='';
+    document.getElementById('ebEvening').value='';
+    document.getElementById('ebRemarks').value='';
+    document.getElementById('ebFormTitle').innerHTML='<i class="fas fa-bolt text-amber-500 mr-2"></i>EB Meter Unit Entry';
+    document.getElementById('ebSubmitBtn').textContent='Save Units';
+    document.getElementById('cancelEbEditBtn').classList.add('hidden');
+  }
+  function getComputedEbRows(){ const a=[...appData.ebLogs].sort((x,y)=>(x.date||'').localeCompare(y.date||'')); return a.map((x,i)=>{ const m=x.morning??null, ev=x.evening??null, d=m!==null&&ev!==null?round1(Math.max(0,ev-m)):0, n=ev!==null&&i+1<a.length&&a[i+1].morning!==null?round1(Math.max(0,a[i+1].morning-ev)):0; return{...x,m,ev,dayUnits:d,nightUnits:n,totalUnits:round1(d+n)}; }); }
+  function renderEbLogs(){
+    const t=todayStr(), mo=monthPrefixStr(), r=getComputedEbRows(), sm=fn=>{let d=0,n=0;r.filter(x=>fn(x.date)).forEach(x=>{d+=x.dayUnits;n+=x.nightUnits});return{d:round1(d),n:round1(n),tot:round1(d+n)};}, ts=sm(d=>d===t), ws=sm(d=>isInCurrentWeek(d)), ms=sm(d=>(d||'').startsWith(mo));
+    document.getElementById('kpiEbQuick').textContent=`${fmt1(ts.tot)} U`; document.getElementById('ebTodayTotal').textContent=`${fmt1(ts.tot)} U`; document.getElementById('ebTodaySplit').textContent=`Day: ${fmt1(ts.d)} • Night: ${fmt1(ts.n)}`; document.getElementById('ebWeekTotal').textContent=`${fmt1(ws.tot)} U`; document.getElementById('ebWeekSplit').textContent=`Day: ${fmt1(ws.d)} • Night: ${fmt1(ws.n)}`; document.getElementById('ebMonthTotal').textContent=`${fmt1(ms.tot)} U`; document.getElementById('ebMonthSplit').textContent=`Day: ${fmt1(ms.d)} • Night: ${fmt1(ms.n)}`;
+    const sb=document.getElementById('ebSortBy')?.value||'date_desc';
+    const sorted=[...r].sort((a,b)=>{
+      if(sb==='date_asc') return (a.date||'').localeCompare(b.date||'');
+      if(sb==='tot_desc') return b.totalUnits-a.totalUnits;
+      if(sb==='tot_asc') return a.totalUnits-b.totalUnits;
+      return (b.date||'').localeCompare(a.date||'');
+    });
+    document.getElementById('ebTableBody').innerHTML=sorted.map(x=>`<tr><td class="p-2 font-bold whitespace-nowrap">${fmtDate(x.date)}</td><td class="p-2">${x.m!==null?fmt1(x.m):'-'}</td><td class="p-2">${x.ev!==null?fmt1(x.ev):'-'}</td><td class="p-2">${fmt1(x.dayUnits)}</td><td class="p-2">${fmt1(x.nightUnits)}</td><td class="p-2 font-bold">${fmt1(x.totalUnits)}</td><td class="p-2 text-slate-600">${x.remarks||'-'}</td><td class="p-2 text-right whitespace-nowrap space-x-1"><button onclick="editEbRow('${x.id}')" class="px-2 py-1 rounded bg-sky-50 text-[#0066b2]"><i class="fas fa-pen"></i></button><button onclick="deleteWithUndo('ebLogs','${x.id}','${x.date}')" class="px-2 py-1 rounded bg-rose-50 text-rose-500"><i class="fas fa-trash"></i></button></td></tr>`).join('');
+  }
 
   function saveLeaveEntry(e){ e.preventDefault(); const f=document.getElementById('lvFrom').value, t=document.getElementById('lvTo').value; appData.leaves.unshift({id:Date.now().toString(),staff:document.getElementById('lvStaff').value,fromDate:f,toDate:t,days:Math.max(1,Math.round((new Date(t)-new Date(f))/86400000)+1),reason:document.getElementById('lvReason').value.trim()}); e.target.reset(); saveAllData(); }
   function renderLeaves(){ document.getElementById('leaveTableBody').innerHTML=appData.leaves.map(l=>`<tr><td class="p-2 font-bold">${l.staff}</td><td class="p-2">${fmtDate(l.fromDate)}</td><td class="p-2">${fmtDate(l.toDate)}</td><td class="p-2 font-bold">${l.days}d</td><td class="p-2">${l.reason}</td><td class="p-2 text-right"><button onclick="deleteWithUndo('leaves','${l.id}','${l.staff}')" class="text-rose-500"><i class="fas fa-trash"></i></button></td></tr>`).join(''); }
@@ -1017,7 +1213,7 @@
   function toggleBulkSettlePanel(){ const p=document.getElementById('bulkSettlePanel'); p.classList.toggle('hidden'); if(!p.classList.contains('hidden'))document.getElementById('bulkSettleAmt').value=currentFilteredPendingServices.reduce((s,x)=>s+(parseFloat(x.pending)||0),0); }
   function executeBulkPendingSettle(){ const dt=document.getElementById('bulkSettleDate').value||todayStr(); let rem=parseFloat(document.getElementById('bulkSettleAmt').value)||0; if(rem<=0)return; const tot=Math.min(rem,currentFilteredPendingServices.reduce((s,x)=>s+(parseFloat(x.pending)||0),0)); let left=tot; currentFilteredPendingServices.forEach(s=>{ if(left<=0)return; const p=Math.min(parseFloat(s.pending)||0,left); s.pending=Math.max(0,(parseFloat(s.pending)||0)-p); s.varavu=(parseFloat(s.varavu)||0)+p; if(s.pending===0)s.status='Completed'; left-=p; }); appData.cash.unshift({id:Date.now().toString(),date:dt,type:'In',desc:'Bulk Pending Settled',amount:tot,by:currentUser}); document.getElementById('bulkSettlePanel').classList.add('hidden'); saveAllData(); renderPendingModalList(); }
   function clearPendingFilters(){ document.getElementById('fltPenFrom').value=''; document.getElementById('fltPenTo').value=''; excelExclusions.pending.customer.clear(); excelExclusions.pending.ref.clear(); updateExcelFilterButtonBadges(); renderPendingModalList(); }
-  function renderPendingModalList(){ const fF=document.getElementById('fltPenFrom')?.value||'', fT=document.getElementById('fltPenTo')?.value||'', eC=excelExclusions.pending.customer, eR=excelExclusions.pending.ref; currentFilteredPendingServices=appData.services.filter(s=>(parseFloat(s.pending)||0)>0&&(!fF||s.date>=fF)&&(!fT||s.date<=fT)&&!eC.has(normVal(s.customer))&&!eR.has(normVal(s.ref))); document.getElementById('pendingModalTotalText').textContent=`Total Pending: ₹${currentFilteredPendingServices.reduce((s,x)=>s+(parseFloat(x.pending)||0),0)}`; document.getElementById('pendingModalList').innerHTML=currentFilteredPendingServices.map(s=>`<div class="p-3 rounded-xl border border-amber-200 bg-amber-50/40 flex justify-between items-center text-xs"><div><b>${s.customer}</b> (${s.ref||'-'})<br>${fmtDate(s.date)} • ${s.work}</div><div class="flex items-center gap-2"><b class="text-amber-700">₹${s.pending}</b><button onclick="shareServiceBillImage('${s.id}')" class="px-2 py-1 bg-emerald-600 text-white rounded"><i class="fas fa-share-nodes"></i></button></div></div>`).join(''); }
+  function renderPendingModalList(){ const fF=document.getElementById('fltPenFrom')?.value||'', fT=document.getElementById('fltPenTo')?.value||'', eC=excelExclusions.pending.customer, eR=excelExclusions.pending.ref; currentFilteredPendingServices=appData.services.filter(s=>(parseFloat(s.pending)||0)>0&&(!fF||s.date>=fF)&&(!fT||s.date<=fT)&&!eC.has(normVal(s.customer))&&!eR.has(normVal(s.ref))); document.getElementById('pendingModalTotalText').textContent=`Total Pending: ₹${currentFilteredPendingServices.reduce((s,x)=>s+(parseFloat(x.pending)||0),0)}`; document.getElementById('pendingModalList').innerHTML=currentFilteredPendingServices.map(s=>`<div class="p-3 rounded-xl border border-amber-200 bg-amber-50/40 flex justify-between items-center text-xs"><div><b>${s.customer}</b> (${s.ref||'-'})<br>${fmtDate(s.date)} • ${s.work}</div><div class="flex items-center gap-2"><b class="text-amber-700">₹${s.pending}</b><button onclick="shareServiceBillImage('${s.id}')" class="px-2 py-1 bg-emerald-600 text-white rounded"><i class="fas fa-share-nodes"></i></button></div></div>`).join('')||'<p class="text-xs text-slate-400 text-center py-6">No matching pending items</p>'; }
 
   function openTodayCashModal(type){ const t=todayStr(), l=appData.cash.filter(c=>c.type===type&&c.date===t); document.getElementById('todayCashModalTitle').textContent=`Today Cash-${type}`; document.getElementById('todayCashModalSubtitle').textContent=`Total: ₹${l.reduce((s,c)=>s+(parseFloat(c.amount)||0),0)}`; document.getElementById('todayCashModalList').innerHTML=l.map(c=>`<div class="p-3 rounded-xl border flex justify-between text-xs"><b>${c.desc}</b><b>₹${c.amount}</b></div>`).join('')||'<p class="text-xs text-slate-400 text-center py-6">No entries today</p>'; document.getElementById('todayCashModal').classList.remove('hidden'); }
   function closeTodayCashModal(){ document.getElementById('todayCashModal').classList.add('hidden'); }
@@ -1035,7 +1231,7 @@
   function toggleLanguage(){ currentLang=currentLang==='en'?'ta':'en'; document.getElementById('langLabel').textContent=currentLang==='en'?'தமிழ்':'English'; document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.getAttribute('data-i18n');if(i18nDict[currentLang][k])el.textContent=i18nDict[currentLang][k];}); }
 
   function refreshAllViews(){ const t=todayStr(); document.getElementById('kpiCashIn').textContent=`₹${appData.cash.filter(c=>c.type==='In'&&c.date===t).reduce((s,c)=>s+(parseFloat(c.amount)||0),0)}`; document.getElementById('kpiCashOut').textContent=`₹${appData.cash.filter(c=>c.type==='Out'&&c.date===t).reduce((s,c)=>s+(parseFloat(c.amount)||0),0)}`; document.getElementById('kpiPending').textContent=`₹${appData.services.reduce((s,x)=>s+(parseFloat(x.pending)||0),0)}`; document.getElementById('kpiYouGive').textContent=`₹${appData.youGive.filter(y=>!y.paid).reduce((s,y)=>s+(parseFloat(y.amount)||0),0)}`; document.getElementById('kpiLowStock').textContent=appData.stock.filter(s=>s.qty<=(s.min||2)).length; updateExcelFilterButtonBadges(); renderCash(); renderServices(); renderStock(); renderPurchases(); renderXlLogs(); renderEbLogs(); renderBuyerSeller(); renderAttendance(); renderLeaves(); renderReminders(); renderPnlChart(); renderVaultSlots(); checkDailyBackupReminder(); }
-  function initAppWorkspace(){ const t=todayStr(), tm=nowTimeStr(); ['cashDate','srvDate','purDate','excelSingleDate','excelFromDate','excelToDate','xlDate','ebDate','attDate','lvFrom','lvTo','ygDate','bsDate','brDueDate'].forEach(i=>{const e=document.getElementById(i);if(e&&!e.value)e.value=t;}); const st=document.getElementById('srvTime'); if(st&&!st.value)st.value=tm; loadLocalData(); renderSrvSpareRows(); renderQuoteRowsEditor(); renderQuotePreview(); refreshAllViews(); startCloudPolling(); }
+  function initAppWorkspace(){ const t=todayStr(), tm=nowTimeStr(); ['cashDate','srvDate','purDate','excelSingleDate','excelFromDate','excelToDate','xlDate','ebDate','attDate','lvFrom','lvTo','ygDate','bsDate','brDueDate'].forEach(i=>{const e=document.getElementById(i);if(e&&!e.value)e.value=t;}); const st=document.getElementById('srvTime'); if(st&&!st.value)st.value=tm; loadLocalData(); updateUndoRedoButtons(); renderSrvSpareRows(); renderQuoteRowsEditor(); renderQuotePreview(); refreshAllViews(); startCloudPolling(); }
   window.addEventListener('DOMContentLoaded',()=>{ const u=localStorage.getItem(SESSION_USER_KEY); if(u)enterLoggedInApp(u); });
 </script>
 </body>
